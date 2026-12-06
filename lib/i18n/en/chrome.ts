@@ -9,7 +9,7 @@ const chrome = {
   navigation: 'Navigation · {count} chapters',
   defaultTagline: 'Pick a chapter to jump to.',
   nowShowing: 'Now showing',
-  madeIn: 'Made for players',
+  madeIn: 'Made for organizers',
   launchStatus: `Public launch ${LAUNCH_LABEL} · iOS beta open`,
   chapterRange: 'Chapters · 01 — {count}',
   pressEsc: { before: 'Press ', key: 'Esc', after: ' to close' },

@@ -2,10 +2,10 @@ import type { Dictionary } from '@/lib/i18n';
 
 const hero: Dictionary['hero'] = {
   progressLabel: 'Bienvenue',
-  eyebrow: 'Par des joueurs · pour les joueurs',
+  eyebrow: 'Pour qui organise · et pour toute l’équipe',
   headline: ['Le match avant', 'le match.'],
-  subheadline: 'Trouve et rejoins des matchs de foot près de chez toi.',
-  lede: 'Vois qui joue avant de t’engager. Prends ta place. Arrive prêt.',
+  subheadline: 'Le plus simple pour organiser les matchs de ton groupe, chaque semaine.',
+  lede: 'Qui vient, qui ne vient pas : tu le sais avant d’aller au terrain.',
   joinBeta: 'Rejoins la bêta iOS ↗',
   seeHow: 'Voir comment ça marche',
   android: {

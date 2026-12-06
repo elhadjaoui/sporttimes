@@ -1,10 +1,10 @@
 const hero = {
   progressLabel: 'Welcome',
-  eyebrow: 'Made for players · by players',
+  eyebrow: 'Made for the one who organizes · and everyone who plays',
   // One item per line of the headline.
   headline: ['The match before', 'the match.'],
-  subheadline: 'Find and join football matches near you.',
-  lede: "See who's playing before you commit. Claim your spot. Show up ready.",
+  subheadline: "The easiest way to run your group's weekly games.",
+  lede: "See who's playing before anyone turns up.",
   joinBeta: 'Join the iOS beta ↗',
   seeHow: 'See how it works',
   android: {
