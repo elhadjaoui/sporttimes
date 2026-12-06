@@ -7,28 +7,30 @@ const howItWorks: Dictionary['howItWorks'] = {
     {
       head: 'Crée ta communauté.',
       sub: 'La bande de la fac, l’équipe du boulot, ta section au club ou tes potes du quartier. Un seul lien pour inviter tout le monde.',
-      alt: 'Une page communauté SPORTTIMES montrant des équipes proches, avec des badges public et privé.',
+      alt: 'L’onglet Communauté de SPORTTIMES, avec les communautés populaires et proches, publiques ou privées.',
     },
     {
       head: 'Publie le match.',
       sub: 'Regarde la compo se remplir — qui joue, et à quel poste, en direct.',
-      alt: 'Une compo en direct dans l’app SPORTTIMES, qui se remplit en 4-3-3.',
+      alt: 'L’écran « Match published » de SPORTTIMES, avec les boutons pour inviter les membres ou voir le match.',
     },
     {
       head: 'Partage la compo.',
       sub: 'Envoie-la dans le groupe WhatsApp : tout le monde sait qui vient.',
-      alt: 'Un profil joueur dans l’app SPORTTIMES, avec la place confirmée et les infos du match.',
+      alt: 'L’écran de partage d’une compo dans SPORTTIMES, avec l’organisateur, le terrain, l’horaire, le format et un bouton Partager.',
     },
   ],
+  lineupAlt:
+    'Un match dans l’app SPORTTIMES : terrain, horaire, communauté et une compo à 5 contre 5, avec deux joueurs inscrits et huit places libres.',
   srHeading: '{num}. {head} {sub}',
   chips: [
     { eyebrow: 'Demande', title: 'Acceptée' },
     // DG = défenseur gauche (LB in English).
     { eyebrow: 'Place prise', title: 'Karim · DG' },
-    { eyebrow: 'Tu joues', title: 'Confirmé' },
+    { eyebrow: 'Compo partagée', title: 'Groupe WhatsApp' },
   ],
   ticked: '{title} ✓',
-  counter: { eyebrow: 'compo', of: '/11' },
+  counter: { eyebrow: 'compo', of: '/10' },
   mobile: {
     eyebrow: 'comment ça marche',
     heading: 'Du groupe au onze confirmé.',

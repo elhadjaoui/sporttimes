@@ -8,6 +8,7 @@ import {
 } from 'react';
 import Image from 'next/image';
 import { gsap } from 'gsap';
+import PhoneMockup from '@/components/ui/PhoneMockup';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import type { Dictionary } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
@@ -16,9 +17,9 @@ import { fill } from '@/lib/i18n/fill';
 //  How It Works — ONE pinned, scroll-scrubbed cinematic stage.
 //
 //  Scroll is the camera: a single 100vh stage is pinned for ~2600px;
-//  during that window the device rotates in CSS 3D, three crossfaded
-//  layers cycle through (community → lineup-fill → confirmed), and
-//  three depth chips lift on Z to hover in front of the glass.
+//  during that window the phone rotates in CSS 3D, four crossfaded
+//  screens cycle through (community → match published → lineup fill →
+//  share), and three depth chips lift on Z to hover in front of it.
 //
 //  Stage tone breaks the dark body with a desaturated turf-at-dusk
 //  slate-green (#161C18) easing in/out of the base #08090A via a
@@ -39,37 +40,45 @@ type Step = {
 const STEPS: Step[] = [
   {
     num: '01',
-    src: '/screens/howitworks-community.png',
+    src: '/screens/communities.jpeg',
   },
   {
     num: '02',
-    src: '/screens/howitworks-lineup.png',
+    src: '/screens/match-created.jpeg',
   },
   {
     num: '03',
-    src: '/screens/howitworks-jumpin.png',
+    src: '/screens/share-lineup.jpeg',
   },
 ];
 
-// 11 avatar positions for the 4-3-3 fill (% of the pitch overlay area).
-// Tuned to sit cleanly over the lineup screenshot's formation rows.
-const FORMATION_433: Array<{ x: number; y: number; tone: 'lime' | 'paper' }> = [
-  // Forwards
-  { x: 22, y: 16, tone: 'lime' },
-  { x: 50, y: 12, tone: 'lime' },
-  { x: 78, y: 16, tone: 'lime' },
-  // Midfield
-  { x: 28, y: 36, tone: 'paper' },
-  { x: 50, y: 40, tone: 'paper' },
-  { x: 72, y: 36, tone: 'paper' },
-  // Defense
-  { x: 18, y: 60, tone: 'paper' },
-  { x: 40, y: 62, tone: 'paper' },
-  { x: 60, y: 62, tone: 'paper' },
-  { x: 82, y: 60, tone: 'paper' },
-  // Keeper
-  { x: 50, y: 86, tone: 'lime' },
+// The desktop phone's screens, in timeline order. Step 2 shows two: the
+// match being published, then its lineup filling. The mobile and
+// reduced-motion views show one screen per step (STEPS).
+const LINEUP_SCREEN = 2;
+const SCREENS = [
+  STEPS[0].src,
+  STEPS[1].src,
+  '/screens/lineup.jpeg',
+  STEPS[2].src,
 ];
+
+// The lineup screenshot is a 5v5 with 2 players in and 8 open slots. The
+// animation drops an avatar on each open slot, so the counter runs from
+// 2 to 10. Positions are % of the screenshot (874 × 1600), which
+// .htw-pitch matches.
+const PLAYERS_AT_START = 2;
+const OPEN_SLOTS: Array<{ x: number; y: number; tone: 'lime' | 'paper' }> = [
+  { x: 28.03, y: 37.19, tone: 'paper' },
+  { x: 36.84, y: 49.19, tone: 'paper' },
+  { x: 63.16, y: 49.19, tone: 'lime' },
+  { x: 36.84, y: 63.94, tone: 'paper' },
+  { x: 63.16, y: 63.94, tone: 'paper' },
+  { x: 28.03, y: 75.94, tone: 'lime' },
+  { x: 71.85, y: 75.94, tone: 'paper' },
+  { x: 50, y: 88.75, tone: 'paper' },
+];
+const LINEUP_SIZE = PLAYERS_AT_START + OPEN_SLOTS.length;
 
 // Three depth chips — anchored to the device, lifted on translateZ
 // so they hover in front of the glass when the device rotates.
@@ -195,7 +204,7 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
       // sections are a single smooth ambient tween, not stacked paints.
 
       // Counter proxy — driven by the timeline and written to DOM each tick.
-      const counter = { val: 0 };
+      const counter = { val: PLAYERS_AT_START };
 
       const tl = gsap.timeline({
         defaults: { ease: 'none' },
@@ -256,16 +265,16 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
 
       // ---- Step boundary transitions ----
       const B1 = 0.32; // step 1 → 2
+      const PUBLISHED = 0.12; // how long step 2 holds "Match published"
+      const LINEUP = B1 + PUBLISHED; // published → lineup, inside step 2
       const B2 = 0.66; // step 2 → 3
       const CROSSFADE = 0.05;
 
-      // Layer crossfade 1 → 2
-      tl.to(layerRefs.current[0]!, { opacity: 0, duration: CROSSFADE }, B1);
-      tl.to(layerRefs.current[1]!, { opacity: 1, duration: CROSSFADE }, B1);
-
-      // Layer crossfade 2 → 3
-      tl.to(layerRefs.current[1]!, { opacity: 0, duration: CROSSFADE }, B2);
-      tl.to(layerRefs.current[2]!, { opacity: 1, duration: CROSSFADE }, B2);
+      // Screen crossfades: each boundary hands one screen to the next.
+      [B1, LINEUP, B2].forEach((at, i) => {
+        tl.to(layerRefs.current[i]!, { opacity: 0, duration: CROSSFADE }, at);
+        tl.to(layerRefs.current[i + 1]!, { opacity: 1, duration: CROSSFADE }, at);
+      });
 
       // Copy crossfades (left column)
       // Step 1 → 2
@@ -299,20 +308,20 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
         B2 + CROSSFADE
       );
 
-      // ---- Avatar stagger + counter (step 2 only) ----
+      // ---- Avatar stagger + counter (lineup screen only) ----
       tl.to('.htw-avatar', {
         opacity: 1,
         scale: 1,
         ease: 'back.out(1.5)',
         duration: 0.04,
         stagger: 0.012,
-      }, B1 + CROSSFADE);
+      }, LINEUP + CROSSFADE);
 
       tl.to(
         counter,
         {
-          val: 11,
-          duration: 0.18,
+          val: LINEUP_SIZE,
+          duration: 0.13,
           ease: 'power1.out',
           onUpdate: () => {
             if (counterRef.current) {
@@ -320,7 +329,7 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
             }
           },
         },
-        B1 + CROSSFADE
+        LINEUP + CROSSFADE
       );
 
       // Avatars + counter fade out as step 3 takes over
@@ -333,12 +342,12 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
         { opacity: 0, scale: 0.9, duration: CROSSFADE },
         B1
       );
-      // Chip 2 — in just after B1, out at B2
+      // Chip 2 — in with the lineup screen, out at B2
       tl.fromTo(
         chipRefs.current[1]!,
         { opacity: 0, scale: 0.9 },
         { opacity: 1, scale: 1, duration: CROSSFADE },
-        B1 + CROSSFADE
+        LINEUP + CROSSFADE
       );
       tl.to(
         chipRefs.current[1]!,
@@ -495,38 +504,44 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
           <div className="htw-scene">
             <div className="htw-perspective">
               <div ref={deviceRef} className="htw-device">
-                {/* Screen layers — crossfaded by the timeline */}
-                {STEPS.map((step, i) => (
-                  <div
-                    key={step.num}
-                    ref={(el) => {
-                      layerRefs.current[i] = el;
-                    }}
-                    className="htw-layer"
-                  >
-                    <Image
-                      src={step.src}
-                      alt={t.steps[i].alt}
-                      fill
-                      sizes="(max-width: 1100px) 30vw, 340px"
-                      className="htw-shot"
-                    />
-                    {/* Step 2 — formation overlay + counter */}
-                    {i === 1 && (
-                      <>
-                        <div className="htw-counter" aria-hidden>
-                          <span className="htw-counter-eyebrow">
-                            {t.counter.eyebrow}
-                          </span>
-                          <span className="htw-counter-num">
-                            <span ref={counterRef}>0</span>
-                            <span className="htw-counter-of">
-                              {t.counter.of}
-                            </span>
-                          </span>
-                        </div>
+                <PhoneMockup
+                  style={{ position: 'absolute', inset: 0, height: '100%' }}
+                >
+                  {/* Screen layers — crossfaded by the timeline */}
+                  {SCREENS.map((src, i) => (
+                    <div
+                      key={src}
+                      ref={(el) => {
+                        layerRefs.current[i] = el;
+                      }}
+                      className="htw-layer"
+                    >
+                      <Image
+                        src={src}
+                        alt={
+                          i === LINEUP_SCREEN
+                            ? t.lineupAlt
+                            : t.steps[i < LINEUP_SCREEN ? i : i - 1].alt
+                        }
+                        fill
+                        sizes="(max-width: 1100px) 30vw, 340px"
+                        style={{ objectFit: 'cover' }}
+                      />
+                      {/* Lineup screen — avatars on the open slots + counter */}
+                      {i === LINEUP_SCREEN && (
                         <div className="htw-pitch" aria-hidden>
-                          {FORMATION_433.map((p, idx) => (
+                          <div className="htw-counter">
+                            <span className="htw-counter-eyebrow">
+                              {t.counter.eyebrow}
+                            </span>
+                            <span className="htw-counter-num">
+                              <span ref={counterRef}>{PLAYERS_AT_START}</span>
+                              <span className="htw-counter-of">
+                                {t.counter.of}
+                              </span>
+                            </span>
+                          </div>
+                          {OPEN_SLOTS.map((p, idx) => (
                             <div
                               key={idx}
                               className={`htw-avatar htw-avatar-${p.tone}`}
@@ -537,10 +552,10 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
                             />
                           ))}
                         </div>
-                      </>
-                    )}
-                  </div>
-                ))}
+                      )}
+                    </div>
+                  ))}
+                </PhoneMockup>
 
                 {/* Depth chips — parented to the device with translateZ */}
                 {CHIPS.map((chip, i) => (
@@ -749,55 +764,34 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
           aspect-ratio: 9 / 19.5;
           transform-style: preserve-3d;
           will-change: transform;
-          border-radius: 36px;
-          background: #060707;
-          box-shadow:
-            0 30px 80px rgba(0, 0, 0, 0.55),
-            0 0 0 1px rgba(212, 255, 58, 0.08),
-            inset 0 0 0 1px rgba(245, 245, 240, 0.04);
         }
 
         .htw-layer {
           position: absolute;
           inset: 0;
-          border-radius: 32px;
           overflow: hidden;
           backface-visibility: hidden;
           transform: translateZ(0.1px); /* avoid Z-fighting with bezel */
         }
-        .htw-shot {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
-          user-select: none;
-          -webkit-user-drag: none;
-        }
-
-        /* Step 2 — formation overlay. A subtle dark wash sits between the
-           screenshot and the animated dots so the fill reads as the
-           foreground action, not noise on top of the existing UI dots. */
+        /* The lineup screenshot's own box: it fills the screen's height and
+           overflows its sides, centred, exactly like the cover-fit image,
+           so OPEN_SLOTS can be % of the screenshot. Margins in % are of
+           the width, so the avatars stay centred on their slots. */
         .htw-pitch {
           position: absolute;
-          left: 6%;
-          right: 6%;
-          top: 22%;
-          bottom: 16%;
+          top: 0;
+          bottom: 0;
+          left: 50%;
+          aspect-ratio: 874 / 1600;
+          transform: translateX(-50%);
           pointer-events: none;
-          background: radial-gradient(
-            ellipse 80% 70% at 50% 50%,
-            rgba(8, 9, 10, 0.62) 0%,
-            rgba(8, 9, 10, 0.45) 60%,
-            transparent 100%
-          );
-          border-radius: 18px;
         }
         .htw-avatar {
           position: absolute;
-          width: 22px;
-          height: 22px;
-          margin-left: -11px;
-          margin-top: -11px;
+          width: 10%;
+          aspect-ratio: 1;
+          margin-left: -5%;
+          margin-top: -5%;
           border-radius: 50%;
           transform: scale(0);
           opacity: 0;
@@ -812,11 +806,11 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
           background: linear-gradient(180deg, #F5F5F0 0%, #c8c9c0 100%);
         }
 
+        /* Sits over the screenshot's own "2/10" label and counts on from it. */
         .htw-counter {
           position: absolute;
-          top: 6%;
-          left: 50%;
-          transform: translateX(-50%);
+          top: 16.6%;
+          left: 9%;
           display: inline-flex;
           flex-direction: column;
           align-items: center;
@@ -1016,19 +1010,8 @@ function MobileStack({
                 {fill(t.stepLabel, { n: i + 1 })}
               </span>
 
-              <div
-                style={{
-                  position: 'relative',
-                  width: '70%',
-                  maxWidth: 260,
-                  aspectRatio: '9 / 19.5',
-                  borderRadius: 28,
-                  overflow: 'hidden',
-                  background: '#060707',
-                  border: '1px solid rgba(245, 245, 240, 0.06)',
-                  boxShadow: '0 28px 60px rgba(0, 0, 0, 0.55)',
-                  alignSelf: 'center',
-                }}
+              <PhoneMockup
+                style={{ width: '70%', maxWidth: 260, alignSelf: 'center' }}
               >
                 <Image
                   src={step.src}
@@ -1037,7 +1020,7 @@ function MobileStack({
                   sizes="(max-width: 879px) 70vw, 260px"
                   style={{ objectFit: 'cover' }}
                 />
-              </div>
+              </PhoneMockup>
 
               <span
                 style={{
@@ -1167,18 +1150,7 @@ function StaticConfirmedView({ t }: { t: HowItWorksText }) {
             marginTop: 'clamp(3rem, 6vh, 4rem)',
           }}
         >
-          <div
-            style={{
-              position: 'relative',
-              width: '100%',
-              maxWidth: 320,
-              aspectRatio: '9 / 19.5',
-              borderRadius: 32,
-              overflow: 'hidden',
-              background: '#060707',
-              boxShadow: '0 30px 70px rgba(0, 0, 0, 0.5)',
-            }}
-          >
+          <PhoneMockup style={{ maxWidth: 320 }}>
             <Image
               src={STEPS[2].src}
               alt={t.steps[2].alt}
@@ -1186,7 +1158,7 @@ function StaticConfirmedView({ t }: { t: HowItWorksText }) {
               sizes="(max-width: 1280px) 60vw, 320px"
               style={{ objectFit: 'cover' }}
             />
-          </div>
+          </PhoneMockup>
           <span
             style={{
               position: 'absolute',

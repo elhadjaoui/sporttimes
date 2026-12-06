@@ -10,31 +10,34 @@ const howItWorks = {
     {
       head: 'Create your community.',
       sub: 'A school club, a company team, a club section or your friends. Invite everyone with one link.',
-      alt: 'A SPORTTIMES community page showing nearby squads with public and private badges.',
+      alt: 'The SPORTTIMES Community tab, listing popular and nearby communities with public and private badges.',
     },
     {
       head: 'Publish the match.',
       sub: "Watch the lineup fill — who's playing, and where, in real time.",
-      alt: 'A live lineup view in the SPORTTIMES app filling into a 4-3-3 formation.',
+      alt: 'The SPORTTIMES “Match published” screen, with buttons to invite members or view the match.',
     },
     {
       head: 'Share the lineup.',
       sub: "Post it in your group chat. Everyone knows who's in.",
-      alt: 'A player profile in the SPORTTIMES app showing the confirmed slot and match details.',
+      alt: 'The SPORTTIMES screen for sharing a match lineup, with the host, venue, time, format and a Share button.',
     },
   ],
+  // The lineup screen the desktop phone shows after "Match published".
+  lineupAlt:
+    'A match in the SPORTTIMES app: venue, time, community and a 5v5 lineup with two players in and eight open slots.',
   // Screen-reader heading for each step. {num} is "01", "02" or "03".
   srHeading: '{num}. {head} {sub}',
   // One item per depth chip, same order as CHIPS in HowItWorks.tsx.
   chips: [
     { eyebrow: 'Join request', title: 'Approved' },
     { eyebrow: 'Slot filled', title: 'Karim · LB' },
-    { eyebrow: "You're in", title: 'Confirmed' },
+    { eyebrow: 'Lineup shared', title: 'Group chat' },
   ],
   // A chip title with its tick (mobile badge and reduced-motion badge).
   ticked: '{title} ✓',
   // The 0 → 11 counter on the lineup screen.
-  counter: { eyebrow: 'lineup', of: '/11' },
+  counter: { eyebrow: 'lineup', of: '/10' },
   mobile: {
     eyebrow: 'how it works',
     heading: 'From group chat to a confirmed 11.',

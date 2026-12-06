@@ -2,6 +2,7 @@
 'use client';
 
 import BetaButton from '@/components/ui/BetaButton';
+import PhoneMockup from '@/components/ui/PhoneMockup';
 import WaitlistForm from '@/components/ui/WaitlistForm';
 import { Component as EtherealShadow } from '@/components/ui/etheral-shadow';
 import type { Dictionary } from '@/lib/i18n';
@@ -114,37 +115,29 @@ function PhoneFrame({ alt }: { alt: string }) {
     <div
       className="dl-phone"
       style={{
-        position: 'relative',
         width: '100%',
-        maxWidth: 360,
-        aspectRatio: '9 / 19.5',
-        borderRadius: 'var(--card-radius)',
-        overflow: 'hidden',
-        background: '#0A0A0A',
-        border: '1px solid rgba(245, 245, 240, 0.08)',
-        boxShadow: '0 30px 70px rgba(0, 0, 0, 0.35)',
+        maxWidth: 340,
         margin: '0 auto',
-        transition:
-          'transform 320ms cubic-bezier(.22,.61,.36,1), box-shadow 320ms cubic-bezier(.22,.61,.36,1)',
+        transition: 'transform 320ms cubic-bezier(.22,.61,.36,1)',
       }}
     >
-      {/* Drop the PNG at public/screens/download-app.png to fill the frame. */}
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src="/screens/download-app.png"
-        alt={alt}
-        style={{
-          width: '100%',
-          height: '100%',
-          objectFit: 'cover',
-          display: 'block',
-        }}
-        loading="lazy"
-      />
+      <PhoneMockup>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/screens/home.jpeg"
+          alt={alt}
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            display: 'block',
+          }}
+          loading="lazy"
+        />
+      </PhoneMockup>
       <style jsx>{`
         .dl-phone:hover {
           transform: translateY(-6px);
-          box-shadow: 0 40px 80px rgba(0, 0, 0, 0.45);
         }
       `}</style>
     </div>

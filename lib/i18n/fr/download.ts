@@ -3,7 +3,7 @@ import { LAUNCH_LABEL_FR } from '@/lib/site';
 
 const download: Dictionary['download'] = {
   progressLabel: 'La bêta',
-  screenshotAlt: 'Une vue jour de match SPORTTIMES avec ta compo confirmée',
+  screenshotAlt: 'L’écran d’accueil SPORTTIMES, avec les matchs de la semaine',
   eyebrow: 'Bêta iOS ouverte',
   headline: 'Ramène ta communauté.',
   intro: 'La bêta iOS est ouverte. Crée ta communauté et envoie le lien à tout le monde.',

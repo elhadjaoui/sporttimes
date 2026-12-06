@@ -4,7 +4,7 @@ import { LAUNCH_LABEL } from '@/lib/site';
 // waitlist for Android users.
 const download = {
   progressLabel: 'Join the beta',
-  screenshotAlt: 'A SPORTTIMES match-day view showing your confirmed lineup',
+  screenshotAlt: 'The SPORTTIMES home screen, with the week’s versus and open matches',
   eyebrow: 'iOS beta open',
   headline: 'Bring your community.',
   intro: 'The iOS beta is open now. Create your community and send everyone the link.',
