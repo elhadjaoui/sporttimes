@@ -5,18 +5,18 @@ const howItWorks: Dictionary['howItWorks'] = {
   stepLabel: 'étape 0{n} — 03',
   steps: [
     {
-      head: 'Ouvre ta communauté.',
-      sub: 'Campus, ville, club, boulot — trouve l’équipe avec qui tu joues vraiment.',
+      head: 'Crée ton groupe.',
+      sub: 'La bande de la fac, l’équipe du boulot, ta section au club ou tes potes du quartier. Un seul lien pour inviter tout le monde.',
       alt: 'Une page communauté SPORTTIMES montrant des équipes proches, avec des badges public et privé.',
     },
     {
-      head: 'La compo se forme.',
-      sub: 'Les postes se prennent en temps réel — qui joue, et où.',
+      head: 'Publie le match.',
+      sub: 'Regarde la compo se remplir — qui joue, et à quel poste, en direct.',
       alt: 'Une compo en direct dans l’app SPORTTIMES, qui se remplit en 4-3-3.',
     },
     {
-      head: 'Confirmé.',
-      sub: 'Un clic. Le capitaine valide. Sois au bon terrain, à la bonne heure.',
+      head: 'Partage la compo.',
+      sub: 'Envoie-la dans le groupe WhatsApp : tout le monde sait qui vient.',
       alt: 'Un profil joueur dans l’app SPORTTIMES, avec la place confirmée et les infos du match.',
     },
   ],
@@ -34,8 +34,8 @@ const howItWorks: Dictionary['howItWorks'] = {
     heading: 'Du groupe au onze confirmé.',
   },
   reducedMotion: {
-    heading: 'Tu es dans la compo.',
-    body: 'Un clic. Le capitaine valide. Ta photo apparaît dans la compo et tu arrives prêt à jouer.',
+    heading: 'Tout le monde sait qui vient.',
+    body: 'Crée ton groupe, publie le match, envoie la compo sur WhatsApp. Fini de compter les « moi ! » dans le groupe.',
   },
 };
 

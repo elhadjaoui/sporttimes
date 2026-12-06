@@ -8,18 +8,18 @@ const howItWorks = {
   // components/sections/HowItWorks.tsx).
   steps: [
     {
-      head: 'Open your community.',
-      sub: 'Campus, city, club, workplace — find the squad you actually play with.',
+      head: 'Create your group.',
+      sub: 'A school club, a company team, a club section or your friends. Invite everyone with one link.',
       alt: 'A SPORTTIMES community page showing nearby squads with public and private badges.',
     },
     {
-      head: 'See the lineup form.',
-      sub: "Positions claim themselves in real time — who's playing, and where.",
+      head: 'Publish the match.',
+      sub: "Watch the lineup fill — who's playing, and where, in real time.",
       alt: 'A live lineup view in the SPORTTIMES app filling into a 4-3-3 formation.',
     },
     {
-      head: 'Confirmed.',
-      sub: 'One tap. Captain approves. Show up at the right field at the right time.',
+      head: 'Share the lineup.',
+      sub: "Post it in your group chat. Everyone knows who's in.",
       alt: 'A player profile in the SPORTTIMES app showing the confirmed slot and match details.',
     },
   ],
@@ -40,8 +40,8 @@ const howItWorks = {
     heading: 'From group chat to a confirmed 11.',
   },
   reducedMotion: {
-    heading: "You're in the lineup.",
-    body: 'One tap. Captain approves. Your face appears in the lineup and you show up ready to play.',
+    heading: "Everyone knows who's in.",
+    body: 'Create your group, publish the match, share the lineup in your group chat. No more counting replies.',
   },
 } as const;
 

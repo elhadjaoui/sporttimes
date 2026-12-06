@@ -25,7 +25,7 @@ const chrome = {
     },
     'how-it-works': {
       name: 'HOW IT WORKS',
-      tagline: 'Open. See. Confirmed.',
+      tagline: 'Create. Publish. Share.',
     },
     sports: {
       name: 'THE SPORTS',

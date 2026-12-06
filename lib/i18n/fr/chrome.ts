@@ -24,7 +24,7 @@ const chrome: Dictionary['chrome'] = {
     },
     'how-it-works': {
       name: 'LE PRINCIPE',
-      tagline: 'Ouvre. Regarde. Confirmé.',
+      tagline: 'Crée. Publie. Partage.',
     },
     sports: {
       name: 'LES SPORTS',
