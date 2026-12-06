@@ -10,6 +10,12 @@ const blog: Dictionary['blog'] = {
     heading: 'Des guides pour joueurs et organisateurs.',
     lede: 'Organiser un match, remplir la compo et faire jouer ton groupe chaque semaine.',
   },
+  home: {
+    progressLabel: 'Blog',
+    eyebrow: 'Sur le blog',
+    heading: 'Des matchs mieux organisés.',
+    all: 'Tous les guides →',
+  },
   backToHome: '← Retour à l’accueil',
   backToBlog: '← Blog',
   published: 'Publié le {date}',

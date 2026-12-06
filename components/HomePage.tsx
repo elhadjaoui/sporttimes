@@ -1,8 +1,9 @@
 import dynamic from 'next/dynamic';
 import Hero from '@/components/sections/Hero';
 import Problem from '@/components/sections/Problem';
+import Blog from '@/components/sections/Blog';
 import FAQ from '@/components/sections/FAQ';
-import type { Dictionary } from '@/lib/i18n';
+import type { Dictionary, Locale } from '@/lib/i18n';
 
 // Below-the-fold sections — code-split so the initial JS payload
 // stays lean. Each has a height-preserving fallback to avoid layout
@@ -47,10 +48,12 @@ function SectionFallback({ minH }: { minH: string }) {
 // The homepage in one language: every section gets its own part of the
 // dictionary.
 export default function HomePage({
+  locale,
   dict,
   structuredData,
   blogPath,
 }: {
+  locale: Locale;
   dict: Dictionary;
   structuredData?: object;
   blogPath?: string;
@@ -71,6 +74,7 @@ export default function HomePage({
       <HowItWorks t={dict.howItWorks} />
       <Sports t={dict.sports} />
       <LockerRoom t={dict.roadmap} />
+      <Blog locale={locale} />
       <FAQ t={dict.faq} />
       <Download t={dict.download} />
       <Footer t={dict.footer} blogPath={blogPath} />

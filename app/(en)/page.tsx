@@ -20,6 +20,7 @@ export const metadata: Metadata = pageMetadata({
 export default function Page() {
   return (
     <HomePage
+      locale="en"
       dict={getDictionary('en')}
       structuredData={homeStructuredData('en')}
       blogPath={blogHome('en')}

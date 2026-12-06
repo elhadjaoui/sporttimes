@@ -9,6 +9,13 @@ const blog = {
     heading: 'Guides for players and organisers.',
     lede: 'How to organise a match, fill the lineup and keep your group playing.',
   },
+  // The newest articles on the homepage (components/sections/Blog.tsx).
+  home: {
+    progressLabel: 'Blog',
+    eyebrow: 'From the blog',
+    heading: 'Run better games.',
+    all: 'All guides →',
+  },
   backToHome: '← Back to home',
   backToBlog: '← Blog',
   published: 'Published {date}',
