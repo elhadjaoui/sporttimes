@@ -35,8 +35,8 @@ const chrome: Dictionary['chrome'] = {
       tagline: 'Bientôt sur le terrain.',
     },
     download: {
-      name: 'LISTE D’ATTENTE',
-      tagline: 'Sois le premier sur le terrain.',
+      name: 'LA BÊTA',
+      tagline: 'Ramène ta bande.',
     },
   },
 };

@@ -8,7 +8,8 @@ export type BetaButtonLocation =
   | 'footer'
   | 'not_found'
   | 'invite'
-  | 'blog';
+  | 'blog'
+  | 'download';
 
 export function trackBetaClick(location: BetaButtonLocation) {
   track('beta_click', { location });

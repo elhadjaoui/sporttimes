@@ -16,7 +16,7 @@ const roadmap = {
   features: {
     'more-sports': {
       name: 'More sports',
-      status: 'Coming soon',
+      status: 'Coming',
       summary: 'The catalog keeps growing with the community.',
       bullets: [
         'Football is live today',
@@ -28,7 +28,7 @@ const roadmap = {
     },
     tournaments: {
       name: 'Tournaments',
-      status: 'Planned',
+      status: 'Coming',
       summary:
         'Run complete tournament brackets inside your community — no spreadsheets.',
       bullets: [
@@ -41,7 +41,7 @@ const roadmap = {
     },
     'match-chat': {
       name: 'Match chat',
-      status: 'Planned',
+      status: 'Coming',
       summary:
         'A chat thread scoped to one match — goes quiet when the whistle blows.',
       bullets: [
@@ -52,10 +52,20 @@ const roadmap = {
       ],
       statusNote: 'No date yet.',
     },
+    attendance: {
+      name: 'Attendance tracking',
+      status: 'Coming',
+      summary:
+        'Know who really turns up, week after week — without a spreadsheet.',
+      bullets: [
+        'Mark who showed up after each match',
+        "See each player's record across the season",
+        'Spot regulars and repeat no-shows',
+        'No more keeping count in your head',
+      ],
+      statusNote: 'No date yet.',
+    },
   },
-  // The line under the board: the label, then each item after a " · ".
-  laterLabel: 'Later',
-  later: ['AI Match Builder', 'AI Captain', 'SPORTTIMES Store', 'Venue booking'],
 } as const;
 
 export default roadmap;

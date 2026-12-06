@@ -8,13 +8,23 @@ const faq: Dictionary['faq'] = {
   headline: 'Questions avant le coup d’envoi.',
   questions: [
     {
-      question: 'C’est gratuit ?',
-      answer: 'L’app de base est gratuite.',
+      question: 'Comment je crée mon groupe ?',
+      answer:
+        'Appuie sur +, choisis « Create Community », donne-lui un nom et choisis « Public » ou « Private ». Ensuite, envoie le lien d’invitation à tes joueurs. Tout le monde peut rejoindre une communauté publique en un clic. Les communautés privées ont besoin de ton accord.',
     },
     {
-      question: 'À quels sports je peux jouer ?',
+      question: 'On a déjà un groupe WhatsApp. Pourquoi changer ?',
       answer:
-        'Le foot est dispo aujourd’hui. Le basket, le volley, le handball, le padel, le futsal et le rugby arrivent bientôt.',
+        'Tu n’as pas à le quitter. Crée le match ici, puis partage la compo dans le groupe. WhatsApp garde les vannes, SPORTTIMES garde la compo.',
+    },
+    {
+      question: 'Mes joueurs doivent payer ou s’inscrire à un truc compliqué ?',
+      answer:
+        'Non. L’app est gratuite, et ils rejoignent ton groupe avec le lien que tu partages. Seul bémol : c’est uniquement sur iOS pour l’instant.',
+    },
+    {
+      question: 'C’est gratuit ?',
+      answer: 'L’app de base est gratuite.',
     },
     {
       question: 'Comment je rejoins un match ?',
@@ -37,9 +47,9 @@ const faq: Dictionary['faq'] = {
       },
     },
     {
-      question: 'Comment je crée une communauté ?',
+      question: 'À quels sports je peux jouer ?',
       answer:
-        'Appuie sur +, choisis « Create Community », donne-lui un nom et choisis « Public » ou « Private ». Tout le monde peut rejoindre une communauté publique en un clic. Les communautés privées ont besoin de ton accord.',
+        'Le foot est dispo aujourd’hui. Le basket, le volley, le handball, le padel, le futsal et le rugby arrivent bientôt.',
     },
   ],
 };

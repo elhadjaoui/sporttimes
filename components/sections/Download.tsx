@@ -1,6 +1,7 @@
 
 'use client';
 
+import BetaButton from '@/components/ui/BetaButton';
 import WaitlistForm from '@/components/ui/WaitlistForm';
 import { Component as EtherealShadow } from '@/components/ui/etheral-shadow';
 import type { Dictionary } from '@/lib/i18n';
@@ -209,7 +210,8 @@ export default function Download({ t }: { t: Dictionary['download'] }) {
         </div>
 
         {/* ============================================================
-            RIGHT — eyebrow, headline, sub, form, launch line, badges
+            RIGHT — eyebrow, headline, sub, beta button, Android
+            waitlist form, launch line, badges
             ============================================================ */}
         <div
           className="col-span-12 xl:col-start-8 xl:col-span-4"
@@ -250,6 +252,22 @@ export default function Download({ t }: { t: Dictionary['download'] }) {
             }}
           >
             {t.intro}
+          </p>
+
+          <div className="flex flex-col sm:flex-row" style={{ marginBottom: 36 }}>
+            <BetaButton location="download" label={t.joinBeta} />
+          </div>
+
+          <p
+            style={{
+              fontFamily: 'var(--font-body), Inter, system-ui, sans-serif',
+              fontSize: 15,
+              lineHeight: 1.55,
+              color: 'var(--muted)',
+              marginBottom: 14,
+            }}
+          >
+            {t.android}
           </p>
 
           <WaitlistForm source="download" t={t.waitlist} />

@@ -1,12 +1,15 @@
 import { LAUNCH_LABEL } from '@/lib/site';
 
-// The waitlist section at the bottom of the homepage.
+// The closing section of the homepage: the beta button, then the
+// waitlist for Android users.
 const download = {
-  progressLabel: 'Get notified',
+  progressLabel: 'Join the beta',
   screenshotAlt: 'A SPORTTIMES match-day view showing your confirmed lineup',
-  eyebrow: 'Get notified',
-  headline: 'Be first on the pitch.',
-  intro: `The iOS beta is open now. Public launch is planned for ${LAUNCH_LABEL}. Drop your email and we'll send one note on launch day.`,
+  eyebrow: 'iOS beta open',
+  headline: 'Bring your group.',
+  intro: 'The iOS beta is open now. Create your group and send everyone the link.',
+  joinBeta: 'Join the iOS beta ↗',
+  android: "On Android? Drop your email and we'll send one note on launch day.",
   // The email form (components/ui/WaitlistForm.tsx).
   waitlist: {
     label: 'Your email',

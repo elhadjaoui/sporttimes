@@ -8,13 +8,23 @@ const faq = {
   // In display order.
   questions: [
     {
-      question: 'Is it free?',
-      answer: 'The core app is free.',
+      question: 'How do I set up my group?',
+      answer:
+        'Tap +, choose Create Community, give it a name and pick Public or Private. Then send the invite link to your players. Anyone can join a Public community in one tap. Private communities need your approval.',
     },
     {
-      question: 'Which sports can I play?',
+      question: 'We already use WhatsApp. Why switch?',
       answer:
-        'Football is live today. Basketball, volleyball, handball, padel, futsal and rugby are coming soon.',
+        "You don't have to leave it. Create the match here, then share the lineup in your WhatsApp group. The chat keeps the banter; SPORTTIMES keeps the lineup.",
+    },
+    {
+      question: 'Do my players need to pay or sign up for anything complicated?',
+      answer:
+        "No. The app is free, and players join your group from the link you share. One catch: it's iOS only for now.",
+    },
+    {
+      question: 'Is it free?',
+      answer: 'The core app is free.',
     },
     {
       question: 'How do I join a match?',
@@ -37,9 +47,9 @@ const faq = {
       },
     },
     {
-      question: 'How do I start a community?',
+      question: 'Which sports can I play?',
       answer:
-        'Tap +, choose Create Community, give it a name and pick Public or Private. Anyone can join a Public community in one tap. Private communities need your approval.',
+        'Football is live today. Basketball, volleyball, handball, padel, futsal and rugby are coming soon.',
     },
   ],
 } as const;

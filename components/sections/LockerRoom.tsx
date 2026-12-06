@@ -22,11 +22,10 @@ const RoadmapPitch = dynamic(() => import('@/components/three/RoadmapPitch'), {
 });
 
 // ===================================================================
-//  Data — 3 features × 4 bullets, then one "Later" line for the rest.
+//  Data — 4 features × 4 bullets, all marked as coming.
 //  The text lives in lib/i18n/en/roadmap.ts, keyed by feature id.
 //
-//  More sports (coming soon) · Tournaments (planned) · Match chat (planned)
-//  Later: AI Match Builder · AI Captain · SPORTTIMES Store · Venue booking
+//  More sports · Tournaments · Match chat · Attendance tracking
 //
 //  No dates: nothing here may promise a release the app hasn't scheduled.
 //
@@ -49,9 +48,10 @@ type Feature = {
 // connecting curve reads as a wave.
 
 const FEATURES: Feature[] = [
-  { id: 'more-sports', seq: '01', pos: { x: 18, y: 38 } },
-  { id: 'tournaments', seq: '02', pos: { x: 50, y: 22 } },
-  { id: 'match-chat', seq: '03', pos: { x: 82, y: 40 } },
+  { id: 'more-sports', seq: '01', pos: { x: 14, y: 38 } },
+  { id: 'tournaments', seq: '02', pos: { x: 38, y: 22 } },
+  { id: 'match-chat', seq: '03', pos: { x: 62, y: 40 } },
+  { id: 'attendance', seq: '04', pos: { x: 86, y: 24 } },
 ];
 
 // Build a SMOOTH curve through the magnets in build order using
@@ -137,31 +137,6 @@ export default function LockerRoom({ t }: { t: RoadmapText }) {
 
       <DesktopBoard t={t} />
       <MobileList t={t} />
-
-      <div className="grid-12" data-reveal>
-        <p
-          className="col-span-12"
-          data-reveal-child
-          style={{
-            marginTop: 'clamp(2.5rem, 5vh, 4rem)',
-            textAlign: 'center',
-            fontFamily: 'var(--font-mono), monospace',
-            fontSize: 11,
-            lineHeight: 1.9,
-            letterSpacing: '0.2em',
-            textTransform: 'uppercase',
-            color: 'var(--muted)',
-          }}
-        >
-          <span style={{ color: 'var(--ink)' }}>{t.laterLabel}</span>
-          {t.later.map((name) => (
-            <span key={name}>
-              {' · '}
-              <span style={{ whiteSpace: 'nowrap' }}>{name}</span>
-            </span>
-          ))}
-        </p>
-      </div>
     </section>
   );
 }

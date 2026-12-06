@@ -16,7 +16,7 @@ const howItWorks: Dictionary['howItWorks'] = {
     },
     {
       head: 'Partage la compo.',
-      sub: 'Envoie-la dans le groupe WhatsApp : tout le monde sait qui vient.',
+      sub: 'Envoie-la dans le groupe WhatsApp : tout le monde sait qui vient.',
       alt: 'Un profil joueur dans l’app SPORTTIMES, avec la place confirmée et les infos du match.',
     },
   ],
@@ -35,7 +35,7 @@ const howItWorks: Dictionary['howItWorks'] = {
   },
   reducedMotion: {
     heading: 'Tout le monde sait qui vient.',
-    body: 'Crée ton groupe, publie le match, envoie la compo sur WhatsApp. Fini de compter les « moi ! » dans le groupe.',
+    body: 'Crée ton groupe, publie le match, envoie la compo sur WhatsApp. Fini de compter les « moi ! » dans le groupe.',
   },
 };
 

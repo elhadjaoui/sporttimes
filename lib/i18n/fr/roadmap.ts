@@ -23,7 +23,7 @@ const roadmap: Dictionary['roadmap'] = {
     },
     tournaments: {
       name: 'Tournois',
-      status: 'Prévu',
+      status: 'Bientôt',
       summary:
         'Organise des tournois complets dans ta communauté — sans tableur.',
       bullets: [
@@ -36,7 +36,7 @@ const roadmap: Dictionary['roadmap'] = {
     },
     'match-chat': {
       name: 'Chat du match',
-      status: 'Prévu',
+      status: 'Bientôt',
       summary:
         'Une discussion pour un seul match — elle se tait au coup de sifflet final.',
       bullets: [
@@ -47,14 +47,20 @@ const roadmap: Dictionary['roadmap'] = {
       ],
       statusNote: 'Pas encore de date.',
     },
+    attendance: {
+      name: 'Suivi des présences',
+      status: 'Bientôt',
+      summary:
+        'Sache qui vient vraiment, semaine après semaine — sans tableur.',
+      bullets: [
+        'Note qui était là après chaque match',
+        'Le bilan de chaque joueur sur la saison',
+        'Repère les fidèles et ceux qui posent des lapins',
+        'Plus besoin de tenir les comptes de tête',
+      ],
+      statusNote: 'Pas encore de date.',
+    },
   },
-  laterLabel: 'Plus tard',
-  later: [
-    'Créateur de match IA',
-    'Capitaine IA',
-    'Boutique SPORTTIMES',
-    'Réservation de terrain',
-  ],
 };
 
 export default roadmap;

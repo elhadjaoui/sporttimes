@@ -36,8 +36,8 @@ const chrome = {
       tagline: 'Next on the pitch.',
     },
     download: {
-      name: 'WAITLIST',
-      tagline: 'Be first on the pitch.',
+      name: 'JOIN THE BETA',
+      tagline: 'Bring your group.',
     },
   },
 } as const;

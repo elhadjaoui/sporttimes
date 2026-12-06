@@ -2,11 +2,13 @@ import type { Dictionary } from '@/lib/i18n';
 import { LAUNCH_LABEL_FR } from '@/lib/site';
 
 const download: Dictionary['download'] = {
-  progressLabel: 'Sois prévenu',
+  progressLabel: 'La bêta',
   screenshotAlt: 'Une vue jour de match SPORTTIMES avec ta compo confirmée',
-  eyebrow: 'Sois prévenu',
-  headline: 'Sois le premier sur le terrain.',
-  intro: `La bêta iOS est ouverte. Le lancement public est prévu au ${LAUNCH_LABEL_FR}. Laisse ton e-mail et on t’enverra un seul message le jour du lancement.`,
+  eyebrow: 'Bêta iOS ouverte',
+  headline: 'Ramène ta bande.',
+  intro: 'La bêta iOS est ouverte. Crée ton groupe et envoie le lien à tout le monde.',
+  joinBeta: 'Rejoins la bêta iOS ↗',
+  android: 'Sur Android ? Laisse ton e-mail et on t’enverra un seul message le jour du lancement.',
   waitlist: {
     label: 'Ton e-mail',
     placeholder: 'ton@email.com',
