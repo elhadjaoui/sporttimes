@@ -52,16 +52,29 @@ const roadmap = {
       ],
       statusNote: 'No date yet.',
     },
-    attendance: {
-      name: 'Attendance tracking',
+    'venue-booking': {
+      name: 'Venue booking',
       status: 'Coming',
       summary:
-        'Know who really turns up, week after week — without a spreadsheet.',
+        'Book the field where you plan the match — no more calling around.',
       bullets: [
-        'Mark who showed up after each match',
-        "See each player's record across the season",
-        'Spot regulars and repeat no-shows',
-        'No more keeping count in your head',
+        'See which fields are free at your time',
+        'Book the slot as you publish the match',
+        'Venue, time and lineup in one place',
+        'No more double bookings',
+      ],
+      statusNote: 'No date yet.',
+    },
+    'community-stores': {
+      name: 'Community stores',
+      status: 'Coming',
+      summary:
+        'Kits, merch and gear for your community, right where it plays.',
+      bullets: [
+        'A store for every community',
+        'Matching kits and custom merch',
+        'Members order straight from the app',
+        "Run by the community's admins",
       ],
       statusNote: 'No date yet.',
     },

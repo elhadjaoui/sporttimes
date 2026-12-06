@@ -47,16 +47,29 @@ const roadmap: Dictionary['roadmap'] = {
       ],
       statusNote: 'Pas encore de date.',
     },
-    attendance: {
-      name: 'Suivi des présences',
+    'venue-booking': {
+      name: 'Réservation de terrain',
       status: 'Bientôt',
       summary:
-        'Sache qui vient vraiment, semaine après semaine — sans tableur.',
+        'Réserve le terrain là où tu organises le match — fini les coups de fil.',
       bullets: [
-        'Note qui était là après chaque match',
-        'Le bilan de chaque joueur sur la saison',
-        'Repère les fidèles et ceux qui posent des lapins',
-        'Plus besoin de tenir les comptes de tête',
+        'Vois les terrains libres à ton horaire',
+        'Réserve le créneau en publiant le match',
+        'Terrain, horaire et compo au même endroit',
+        'Fini les doubles réservations',
+      ],
+      statusNote: 'Pas encore de date.',
+    },
+    'community-stores': {
+      name: 'Boutiques de communauté',
+      status: 'Bientôt',
+      summary:
+        'Maillots, merch et équipement pour ta communauté, là où elle joue.',
+      bullets: [
+        'Une boutique pour chaque communauté',
+        'Maillots assortis et merch perso',
+        'Les membres commandent direct dans l’app',
+        'Gérée par les admins de la communauté',
       ],
       statusNote: 'Pas encore de date.',
     },

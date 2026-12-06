@@ -22,10 +22,10 @@ const RoadmapPitch = dynamic(() => import('@/components/three/RoadmapPitch'), {
 });
 
 // ===================================================================
-//  Data — 4 features × 4 bullets, all marked as coming.
+//  Data — 5 features × 4 bullets, all marked as coming.
 //  The text lives in lib/i18n/en/roadmap.ts, keyed by feature id.
 //
-//  More sports · Tournaments · Match chat · Attendance tracking
+//  More sports · Tournaments · Match chat · Venue booking · Community stores
 //
 //  No dates: nothing here may promise a release the app hasn't scheduled.
 //
@@ -48,10 +48,11 @@ type Feature = {
 // connecting curve reads as a wave.
 
 const FEATURES: Feature[] = [
-  { id: 'more-sports', seq: '01', pos: { x: 14, y: 38 } },
-  { id: 'tournaments', seq: '02', pos: { x: 38, y: 22 } },
-  { id: 'match-chat', seq: '03', pos: { x: 62, y: 40 } },
-  { id: 'attendance', seq: '04', pos: { x: 86, y: 24 } },
+  { id: 'more-sports', seq: '01', pos: { x: 11, y: 38 } },
+  { id: 'tournaments', seq: '02', pos: { x: 30, y: 22 } },
+  { id: 'match-chat', seq: '03', pos: { x: 50, y: 40 } },
+  { id: 'venue-booking', seq: '04', pos: { x: 70, y: 22 } },
+  { id: 'community-stores', seq: '05', pos: { x: 89, y: 38 } },
 ];
 
 // Build a SMOOTH curve through the magnets in build order using
