@@ -530,6 +530,7 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
                       {/* Lineup screen — avatars on the open slots + counter */}
                       {i === LINEUP_SCREEN && (
                         <div className="htw-pitch" aria-hidden>
+                          <div className="htw-label-mask" />
                           <div className="htw-counter">
                             <span className="htw-counter-eyebrow">
                               {t.counter.eyebrow}
@@ -806,7 +807,16 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
           background: linear-gradient(180deg, #F5F5F0 0%, #c8c9c0 100%);
         }
 
-        /* Sits over the screenshot's own "2/10" label and counts on from it. */
+        /* Hides the screenshot's own "2/10" label (the screen is pure
+           black there); the counter below takes its place. */
+        .htw-label-mask {
+          position: absolute;
+          top: 18.4%;
+          left: 4%;
+          width: 13%;
+          height: 3.2%;
+          background: #000;
+        }
         .htw-counter {
           position: absolute;
           top: 16.6%;
