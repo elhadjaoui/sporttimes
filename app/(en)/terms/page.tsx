@@ -52,7 +52,7 @@ export default function TermsPage() {
               maxWidth: '62ch',
             }}
           >
-            Last updated · 9 November 2026. By creating an account, joining a
+            Last updated · 6 December 2026. By creating an account, joining a
             community, or RSVPing to a match on SPORTTIMES, you agree to the
             terms below.
           </p>
@@ -87,14 +87,26 @@ export default function TermsPage() {
             </p>
           </Section>
 
-          <Section title="4 · Conduct on pitch + in app">
+          <Section title="4 · Community guidelines">
             <p>
-              Show up when you RSVP. Treat other players the way you want to
-              be treated. No harassment, no hate speech, no discriminatory
-              behavior based on race, gender, religion, sexual orientation,
-              or disability — online or on the pitch. Violations result in
-              removal from communities and, for repeat offenses, the
-              platform.
+              These are the guidelines shown in the app. They apply in the
+              app and on the pitch.
+            </p>
+            <dl style={{ marginTop: '0.75rem' }}>
+              {GUIDELINES.map(({ name, rule }) => (
+                <div key={name} style={{ marginTop: '0.75rem' }}>
+                  <dt className="text-ink" style={{ fontWeight: 600 }}>
+                    {name}
+                  </dt>
+                  <dd>{rule}</dd>
+                </div>
+              ))}
+            </dl>
+            <p style={{ marginTop: '0.75rem' }}>
+              Discrimination includes treating anyone differently because of
+              race, gender, religion, sexual orientation or disability.
+              Breaking these guidelines can get you removed from communities
+              and, for repeat offenses, from the platform.
             </p>
           </Section>
 
@@ -156,6 +168,34 @@ export default function TermsPage() {
     </main>
   );
 }
+
+// The community guidelines, worded as the app shows them.
+const GUIDELINES = [
+  {
+    name: 'Respect',
+    rule: 'No harassment, discrimination, threats or abusive language, on or off the pitch.',
+  },
+  {
+    name: 'Fair play',
+    rule: 'Play fair and safe. No cheating, fouls meant to hurt, or aggressive behaviour.',
+  },
+  {
+    name: 'Reliability',
+    rule: "Show up for the matches you join. If you can't make it, leave the match early so someone else can play.",
+  },
+  {
+    name: 'Authenticity',
+    rule: 'Use your real identity. No fake accounts or impersonation.',
+  },
+  {
+    name: 'Safety',
+    rule: "No unwanted contact, stalking, or sharing someone's private information.",
+  },
+  {
+    name: 'Content',
+    rule: "No inappropriate images, spam, or advertising without the admin's permission.",
+  },
+];
 
 function Section({
   title,
