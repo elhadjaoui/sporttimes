@@ -8,7 +8,7 @@ const howItWorks = {
   // components/sections/HowItWorks.tsx).
   steps: [
     {
-      head: 'Create your group.',
+      head: 'Create your community.',
       sub: 'A school club, a company team, a club section or your friends. Invite everyone with one link.',
       alt: 'A SPORTTIMES community page showing nearby squads with public and private badges.',
     },
@@ -41,7 +41,7 @@ const howItWorks = {
   },
   reducedMotion: {
     heading: "Everyone knows who's in.",
-    body: 'Create your group, publish the match, share the lineup in your group chat. No more counting replies.',
+    body: 'Create your community, publish the match, share the lineup in your group chat. No more counting replies.',
   },
 } as const;
 

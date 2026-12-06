@@ -37,7 +37,7 @@ const chrome = {
     },
     download: {
       name: 'JOIN THE BETA',
-      tagline: 'Bring your group.',
+      tagline: 'Bring your community.',
     },
   },
 } as const;

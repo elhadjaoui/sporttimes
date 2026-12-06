@@ -6,8 +6,8 @@ const download = {
   progressLabel: 'Join the beta',
   screenshotAlt: 'A SPORTTIMES match-day view showing your confirmed lineup',
   eyebrow: 'iOS beta open',
-  headline: 'Bring your group.',
-  intro: 'The iOS beta is open now. Create your group and send everyone the link.',
+  headline: 'Bring your community.',
+  intro: 'The iOS beta is open now. Create your community and send everyone the link.',
   joinBeta: 'Join the iOS beta ↗',
   android: "On Android? Drop your email and we'll send one note on launch day.",
   // The email form (components/ui/WaitlistForm.tsx).

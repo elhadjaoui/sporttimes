@@ -8,7 +8,7 @@ const faq: Dictionary['faq'] = {
   headline: 'Questions avant le coup d’envoi.',
   questions: [
     {
-      question: 'Comment je crée mon groupe ?',
+      question: 'Comment je crée ma communauté ?',
       answer:
         'Appuie sur +, choisis « Create Community », donne-lui un nom et choisis « Public » ou « Private ». Ensuite, envoie le lien d’invitation à tes joueurs. Tout le monde peut rejoindre une communauté publique en un clic. Les communautés privées ont besoin de ton accord.',
     },
@@ -20,7 +20,7 @@ const faq: Dictionary['faq'] = {
     {
       question: 'Mes joueurs doivent payer ou s’inscrire à un truc compliqué ?',
       answer:
-        'Non. L’app est gratuite, et ils rejoignent ton groupe avec le lien que tu partages. Seul bémol : c’est uniquement sur iOS pour l’instant.',
+        'Non. L’app est gratuite, et ils rejoignent ta communauté avec le lien que tu partages. Seul bémol : c’est uniquement sur iOS pour l’instant.',
     },
     {
       question: 'C’est gratuit ?',

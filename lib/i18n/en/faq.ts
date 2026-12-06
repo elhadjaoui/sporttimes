@@ -8,7 +8,7 @@ const faq = {
   // In display order.
   questions: [
     {
-      question: 'How do I set up my group?',
+      question: 'How do I set up my community?',
       answer:
         'Tap +, choose Create Community, give it a name and pick Public or Private. Then send the invite link to your players. Anyone can join a Public community in one tap. Private communities need your approval.',
     },
@@ -20,7 +20,7 @@ const faq = {
     {
       question: 'Do my players need to pay or sign up for anything complicated?',
       answer:
-        "No. The app is free, and players join your group from the link you share. One catch: it's iOS only for now.",
+        "No. The app is free, and players join your community from the link you share. One catch: it's iOS only for now.",
     },
     {
       question: 'Is it free?',

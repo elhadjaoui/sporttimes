@@ -5,7 +5,7 @@ const howItWorks: Dictionary['howItWorks'] = {
   stepLabel: 'étape 0{n} — 03',
   steps: [
     {
-      head: 'Crée ton groupe.',
+      head: 'Crée ta communauté.',
       sub: 'La bande de la fac, l’équipe du boulot, ta section au club ou tes potes du quartier. Un seul lien pour inviter tout le monde.',
       alt: 'Une page communauté SPORTTIMES montrant des équipes proches, avec des badges public et privé.',
     },
@@ -35,7 +35,7 @@ const howItWorks: Dictionary['howItWorks'] = {
   },
   reducedMotion: {
     heading: 'Tout le monde sait qui vient.',
-    body: 'Crée ton groupe, publie le match, envoie la compo sur WhatsApp. Fini de compter les « moi ! » dans le groupe.',
+    body: 'Crée ta communauté, publie le match, envoie la compo sur WhatsApp. Fini de compter les « moi ! » dans le groupe.',
   },
 };
 

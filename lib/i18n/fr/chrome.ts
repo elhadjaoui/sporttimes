@@ -36,7 +36,7 @@ const chrome: Dictionary['chrome'] = {
     },
     download: {
       name: 'LA BÊTA',
-      tagline: 'Ramène ta bande.',
+      tagline: 'Ramène ta communauté.',
     },
   },
 };

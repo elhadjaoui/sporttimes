@@ -5,8 +5,8 @@ const download: Dictionary['download'] = {
   progressLabel: 'La bêta',
   screenshotAlt: 'Une vue jour de match SPORTTIMES avec ta compo confirmée',
   eyebrow: 'Bêta iOS ouverte',
-  headline: 'Ramène ta bande.',
-  intro: 'La bêta iOS est ouverte. Crée ton groupe et envoie le lien à tout le monde.',
+  headline: 'Ramène ta communauté.',
+  intro: 'La bêta iOS est ouverte. Crée ta communauté et envoie le lien à tout le monde.',
   joinBeta: 'Rejoins la bêta iOS ↗',
   android: 'Sur Android ? Laisse ton e-mail et on t’enverra un seul message le jour du lancement.',
   waitlist: {

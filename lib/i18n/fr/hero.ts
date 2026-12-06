@@ -4,7 +4,7 @@ const hero: Dictionary['hero'] = {
   progressLabel: 'Bienvenue',
   eyebrow: 'Pour qui organise · et pour toute l’équipe',
   headline: ['Le match avant', 'le match.'],
-  subheadline: 'Le plus simple pour organiser les matchs de ton groupe, chaque semaine.',
+  subheadline: 'Le plus simple pour organiser les matchs de ta communauté, chaque semaine.',
   lede: 'Qui vient, qui ne vient pas : tu le sais avant d’aller au terrain.',
   joinBeta: 'Rejoins la bêta iOS ↗',
   seeHow: 'Voir comment ça marche',

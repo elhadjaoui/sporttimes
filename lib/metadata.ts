@@ -15,14 +15,14 @@ import {
 
 const OG_IMAGE_PATH = '/opengraph-image';
 
-export const HOME_TITLE = "SPORTTIMES — Run your group's weekly games";
+export const HOME_TITLE = "SPORTTIMES — Run your community's weekly games";
 export const HOME_DESCRIPTION =
-  "The easiest way to run your group's weekly games. Publish the match, watch the lineup fill, share it in your group chat. iOS beta open now.";
+  "The easiest way to run your community's weekly games. Publish the match, watch the lineup fill, share it in your group chat. iOS beta open now.";
 
 // The French homepage (app/fr/page.tsx).
-export const HOME_TITLE_FR = 'SPORTTIMES — Le match hebdo de ton groupe, sans galère';
+export const HOME_TITLE_FR = 'SPORTTIMES — Le match hebdo de ta communauté, sans galère';
 export const HOME_DESCRIPTION_FR =
-  'Le plus simple pour organiser les matchs de ton groupe, chaque semaine. Publie le match, regarde la compo se remplir, partage-la dans ton groupe WhatsApp. Bêta iOS ouverte.';
+  'Le plus simple pour organiser les matchs de ta communauté, chaque semaine. Publie le match, regarde la compo se remplir, partage-la dans ton groupe WhatsApp. Bêta iOS ouverte.';
 
 const HOME_DESCRIPTIONS: Record<Locale, string> = {
   en: HOME_DESCRIPTION,
