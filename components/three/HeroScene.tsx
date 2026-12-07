@@ -1,7 +1,14 @@
 'use client';
 
 import { Canvas, useFrame, ThreeEvent } from '@react-three/fiber';
-import { Suspense, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  Suspense,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react';
 import * as THREE from 'three';
 import PitchWireframe from './PitchWireframe';
 import { scrollState } from '@/lib/scrollState';
@@ -256,28 +263,45 @@ function ScrollCamera() {
 
 
 export default function HeroScene() {
+  // The scene animates every frame, so it only runs while the hero is on
+  // screen; scrolled past, the render loop stops until it comes back.
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const [onScreen, setOnScreen] = useState(true);
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) =>
+      setOnScreen(entry.isIntersecting)
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <Canvas
-      dpr={[1, 2]}
-      gl={{ antialias: true, alpha: true }}
-      camera={{ position: [0, 14.5, 20], fov: 38, near: 0.1, far: 200 }}
-      className="!absolute inset-0"
-      style={{ background: 'transparent' }}
-    >
-      <fog attach="fog" args={['#050505', 22, 60]} />
+    <div ref={wrapRef} className="absolute inset-0">
+      <Canvas
+        frameloop={onScreen ? 'always' : 'never'}
+        dpr={[1, 2]}
+        gl={{ antialias: true, alpha: true }}
+        camera={{ position: [0, 14.5, 20], fov: 38, near: 0.1, far: 200 }}
+        className="!absolute inset-0"
+        style={{ background: 'transparent' }}
+      >
+        <fog attach="fog" args={['#050505', 22, 60]} />
 
-      <Suspense fallback={null}>
-        <TiltScene>
-          <BackgroundGrid />
-          <PitchWireframe />
-          {/* Home team — 8 interactive dots, hover/click */}
-          {HOME_FORMATION.map((p, i) => (
-            <PlayerDot key={`home-${i}`} pos={p} index={i} />
-          ))}
-        </TiltScene>
-      </Suspense>
+        <Suspense fallback={null}>
+          <TiltScene>
+            <BackgroundGrid />
+            <PitchWireframe />
+            {/* Home team — 8 interactive dots, hover/click */}
+            {HOME_FORMATION.map((p, i) => (
+              <PlayerDot key={`home-${i}`} pos={p} index={i} />
+            ))}
+          </TiltScene>
+        </Suspense>
 
-      <ScrollCamera />
-    </Canvas>
+        <ScrollCamera />
+      </Canvas>
+    </div>
   );
 }
