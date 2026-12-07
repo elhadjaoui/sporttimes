@@ -3,6 +3,23 @@ import { join } from 'node:path';
 import { marked } from 'marked';
 import type { Locale } from '@/lib/i18n';
 
+const escapeAttr = (value: string) =>
+  value
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+// Article images load as the reader scrolls to them.
+marked.use({
+  renderer: {
+    image({ href, title, text }) {
+      const titleAttr = title ? ` title="${escapeAttr(title)}"` : '';
+      return `<img src="${escapeAttr(href)}" alt="${escapeAttr(text)}"${titleAttr} loading="lazy" decoding="async">`;
+    },
+  },
+});
+
 // Articles are Markdown files in content/blog/<locale>/<slug>.md. Each one
 // opens with `key: value` lines between two `---` lines:
 //
@@ -128,7 +145,13 @@ export function getArticles(locale: Locale): Article[] {
     articles = files
       .map((file) => readArticle(locale, file))
       .filter((a) => SHOW_DRAFTS || !a.draft)
-      .sort((a, b) => b.published.localeCompare(a.published));
+      // Same-day articles keep a fixed order: directory order differs
+      // between machines.
+      .sort(
+        (a, b) =>
+          b.published.localeCompare(a.published) ||
+          a.slug.localeCompare(b.slug)
+      );
     cache.set(locale, articles);
   }
   return articles;
