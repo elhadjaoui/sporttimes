@@ -14,6 +14,7 @@ import {
 } from 'react';
 import type { Dictionary } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
+import { SHOWS_3D, useMediaQuery } from '@/hooks/useMediaQuery';
 
 // The 3D pitch from Hero, repurposed as a backdrop. Loaded client-side only
 // because Three.js doesn't run during SSR.
@@ -150,6 +151,9 @@ export default function LockerRoom({ t }: { t: RoadmapText }) {
 function DesktopBoard({ t }: { t: RoadmapText }) {
   const boardRef = useRef<HTMLDivElement>(null);
   const threadRef = useRef<SVGPathElement>(null);
+  // The board is hidden on phones, but it stays mounted; its 3D backdrop
+  // shouldn't load there.
+  const shows3D = useMediaQuery(SHOWS_3D);
   const positionerRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   // Canonical positions (only updated when a drag ends — during the drag
@@ -329,7 +333,7 @@ function DesktopBoard({ t }: { t: RoadmapText }) {
         }}
       >
         {/* 3D pitch — transparent inclined wireframe behind everything */}
-        <RoadmapPitch />
+        {shows3D && <RoadmapPitch />}
 
         {/* Smooth connecting curve — single Catmull-Rom path drawn left→right
             as the user scrolls (see GSAP ScrollTrigger above). */}

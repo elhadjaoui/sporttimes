@@ -8,6 +8,7 @@ import BetaButton from '@/components/ui/BetaButton';
 import MagneticButton from '@/components/ui/MagneticButton';
 import ScrollIndicator from '@/components/ui/ScrollIndicator';
 import { getLenis } from '@/hooks/useLenis';
+import { SHOWS_3D, useMediaQuery } from '@/hooks/useMediaQuery';
 import type { Dictionary } from '@/lib/i18n';
 import { scrollState } from '@/lib/scrollState';
 
@@ -55,6 +56,7 @@ function interpolateColor(t: number): string {
 export default function Hero({ t }: { t: Dictionary['hero'] }) {
   const rootRef = useRef<HTMLElement>(null);
   const sceneRef = useRef<HTMLDivElement>(null);
+  const shows3D = useMediaQuery(SHOWS_3D);
 
   useEffect(() => {
     if (!rootRef.current) return;
@@ -205,7 +207,8 @@ export default function Hero({ t }: { t: Dictionary['hero'] }) {
           maskComposite: 'intersect',
         }}
       >
-        <HeroScene />
+        {/* Phones skip the 3D pitch (see SHOWS_3D); Three.js never loads there. */}
+        {shows3D && <HeroScene />}
         {/* Radial darken near the edges — no horizontal axis, no seam */}
         <div
           aria-hidden
