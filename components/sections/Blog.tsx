@@ -5,34 +5,14 @@ import {
   formatDate,
   getArticles,
 } from '@/lib/blog';
+import { Component as EtherealShadow } from '@/components/ui/etheral-shadow';
 import { getDictionary, type Locale } from '@/lib/i18n';
 
 const SHOWN = 3;
 
-// Pitch markings behind the cards: touchlines, halfway line, centre circle.
-function PitchLines() {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 1200 700"
-      preserveAspectRatio="xMidYMid slice"
-      className="absolute inset-0 h-full w-full pointer-events-none"
-      fill="none"
-      stroke="rgba(212, 255, 58, 0.09)"
-      strokeWidth="2"
-    >
-      <rect x="40" y="40" width="1120" height="620" />
-      <line x1="600" y1="40" x2="600" y2="660" />
-      <circle cx="600" cy="350" r="110" />
-      <rect x="40" y="200" width="150" height="300" />
-      <rect x="1010" y="200" width="150" height="300" />
-    </svg>
-  );
-}
-
-// The newest articles on the homepage, as cards on their own pitch-green
-// band so they don't read as part of the FAQ. Renders nothing while the
-// blog has no articles in this language.
+// The newest articles on the homepage, as cards over the same drifting
+// glow as the closing section, so they don't read as part of the FAQ.
+// Renders nothing while the blog has no articles in this language.
 export default function Blog({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).blog.home;
   const articles = getArticles(locale).slice(0, SHOWN);
@@ -44,14 +24,38 @@ export default function Blog({ locale }: { locale: Locale }) {
       data-progress-section
       data-progress-label={t.progressLabel}
       data-palette="hero"
-      className="relative overflow-hidden"
+      className="relative"
       style={{
-        background: 'linear-gradient(180deg, #0A1F12 0%, #0F2E1A 100%)',
-        padding: 'clamp(5rem, 11vh, 8rem) 0',
+        padding: 'clamp(6rem, 12vh, 9rem) 0',
+        overflow: 'hidden',
+        isolation: 'isolate',
       }}
     >
-      <PitchLines />
-      <div className="grid-12 relative" data-reveal>
+      {/* The closing section's glow; it mounts near the viewport and
+          pauses off screen. Faded at the top and bottom so it melts into
+          the sections around it instead of stopping at a hard line. */}
+      <div
+        aria-hidden
+        style={{
+          position: 'absolute',
+          inset: 0,
+          zIndex: 0,
+          pointerEvents: 'none',
+          opacity: 0.85,
+          maskImage:
+            'linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent)',
+          WebkitMaskImage:
+            'linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent)',
+        }}
+      >
+        <EtherealShadow
+          color="rgba(212, 255, 58, 0.55)"
+          animation={{ scale: 80, speed: 60 }}
+          noise={{ opacity: 0.6, scale: 1.2 }}
+          sizing="fill"
+        />
+      </div>
+      <div className="grid-12 relative" style={{ zIndex: 1 }} data-reveal>
         <div
           className="col-span-12 xl:col-start-2 xl:col-span-10 flex flex-wrap items-end justify-between gap-6"
           style={{ marginBottom: 'clamp(2rem, 5vh, 3rem)' }}
@@ -95,7 +99,7 @@ export default function Blog({ locale }: { locale: Locale }) {
             <li key={article.slug}>
               <Link
                 href={articlePath(locale, article.slug)}
-                className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-ink/10 bg-black/45 transition duration-300 hover:-translate-y-1 hover:border-lime/40"
+                className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-ink/10 bg-black/60 transition duration-300 hover:-translate-y-1 hover:border-lime/40"
               >
                 <div className="relative aspect-[16/9] md:aspect-[4/3] overflow-hidden bg-black/60">
                   {article.cover && (
