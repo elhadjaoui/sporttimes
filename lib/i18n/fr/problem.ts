@@ -8,55 +8,40 @@ const problem: Dictionary['problem'] = {
     accent: 'groupe',
     after: ', pas sur le terrain.',
   },
-  sub: 'Les groupes de discussion n’ont pas été faits pour ça. Fais glisser pour voir ce qui aurait dû être là.',
-  calm: {
-    eyebrow: 'la méthode sporttimes',
-    title: '11/11 en quelques secondes.',
-    sub: 'Vois qui joue. Regarde la compo se remplir. Sois là.',
-    confirmed: 'match confirmé',
-    count: '11/11',
-    details: {
-      when: { label: 'quand', value: 'Dimanche · 18h30' },
-      where: { label: 'où', value: 'Terrain Est' },
-      format: { label: 'format', value: '4-3-3 · 11v11' },
-    },
-    screenshotAlt:
-      'Un écran de match SPORTTIMES montrant l’organisateur, les infos du coup d’envoi et une compo de 19 joueurs sur 22.',
-  },
-  chaos: {
-    eyebrow: 'la méthode du groupe',
-    title: '{count} messages. Pas de compo.',
-    sub: 'Les plans se perdent dans des fils que personne n’arrive vraiment à lire.',
-    groupInitials: 'UG',
-    groupName: 'United Group',
-    groupStatus: '{count} non lus · toujours pas de compo',
-    today: 'AUJOURD’HUI',
-    unknownSender: '+212 6…',
-    // Casual chat messages, same order as the English ones.
-    messages: [
-      'qui est chaud ce soir ??',
-      'je croyais que c’était vendredi maintenant',
-      'je peux pas venir dsl 🙏',
-      'annulé ?',
-      '+3 ?',
-      '🤷',
-      'c’est qui le capitaine déjà',
-      'il manque encore 2 joueurs ⚠️',
-      'terrain est ou sud ?',
-      'attends — ça tient toujours ?',
+  sub: 'Voilà ce qu’un match coûte vraiment à ta communauté.',
+  chat: {
+    label: 'Ticket du groupe WhatsApp',
+    header: [
+      '42 ⚽ · Groupe WhatsApp',
+      'Foot du dimanche · 5 contre 5 · Terrain Ibn Battouta',
+      '23 membres · 1 organisateur',
     ],
-    composer: 'Écris un message…',
+    rows: [
+      { label: 'Messages pour réunir 10 joueurs', value: '47' },
+      { label: 'Appels au terrain', value: '3' },
+      { label: 'Argent à réclamer', value: '120 dh' },
+      { label: 'Désistements après 22 h', value: '2' },
+      { label: 'Embrouilles sur les équipes', value: '1' },
+      { label: 'Remplaçant trouvé à 23 h 40', value: '1' },
+    ],
+    extra: [
+      { label: 'Matchs annulés cette saison', value: '4' },
+      { label: 'Membres qui ont décroché', value: '3' },
+    ],
+    total: { label: 'Total', value: 'Ta semaine entière' },
+    footnote: 'Chaque semaine',
   },
-  sliderLabel: 'Révèle le calme en faisant glisser la poignée',
-  statsLabel: 'Avant et après en un coup d’œil',
-  stats: {
-    messages: { label: 'Messages', before: '{count} non lus', after: '0' },
-    lineup: { label: 'Compo', before: 'inconnue', after: '11 / 11' },
-    organizers: {
-      label: 'Organisateurs',
-      before: 'épuisés',
-      after: 'tranquilles',
-    },
+  app: {
+    label: 'Ticket SPORTTIMES',
+    header: ['42 · Communauté sur SPORTTIMES', '23 membres · arrivés avec 1 lien'],
+    rows: [
+      { label: 'Match publié aux membres', value: '1 clic' },
+      { label: 'Compo partagée dans le groupe', value: '10/10' },
+      { label: 'Désistement', value: 'Place libérée' },
+      { label: 'Équipes', value: 'Calées sur le terrain' },
+      { label: 'Terrain et argent', value: 'Bientôt' },
+    ],
+    total: { label: 'Total', value: '30 secondes' },
   },
 };
 

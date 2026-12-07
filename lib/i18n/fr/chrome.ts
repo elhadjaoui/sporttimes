@@ -20,7 +20,7 @@ const chrome: Dictionary['chrome'] = {
   chapters: {
     problem: {
       name: 'LE PROBLÈME',
-      tagline: 'Ce ne sont pas les joueurs. C’est le groupe.',
+      tagline: 'Ce qu’un match coûte vraiment.',
     },
     'how-it-works': {
       name: 'LE PRINCIPE',

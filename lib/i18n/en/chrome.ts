@@ -21,7 +21,7 @@ const chrome = {
   chapters: {
     problem: {
       name: 'THE PROBLEM',
-      tagline: 'It’s not the players. It’s the chat.',
+      tagline: 'What one match really costs.',
     },
     'how-it-works': {
       name: 'HOW IT WORKS',

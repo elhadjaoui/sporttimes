@@ -1,6 +1,7 @@
-// {count} is the unread count, one number (UNREAD_COUNT in
-// components/sections/Problem.tsx) shared by the banner, the header and
-// the Messages stat, so they always agree.
+// The Problem section (components/sections/Problem.tsx): two receipts for
+// the same community and the same Sunday match. The group chat prints the
+// long one, SPORTTIMES the short one; the difference in length is the
+// point. Rows read label, then value (components/sections/Receipt.tsx).
 const problem = {
   progressLabel: 'The Problem',
   eyebrow: 'the problem',
@@ -9,55 +10,43 @@ const problem = {
     accent: 'chat',
     after: ', not on the pitch.',
   },
-  sub: "Group chats weren't built for this. Drag to see what should have been there.",
-  // The calm side: the confirmed lineup.
-  calm: {
-    eyebrow: 'the sporttimes way',
-    title: '11/11 in seconds.',
-    sub: "See who's playing. See the lineup fill. Show up.",
-    confirmed: 'match confirmed',
-    count: '11/11',
-    details: {
-      when: { label: 'when', value: 'Sunday · 18:30' },
-      where: { label: 'where', value: 'East Field' },
-      format: { label: 'format', value: '4-3-3 · 11v11' },
-    },
-    screenshotAlt:
-      'A SPORTTIMES match screen showing the host, kick-off details and a lineup with 19 of 22 players.',
-  },
-  // The chaos side: the fake group chat.
-  chaos: {
-    eyebrow: 'the group chat way',
-    title: '{count} messages. No lineup.',
-    sub: 'Plans live inside threads nobody can actually read.',
-    groupInitials: 'UG',
-    groupName: 'United Group',
-    groupStatus: '{count} unread · still no lineup',
-    today: 'TODAY',
-    // Sender shown as a phone number (not in contacts).
-    unknownSender: '+212 6…',
-    // One per MESSAGES entry in Problem.tsx, in the same order.
-    messages: [
-      "who's in tonight??",
-      'thought it was Friday now',
-      "can't make it sorry 🙏",
-      'cancelled?',
-      '+3?',
-      '🤷',
-      'who is captain again',
-      'still need 2 ppl ⚠️',
-      'east field or south?',
-      'wait — is it on?',
+  sub: "Here's what one match really costs your community.",
+  chat: {
+    label: 'Receipt from the group chat',
+    header: [
+      '42 ⚽ · Group chat',
+      'Sunday 5v5 · Terrain Ibn Battouta',
+      '23 members · 1 organizer',
     ],
-    composer: 'Type a message…',
+    rows: [
+      { label: 'Messages to get 10 in', value: '47' },
+      { label: 'Calls to the venue', value: '3' },
+      { label: 'Money chased', value: '120 dh' },
+      { label: 'Dropouts after 22:00', value: '2' },
+      { label: 'Arguments about teams', value: '1' },
+      { label: 'Replacement found at 23:40', value: '1' },
+    ],
+    // What the chaos costs the whole community.
+    extra: [
+      { label: 'Games cancelled this season', value: '4' },
+      { label: 'Members who drifted away', value: '3' },
+    ],
+    total: { label: 'Total', value: 'Your whole week' },
+    footnote: 'Every week',
   },
-  sliderLabel: 'Reveal the calm by dragging the handle',
-  statsLabel: 'Before vs after at a glance',
-  // Keyed by stat id (STAT_IDS in Problem.tsx).
-  stats: {
-    messages: { label: 'Messages', before: '{count} unread', after: '0' },
-    lineup: { label: 'Lineup', before: 'unknown', after: '11 / 11' },
-    organizers: { label: 'Organizers', before: 'exhausted', after: 'hands-free' },
+  app: {
+    label: 'Receipt from SPORTTIMES',
+    header: ['42 · Community on SPORTTIMES', '23 members · joined with 1 link'],
+    rows: [
+      { label: 'Match published to members', value: '1 tap' },
+      { label: 'Lineup shared to the chat', value: '10/10' },
+      { label: 'Dropout', value: 'Spot reopens' },
+      { label: 'Teams', value: 'Set on the pitch' },
+      // Venue booking is on the roadmap; no date.
+      { label: 'Venue & money', value: 'Coming' },
+    ],
+    // The launch film's "30 seconds to kick-off".
+    total: { label: 'Total', value: '30 seconds' },
   },
 } as const;
 
