@@ -33,6 +33,9 @@ marked.use({
 //   translation  slug of the same article in the other language (optional)
 //   draft        true keeps the article off the live site (optional)
 //
+// The first image in the body, if there is one, is the article's cover on
+// the homepage.
+//
 // The body is Markdown, starting at ## for section headings. Notes for the
 // founder go in brackets ([FOUNDER: …], [CONFIRM: …], [REVIEW: …]): the
 // build fails if a published article still has one.
@@ -48,6 +51,8 @@ export type Article = {
   updated: string;
   translation?: string;
   draft: boolean;
+  // The first image in the body: its address, for the homepage card.
+  cover?: string;
   html: string;
 };
 
@@ -107,6 +112,7 @@ function readArticle(locale: Locale, file: string): Article {
     updated: date('updated'),
     translation: fields.translation || undefined,
     draft: fields.draft === 'true',
+    cover: /!\[[^\]]*\]\(([^)\s]+)/.exec(match[2])?.[1],
     html: marked.parse(match[2], { async: false }),
   };
 
