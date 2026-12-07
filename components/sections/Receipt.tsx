@@ -1,7 +1,5 @@
 'use client';
 
-import { MdOutlineSportsSoccer } from 'react-icons/md';
-
 type Row = { readonly label: string; readonly value: string };
 
 export type ReceiptText = {
@@ -43,9 +41,17 @@ export default function Receipt({
       <div className="receipt-body">
         <div className="receipt-header">
           {tone === 'lime' && (
-            <span className="receipt-mark" data-receipt-line aria-hidden>
-              <MdOutlineSportsSoccer />
-            </span>
+            // Inline rather than react-icons: this section ships in the
+            // homepage's first load.
+            <svg
+              className="receipt-mark"
+              viewBox="0 0 24 24"
+              data-receipt-line
+              aria-hidden
+            >
+              <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" strokeWidth="2" />
+              <path d="M12 7.2l4.3 3.1-1.6 5h-5.4l-1.6-5z" fill="currentColor" />
+            </svg>
           )}
           {text.header.map((line, i) => (
             <p
@@ -128,8 +134,8 @@ export default function Receipt({
           border-bottom: 1px dashed rgba(17, 18, 16, 0.35);
         }
         .receipt-mark {
-          font-size: 22px;
-          line-height: 1;
+          width: 22px;
+          height: 22px;
           margin-bottom: 4px;
         }
         .receipt-title {
