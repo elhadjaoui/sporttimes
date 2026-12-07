@@ -335,7 +335,7 @@ const problem = {
 export default problem;
 ```
 
-- [ ] **Step 2: Rewrite `lib/i18n/fr/problem.ts`** (`·` below marks nothing; every ` ` must be a literal non-breaking space in the file)
+- [ ] **Step 2: Rewrite `lib/i18n/fr/problem.ts`** (the spaces in "120 dh", "22 h" and "23 h 40" are non-breaking, like the other French files)
 
 ```ts
 import type { Dictionary } from '@/lib/i18n';
