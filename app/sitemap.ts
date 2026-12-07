@@ -8,7 +8,7 @@ import {
 } from '@/lib/blog';
 import type { Locale } from '@/lib/i18n';
 import { HOME_LANGUAGES } from '@/lib/metadata';
-import { SITE_URL } from '@/lib/site';
+import { PRIVACY_UPDATED, SITE_URL, TERMS_UPDATED } from '@/lib/site';
 
 const url = (path: string) => `${SITE_URL}${path === '/' ? '' : path}`;
 
@@ -24,8 +24,17 @@ const alternates = (languages?: Record<string, string>) =>
 function blogEntries(locale: Locale): MetadataRoute.Sitemap {
   const articles = getArticles(locale).filter((a) => !a.draft);
   if (articles.length === 0) return [];
+  // The index changes whenever one of its articles does.
+  const lastModified = articles.reduce(
+    (latest, a) => (a.updated > latest ? a.updated : latest),
+    articles[0].updated
+  );
   return [
-    { url: url(BLOG_PATH[locale]), alternates: alternates(blogLanguages()) },
+    {
+      url: url(BLOG_PATH[locale]),
+      lastModified,
+      alternates: alternates(blogLanguages()),
+    },
     ...articles.map((a) => ({
       url: url(articlePath(locale, a.slug)),
       lastModified: a.updated,
@@ -40,7 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url('/fr'), alternates: alternates(HOME_LANGUAGES) },
     ...blogEntries('en'),
     ...blogEntries('fr'),
-    { url: url('/privacy') },
-    { url: url('/terms') },
+    { url: url('/privacy'), lastModified: PRIVACY_UPDATED },
+    { url: url('/terms'), lastModified: TERMS_UPDATED },
   ];
 }

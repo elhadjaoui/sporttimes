@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { formatDate } from '@/lib/blog';
 import { pageMetadata } from '@/lib/metadata';
-import { CONTACT_EMAIL } from '@/lib/site';
+import { CONTACT_EMAIL, TERMS_UPDATED } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   path: '/terms',
@@ -52,7 +53,7 @@ export default function TermsPage() {
               maxWidth: '62ch',
             }}
           >
-            Last updated · 6 December 2026. By creating an account, joining a
+            Last updated · {formatDate(TERMS_UPDATED, 'en')}. By creating an account, joining a
             community, or RSVPing to a match on SPORTTIMES, you agree to the
             terms below.
           </p>

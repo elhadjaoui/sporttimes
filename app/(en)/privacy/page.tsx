@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import { formatDate } from '@/lib/blog';
 import { pageMetadata } from '@/lib/metadata';
-import { CONTACT_EMAIL } from '@/lib/site';
+import { CONTACT_EMAIL, PRIVACY_UPDATED } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   path: '/privacy',
@@ -52,7 +53,7 @@ export default function PrivacyPage() {
               maxWidth: '62ch',
             }}
           >
-            Last updated · 9 November 2026. This page describes what SPORTTIMES
+            Last updated · {formatDate(PRIVACY_UPDATED, 'en')}. This page describes what SPORTTIMES
             collects, why, how it&rsquo;s stored, and the rights you have over
             your data.
           </p>
