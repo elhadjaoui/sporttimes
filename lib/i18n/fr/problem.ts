@@ -12,7 +12,7 @@ const problem: Dictionary['problem'] = {
   chat: {
     label: 'Ticket du groupe WhatsApp',
     header: [
-      '42 ⚽ · Groupe WhatsApp',
+      'The Campus ⚽ · Groupe WhatsApp',
       'Foot du dimanche · 5 contre 5 · Terrain Ibn Battouta',
       '23 membres · 1 organisateur',
     ],
@@ -33,7 +33,7 @@ const problem: Dictionary['problem'] = {
   },
   app: {
     label: 'Ticket SPORTTIMES',
-    header: ['42 · Communauté sur SPORTTIMES', '23 membres · arrivés avec 1 lien'],
+    header: ['The Campus · Communauté sur SPORTTIMES', '23 membres · arrivés avec 1 lien'],
     rows: [
       { label: 'Match publié aux membres', value: '1 clic' },
       { label: 'Compo partagée dans le groupe', value: '10/10' },

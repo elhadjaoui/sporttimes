@@ -14,7 +14,7 @@ const problem = {
   chat: {
     label: 'Receipt from the group chat',
     header: [
-      '42 ⚽ · Group chat',
+      'The Campus ⚽ · Group chat',
       'Sunday 5v5 · Terrain Ibn Battouta',
       '23 members · 1 organizer',
     ],
@@ -36,7 +36,7 @@ const problem = {
   },
   app: {
     label: 'Receipt from SPORTTIMES',
-    header: ['42 · Community on SPORTTIMES', '23 members · joined with 1 link'],
+    header: ['The Campus · Community on SPORTTIMES', '23 members · joined with 1 link'],
     rows: [
       { label: 'Match published to members', value: '1 tap' },
       { label: 'Lineup shared to the chat', value: '10/10' },
