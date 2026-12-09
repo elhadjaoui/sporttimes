@@ -5,6 +5,15 @@ const nextConfig = {
   experimental: {
     optimizePackageImports: ['@react-three/drei'],
   },
+  // The first site was static HTML: search engines and old links still ask
+  // for these files, so send them to the pages that replaced them.
+  async redirects() {
+    return [
+      { source: '/index.html', destination: '/', permanent: true },
+      { source: '/privacy.html', destination: '/privacy', permanent: true },
+      { source: '/terms.html', destination: '/terms', permanent: true },
+    ];
+  },
   async headers() {
     return [
       // Background textures never change in place: a new version gets a
