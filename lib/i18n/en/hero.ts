@@ -2,7 +2,7 @@ const hero = {
   progressLabel: 'Welcome',
   eyebrow: 'Made for the one who organizes · and everyone who plays',
   // One item per line of the headline.
-  headline: ['The match before', 'the match.'],
+  headline: ['Stop chasing.', 'Start playing.'],
   subheadline: "The easiest way to run your community's weekly games.",
   lede: "See who's playing before anyone turns up.",
   joinBeta: 'Join the iOS beta ↗',

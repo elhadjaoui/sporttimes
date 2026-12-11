@@ -22,6 +22,7 @@ The headline is two uppercase lines that never wrap. Today's longest line, THE M
 
 - **Hero headline** (`lib/i18n/en/hero.ts`, `lib/i18n/fr/hero.ts`): `headline` becomes the two lines above. The eyebrow, subheadline and lede stay.
 - **Footer eyebrow** (`lib/i18n/en/footer.ts`, `lib/i18n/fr/footer.ts`): the small line above **Play more.** / **Joue plus.** becomes the eyebrow above. The page then opens on "Stop chasing. Start playing." and closes on "Stop chasing / Play more."
+- **Headline mask** (`app/globals.css`, `.mask-line`): each headline line clips its content for the reveal animation, and its 0.9 line height cut off the accent of a capital É, so ZÉRO read as ZĒRO. The mask gets 0.2em of room above the letters, cancelled by a negative margin so nothing moves. The same room stops the letters' 8px hover lift from being clipped.
 
 ## What stays
 

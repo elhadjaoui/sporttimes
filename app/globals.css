@@ -138,6 +138,11 @@ html.lenis body {
   display: block;
   overflow: hidden;
   line-height: 0.9;
+  /* Room above the line, inside the mask, for capital accents (the É of
+     ZÉRO) and the letters' hover lift. The negative margin keeps the
+     line where it was. */
+  padding-top: 0.2em;
+  margin-top: -0.2em;
 }
 .mask-line > span {
   display: block;

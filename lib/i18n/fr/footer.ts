@@ -13,7 +13,7 @@ const footer: Dictionary['footer'] = {
     label: 'Joue plus.',
     lines: ['Joue', 'plus.'],
   },
-  eyebrow: 'Le match avant le match · {year}',
+  eyebrow: 'Zéro relance · {year}',
   stats: {
     live: 'Sport dispo',
     soon: 'Bientôt',

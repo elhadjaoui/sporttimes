@@ -16,7 +16,7 @@ const footer = {
     // One item per line of the headline.
     lines: ['Play', 'more.'],
   },
-  eyebrow: 'The match before the match · {year}',
+  eyebrow: 'Stop chasing · {year}',
   // The numbers above these labels stay in code.
   stats: {
     live: 'Sport live',
