@@ -28,7 +28,7 @@ Groups that vote on the day each week spend their energy on the vote. Groups wit
 
 ## Choose a pitch that is boring to reach
 
-The best pitch is the closest one, not the nicest one. Every extra ten minutes of travel costs you a player on a rainy evening. If your group comes from one school or one office, play within walking distance of it.
+The best pitch is the closest one, not the nicest one. Every extra ten minutes of travel costs you a player on a rainy evening. If your group comes from one school or [one office](/blog/start-football-team-at-work), play within walking distance of it.
 
 ## Decide the money rule on day one
 
@@ -36,7 +36,7 @@ If the pitch costs money, agree how it is split before the first match, and what
 
 ## Have one organiser, and one deputy
 
-A group needs one person who creates the match each week. It also needs a second person who can do it when the first is away, ill or fed up. Groups with a single organiser stop the first week that person goes on holiday.
+A group needs one person who creates the match each week. It also needs a second person who can do it when the first is away, ill or fed up. Groups with [a single organiser](/blog/unpaid-job-of-the-organiser) stop the first week that person goes on holiday.
 
 ## The first four weeks
 
@@ -52,12 +52,12 @@ The rule behind all four: **never cancel**. A cancelled week teaches the group t
 - Moving the day to suit one person.
 - Waiting for ten confirmed before booking.
 - One organiser doing everything until they quit.
-- A level gap so wide that beginners stop enjoying it. Mix the teams and it mostly solves itself.
+- A level gap so wide that beginners stop enjoying it. [Mix the teams](/blog/how-to-pick-fair-teams) and it mostly solves itself.
 - Nobody knowing who is coming until they arrive.
 
 ## Give the group a home
 
-A group chat is fine for jokes. It is poor at the one question that matters each week: who is actually playing?
+A [group chat](/blog/why-football-group-chat-fails) is fine for jokes. It is poor at the one question that matters each week: who is actually playing?
 
 SPORTTIMES is built for that. You create a community, private if you prefer, and invite everyone with a link. Each week's match shows the lineup on a pitch, so players see who is in and how many spots are left, and past matches stay in the community's history. You can still share the lineup into your chat.
 

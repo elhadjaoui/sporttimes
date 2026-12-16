@@ -20,7 +20,7 @@ Deux capitaines choisissent chacun leur tour jusqu’au dernier.
 
 Cela paraît juste et les équipes sont équilibrées, car les capitaines savent qui joue bien. Mais quelqu’un est toujours choisi en dernier, devant tout le monde, chaque semaine. Entre amis, ça lasse. Avec des nouveaux, c’est une raison de ne pas revenir.
 
-**Pour :** un match ponctuel entre gens qui se connaissent bien. **À éviter pour :** un groupe que tu veux agrandir.
+**Pour :** un match ponctuel entre gens qui se connaissent bien. **À éviter pour :** un [groupe que tu veux agrandir](/fr/blog/organiser-foot-entre-amis-chaque-semaine).
 
 ## 2. Chasubles pour les premiers arrivés
 
@@ -58,7 +58,7 @@ Un match déséquilibré vient plus souvent d’une équipe sans défenseur ni g
 
 - **Rééquilibre à la mi-temps à 5–0.** Échange un joueur. Personne ne s’y opposera.
 - **Sépare les inséparables.** Deux amis qui jouent toujours ensemble doivent parfois s’affronter. Ils râleront, puis ils adoreront.
-- **L’organisateur ne fait pas les équipes.** Même juste, il sera accusé. Laisse le hasard porter le chapeau.
+- **L’organisateur ne fait pas les équipes.** Même juste, il sera accusé, et [il en fait déjà assez](/fr/blog/travail-invisible-organisateur-foot). Laisse le hasard porter le chapeau.
 - **Nombre impair ?** Donne le bon joueur en plus à l’équipe en infériorité, ou désigne un joker qui joue toujours avec l’équipe qui a le ballon.
 
 ## Fais-les avant le coup d’envoi

@@ -11,6 +11,7 @@ import {
   CONTACT_EMAIL,
   INSTAGRAM_URL,
   TIKTOK_URL,
+  YOUTUBE_URL,
 } from '@/lib/site';
 
 // ===================================================================
@@ -313,47 +314,28 @@ export default function Footer({
             },
             {
               name: 'YouTube',
-              href: null,
+              href: YOUTUBE_URL,
             },
-          ] as const).map((s) =>
-            s.href ? (
-              <a
-                key={s.name}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t.social[s.name]}
+          ] as const).map((s) => (
+            <a
+              key={s.name}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={t.social[s.name]}
 
-                className="social-link tap-target"
-                style={{
-                  color: 'rgba(245,245,240,0.6)',
-                  display: 'inline-flex',
-                  padding: 6,
-                  transition:
-                    'color 250ms cubic-bezier(0.22, 1, 0.36, 1), transform 250ms cubic-bezier(0.22, 1, 0.36, 1)',
-                }}
-              >
-                <SocialIcon name={s.name} />
-              </a>
-            ) : (
-              <span
-                key={s.name}
-                aria-label={t.social[s.name]}
-                className="social-soon"
-                style={{
-                  color: 'rgba(245,245,240,0.5)',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  padding: 6,
-                  position: 'relative',
-                  cursor: 'help',
-                }}
-              >
-                <SocialIcon name={s.name} />
-                <span className="social-soon-label">{t.soon}</span>
-              </span>
-            )
-          )}
+              className="social-link tap-target"
+              style={{
+                color: 'rgba(245,245,240,0.6)',
+                display: 'inline-flex',
+                padding: 6,
+                transition:
+                  'color 250ms cubic-bezier(0.22, 1, 0.36, 1), transform 250ms cubic-bezier(0.22, 1, 0.36, 1)',
+              }}
+            >
+              <SocialIcon name={s.name} />
+            </a>
+          ))}
         </div>
       </div>
 
@@ -505,25 +487,6 @@ export default function Footer({
         .social-link:hover {
           color: var(--lime) !important;
           transform: scale(1.15);
-        }
-        .social-soon {
-          opacity: 0.6;
-        }
-        .social-soon-label {
-          position: absolute;
-          top: -8px;
-          right: -6px;
-          font-family: var(--font-mono), monospace;
-          font-size: 7.5px;
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
-          color: var(--lime, #d4ff3a);
-          background: rgba(212, 255, 58, 0.12);
-          border: 1px solid rgba(212, 255, 58, 0.45);
-          padding: 1px 4px;
-          border-radius: 100px;
-          pointer-events: none;
-          line-height: 1;
         }
         .footer-play-wrap {
           display: flex;

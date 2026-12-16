@@ -21,7 +21,7 @@ La plupart des matchs entre potes ne ratent pas sur le terrain. Ils ratent dans 
 - Personne ne connaît le vrai nombre avant la veille au soir.
 - Deux joueurs se désistent le jour même, et l’organisateur passe sa matinée à chercher des remplaçants.
 
-Un groupe, c’est bien pour discuter. Pour savoir qui joue, où et quand, beaucoup moins. Tout ce qui suit sert à garder cette réponse au même endroit.
+Un [groupe WhatsApp](/fr/blog/pourquoi-groupe-whatsapp-foot-ne-marche-pas), c’est bien pour discuter. Pour savoir qui joue, où et quand, beaucoup moins. Tout ce qui suit sert à garder cette réponse au même endroit.
 
 ## Étape 1 : choisis le format
 
@@ -33,7 +33,7 @@ Le format fixe le nombre de joueurs, alors choisis-le en premier.
 | Foot à 7 | 14 | Un groupe plus large et plus d’espace |
 | Foot à 11 | 22 | Grands terrains et groupes bien organisés |
 
-Pour un premier match, le foot à 5 est le plus simple à remplir. La plupart des groupes trouvent dix joueurs, et si quelqu’un se désiste, tu peux encore jouer à quatre contre cinq.
+Pour un premier match, le [foot à 5](/fr/blog/compo-foot-a-5-formations) est le plus simple à remplir. La plupart des groupes trouvent dix joueurs, et si quelqu’un se désiste, tu peux encore jouer à quatre contre cinq.
 
 Prévois un ou deux remplaçants en plus. Il y a toujours quelqu’un en retard ou qui prend un coup, et les remplaçants permettent à chacun de souffler sans arrêter le match.
 
@@ -79,6 +79,8 @@ Quelqu’un va se désister. Prépare-toi avant :
 - Fixe une limite, par exemple la veille au soir. Après, celui qui se désiste trouve lui-même son remplaçant.
 - Quand une place se libère, propose-la d’abord à la liste d’attente, puis à tout le groupe.
 
+Tout est détaillé dans [notre guide sur les joueurs absents et les désistements](/fr/blog/joueurs-absents-desistements-foot).
+
 ## Étape 6 : fais des équipes équilibrées
 
 Des équipes déséquilibrées tuent un match plus vite que la pluie. Quelques façons simples de les faire :
@@ -87,7 +89,7 @@ Des équipes déséquilibrées tuent un match plus vite que la pluie. Quelques f
 - **Mélange par poste** : chaque équipe a un gardien (ou un tour de rôle), des défenseurs et des attaquants.
 - **Échange à la mi-temps** : si une équipe est clairement au-dessus, fais passer un joueur de l’autre côté après la première période.
 
-Si le même groupe joue chaque semaine, change de capitaines et continue de mélanger les équipes, pour que personne ne soit toujours du côté des perdants.
+Si le même groupe joue chaque semaine, change de capitaines et continue de mélanger les équipes, pour que personne ne soit toujours du côté des perdants. Cinq méthodes, de la pire à la meilleure, dans [comment faire des équipes équilibrées](/fr/blog/faire-des-equipes-equilibrees).
 
 ## La checklist du jour J
 
@@ -119,7 +121,7 @@ Dix sur le terrain, cinq par équipe. Ajoute un ou deux remplaçants pour les d�
 
 ### Combien de temps à l’avance organiser un match ?
 
-Pour un match chaque semaine, fixe l’heure et le terrain une fois pour toutes. Pour un match ponctuel, une semaine à l’avance laisse à chacun le temps de s’engager, et à toi le temps de combler les trous.
+Pour un [match chaque semaine](/fr/blog/organiser-foot-entre-amis-chaque-semaine), fixe l’heure et le terrain une fois pour toutes. Pour un match ponctuel, une semaine à l’avance laisse à chacun le temps de s’engager, et à toi le temps de combler les trous.
 
 ### Et s’il n’y a pas assez d’inscrits ?
 

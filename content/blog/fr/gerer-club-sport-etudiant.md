@@ -49,7 +49,7 @@ C’est cette semaine-là que j’ai décidé que la compo devait être la premi
 
 ## 6. Ne le fais pas seul
 
-Pendant [combien de temps], j’étais le seul à pouvoir créer un match. Quand j’étais absent, il ne se passait rien. Aujourd’hui, [qui d'autre] peut aussi organiser. Si ton club repose sur une seule personne, il est à un mois chargé de s’arrêter.
+Pendant [combien de temps], j’étais le seul à pouvoir créer un match. Quand j’étais absent, il ne se passait rien. Aujourd’hui, [qui d'autre] peut aussi organiser. Si ton club [repose sur une seule personne](/fr/blog/travail-invisible-organisateur-foot), il est à un mois chargé de s’arrêter.
 
 ## 7. Les petites choses qui ont marché
 
@@ -60,11 +60,11 @@ Pendant [combien de temps], j’étais le seul à pouvoir créer un match. Quand
 
 ## Ce que je dirais à quelqu’un qui lance un club
 
-1. Fixe un créneau et protège-le.
+1. [Fixe un créneau et protège-le](/fr/blog/organiser-foot-entre-amis-chaque-semaine).
 2. Joue chaque semaine, quel que soit le nombre.
 3. Trouve un deuxième organisateur dès le premier mois.
 4. Fais en sorte qu’on voie facilement qui vient.
-5. Accueille le nouveau avant de faire les équipes.
+5. Accueille le nouveau avant de [faire les équipes](/fr/blog/faire-des-equipes-equilibrees).
 
 ## Pourquoi c’est devenu une application
 

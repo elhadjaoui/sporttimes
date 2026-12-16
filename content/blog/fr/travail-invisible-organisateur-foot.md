@@ -26,9 +26,9 @@ Si le poste faisait l’objet d’une annonce, elle ressemblerait à ceci.
 - Demander qui joue. Interpréter les réponses.
 - Tenir le compte sur trois jours de messages.
 - Relancer en privé ceux qui n’ont pas répondu, pour ne pas avoir l’air d’insister.
-- Trouver des remplaçants quand quelqu’un annule une heure avant.
+- [Trouver des remplaçants](/fr/blog/joueurs-absents-desistements-foot) quand quelqu’un annule une heure avant.
 - Apporter le ballon, les chasubles et une pompe qui marche.
-- Faire les équipes, et en assumer la responsabilité.
+- [Faire les équipes](/fr/blog/faire-des-equipes-equilibrees), et en assumer la responsabilité.
 - Décider quoi faire quand on est neuf.
 - Écrire « bon match, même heure la semaine prochaine ? », et recommencer.
 
@@ -72,3 +72,5 @@ L’organisateur crée donc le match une fois, et la compo se remplit toute seul
 L’application ne fera pas répondre les gens plus vite à elle seule. Elle retire le comptage, la compo à refaire et le fil à remonter de la soirée d’une seule personne.
 
 C’est gratuit, et le football est disponible dans la bêta iOS : [sporttimes.app](https://www.sporttimes.app/fr). Si tu sais qui est l’organisateur de ton groupe, envoie-lui cet article.
+
+*À lire ensuite : [Organiser un foot entre amis chaque semaine](/fr/blog/organiser-foot-entre-amis-chaque-semaine).*

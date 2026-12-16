@@ -12,7 +12,7 @@ translation: joueurs-absents-desistements-foot
 
 Ten people said yes. Seven turned up. You paid for a full pitch and played four against three with no subs.
 
-No-shows are the main reason weekly matches collapse, and the main reason organisers give up. You will not remove them completely, because people have jobs, exams and families. But you can cut them down a lot, and you can stop one dropout from ruining the night.
+No-shows are the main reason weekly matches collapse, and the main reason [organisers give up](/blog/unpaid-job-of-the-organiser). You will not remove them completely, because people have jobs, exams and families. But you can cut them down a lot, and you can stop one dropout from ruining the night.
 
 ## Why people drop out
 
@@ -44,7 +44,7 @@ Know three people who can come at short notice: a flatmate, a colleague, a frien
 
 ## 6. Make the list visible
 
-When the group can see the names of who is in, two things happen. People who are in feel counted on, and people who are deciding see that their friends are going. A buried list of thumbs in a chat does neither.
+When the group can see the names of who is in, two things happen. People who are in feel counted on, and people who are deciding see that their friends are going. A buried list of thumbs in a [group chat](/blog/why-football-group-chat-fails) does neither.
 
 ## 7. Agree a consequence, once
 

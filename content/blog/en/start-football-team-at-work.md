@@ -18,7 +18,7 @@ It also tends to start with enthusiasm and fade by the second month. Here is how
 
 Before you post in the company channel, find five people who will definitely come. An announcement with five names already attached gets replies. An open question to two hundred people gets reactions and nothing else.
 
-Then go wide. You want fifteen to eighteen people for a weekly five-a-side, because a third will be travelling, on deadline or at a school play on any given week.
+Then go wide. You want [fifteen to eighteen people for a weekly five-a-side](/blog/start-weekly-football-group), because a third will be travelling, on deadline or at a school play on any given week.
 
 ## Pick the slot around the office, not around football
 
@@ -55,7 +55,7 @@ Keep it friendly and equal: same number of players, agree the format in advance,
 
 ## Do not run it from the work chat
 
-A football thread in a work tool gets buried under real work, and half the players mute it. And when the one person who organises changes jobs, the list goes with them.
+A football thread in a work tool has [every problem of a football group chat](/blog/why-football-group-chat-fails), and worse: it gets buried under real work, and half the players mute it. And when the one person who organises changes jobs, the list goes with them.
 
 SPORTTIMES lets you create a private community for your company's players. Members join by invitation or by request, each weekly match shows who is in on a pitch, and you can set up teams for a versus match against another group. The history stays with the community, not with one person's phone.
 

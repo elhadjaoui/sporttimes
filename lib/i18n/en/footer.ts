@@ -6,10 +6,8 @@ const footer = {
   social: {
     Instagram: 'Instagram',
     TikTok: 'TikTok',
-    YouTube: 'YouTube — coming soon',
+    YouTube: 'YouTube',
   },
-  // Pill on the social icons that have no link yet.
-  soon: 'soon',
   playMore: {
     // The headline as one phrase, for screen readers. Keep it matching lines.
     label: 'Play more.',

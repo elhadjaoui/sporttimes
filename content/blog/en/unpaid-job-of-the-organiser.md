@@ -26,9 +26,9 @@ If it were advertised, it would read like this.
 - Ask who is playing. Interpret the answers.
 - Keep a running count across three days of messages.
 - Chase the people who have not replied, privately, so it does not look like nagging.
-- Find replacements when someone drops out an hour before.
+- [Find replacements](/blog/football-no-shows) when someone drops out an hour before.
 - Bring the ball, the bibs, and a pump that works.
-- Make the teams, and take the blame for them.
+- [Make the teams](/blog/how-to-pick-fair-teams), and take the blame for them.
 - Decide what to do when nine turn up.
 - Post "great game, same time next week?" and begin again.
 
@@ -72,3 +72,5 @@ So the organiser creates the match once, and the lineup fills itself as players 
 It will not make people reply faster on its own. It will take the counting, the rebuilding and the scrolling off one person's evening.
 
 It is free, and football is live in the iOS beta: [sporttimes.app](https://www.sporttimes.app). If you know who your group's organiser is, send them this.
+
+*Read next: [How to start a weekly football group, and keep it alive past week four](/blog/start-weekly-football-group).*

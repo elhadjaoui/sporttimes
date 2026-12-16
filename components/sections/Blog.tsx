@@ -1,10 +1,6 @@
 import Link from 'next/link';
-import {
-  articlePath,
-  BLOG_PATH,
-  formatDate,
-  getArticles,
-} from '@/lib/blog';
+import ArticleCard from '@/components/blog/ArticleCard';
+import { BLOG_PATH, getArticles } from '@/lib/blog';
 import { Component as EtherealShadow } from '@/components/ui/etheral-shadow';
 import { getDictionary, type Locale } from '@/lib/i18n';
 
@@ -97,60 +93,7 @@ export default function Blog({ locale }: { locale: Locale }) {
         >
           {articles.map((article) => (
             <li key={article.slug}>
-              <Link
-                href={articlePath(locale, article.slug)}
-                className="group flex h-full flex-col overflow-hidden rounded-[18px] border border-ink/10 bg-black/60 transition duration-300 hover:-translate-y-1 hover:border-lime/40"
-              >
-                <div className="relative aspect-[16/9] md:aspect-[4/3] overflow-hidden bg-black/60">
-                  {article.cover && (
-                    // Decorative: the card's title says what it is.
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={article.cover}
-                      alt=""
-                      loading="lazy"
-                      decoding="async"
-                      className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-                    />
-                  )}
-                </div>
-                <div className="flex flex-1 flex-col p-6">
-                  <div
-                    className="font-mono uppercase"
-                    style={{
-                      fontSize: 11,
-                      letterSpacing: '0.18em',
-                      color: 'rgba(245, 245, 240, 0.55)',
-                      marginBottom: 10,
-                    }}
-                  >
-                    {formatDate(article.published, locale)}
-                  </div>
-                  <h3
-                    className="headline-display text-ink group-hover:text-lime transition-colors"
-                    style={{
-                      fontSize: 20,
-                      lineHeight: 1.15,
-                      letterSpacing: '-0.015em',
-                      marginBottom: 10,
-                    }}
-                  >
-                    {article.heading}
-                  </h3>
-                  <p
-                    className="line-clamp-3"
-                    style={{
-                      fontFamily:
-                        'var(--font-body), Inter, system-ui, sans-serif',
-                      fontSize: 15,
-                      lineHeight: 1.55,
-                      color: 'var(--muted)',
-                    }}
-                  >
-                    {article.description}
-                  </p>
-                </div>
-              </Link>
+              <ArticleCard article={article} />
             </li>
           ))}
         </ul>

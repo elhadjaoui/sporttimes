@@ -18,7 +18,7 @@ Il démarre aussi souvent dans l’enthousiasme pour s’essouffler au deuxième
 
 Avant de poster dans le canal de l’entreprise, trouve cinq personnes qui viendront à coup sûr. Une annonce accompagnée de cinq noms obtient des réponses. Une question ouverte à deux cents personnes obtient des émojis, et rien d’autre.
 
-Élargis ensuite. Il faut quinze à dix-huit personnes pour un five hebdomadaire, car chaque semaine un tiers sera en déplacement, en bouclage ou à la kermesse de l’école.
+Élargis ensuite. Il faut [quinze à dix-huit personnes pour un five hebdomadaire](/fr/blog/organiser-foot-entre-amis-chaque-semaine), car chaque semaine un tiers sera en déplacement, en bouclage ou à la kermesse de l’école.
 
 ## Choisis le créneau en fonction du bureau
 
@@ -55,7 +55,7 @@ Garde-le amical et équilibré : même nombre de joueurs, format décidé à l�
 
 ## Ne le gère pas dans la messagerie du travail
 
-Un fil foot dans l’outil du bureau se noie sous le vrai travail, et la moitié des joueurs le met en sourdine. Et le jour où la personne qui organise change de poste, la liste part avec elle.
+Un fil foot dans l’outil du bureau a [tous les défauts d’un groupe WhatsApp de foot](/fr/blog/pourquoi-groupe-whatsapp-foot-ne-marche-pas), en pire : il se noie sous le vrai travail, et la moitié des joueurs le met en sourdine. Et le jour où la personne qui organise change de poste, la liste part avec elle.
 
 SPORTTIMES permet de créer une communauté privée pour les joueurs de ton entreprise. Les membres rejoignent sur invitation ou sur demande, chaque match affiche sur un terrain qui est présent, et tu peux créer des équipes pour un match « Versus » contre un autre groupe. L’historique reste dans la communauté, pas dans le téléphone d’une seule personne.
 

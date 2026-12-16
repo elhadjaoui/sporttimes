@@ -21,7 +21,7 @@ Most casual matches don't fail on the pitch. They fail in the chat, days before.
 - Nobody knows the real count until the evening before.
 - Two people drop out on the day, and the organiser spends the morning messaging replacements.
 
-A chat is good for talking. It's bad at keeping one clear answer to "who is playing, where and when". Everything below is about keeping that answer in one place.
+A [group chat](/blog/why-football-group-chat-fails) is good for talking. It's bad at keeping one clear answer to "who is playing, where and when". Everything below is about keeping that answer in one place.
 
 ## Step 1: Pick the format
 
@@ -33,7 +33,7 @@ The format decides how many players you need, so pick it first.
 | 7-a-side | 14 | A bigger group and more space |
 | 11-a-side | 22 | Full pitches and organised groups |
 
-For a first match, 5-a-side is the easiest to fill. Most groups can find ten players, and if one drops out you can still play four against five.
+For a first match, [5-a-side](/blog/five-a-side-formations) is the easiest to fill. Most groups can find ten players, and if one drops out you can still play four against five.
 
 Plan for one or two substitutes on top. Someone always arrives late or picks up a knock, and subs let everyone rest without stopping the game.
 
@@ -79,6 +79,8 @@ Someone will drop out. Plan for it before it happens:
 - Set a cut-off, such as the evening before. After it, anyone who drops out finds their own replacement.
 - When a spot opens, offer it to the waiting list first, then to the whole group.
 
+More on this in [how to deal with no-shows and last-minute dropouts](/blog/football-no-shows).
+
 ## Step 6: Pick fair teams
 
 Uneven teams kill a match faster than rain. A few simple ways to split:
@@ -87,7 +89,7 @@ Uneven teams kill a match faster than rain. A few simple ways to split:
 - **Mix by position**: make sure each team has a goalkeeper (or a rotation), defenders and attackers.
 - **Swap at half-time**: if one team is clearly stronger, move a player across after the first half.
 
-If the same group plays every week, rotate the captains and keep mixing the teams, so nobody is always on the losing side.
+If the same group plays every week, rotate the captains and keep mixing the teams, so nobody is always on the losing side. For five ways to split, from worst to best, see [how to pick fair teams](/blog/how-to-pick-fair-teams).
 
 ## Match-day checklist
 
@@ -119,7 +121,7 @@ Ten on the pitch, five per team. Add one or two substitutes for dropouts and tir
 
 ### How far ahead should I organise a match?
 
-For a weekly game, fix the time and the pitch once and keep them. For a one-off, a week ahead gives people time to commit and you time to fill the gaps.
+For a [weekly game](/blog/start-weekly-football-group), fix the time and the pitch once and keep them. For a one-off, a week ahead gives people time to commit and you time to fill the gaps.
 
 ### What if not enough people sign up?
 

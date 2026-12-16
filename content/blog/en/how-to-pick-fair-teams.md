@@ -20,7 +20,7 @@ Two captains choose in turn until nobody is left.
 
 It feels fair and it produces balanced teams, because captains know who is good. But somebody is always picked last, in front of everyone, every week. In a group of friends that gets old. In a group with newcomers it is a reason not to come back.
 
-**Use it for:** one-off matches between people who all know each other well. **Avoid it for:** any group you want to grow.
+**Use it for:** one-off matches between people who all know each other well. **Avoid it for:** any [group you want to grow](/blog/start-weekly-football-group).
 
 ## 2. Bibs versus non-bibs, as people arrive
 
@@ -58,7 +58,7 @@ Unbalanced matches usually come from one team having no defender or no keeper, n
 
 - **Rebalance at half-time if it is 5–0.** Swap one player. Nobody will object.
 - **Split the pairs.** Two friends who always play together should be on opposite sides sometimes. They will complain and then enjoy it.
-- **Do not let the organiser pick.** Even a fair organiser gets accused. Let chance take the blame.
+- **Do not let the organiser pick.** Even a fair organiser gets accused, and [the organiser already does enough](/blog/unpaid-job-of-the-organiser). Let chance take the blame.
 - **Odd number? Give the smaller team the extra good player**, or rotate a floating player who always joins the side with the ball.
 
 ## Do it before kick-off

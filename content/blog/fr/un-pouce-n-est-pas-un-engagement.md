@@ -12,7 +12,7 @@ translation: thumbs-up-is-not-a-commitment
 
 Lundi, tu demandes qui est là jeudi. Onze pouces apparaissent dans l’heure. Jeudi, sept personnes sont sur le terrain.
 
-Personne n’a menti. Un pouce n’a jamais été une promesse. Il est plus proche de « bonne idée » que de « je serai là ». Le problème, c’est que l’organisateur doit le traiter comme une promesse, puisqu’il n’a rien d’autre.
+Personne n’a menti. Un pouce n’a jamais été une promesse. Il est plus proche de « bonne idée » que de « je serai là ». Le problème, c’est que [l’organisateur](/fr/blog/travail-invisible-organisateur-foot) doit le traiter comme une promesse, puisqu’il n’a rien d’autre.
 
 ## Pourquoi un oui en conversation vaut si peu
 
@@ -54,7 +54,7 @@ Ce que nous croyons sans l’avoir prouvé : que prendre un poste devant ses am
 
 ## Teste-le sur ton groupe
 
-Pas besoin d’application pour essayer dès cette semaine. La prochaine fois, ne demande pas « qui vient ? ». Publie une liste de dix places numérotées avec les postes, et demande à chacun d’en réserver une à son nom. Regarde si jeudi est différent.
+Pas besoin d’application pour essayer dès cette semaine. La prochaine fois que tu [organises un match](/fr/blog/organiser-match-de-foot), ne demande pas « qui vient ? ». Publie une liste de dix places numérotées avec les postes, et demande à chacun d’en réserver une à son nom. Regarde si jeudi est différent.
 
 Si c’est le cas, et que tu aimerais que la liste se mette à jour toute seule, c’est ce que nous avons fait.
 

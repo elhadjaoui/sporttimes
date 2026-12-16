@@ -18,19 +18,19 @@ Tous les groupes de foot fonctionnent avec une conversation de groupe, et tous s
 
 Une conversation de groupe fait très bien une chose : laisser beaucoup de gens parler à la suite. Chaque message pousse le précédent vers le haut.
 
-Organiser un match demande l’inverse. Il faut quelques informations qui ne bougent pas : quand, où, combien, qui. Dans une conversation, elles sont dispersées sur trois jours de messages, de mèmes et de débat sur le penalty de la semaine dernière.
+[Organiser un match](/fr/blog/organiser-match-de-foot) demande l’inverse. Il faut quelques informations qui ne bougent pas : quand, où, combien, qui. Dans une conversation, elles sont dispersées sur trois jours de messages, de mèmes et de débat sur le penalty de la semaine dernière.
 
 ## Cinq choses qu’une conversation ne sait pas faire
 
 **1. Elle ne sait pas compter.** « Qui vient ? » reçoit douze réponses sous quatre formes : un pouce, « oui », « normalement c’est bon », un vocal, et une réaction au message de quelqu’un d’autre. Il faut que quelqu’un lise tout et tienne le compte. Ce quelqu’un, c’est toujours le même.
 
-**2. Elle ne distingue pas le oui du peut-être.** Un pouce du lundi et un engagement ferme se ressemblent trait pour trait. L’organisateur découvre la différence au coup d’envoi.
+**2. Elle ne distingue pas le oui du peut-être.** [Un pouce du lundi](/fr/blog/un-pouce-n-est-pas-un-engagement) et un engagement ferme se ressemblent trait pour trait. L’organisateur découvre la différence au coup d’envoi.
 
 **3. Elle ne montre pas ce qui manque.** Une conversation montre qui a parlé. Elle ne montre jamais qu’il manque un gardien et deux joueurs, alors que c’est la seule information qui ferait réagir quelqu’un.
 
 **4. Elle oublie tout.** La semaine suivante repart de zéro. Qui a joué la dernière fois, qui a annulé deux fois, qui organise tous les matchs depuis septembre : rien de tout cela n’existe quelque part.
 
-**5. Elle punit l’organisateur.** Plus le groupe parle, plus l’organisateur doit remonter le fil. Celui qui travaille le plus a la pire expérience.
+**5. Elle punit l’organisateur.** Plus le groupe parle, plus l’organisateur doit remonter le fil. [Celui qui travaille le plus](/fr/blog/travail-invisible-organisateur-foot) a la pire expérience.
 
 ## Le vrai coût
 

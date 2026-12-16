@@ -73,7 +73,7 @@ Une seule chose à retenir : décide avant le coup d’envoi. Une compo moyenne
 
 ## Fais la compo avant d’arriver
 
-Au foot entre amis, le plus dur dans une compo n’est pas la tactique. C’est que personne ne s’est mis d’accord, parce que la moitié de l’équipe est arrivée à 19 h 02.
+Au [foot entre amis](/fr/blog/organiser-foot-entre-amis-chaque-semaine), le plus dur dans une compo n’est pas la tactique. C’est que personne ne s’est mis d’accord, parce que la moitié de l’équipe est arrivée à 19 h 02.
 
 Dans SPORTTIMES, l’organisateur choisit le format en créant le match, et il s’affiche sous forme de terrain avec les postes. Chaque joueur choisit son poste en rejoignant le match : la compo est faite avant que quiconque parte de chez soi, et on voit tout de suite que personne n’a pris la défense.
 

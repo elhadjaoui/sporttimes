@@ -12,7 +12,7 @@ translation: un-pouce-n-est-pas-un-engagement
 
 On Monday you ask who is in for Thursday. Eleven thumbs appear within the hour. On Thursday, seven people are standing on the pitch.
 
-Nobody lied. A thumbs-up was never a promise. It is closer to "nice idea" than to "I will be there". The trouble is that the organiser has to treat it as a promise, because it is all there is.
+Nobody lied. A thumbs-up was never a promise. It is closer to "nice idea" than to "I will be there". The trouble is that [the organiser](/blog/unpaid-job-of-the-organiser) has to treat it as a promise, because it is all there is.
 
 ## Why a yes in a chat is so cheap
 
@@ -54,7 +54,7 @@ What we believe but have not proven: that taking a position in front of your fri
 
 ## Try it on your own group
 
-You do not need an app to test the idea this week. Next time you organise, do not ask "who's in?". Post a list with ten numbered places and positions, and ask people to claim one by name. See whether Thursday looks different.
+You do not need an app to test the idea this week. Next time you [organise a match](/blog/organise-football-match), do not ask "who's in?". Post a list with ten numbered places and positions, and ask people to claim one by name. See whether Thursday looks different.
 
 If it does, and you would like the list to update itself, that is what we made.
 

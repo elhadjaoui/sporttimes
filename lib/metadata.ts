@@ -11,6 +11,7 @@ import {
   INSTAGRAM_URL,
   SITE_URL,
   TIKTOK_URL,
+  YOUTUBE_URL,
 } from '@/lib/site';
 
 const OG_IMAGE_PATH = '/opengraph-image';
@@ -37,7 +38,7 @@ const ORGANIZATION = {
   url: SITE_URL,
   logo: `${SITE_URL}/screens/logo.png`,
   email: CONTACT_EMAIL,
-  sameAs: [INSTAGRAM_URL, TIKTOK_URL],
+  sameAs: [INSTAGRAM_URL, TIKTOK_URL, YOUTUBE_URL],
 };
 
 // Tells search engines what SPORTTIMES is: the site and the ways people

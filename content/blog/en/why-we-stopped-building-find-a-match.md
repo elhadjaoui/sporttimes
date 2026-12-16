@@ -13,7 +13,7 @@ draft: true
 
 When I started SPORTTIMES, the pitch was simple: open the app, find a football match near you, join it. Until this month, our homepage said exactly that.
 
-We have changed it. SPORTTIMES is now for communities that already play together: a student club, a company team, a group of friends with a standing Thursday. This is why.
+We have changed it. SPORTTIMES is now for communities that already play together: a student club, [a company team](/blog/start-football-team-at-work), [a group of friends with a standing Thursday](/blog/start-weekly-football-group). This is why.
 
 ## The idea that sounds right
 
@@ -51,7 +51,7 @@ What changed is who it is for. In a group that plays every week, that lineup mea
 
 ## Who it is for now
 
-One person, first: the organiser. The one who books the pitch and asks who is in. If the app makes their week easier, they bring the group. If it does not, nothing else matters.
+One person, first: [the organiser](/blog/unpaid-job-of-the-organiser). The one who books the pitch and asks who is in. If the app makes their week easier, they bring the group. If it does not, nothing else matters.
 
 Then the groups they run: student clubs, company teams, club sections, friends.
 

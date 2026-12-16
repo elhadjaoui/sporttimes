@@ -71,6 +71,8 @@ If you only remember one thing: decide before kick-off. A weak shape that everyo
 2. **Rotate the keeper fairly.** Every two goals or every five minutes. A keeper who feels stuck stops trying.
 3. **Play the way you face.** In a small pitch, turning with the ball loses it. Pass back, move, get it again.
 
+None of it helps if one team has all the good players, so [pick fair teams](/blog/how-to-pick-fair-teams) first.
+
 ## Set the shape before you arrive
 
 The hardest part of a formation in casual football is not the tactics. It is that nobody agreed on it, because half the team arrived at 19:02.

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ArticleCard from '@/components/blog/ArticleCard';
 import BetaButton from '@/components/ui/BetaButton';
 import {
   type Article,
@@ -6,16 +7,18 @@ import {
   BLOG_PATH,
   formatDate,
   getTranslation,
+  relatedArticles,
 } from '@/lib/blog';
 import { getDictionary, HOME_PATH } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
 import { articleStructuredData } from '@/lib/metadata';
 
 // One article: the same long-form layout as the Privacy and Terms pages,
-// then a call to action.
+// then a call to action and the articles to read next.
 export default function ArticleView({ article }: { article: Article }) {
   const t = getDictionary(article.locale).blog;
   const translation = getTranslation(article);
+  const related = relatedArticles(article);
 
   return (
     <main
@@ -140,6 +143,31 @@ export default function ArticleView({ article }: { article: Article }) {
           </aside>
         </div>
       </article>
+
+      {related.length > 0 && (
+        <section
+          aria-labelledby="keep-reading"
+          className="grid-12 relative z-[5]"
+          style={{ marginTop: 'clamp(4rem, 9vh, 6rem)' }}
+        >
+          <h2
+            id="keep-reading"
+            className="mono-eyebrow col-span-12 md:col-start-2 md:col-span-10 mb-6"
+          >
+            {t.related}
+          </h2>
+          <ul className="col-span-12 md:col-start-2 md:col-span-10 grid gap-5 lg:grid-cols-3">
+            {related.map((other) => (
+              <li key={other.slug}>
+                <ArticleCard
+                  article={other}
+                  coverAspect="aspect-[16/9] lg:aspect-[4/3]"
+                />
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

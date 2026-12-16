@@ -24,13 +24,13 @@ Organising a match needs the opposite. It needs a small set of facts that stay p
 
 **1. It cannot count.** "Who's in?" gets twelve replies in four formats: a thumbs-up, "yes", "should be fine", a voice note, and a reaction to someone else's message. Somebody has to read all of it and keep a tally. That somebody is always the same person.
 
-**2. It cannot tell yes from maybe.** A thumbs-up on Monday and a firm commitment look identical. The organiser finds out which was which at kick-off.
+**2. It cannot tell yes from maybe.** [A thumbs-up on Monday](/blog/thumbs-up-is-not-a-commitment) and a firm commitment look identical. The organiser finds out which was which at kick-off.
 
 **3. It cannot show what is missing.** A chat shows who spoke. It never shows that you still need a keeper and two more players, which is the only thing that would make someone act.
 
 **4. It forgets everything.** Next week starts from zero. Who played last time, who cancelled twice, who has hosted every match since September: none of it is anywhere.
 
-**5. It punishes the organiser.** The more the group talks, the more the organiser has to scroll. The person doing the most work gets the worst experience.
+**5. It punishes the organiser.** The more the group talks, the more the organiser has to scroll. [The person doing the most work](/blog/unpaid-job-of-the-organiser) gets the worst experience.
 
 ## The real cost
 

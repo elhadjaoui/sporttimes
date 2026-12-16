@@ -2,6 +2,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { marked } from 'marked';
 import type { Locale } from '@/lib/i18n';
+import { SITE_URL } from '@/lib/site';
 
 const escapeAttr = (value: string) =>
   value
@@ -36,6 +37,10 @@ marked.use({
 // The first image in the body, if there is one, is the article's cover on
 // the homepage.
 //
+// Link to other articles in the same language as /blog/<slug> or
+// /fr/blog/<slug>. The build fails if a published article links to a draft
+// or to an article that doesn't exist.
+//
 // The body is Markdown, starting at ## for section headings. Notes for the
 // founder go in brackets ([FOUNDER: …], [CONFIRM: …], [REVIEW: …]): the
 // build fails if a published article still has one.
@@ -53,6 +58,8 @@ export type Article = {
   draft: boolean;
   // The first image in the body: its address, for the homepage card.
   cover?: string;
+  // Slugs of the articles in the same language that the body links to.
+  links: string[];
   html: string;
 };
 
@@ -101,6 +108,7 @@ function readArticle(locale: Locale, file: string): Article {
     return value;
   };
 
+  const html = marked.parse(match[2], { async: false });
   const article: Article = {
     locale,
     slug: file.replace(/\.md$/, ''),
@@ -113,7 +121,8 @@ function readArticle(locale: Locale, file: string): Article {
     translation: fields.translation || undefined,
     draft: fields.draft === 'true',
     cover: /!\[[^\]]*\]\(([^)\s]+)/.exec(match[2])?.[1],
-    html: marked.parse(match[2], { async: false }),
+    links: articleLinks(locale, html),
+    html,
   };
 
   if (article.title.length > 60 || !article.title.endsWith('— SPORTTIMES'))
@@ -134,6 +143,37 @@ function readArticle(locale: Locale, file: string): Article {
   return article;
 }
 
+// The slugs of the articles in the same language that a body links to.
+function articleLinks(locale: Locale, html: string): string[] {
+  const prefix = `${BLOG_PATH[locale]}/`;
+  const slugs = Array.from(html.matchAll(/href="([^"#?]*)/g), (m) =>
+    m[1].replace(SITE_URL, '')
+  )
+    .filter((href) => href.startsWith(prefix))
+    .map((href) => href.slice(prefix.length).replace(/\/$/, ''));
+  return Array.from(new Set(slugs));
+}
+
+// A published article may only link to published articles, or the link
+// would break on the live site. A draft may link to other drafts.
+function checkLinks(locale: Locale, articles: Article[]) {
+  const bySlug = new Map(articles.map((a) => [a.slug, a]));
+  for (const article of articles) {
+    for (const slug of article.links) {
+      const target = bySlug.get(slug);
+      const where = `content/blog/${locale}/${article.slug}.md`;
+      if (!target)
+        throw new Error(
+          `${where}: the link to ${articlePath(locale, slug)} goes to no article`
+        );
+      if (target.draft && !article.draft)
+        throw new Error(
+          `${where}: the link to ${articlePath(locale, slug)} goes to a draft, which the live site doesn't show`
+        );
+    }
+  }
+}
+
 const cache = new Map<Locale, Article[]>();
 
 // The articles readers can see in one language, newest first.
@@ -148,8 +188,9 @@ export function getArticles(locale: Locale): Article[] {
     } catch {
       // No folder yet for this language.
     }
-    articles = files
-      .map((file) => readArticle(locale, file))
+    const all = files.map((file) => readArticle(locale, file));
+    checkLinks(locale, all);
+    articles = all
       .filter((a) => SHOW_DRAFTS || !a.draft)
       // Same-day articles keep a fixed order: directory order differs
       // between machines.
@@ -165,6 +206,19 @@ export function getArticles(locale: Locale): Article[] {
 
 export function getArticle(locale: Locale, slug: string): Article | undefined {
   return getArticles(locale).find((a) => a.slug === slug);
+}
+
+const RELATED = 3;
+
+// What to read after an article: first the articles that link to it, then
+// the newest, leaving out the ones its body already links to.
+export function relatedArticles(article: Article): Article[] {
+  const candidates = getArticles(article.locale).filter(
+    (a) => a.slug !== article.slug && !article.links.includes(a.slug)
+  );
+  const linkingHere = candidates.filter((a) => a.links.includes(article.slug));
+  const rest = candidates.filter((a) => !a.links.includes(article.slug));
+  return [...linkingHere, ...rest].slice(0, RELATED);
 }
 
 // The same article in the other language, when readers can see it.

@@ -6,9 +6,8 @@ const footer: Dictionary['footer'] = {
   social: {
     Instagram: 'Instagram',
     TikTok: 'TikTok',
-    YouTube: 'YouTube — bientôt',
+    YouTube: 'YouTube',
   },
-  soon: 'bientôt',
   playMore: {
     label: 'Joue plus.',
     lines: ['Joue', 'plus.'],

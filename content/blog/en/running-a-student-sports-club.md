@@ -49,7 +49,7 @@ That is the week I decided the lineup should be the first thing people see, not 
 
 ## 6. Do not do it alone
 
-For [how long] I was the only person who could create a match. When I was away, nothing happened. Now [who else] can host too. If your club depends on one person, it is one busy month away from stopping.
+For [how long] I was the only person who could create a match. When I was away, nothing happened. Now [who else] can host too. If your club [depends on one person](/blog/unpaid-job-of-the-organiser), it is one busy month away from stopping.
 
 ## 7. Small things that worked
 
@@ -60,11 +60,11 @@ For [how long] I was the only person who could create a match. When I was away, 
 
 ## What I would tell someone starting a club
 
-1. Fix one slot and protect it.
+1. [Fix one slot and protect it](/blog/start-weekly-football-group).
 2. Play every week, whatever the numbers.
 3. Find a second organiser in the first month.
 4. Make it easy to see who is coming.
-5. Welcome the new person before you pick teams.
+5. Welcome the new person before you [pick teams](/blog/how-to-pick-fair-teams).
 
 ## Why this became an app
 

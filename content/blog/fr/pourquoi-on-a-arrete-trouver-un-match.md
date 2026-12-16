@@ -13,7 +13,7 @@ draft: true
 
 Quand j’ai lancé SPORTTIMES, la promesse était simple : ouvrir l’application, trouver un match de foot près de chez soi, le rejoindre. Jusqu’à ce mois-ci, c’est exactement ce que disait notre page d’accueil.
 
-Nous l’avons changée. SPORTTIMES s’adresse désormais aux communautés qui jouent déjà ensemble : un club étudiant, une équipe d’entreprise, des amis avec leur jeudi soir. Voici pourquoi.
+Nous l’avons changée. SPORTTIMES s’adresse désormais aux communautés qui jouent déjà ensemble : un club étudiant, [une équipe d’entreprise](/fr/blog/creer-equipe-foot-entreprise), [des amis avec leur jeudi soir](/fr/blog/organiser-foot-entre-amis-chaque-semaine). Voici pourquoi.
 
 ## L’idée qui semble évidente
 
@@ -51,7 +51,7 @@ Ce qui a changé, c’est à qui il s’adresse. Dans une communauté qui joue c
 
 ## À qui nous nous adressons
 
-À une personne d’abord : l’organisateur. Celui qui réserve le terrain et demande qui vient. Si l’application lui simplifie la semaine, il amène sa communauté. Sinon, rien d’autre ne compte.
+À une personne d’abord : [l’organisateur](/fr/blog/travail-invisible-organisateur-foot). Celui qui réserve le terrain et demande qui vient. Si l’application lui simplifie la semaine, il amène sa communauté. Sinon, rien d’autre ne compte.
 
 Puis aux communautés qu’il anime : clubs étudiants, équipes d’entreprise, sections de club, bandes d’amis.
 

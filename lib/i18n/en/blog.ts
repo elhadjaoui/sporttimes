@@ -23,6 +23,8 @@ const blog = {
   draft: 'Draft · not on the live site yet',
   // Link to the same article in the other language, written in that language.
   otherLanguage: { label: 'Lire en français →', lang: 'fr' },
+  // Above the articles to read next, at the end of an article.
+  related: 'Keep reading',
   cta: {
     eyebrow: 'Try it',
     heading: 'Organise your next match in the app.',

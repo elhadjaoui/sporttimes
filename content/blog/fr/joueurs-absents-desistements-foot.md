@@ -12,7 +12,7 @@ translation: football-no-shows
 
 Dix personnes ont dit oui. Sept sont venues. Tu as payé un terrain complet pour jouer à quatre contre trois, sans remplaçant.
 
-Les absences sont la première raison pour laquelle un match hebdomadaire s’arrête, et la première raison pour laquelle les organisateurs abandonnent. Tu ne les supprimeras pas : les gens ont un travail, des partiels, une famille. Mais tu peux les réduire nettement, et éviter qu’un seul désistement gâche la soirée.
+Les absences sont la première raison pour laquelle un match hebdomadaire s’arrête, et la première raison pour laquelle [les organisateurs abandonnent](/fr/blog/travail-invisible-organisateur-foot). Tu ne les supprimeras pas : les gens ont un travail, des partiels, une famille. Mais tu peux les réduire nettement, et éviter qu’un seul désistement gâche la soirée.
 
 ## Pourquoi les gens se désistent
 
@@ -44,7 +44,7 @@ Aie trois personnes capables de venir au pied levé : un colocataire, un collè
 
 ## 6. Rends la liste visible
 
-Quand le groupe voit les noms de ceux qui viennent, deux choses se produisent. Ceux qui sont inscrits sentent qu’on compte sur eux, et ceux qui hésitent voient que leurs amis y vont. Une série de pouces noyée dans une conversation ne fait ni l’un ni l’autre.
+Quand le groupe voit les noms de ceux qui viennent, deux choses se produisent. Ceux qui sont inscrits sentent qu’on compte sur eux, et ceux qui hésitent voient que leurs amis y vont. Une série de pouces noyée dans une [conversation de groupe](/fr/blog/pourquoi-groupe-whatsapp-foot-ne-marche-pas) ne fait ni l’un ni l’autre.
 
 ## 7. Décide d’une conséquence, une fois pour toutes
 

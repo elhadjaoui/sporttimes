@@ -28,7 +28,7 @@ Les groupes qui votent le jour chaque semaine dépensent leur énergie dans le v
 
 ## Un terrain facile d’accès
 
-Le meilleur terrain est le plus proche, pas le plus beau. Chaque dizaine de minutes de trajet en plus te coûte un joueur les soirs de pluie. Si ton groupe vient d’une même école ou d’un même bureau, joue à côté.
+Le meilleur terrain est le plus proche, pas le plus beau. Chaque dizaine de minutes de trajet en plus te coûte un joueur les soirs de pluie. Si ton groupe vient d’une même école ou d’[un même bureau](/fr/blog/creer-equipe-foot-entreprise), joue à côté.
 
 ## La règle d’argent, dès le premier jour
 
@@ -36,7 +36,7 @@ Si le terrain est payant, décide avant le premier match comment on partage, et 
 
 ## Un organisateur, et un remplaçant
 
-Il faut une personne qui crée le match chaque semaine. Il en faut une deuxième capable de le faire quand la première est absente, malade ou fatiguée. Un groupe avec un seul organisateur s’arrête la première semaine où il part en vacances.
+Il faut une personne qui crée le match chaque semaine. Il en faut une deuxième capable de le faire quand la première est absente, malade ou fatiguée. Un groupe avec [un seul organisateur](/fr/blog/travail-invisible-organisateur-foot) s’arrête la première semaine où il part en vacances.
 
 ## Les quatre premières semaines
 
@@ -52,12 +52,12 @@ La règle derrière tout ça : **ne jamais annuler**. Une semaine annulée appr
 - Changer de jour pour arranger une personne.
 - Attendre dix confirmations avant de réserver.
 - Un organisateur qui fait tout, jusqu’à ce qu’il arrête.
-- Un écart de niveau tel que les débutants ne s’amusent plus. Mélange les équipes et le problème se règle presque tout seul.
+- Un écart de niveau tel que les débutants ne s’amusent plus. [Mélange les équipes](/fr/blog/faire-des-equipes-equilibrees) et le problème se règle presque tout seul.
 - Ne pas savoir qui vient avant d’arriver.
 
 ## Donne un lieu à ton groupe
 
-Un groupe WhatsApp, c’est parfait pour les blagues. C’est beaucoup moins bon pour la seule question qui compte chaque semaine : qui joue vraiment ?
+Un [groupe WhatsApp](/fr/blog/pourquoi-groupe-whatsapp-foot-ne-marche-pas), c’est parfait pour les blagues. C’est beaucoup moins bon pour la seule question qui compte chaque semaine : qui joue vraiment ?
 
 SPORTTIMES donne à ta communauté un endroit pour ça. Tu crées une communauté, privée si tu préfères, et tu invites tout le monde avec un lien. Le match de la semaine affiche la compo sur un terrain : chacun voit qui est là et combien de places il reste, et les matchs passés restent dans l’historique de la communauté. Tu peux toujours partager la compo dans ta conversation.
 

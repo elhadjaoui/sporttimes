@@ -6,6 +6,7 @@ export const LAUNCH_LABEL = 'Q1 2027';
 export const LAUNCH_LABEL_FR = 'T1 2027';
 export const INSTAGRAM_URL = 'https://www.instagram.com/sporttimes.app/';
 export const TIKTOK_URL = 'https://www.tiktok.com/@sporttimes.app';
+export const YOUTUBE_URL = 'https://www.youtube.com/@sporttimesapp';
 export const CONTACT_EMAIL = 'contact@sporttimes.app';
 // When each legal page last changed: the page prints it and the sitemap
 // gives it to search engines. Change it whenever you edit that page.
