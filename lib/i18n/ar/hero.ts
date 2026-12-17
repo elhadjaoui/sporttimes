@@ -15,7 +15,7 @@ const hero: Dictionary['hero'] = {
     link: 'انضمّ إلى قائمة الانتظار',
     after: '.',
   },
-  scroll: 'انزل لتكتشف',
+  scroll: 'مرّر لتكتشف',
 };
 
 export default hero;

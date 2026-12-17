@@ -33,12 +33,25 @@ const film: Dictionary['film'] = {
     seek: 'موضع التشغيل',
     seekValue: '{current} من {total}',
   },
-  // Only two forms exist (one, other). The film runs 1:33, so minutes are
-  // 0 or 1; seconds take the form that fits 11 to 59 (ثانية), the most
-  // common counts.
+  // Arabic plurals, chosen by Intl.PluralRules('ar'): zero 0, one 1,
+  // two 2 (the dual carries no number), few 3–10, many 11–99, other 100+.
   duration: {
-    minutes: { one: '{count} دقيقة', other: '{count} دقائق' },
-    seconds: { one: '{count} ثانية', other: '{count} ثانية' },
+    minutes: {
+      zero: '{count} دقيقة',
+      one: 'دقيقة واحدة',
+      two: 'دقيقتان',
+      few: '{count} دقائق',
+      many: '{count} دقيقة',
+      other: '{count} دقيقة',
+    },
+    seconds: {
+      zero: '{count} ثانية',
+      one: 'ثانية واحدة',
+      two: 'ثانيتان',
+      few: '{count} ثوانٍ',
+      many: '{count} ثانية',
+      other: '{count} ثانية',
+    },
     minutesAndSeconds: '{minutes} و{seconds}',
   },
   chaptersLabel: 'فصول الفيلم',
@@ -46,7 +59,7 @@ const film: Dictionary['film'] = {
   chapters: [
     'ضربة البداية',
     'الانضمام إلى مباراة',
-    'نظّم أو تحدَّ',
+    'التنظيم أو التحدّي',
     'تقييم اللاعبين',
     'مجتمعك',
     'القادم',

@@ -11,7 +11,7 @@ const chrome: Dictionary['chrome'] = {
   defaultTagline: 'اختر فصلًا وانتقل إليه.',
   nowShowing: 'يُعرض الآن',
   madeIn: 'صُمّم للمنظّمين',
-  launchStatus: `الإطلاق الرسمي ${LAUNCH_LABEL_AR} · النسخة التجريبية على iOS مفتوحة`,
+  launchStatus: `الإطلاق الرسمي في ${LAUNCH_LABEL_AR} · النسخة التجريبية على iOS مفتوحة`,
   chapterRange: 'الفصول · 01 — {count}',
   pressEsc: { before: 'اضغط ', key: 'Esc', after: ' للإغلاق' },
   // The menu item after the chapters, shown once the blog has articles.

@@ -1,7 +1,8 @@
 import type { Dictionary } from '@/lib/i18n';
 
 // The community and the venue are written in Arabic letters, the same in
-// both receipts (English: The Campus, Terrain Ibn Battouta). Row labels
+// both receipts (English: The Campus, Terrain Ibn Battouta). ملعب القرب
+// marks a neighbourhood pitch: ملعب ابن بطوطة alone is Tangier's stadium. Row labels
 // must stay unique within a receipt: they are React keys.
 const problem: Dictionary['problem'] = {
   progressLabel: 'المشكلة',
@@ -11,12 +12,12 @@ const problem: Dictionary['problem'] = {
     accent: 'الواتساب',
     after: '، لا في الملعب.',
   },
-  sub: 'إليك ما تكلّفه مباراة واحدة لمجتمعك، بالتفصيل.',
+  sub: 'هذا ما تكلّفه مباراة واحدة لمجتمعك فعلًا، بندًا بندًا.',
   chat: {
     label: 'فاتورة مجموعة الواتساب',
     header: [
       'الكامبوس ⚽ · مجموعة الواتساب',
-      'ماتش الأحد · 5 ضد 5 · ملعب ابن بطوطة',
+      'ماتش الأحد · 5 ضد 5 · ملعب القرب ابن بطوطة',
       '23 عضوًا · منظّم واحد',
     ],
     rows: [

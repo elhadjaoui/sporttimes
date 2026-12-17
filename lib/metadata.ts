@@ -33,7 +33,7 @@ export const HOME_DESCRIPTION_FR =
 // The Arabic homepage (app/ar/page.tsx).
 export const HOME_TITLE_AR = 'SPORTTIMES — نظّم مباراة مجتمعك كل أسبوع، بلا عناء';
 export const HOME_DESCRIPTION_AR =
-  'أسهل طريقة لتنظيم مباريات مجتمعك كل أسبوع. انشر المباراة، تابع التشكيلة وهي تكتمل، وشاركها في مجموعة الواتساب. النسخة التجريبية على iOS مفتوحة الآن.';
+  'أسهل طريقة لتنظيم مباريات مجتمعك كل أسبوع. انشر المباراة، وتابع التشكيلة وهي تكتمل، ثم شاركها في مجموعة الواتساب. النسخة التجريبية على iOS مفتوحة الآن.';
 
 const HOME_DESCRIPTIONS: Record<Locale, string> = {
   en: HOME_DESCRIPTION,

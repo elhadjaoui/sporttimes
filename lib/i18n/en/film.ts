@@ -1,4 +1,16 @@
 // The launch film: section head, video player and chapter rail.
+
+// A count's wording in each plural category of Intl.PluralRules. The
+// optional ones stay optional in every language's dictionary.
+export type PluralForms = {
+  one: string;
+  other: string;
+  zero?: string;
+  two?: string;
+  few?: string;
+  many?: string;
+};
+
 const film = {
   progressLabel: 'The Film',
   eyebrow: 'the launch film',
@@ -36,11 +48,12 @@ const film = {
     seekValue: '{current} of {total}',
   },
   // Spoken durations for screen readers. `one` is used when the count is
-  // exactly 1, `other` for every other count.
+  // exactly 1, `other` for every other count. Arabic adds zero, two, few
+  // and many, chosen by Intl.PluralRules; English and French don't.
   duration: {
-    minutes: { one: '{count} minute', other: '{count} minutes' },
+    minutes: { one: '{count} minute', other: '{count} minutes' } as PluralForms,
     // The English text has always read "1 seconds"; kept as is.
-    seconds: { one: '{count} seconds', other: '{count} seconds' },
+    seconds: { one: '{count} seconds', other: '{count} seconds' } as PluralForms,
     // Used when there is at least one minute.
     minutesAndSeconds: '{minutes} {seconds}',
   },

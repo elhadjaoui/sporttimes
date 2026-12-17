@@ -19,7 +19,7 @@ import {
   MdFullscreen,
   MdFullscreenExit,
 } from 'react-icons/md';
-import type { Dictionary } from '@/lib/i18n';
+import type { Dictionary, Locale } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
 
 // ===================================================================
@@ -87,17 +87,35 @@ function fmt(seconds: number) {
 
 type DurationWords = Dictionary['film']['duration'];
 
-const countOf = (n: number, forms: DurationWords['minutes']) =>
-  fill(n === 1 ? forms.one : forms.other, { count: n });
+// One PluralRules per language: spoken() runs on every painted frame.
+const pluralRules = new Map<Locale, Intl.PluralRules>();
 
-function spoken(seconds: number, words: DurationWords) {
+function pluralOf(n: number, locale: Locale) {
+  let rules = pluralRules.get(locale);
+  if (!rules) {
+    rules = new Intl.PluralRules(locale);
+    pluralRules.set(locale, rules);
+  }
+  return rules.select(n);
+}
+
+// Arabic's extra forms (zero, two, few, many) win when the language has
+// them; otherwise exactly 1 reads `one` and every other count `other`.
+function countOf(n: number, forms: DurationWords['minutes'], locale: Locale) {
+  const category = pluralOf(n, locale);
+  const extra =
+    category !== 'one' && category !== 'other' ? forms[category] : undefined;
+  return fill(extra ?? (n === 1 ? forms.one : forms.other), { count: n });
+}
+
+function spoken(seconds: number, words: DurationWords, locale: Locale) {
   const s = Math.max(0, Math.round(seconds));
   const m = Math.floor(s / 60);
   const r = s % 60;
-  const secs = countOf(r, words.seconds);
+  const secs = countOf(r, words.seconds, locale);
   return m > 0
     ? fill(words.minutesAndSeconds, {
-        minutes: countOf(m, words.minutes),
+        minutes: countOf(m, words.minutes, locale),
         seconds: secs,
       })
     : secs;
@@ -111,7 +129,13 @@ type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void }
 //  Section
 // ===================================================================
 
-export default function Film({ t }: { t: Dictionary['film'] }) {
+export default function Film({
+  t,
+  locale,
+}: {
+  t: Dictionary['film'];
+  locale: Locale;
+}) {
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const scrubRef = useRef<HTMLDivElement>(null);
@@ -154,8 +178,8 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
       scrub.setAttribute(
         'aria-valuetext',
         fill(seekValue, {
-          current: spoken(t, durationWords),
-          total: spoken(d, durationWords),
+          current: spoken(t, durationWords, locale),
+          total: spoken(d, durationWords, locale),
         })
       );
     }
@@ -174,7 +198,7 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
       activeRef.current = idx;
       setActive(idx);
     }
-  }, [durationWords, seekValue]);
+  }, [durationWords, seekValue, locale]);
 
   // rAF loop only while the film is actually running.
   useEffect(() => {
@@ -495,7 +519,7 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
               aria-hidden={!posterVisible}
               aria-label={fill(
                 status === 'ended' ? t.poster.replay : t.poster.play,
-                { duration: spoken(Math.ceil(duration), t.duration) }
+                { duration: spoken(Math.ceil(duration), t.duration, locale) }
               )}
               onClick={() => play(status === 'ended' ? 0 : undefined)}
             >
