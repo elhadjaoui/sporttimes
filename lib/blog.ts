@@ -1,7 +1,12 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { marked } from 'marked';
-import type { Locale } from '@/lib/i18n';
+import {
+  LANGUAGES,
+  LOCALES,
+  languageAlternates,
+  type Locale,
+} from '@/lib/i18n/languages';
 import { SITE_URL } from '@/lib/site';
 
 const escapeAttr = (value: string) =>
@@ -31,15 +36,19 @@ marked.use({
 //   phrase       the search phrase the article targets
 //   published    YYYY-MM-DD
 //   updated      YYYY-MM-DD; same as published until the article changes
-//   translation  slug of the same article in the other language (optional)
+//   translation  French and Arabic only: the slug of the same article in
+//                English, which pairs the language versions (optional)
+//   slug         the article's address, when it can't be the file name:
+//                Arabic articles keep ASCII file names (the English slug)
+//                and give their Arabic address here (optional)
 //   draft        true keeps the article off the live site (optional)
 //
 // The first image in the body, if there is one, is the article's cover on
 // the homepage.
 //
-// Link to other articles in the same language as /blog/<slug> or
-// /fr/blog/<slug>. The build fails if a published article links to a draft
-// or to an article that doesn't exist.
+// Link to other articles in the same language as /blog/<slug>,
+// /fr/blog/<slug> or /ar/blog/<slug>. The build fails if a published
+// article links to a draft or to an article that doesn't exist.
 //
 // The body is Markdown, starting at ## for section headings. Notes for the
 // founder go in brackets ([FOUNDER: …], [CONFIRM: …], [REVIEW: …]): the
@@ -65,8 +74,24 @@ export type Article = {
 
 export const BLOG_PATH: Record<Locale, string> = { en: '/blog', fr: '/fr/blog' };
 
+// Slugs are percent-encoded, so Arabic addresses reach canonical links,
+// the sitemap and the feed as plain ASCII. Browsers show them decoded.
 export function articlePath(locale: Locale, slug: string): string {
-  return `${BLOG_PATH[locale]}/${slug}`;
+  return `${BLOG_PATH[locale]}/${encodeURIComponent(slug)}`;
+}
+
+// A slug as the site compares it: percent-decoded, with every letter in
+// one Unicode spelling (NFC). Arabic letters with a hamza (أ إ آ) have two
+// spellings, and URLs, links and files don't always agree on one; Next
+// also hands route parameters over still encoded.
+export function normalizeSlug(slug: string): string {
+  let decoded = slug;
+  try {
+    decoded = decodeURIComponent(slug);
+  } catch {
+    // A stray % stays as it is.
+  }
+  return decoded.normalize('NFC');
 }
 
 // The article's link preview (app/(en)/blog/[slug]/share.png/route.ts).
@@ -79,7 +104,6 @@ const CONTENT_DIR = join(process.cwd(), 'content/blog');
 const SHOW_DRAFTS = process.env.VERCEL_ENV !== 'production';
 const UNFINISHED = /\[(FOUNDER|CONFIRM|REVIEW)\b/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
-const OTHER_LOCALE: Record<Locale, Locale> = { en: 'fr', fr: 'en' };
 
 function readArticle(locale: Locale, file: string): Article {
   const where = `content/blog/${locale}/${file}`;
@@ -111,7 +135,7 @@ function readArticle(locale: Locale, file: string): Article {
   const html = marked.parse(match[2], { async: false });
   const article: Article = {
     locale,
-    slug: file.replace(/\.md$/, ''),
+    slug: normalizeSlug(fields.slug || file.replace(/\.md$/, '')),
     title: need('title'),
     heading: need('heading'),
     description: need('description'),
@@ -140,6 +164,10 @@ function readArticle(locale: Locale, file: string): Article {
     throw new Error(
       `${where}: a note in brackets is still there; finish it or set draft: true`
     );
+  if (locale === 'en' && article.translation)
+    throw new Error(
+      `${where}: English articles don't name a translation; the French and Arabic ones name the English slug`
+    );
   return article;
 }
 
@@ -150,7 +178,9 @@ function articleLinks(locale: Locale, html: string): string[] {
     m[1].replace(SITE_URL, '')
   )
     .filter((href) => href.startsWith(prefix))
-    .map((href) => href.slice(prefix.length).replace(/\/$/, ''));
+    .map((href) =>
+      normalizeSlug(href.slice(prefix.length).replace(/\/$/, ''))
+    );
   return Array.from(new Set(slugs));
 }
 
@@ -205,7 +235,8 @@ export function getArticles(locale: Locale): Article[] {
 }
 
 export function getArticle(locale: Locale, slug: string): Article | undefined {
-  return getArticles(locale).find((a) => a.slug === slug);
+  const wanted = normalizeSlug(slug);
+  return getArticles(locale).find((a) => a.slug === wanted);
 }
 
 const RELATED = 3;
@@ -221,11 +252,20 @@ export function relatedArticles(article: Article): Article[] {
   return [...linkingHere, ...rest].slice(0, RELATED);
 }
 
-// The same article in the other language, when readers can see it.
-export function getTranslation(article: Article): Article | undefined {
-  return article.translation
-    ? getArticle(OTHER_LOCALE[article.locale], article.translation)
-    : undefined;
+// An article's English slug pairs its language versions: English articles
+// go by their own slug, French and Arabic ones name it.
+function englishSlug(article: Article): string | undefined {
+  return article.locale === 'en' ? article.slug : article.translation;
+}
+
+// The same article in the other languages, when readers can see it, in
+// the order of LOCALES.
+export function getTranslations(article: Article): Article[] {
+  const key = englishSlug(article);
+  if (!key) return [];
+  return LOCALES.filter((locale) => locale !== article.locale).flatMap(
+    (locale) => getArticles(locale).filter((a) => englishSlug(a) === key)
+  );
 }
 
 // The blog's address in this language, or nothing while it has no articles.
@@ -233,9 +273,9 @@ export function blogHome(locale: Locale): string | undefined {
   return getArticles(locale).length > 0 ? BLOG_PATH[locale] : undefined;
 }
 
-// "2026-11-20" as "20 November 2026" or "20 novembre 2026".
+// "2026-11-20" as "20 November 2026", "20 novembre 2026" or "20 نوفمبر 2026".
 export function formatDate(date: string, locale: Locale): string {
-  return new Intl.DateTimeFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', {
+  return new Intl.DateTimeFormat(LANGUAGES[locale].intl, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -243,24 +283,27 @@ export function formatDate(date: string, locale: Locale): string {
   }).format(new Date(`${date}T00:00:00Z`));
 }
 
-// Language versions for <link rel="alternate">: an article and its
-// translation list each other, English being the default.
+// Language versions for <link rel="alternate">: an article lists itself
+// and its translations, English being the default.
 export function articleLanguages(
   article: Article
 ): Record<string, string> | undefined {
-  const other = getTranslation(article);
-  if (!other) return undefined;
-  const en = article.locale === 'en' ? article : other;
-  const fr = article.locale === 'fr' ? article : other;
-  return {
-    en: articlePath('en', en.slug),
-    fr: articlePath('fr', fr.slug),
-    'x-default': articlePath('en', en.slug),
-  };
+  const versions = [article, ...getTranslations(article)];
+  if (versions.length < 2) return undefined;
+  return languageAlternates(
+    Object.fromEntries(
+      versions.map((a) => [a.locale, articlePath(a.locale, a.slug)])
+    ) as Partial<Record<Locale, string>>
+  );
 }
 
-// Index pages pair up when both languages have articles.
+// Index pages pair up when two languages or more have articles.
 export function blogLanguages(): Record<string, string> | undefined {
-  if (!blogHome('en') || !blogHome('fr')) return undefined;
-  return { en: BLOG_PATH.en, fr: BLOG_PATH.fr, 'x-default': BLOG_PATH.en };
+  const locales = LOCALES.filter((locale) => blogHome(locale));
+  if (locales.length < 2) return undefined;
+  return languageAlternates(
+    Object.fromEntries(
+      locales.map((locale) => [locale, BLOG_PATH[locale]])
+    ) as Partial<Record<Locale, string>>
+  );
 }

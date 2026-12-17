@@ -5,7 +5,6 @@ description: Why a yes in a group chat means so little, and why seeing your own 
 phrase: football commitment
 published: 2026-12-07
 updated: 2026-12-07
-translation: un-pouce-n-est-pas-un-engagement
 ---
 
 ![A match lineup on a pitch with three open positions](/images/blog/app-lineup-7-of-10.webp)

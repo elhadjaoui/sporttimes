@@ -45,13 +45,12 @@ export function articleParams(locale: Locale) {
 export function articleMetadata(locale: Locale, slug: string): Metadata {
   const article = getArticle(locale, slug);
   if (!article) return {};
-  const path = articlePath(locale, slug);
   return {
     ...pageMetadata({
-      path,
+      path: articlePath(locale, article.slug),
       title: article.title,
       description: article.description,
-      image: articleImagePath(locale, slug),
+      image: articleImagePath(locale, article.slug),
       languages: articleLanguages(article),
       feed: {
         title: getDictionary(locale).blog.feedTitle,

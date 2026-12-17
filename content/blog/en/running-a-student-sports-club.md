@@ -5,7 +5,6 @@ description: Lessons from running the sports club at 42: getting students to tur
 phrase: student sports club
 published: 2026-12-07
 updated: 2026-12-07
-translation: gerer-club-sport-etudiant
 draft: true
 ---
 

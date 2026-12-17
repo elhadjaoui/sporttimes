@@ -5,7 +5,6 @@ description: Five ways to pick fair teams for casual football, from captains to 
 phrase: how to pick fair teams
 published: 2026-12-07
 updated: 2026-12-07
-translation: faire-des-equipes-equilibrees
 ---
 
 ![SPORTTIMES match menu with Squad, Invite Players, Requests and Shuffle](/images/blog/app-match-menu.webp)

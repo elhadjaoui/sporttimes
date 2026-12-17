@@ -5,7 +5,6 @@ description: A practical guide to starting a weekly five-a-side with friends, co
 phrase: start a 5-a-side group
 published: 2026-12-07
 updated: 2026-12-07
-translation: organiser-foot-entre-amis-chaque-semaine
 ---
 
 ![A community's upcoming matches in SPORTTIMES](/images/blog/app-community-matches.webp)

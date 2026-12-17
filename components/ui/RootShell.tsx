@@ -8,23 +8,33 @@ import ProgressScrubber from '@/components/ui/ProgressScrubber';
 import AmbientLayer from '@/components/ui/AmbientLayer';
 import RevealObserver from '@/components/ui/RevealObserver';
 import { blogHome } from '@/lib/blog';
-import { getDictionary, HOME_PATH, type Locale } from '@/lib/i18n';
-
-const OTHER_LOCALE: Record<Locale, Locale> = { en: 'fr', fr: 'en' };
+import {
+  getDictionary,
+  HOME_PATH,
+  LANGUAGES,
+  LOCALES,
+  type Locale,
+} from '@/lib/i18n';
 
 // The <html> and <body> every page shares. A nested layout can't change
 // <html lang>, so each layout renders this itself with its own language.
+// `fonts` adds a language's own fonts (app/ar/layout.tsx): their classes,
+// and the font stacks that put them after the Latin ones.
 export default function RootShell({
   locale,
+  fonts,
   children,
 }: {
   locale: Locale;
+  fonts?: { className: string; style: React.CSSProperties };
   children: React.ReactNode;
 }) {
   return (
     <html
       lang={locale}
-      className={`${display.variable} ${body.variable} ${mono.variable}`}
+      dir={LANGUAGES[locale].dir}
+      className={`${display.variable} ${body.variable} ${mono.variable}${fonts ? ` ${fonts.className}` : ''}`}
+      style={fonts?.style}
     >
       <body className="bg-bg text-ink antialiased">
         <AmbientLayer />
@@ -33,10 +43,15 @@ export default function RootShell({
             t={getDictionary(locale).chrome}
             homePath={HOME_PATH[locale]}
             blogPath={blogHome(locale)}
-            otherHome={{
-              href: HOME_PATH[OTHER_LOCALE[locale]],
-              lang: OTHER_LOCALE[locale],
-            }}
+            otherHomes={LOCALES.filter((other) => other !== locale).map(
+              (other) => ({
+                href: HOME_PATH[other],
+                lang: other,
+                short: LANGUAGES[other].short,
+                label: LANGUAGES[other].label,
+                dir: LANGUAGES[other].dir,
+              })
+            )}
           />
           <ProgressScrubber />
           {children}

@@ -1,7 +1,14 @@
 import en from './en';
 import fr from './fr';
+import type { Locale } from './languages';
 
-export type Locale = 'en' | 'fr';
+export {
+  LANGUAGES,
+  LOCALES,
+  languageAlternates,
+  type Language,
+  type Locale,
+} from './languages';
 
 // Every language has the same shape as the English dictionary, with its
 // own text in place of each string (and the same number of list items).

@@ -5,7 +5,6 @@ description: How to organise a football match step by step: pick a format, book 
 phrase: organise a football match
 published: 2026-11-20
 updated: 2026-11-20
-translation: organiser-match-de-foot
 ---
 
 To organise a football match, fix four things before you invite anyone: the format, the time, the pitch and who can join. Then put the lineup where everyone can see it, so players claim a spot instead of replying "maybe" in a group chat.

@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import ArticleCard from '@/components/blog/ArticleCard';
 import BetaButton from '@/components/ui/BetaButton';
@@ -6,10 +7,10 @@ import {
   articlePath,
   BLOG_PATH,
   formatDate,
-  getTranslation,
+  getTranslations,
   relatedArticles,
 } from '@/lib/blog';
-import { getDictionary, HOME_PATH } from '@/lib/i18n';
+import { getDictionary, HOME_PATH, LANGUAGES } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
 import { articleStructuredData } from '@/lib/metadata';
 
@@ -17,7 +18,7 @@ import { articleStructuredData } from '@/lib/metadata';
 // then a call to action and the articles to read next.
 export default function ArticleView({ article }: { article: Article }) {
   const t = getDictionary(article.locale).blog;
-  const translation = getTranslation(article);
+  const translations = getTranslations(article);
   const related = relatedArticles(article);
 
   return (
@@ -34,7 +35,10 @@ export default function ArticleView({ article }: { article: Article }) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(
-            articleStructuredData(article, t.breadcrumbHome)
+            articleStructuredData(article, {
+              home: t.breadcrumbHome,
+              blog: t.eyebrow,
+            })
           ),
         }}
       />
@@ -84,19 +88,20 @@ export default function ArticleView({ article }: { article: Article }) {
                 {fill(t.updated, { date: formatDate(article.updated, article.locale) })}
               </>
             )}
-            {translation && (
-              <>
+            {translations.map((other) => (
+              <Fragment key={other.locale}>
                 {' · '}
                 <a
-                  href={articlePath(translation.locale, translation.slug)}
-                  hrefLang={t.otherLanguage.lang}
-                  lang={t.otherLanguage.lang}
+                  href={articlePath(other.locale, other.slug)}
+                  hrefLang={other.locale}
+                  lang={other.locale}
+                  dir={LANGUAGES[other.locale].dir}
                   style={{ color: 'var(--lime)', textDecoration: 'underline' }}
                 >
-                  {t.otherLanguage.label}
+                  {LANGUAGES[other.locale].read}
                 </a>
-              </>
-            )}
+              </Fragment>
+            ))}
           </p>
 
           <div

@@ -5,7 +5,6 @@ description: Group chats are built for conversation, not coordination. Why Whats
 phrase: football group chat
 published: 2026-12-07
 updated: 2026-12-07
-translation: pourquoi-groupe-whatsapp-foot-ne-marche-pas
 ---
 
 ![47 messages, no lineup: a football group chat](/images/blog/47-messages-no-lineup.webp)

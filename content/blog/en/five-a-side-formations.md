@@ -5,7 +5,6 @@ description: The four 5-a-side formations that work for casual teams: 2-1-1, the
 phrase: 5-a-side formations
 published: 2026-12-07
 updated: 2026-12-07
-translation: compo-foot-a-5-formations
 ---
 
 ![A floodlit five-a-side pitch at night](/images/blog/header-night-pitch.webp)

@@ -17,14 +17,21 @@ export default function Nav({
   t,
   homePath,
   blogPath,
-  otherHome,
+  otherHomes,
 }: {
   t: Dictionary['chrome'];
   homePath: string;
   // Set once the blog has articles in this language.
   blogPath?: string;
-  // The homepage in the other language, for the language switch.
-  otherHome: { href: string; lang: string };
+  // The homepages in the other languages, for the language switch, each
+  // named in its own language.
+  otherHomes: {
+    href: string;
+    lang: string;
+    short: string;
+    label: string;
+    dir: 'ltr' | 'rtl';
+  }[];
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuLoaded, setMenuLoaded] = useState(false);
@@ -42,7 +49,7 @@ export default function Nav({
       window.clearTimeout(timer);
     };
   }, []);
-  // Only the homepage exists in both languages, so the switch only shows
+  // Only the homepage exists in every language, so the switch only shows
   // there; elsewhere it would lead away from the page being read.
   const onHome = usePathname() === homePath;
 
@@ -71,18 +78,21 @@ export default function Nav({
 
           <div className="flex items-center gap-6 md:gap-8">
             {/* Language switch — a full page load, since each language has its own layout */}
-            {onHome && (
-              <a
-                href={otherHome.href}
-                hrefLang={otherHome.lang}
-                lang={otherHome.lang}
-                aria-label={t.languageSwitch.label}
-                className="tap-target group font-mono text-[11px] tracking-[0.2em] uppercase text-ink/80 hover:text-lime transition-colors"
-              >
-                {t.languageSwitch.short}
-                <span className="absolute left-0 -bottom-1 h-px w-full bg-lime origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
-              </a>
-            )}
+            {onHome &&
+              otherHomes.map((other) => (
+                <a
+                  key={other.lang}
+                  href={other.href}
+                  hrefLang={other.lang}
+                  lang={other.lang}
+                  dir={other.dir}
+                  aria-label={other.label}
+                  className="tap-target group font-mono text-[11px] tracking-[0.2em] uppercase text-ink/80 hover:text-lime transition-colors"
+                >
+                  {other.short}
+                  <span className="absolute left-0 -bottom-1 h-px w-full bg-lime origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                </a>
+              ))}
 
             {/* Menu */}
             <button
