@@ -34,12 +34,12 @@ The site speaks English and French. The founder wants Arabic as a third language
 - Every French or Arabic article names it: `translation: <english-slug>`. The French files already do; the English files drop the field.
 - `getTranslations(article)` returns the same article in the other languages, when readers can see it. It replaces `getTranslation`. `articleLanguages` and `blogLanguages` list every language that has the page, with English as `x-default`.
 
-**Arabic file names and slugs.** Arabic articles keep ASCII file names, the English slug (`content/blog/ar/organise-football-match.md`), and give their Arabic URL in a new optional front-matter field, `slug:`. Letters with a hamza (أ إ آ ؤ ئ) have two Unicode spellings, and macOS, git and Linux do not always agree on which one a file name uses; keeping the Arabic out of the file name keeps the URL out of that problem. Slugs from front matter and from links in article bodies are percent-decoded and normalised to NFC before they are compared, so the build still checks every link between Arabic articles. The route helpers decode and normalise the `slug` parameter the same way.
+**Arabic file names and slugs.** Arabic articles keep ASCII file names, the English slug (`content/blog/ar/organise-football-match.md`), and give their Arabic URL in a new optional front-matter field, `slug:`. Letters with a hamza (أ إ آ ؤ ئ) have two Unicode spellings, and macOS, git and Linux do not always agree on which one a file name uses; keeping the Arabic out of the file name keeps the URL out of that problem. Slugs from front matter and from links in article bodies are percent-decoded and normalised to NFC before they are compared, so the build still checks every link between Arabic articles. The route helpers decode and normalise the `slug` parameter the same way: a test build on 2026-12-17 showed Next 14 prerenders Arabic slugs fine but hands them to the page still percent-encoded. `articlePath` percent-encodes the slug, so canonical links, hreflang, the sitemap and the feed carry plain ASCII addresses; browsers show them as Arabic.
 
 **Language switches.**
 
 - **Nav** (`components/ui/Nav.tsx`), on a homepage: links to the other two languages, each written in its own language: `FR · عربي` on English, `EN · عربي` on French, `EN · FR` on Arabic. `RootShell` passes a list of other homepages instead of one.
-- **Article page** (`components/blog/ArticleView.tsx`): one link per other language that has the article, for example *Read in English · Lire en français*.
+- **Article page** (`components/blog/ArticleView.tsx`): one link per other language that has the article, for example *Read in English · Lire en français*. The links lose their arrows: an arrow cannot point forward in a line that mixes reading directions.
 - A link to a language is always written in that language, whatever page it sits on, so the link text leaves the dictionaries. One constant in `lib/i18n/index.ts`, `LANGUAGES`, gives each locale its short name (`EN`, `FR`, `عربي`), its name for screen readers (*English version*, *Version française*, *النسخة العربية*) and its article link (*Read in English*, *Lire en français*, *اقرأ بالعربية*). It replaces `chrome.languageSwitch` and `blog.otherLanguage`.
 
 **Search engines and feeds.**
@@ -69,12 +69,12 @@ The site speaks English and French. The founder wants Arabic as a third language
 
 **The hero headline.** `components/sections/Hero.tsx` wraps each character in its own inline-block span for the proximity hover. Arabic letters join their neighbours, and split into spans they render as separate, unjoined letters. In Arabic the headline splits into words instead, and the hover colours and lifts whole words.
 
-**Fonts.** Two variable fonts under the SIL Open Font License, Arabic subset, self-hosted in `app/fonts/` like Inter. They are declared in `app/ar/fonts.ts` and imported only by `app/ar/layout.tsx`, which hands their classes to `RootShell`, so English and French pages never load them:
+**Fonts.** Two variable fonts under the SIL Open Font License, Arabic subset, self-hosted in `app/fonts/` like Inter. They are declared in `app/ar/fonts.ts` and imported only by `app/ar/layout.tsx`, which hands them to `RootShell`, so English and French pages never load them:
 
-- **Noto Kufi Arabic**, 800 to 900, for headlines: geometric and heavy, the nearest match to Inter at 900.
+- **Cairo**, 200 to 1000, for headlines at 800 to 900: geometric and heavy, the nearest match to Inter at 900. (Noto Kufi Arabic looks almost the same but crashes the share-image renderer; Cairo works in both places, so pages and their link previews match.)
 - **Noto Sans Arabic**, 100 to 900, for body text, eyebrows and labels.
 
-Each comes after the Latin font in its stack (`Inter, Noto Kufi Arabic`; `Inter, Noto Sans Arabic`; `JetBrains Mono, Noto Sans Arabic`). Latin words inside Arabic text (SPORTTIMES, WhatsApp, iOS) keep the brand fonts; Arabic letters fall through to the Arabic ones.
+Each comes after the Latin font in its stack: Inter then Cairo for display, Inter then Noto Sans Arabic for body, JetBrains Mono then Noto Sans Arabic for mono. Arabic pages set the three stacks inline on `<html>` (`--font-display`, `--font-body`, `--font-mono`), so every rule that already reads those variables picks the Arabic fonts up. Latin words inside Arabic text (SPORTTIMES, WhatsApp, iOS) keep the brand fonts; Arabic letters fall through to the Arabic ones.
 
 **Arabic text rules.** Three rules under `html[lang="ar"]` in `app/globals.css`:
 
@@ -144,9 +144,16 @@ Every article is adapted against the writing guide above. A final pass reads all
 
 ## 4. Share images
 
-`app/ar/opengraph-image.tsx` and each Arabic article's `share.png` use `lib/shareImage.tsx` with Noto Kufi Arabic loaded into the renderer and the layout mirrored: text on the right, phone on the left.
+`app/ar/opengraph-image.tsx` and each Arabic article's `share.png` use `lib/shareImage.tsx` with Cairo 900 loaded into the renderer (as a TTF: the renderer does not read WOFF2) and the layout mirrored: text on the right, phone on the left.
 
-**Risk.** The renderer bundled with Next 14 (`@vercel/og` 0.6.3) has handled Arabic poorly in the past: letters that do not join, or words in reverse order. The first step of the work renders one Arabic headline to find out. If it fails, every Arabic page shares one static image, built once in the browser with the same layout and committed to `public/`. Article previews would then show the brand tagline instead of each heading.
+The renderer bundled with Next 14 (`@vercel/og` 0.6.3) was tested on 2026-12-17:
+
+- It joins Arabic letters correctly with Cairo, Tajawal, Alexandria and IBM Plex Sans Arabic. It crashes on Noto Kufi Arabic and Noto Sans Arabic.
+- It lays out the words of a line left to right. Arabic lines are therefore drawn as one span per word in a row that runs right to left and wraps.
+- Inside a word, Western punctuation at the end (`.`, `!`, `:`, `…`) lands on the wrong side; Arabic punctuation (`،`, `؛`, `؟`) lands right. Western punctuation at the end of a word moves to its front before drawing.
+- Word gaps come out slightly uneven, because the renderer measures words before joining their letters. That is accepted.
+
+If a heading still renders wrongly in review, the fallback stands: one static Arabic share image, built in the browser and committed to `public/`, for every Arabic page.
 
 ## Check
 
