@@ -11,6 +11,7 @@ import { getLenis } from '@/hooks/useLenis';
 import { SHOWS_3D, useMediaQuery } from '@/hooks/useMediaQuery';
 import type { Dictionary } from '@/lib/i18n';
 import { scrollState } from '@/lib/scrollState';
+import { splitHeadline } from '@/lib/splitHeadline';
 
 const HeroScene = dynamic(() => import('@/components/three/HeroScene'), {
   ssr: false,
@@ -136,13 +137,18 @@ export default function Hero({ t }: { t: Dictionary['hero'] }) {
       const letters = Array.from(
         line.querySelectorAll<HTMLElement>('.letter')
       );
+      // Arabic lines hold words, not letters: a word lights up from
+      // anywhere over it. Single letters measure from their centre.
+      const isWord = letters.map((l) => (l.textContent ?? '').length > 1);
 
       const onMove = (e: MouseEvent) => {
         const cx = e.clientX;
         const cy = e.clientY;
-        letters.forEach((letter) => {
+        letters.forEach((letter, k) => {
           const r = letter.getBoundingClientRect();
-          const lx = r.left + r.width / 2;
+          const lx = isWord[k]
+            ? Math.min(Math.max(cx, r.left), r.right)
+            : r.left + r.width / 2;
           const ly = r.top + r.height / 2;
           const dx = cx - lx;
           const dy = cy - ly;
@@ -193,16 +199,16 @@ export default function Hero({ t }: { t: Dictionary['hero'] }) {
       data-palette="hero"
       className="relative h-screen w-full overflow-hidden"
     >
-      {/* 3D scene — left edge softly masked so the pitch dissolves
+      {/* 3D scene — the edge facing the text softly masked so the pitch dissolves
           into the section bg instead of meeting it at a hard boundary. */}
       <div
         ref={sceneRef}
-        className="absolute inset-y-0 right-0 w-full md:w-[55%] z-0"
+        className="absolute inset-y-0 end-0 w-full md:w-[55%] z-0 rtl:[--hero-mask-x:to_left]"
         style={{
           WebkitMaskImage:
-            'linear-gradient(to right, transparent 0%, black 14%, black 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
+            'linear-gradient(var(--hero-mask-x, to right), transparent 0%, black 14%, black 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
           maskImage:
-            'linear-gradient(to right, transparent 0%, black 14%, black 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
+            'linear-gradient(var(--hero-mask-x, to right), transparent 0%, black 14%, black 90%, transparent 100%), linear-gradient(to bottom, transparent 0%, black 6%, black 94%, transparent 100%)',
           WebkitMaskComposite: 'source-in',
           maskComposite: 'intersect',
         }}
@@ -241,7 +247,7 @@ export default function Hero({ t }: { t: Dictionary['hero'] }) {
                 className="mask-line hero-line line-hover cursor-default"
               >
                 <span className="line-inner whitespace-nowrap">
-                  {line.split('').map((char, j) => (
+                  {splitHeadline(line).map((char, j) => (
                     <span key={j} className="letter">
                       {char === ' ' ? '\u00A0' : char}
                     </span>
@@ -283,8 +289,8 @@ export default function Hero({ t }: { t: Dictionary['hero'] }) {
         </div>
       </div>
 
-      {/* Bottom-right scroll indicator — desktop only */}
-      <div className="hidden xl:block absolute z-20 bottom-6 xl:bottom-10 right-6 xl:right-10 hero-fade pointer-events-none">
+      {/* Bottom-end scroll indicator — desktop only */}
+      <div className="hidden xl:block absolute z-20 bottom-6 xl:bottom-10 end-6 xl:end-10 hero-fade pointer-events-none">
         <ScrollIndicator label={t.scroll} />
       </div>
     </section>

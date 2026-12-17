@@ -135,22 +135,22 @@ export default function MenuOverlay({
                 const row = {
                   onMouseEnter: () => setHovered(i),
                   className:
-                    'group flex items-baseline gap-6 md:gap-12 w-full text-left py-4 md:py-5 transition-opacity duration-300',
+                    'group flex items-baseline gap-6 md:gap-12 w-full text-start py-4 md:py-5 transition-opacity duration-300',
                   style: { opacity: isAnyHovered && !isHovered ? 0.32 : 1 },
                 };
                 const content = (
                   <>
-                    <span className="font-mono text-[11px] md:text-xs text-lime min-w-[3ch] transition-all duration-500 group-hover:-translate-x-1">
+                    <span className="font-mono text-[11px] md:text-xs text-lime min-w-[3ch] transition-all duration-500 group-hover:-translate-x-1 rtl:group-hover:translate-x-1">
                       {item.num}
                     </span>
                     <span
-                      className="font-display uppercase leading-none tracking-tight text-[clamp(2rem,6.5vw,5rem)] transition-all duration-500 group-hover:translate-x-3 group-hover:text-lime"
+                      className="font-display uppercase leading-none tracking-tight text-[clamp(2rem,6.5vw,5rem)] transition-all duration-500 group-hover:translate-x-3 rtl:group-hover:-translate-x-3 group-hover:text-lime"
                       style={{ letterSpacing: '-0.025em' }}
                     >
                       {item.name}
                     </span>
                     <span
-                      className="ml-auto font-mono text-xs text-ink/30 transition-all duration-500 group-hover:text-lime group-hover:translate-x-2"
+                      className="ms-auto font-mono text-xs text-ink/30 transition-all duration-500 group-hover:text-lime group-hover:translate-x-2 rtl:group-hover:-translate-x-2 rtl:-scale-x-100"
                       aria-hidden
                     >
                       →

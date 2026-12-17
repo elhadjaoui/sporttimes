@@ -91,6 +91,7 @@ function StatusBar() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
+        direction: 'ltr',
         padding: '0 8cqw 0 10cqw',
         color: '#fff',
         fontFamily: 'var(--font-body), Inter, system-ui, sans-serif',

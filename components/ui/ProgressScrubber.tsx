@@ -80,7 +80,7 @@ export default function ProgressScrubber() {
       <div className="relative h-px w-full bg-ink/10">
         <div
           ref={fillRef}
-          className="absolute inset-y-0 left-0 w-full bg-lime origin-left"
+          className="absolute inset-y-0 left-0 w-full bg-lime origin-left rtl:origin-right"
           style={{ transform: 'scaleX(0)' }}
         />
       </div>

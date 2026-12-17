@@ -90,7 +90,7 @@ export default function Nav({
                   className="tap-target group font-mono text-[11px] tracking-[0.2em] uppercase text-ink/80 hover:text-lime transition-colors"
                 >
                   {other.short}
-                  <span className="absolute left-0 -bottom-1 h-px w-full bg-lime origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                  <span className="absolute left-0 -bottom-1 h-px w-full bg-lime origin-left rtl:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
                 </a>
               ))}
 
@@ -106,7 +106,7 @@ export default function Nav({
               className="tap-target group font-mono text-[11px] tracking-[0.2em] uppercase text-ink/80 hover:text-lime transition-colors"
             >
               {t.menu}
-              <span className="absolute left-0 -bottom-1 h-px w-full bg-lime origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+              <span className="absolute left-0 -bottom-1 h-px w-full bg-lime origin-left rtl:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
             </button>
           </div>
         </div>
