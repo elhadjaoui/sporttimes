@@ -429,7 +429,7 @@ export default function Sports({ t }: { t: SportsText }) {
                     }}
                     className={`sports-node ${isFootball ? 'sports-node-accent' : ''}`}
                     style={{
-                      left: `calc(50% + ${(p.x / 600) * 100}%)`,
+                      left: `calc(50% + ${(p.x / 600) * 100}% * var(--sports-sx, 1))`,
                       top: `calc(50% + ${(p.y / 600) * 100}%)`,
                     }}
                   >
@@ -591,6 +591,14 @@ export default function Sports({ t }: { t: SportsText }) {
           width: 100%;
           height: 100%;
           pointer-events: none;
+        }
+        /* Arabic (dir="rtl"): the ring runs anticlockwise from 12 o'clock.
+           Nodes mirror through --sports-sx, spokes and pulses with their SVG. */
+        :global([dir='rtl']) .sports-stack {
+          --sports-sx: -1;
+        }
+        :global([dir='rtl']) .sports-spokes {
+          transform: scaleX(-1);
         }
         .sports-node {
           position: absolute;
@@ -776,6 +784,7 @@ function MobileSports({ t }: { t: SportsText }) {
           {t.headlineCombined}
         </h2>
         <div
+          className="rtl:[--sports-sx:-1]"
           style={{
             position: 'relative',
             width: radius * 2 + 110,
@@ -784,6 +793,7 @@ function MobileSports({ t }: { t: SportsText }) {
           }}
         >
           <svg
+            className="rtl:-scale-x-100"
             viewBox={`0 0 ${radius * 2 + 110} ${radius * 2 + 110}`}
             style={{ position: 'absolute', inset: 0 }}
             aria-hidden
@@ -819,7 +829,7 @@ function MobileSports({ t }: { t: SportsText }) {
                 style={{
                   position: 'absolute',
                   top: `calc(50% + ${y}px)`,
-                  left: `calc(50% + ${x}px)`,
+                  left: `calc(50% + ${x}px * var(--sports-sx, 1))`,
                   transform: 'translate(-50%, -50%)',
                   display: 'flex',
                   flexDirection: 'column',
@@ -1042,8 +1052,8 @@ function StaticConstellation({ t }: { t: SportsText }) {
             </div>
           </div>
         </div>
-        <div style={{ position: 'relative', aspectRatio: '1/1', width: '100%', maxWidth: 560 }}>
-          <svg viewBox="0 0 600 600" style={{ position: 'absolute', inset: 0 }} aria-hidden>
+        <div className="rtl:[--sports-sx:-1]" style={{ position: 'relative', aspectRatio: '1/1', width: '100%', maxWidth: 560 }}>
+          <svg className="rtl:-scale-x-100" viewBox="0 0 600 600" style={{ position: 'absolute', inset: 0 }} aria-hidden>
             <circle
               cx="300" cy="300" r={RADIUS - 10}
               fill="none" stroke={INK} strokeOpacity="0.05"
@@ -1070,7 +1080,7 @@ function StaticConstellation({ t }: { t: SportsText }) {
                 style={{
                   position: 'absolute',
                   top: `calc(50% + ${(p.y / 600) * 100}%)`,
-                  left: `calc(50% + ${(p.x / 600) * 100}%)`,
+                  left: `calc(50% + ${(p.x / 600) * 100}% * var(--sports-sx, 1))`,
                   transform: 'translate(-50%, -50%)',
                   display: 'flex',
                   flexDirection: 'column',

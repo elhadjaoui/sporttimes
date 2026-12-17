@@ -42,7 +42,7 @@ function StoreBadge({
       }}
     >
       <Icon />
-      <span style={{ textAlign: 'left', lineHeight: 1 }}>
+      <span style={{ textAlign: 'start', lineHeight: 1 }}>
         <span
           style={{
             display: 'block',

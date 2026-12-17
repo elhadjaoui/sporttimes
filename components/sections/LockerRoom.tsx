@@ -173,6 +173,18 @@ function DesktopBoard({ t }: { t: RoadmapText }) {
   // from the canonical % positions instead.
   const [boardSize, setBoardSize] = useState<{ w: number; h: number }>({ w: 0, h: 0 });
 
+  // Arabic reads right to left, so 01 starts on the right (x becomes
+  // 100 - x). Read after mount, so the server render and hydration agree;
+  // the thread, the magnets and the tooltip all follow `positions`.
+  const [isRtl, setIsRtl] = useState(false);
+  useLayoutEffect(() => {
+    if (document.documentElement.dir !== 'rtl') return;
+    setIsRtl(true);
+    const mirrored: Record<string, { x: number; y: number }> = {};
+    for (const f of FEATURES) mirrored[f.id] = { x: 100 - f.pos.x, y: f.pos.y };
+    setPositions(mirrored);
+  }, []);
+
   // ResizeObserver — tracks board pixel dimensions for translate computation.
   useEffect(() => {
     const el = boardRef.current;
@@ -396,6 +408,7 @@ function DesktopBoard({ t }: { t: RoadmapText }) {
           feature={hovered ?? null}
           position={hovered ? positions[hovered.id] : null}
           boardSize={boardSize}
+          isRtl={isRtl}
           onPointerEnter={() => {
             // No-op; tooltip is pointer-events:none so this never fires.
           }}
@@ -532,11 +545,13 @@ function HoverTooltip({
   feature,
   position,
   boardSize,
+  isRtl,
 }: {
   t: RoadmapText;
   feature: Feature | null;
   position: { x: number; y: number } | null;
   boardSize: { w: number; h: number };
+  isRtl: boolean;
   onPointerEnter?: () => void;
   onClose?: () => void;
 }) {
@@ -548,7 +563,7 @@ function HoverTooltip({
   const yPx = (position.y / 60) * boardSize.h;
 
   // Pick side so the tooltip doesn't overflow the board edge.
-  const goLeft = position.x > 55;
+  const goLeft = isRtl ? position.x > 45 : position.x > 55;
   const goUp = position.y > 40;
 
   const offsetX = 32;
@@ -630,7 +645,7 @@ function HoverTooltip({
               fontSize: 13,
               lineHeight: 1.45,
               color: 'var(--ink)',
-              paddingLeft: 14,
+              paddingInlineStart: 14,
               position: 'relative',
             }}
           >
@@ -638,7 +653,7 @@ function HoverTooltip({
               aria-hidden
               style={{
                 position: 'absolute',
-                left: 2,
+                insetInlineStart: 2,
                 top: 0,
                 color: 'var(--lime)',
                 fontWeight: 800,
@@ -738,7 +753,7 @@ function MobileCard({
           padding: 18,
           background: 'transparent',
           border: 'none',
-          textAlign: 'left',
+          textAlign: 'start',
           cursor: 'pointer',
           display: 'flex',
           flexDirection: 'column',
@@ -830,11 +845,11 @@ function MobileCard({
                   fontSize: 13,
                   lineHeight: 1.5,
                   color: 'var(--ink)',
-                  paddingLeft: 14,
+                  paddingInlineStart: 14,
                   position: 'relative',
                 }}
               >
-                <span aria-hidden style={{ position: 'absolute', left: 2, top: 0, color: 'var(--lime)', fontWeight: 800 }}>
+                <span aria-hidden style={{ position: 'absolute', insetInlineStart: 2, top: 0, color: 'var(--lime)', fontWeight: 800 }}>
                   ·
                 </span>
                 {b}
