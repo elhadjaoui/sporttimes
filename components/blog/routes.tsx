@@ -28,6 +28,8 @@ export function blogIndexMetadata(locale: Locale): Metadata {
     path: BLOG_PATH[locale],
     title: t.index.title,
     description: t.index.description,
+    // Arabic has its own share image; French could follow.
+    image: locale === 'ar' ? '/ar/opengraph-image' : undefined,
     languages: blogLanguages(),
     feed: { title: t.feedTitle, url: feedPath(locale) },
   });

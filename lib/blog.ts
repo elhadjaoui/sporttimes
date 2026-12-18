@@ -56,6 +56,9 @@ marked.use({
 
 export type Article = {
   locale: Locale;
+  // The file's path in the repo, for error messages: Arabic slugs aren't
+  // file names.
+  file: string;
   slug: string;
   title: string;
   heading: string;
@@ -139,6 +142,7 @@ function readArticle(locale: Locale, file: string): Article {
   const html = marked.parse(match[2], { async: false });
   const article: Article = {
     locale,
+    file: where,
     slug: normalizeSlug(fields.slug || file.replace(/\.md$/, '')),
     title: need('title'),
     heading: need('heading'),
@@ -195,7 +199,7 @@ function checkLinks(locale: Locale, articles: Article[]) {
   for (const article of articles) {
     for (const slug of article.links) {
       const target = bySlug.get(slug);
-      const where = `content/blog/${locale}/${article.slug}.md`;
+      const where = article.file;
       if (!target)
         throw new Error(
           `${where}: the link to ${articlePath(locale, slug)} goes to no article`
@@ -208,12 +212,12 @@ function checkLinks(locale: Locale, articles: Article[]) {
   }
 }
 
-const cache = new Map<Locale, Article[]>();
+// Every article in one language, drafts included, read once.
+const loaded = new Map<Locale, Article[]>();
 
-// The articles readers can see in one language, newest first.
-export function getArticles(locale: Locale): Article[] {
-  let articles = cache.get(locale);
-  if (!articles) {
+function readAll(locale: Locale): Article[] {
+  let all = loaded.get(locale);
+  if (!all) {
     let files: string[] = [];
     try {
       files = readdirSync(join(CONTENT_DIR, locale)).filter((f) =>
@@ -222,7 +226,60 @@ export function getArticles(locale: Locale): Article[] {
     } catch {
       // No folder yet for this language.
     }
-    const all = files.map((file) => readArticle(locale, file));
+    all = files.map((file) => readArticle(locale, file));
+    loaded.set(locale, all);
+  }
+  return all;
+}
+
+// Checks that look across languages, run once the first time any article
+// list is requested. A French or Arabic article whose `translation` names
+// no English article would silently lose its language links, two articles
+// sharing a translation or a slug would hide one of them behind the other,
+// and a slug with / ? # or a space would break its own address.
+let validated = false;
+
+function validateContent() {
+  if (validated) return;
+  const english = new Set(readAll('en').map((a) => a.slug));
+  for (const locale of LOCALES) {
+    const slugs = new Map<string, Article>();
+    const translations = new Map<string, Article>();
+    for (const article of readAll(locale)) {
+      if (/[/?#\s]/.test(article.slug))
+        throw new Error(
+          `${article.file}: the slug "${article.slug}" can't contain /, ?, # or spaces`
+        );
+      const sameSlug = slugs.get(article.slug);
+      if (sameSlug)
+        throw new Error(
+          `${article.file}: the slug "${article.slug}" is already used by ${sameSlug.file}`
+        );
+      slugs.set(article.slug, article);
+      if (locale === 'en' || !article.translation) continue;
+      if (!english.has(normalizeSlug(article.translation)))
+        throw new Error(
+          `${article.file}: translation "${article.translation}" is not the slug of an English article`
+        );
+      const sameTranslation = translations.get(article.translation);
+      if (sameTranslation)
+        throw new Error(
+          `${article.file}: translation "${article.translation}" is already used by ${sameTranslation.file}`
+        );
+      translations.set(article.translation, article);
+    }
+  }
+  validated = true;
+}
+
+const cache = new Map<Locale, Article[]>();
+
+// The articles readers can see in one language, newest first.
+export function getArticles(locale: Locale): Article[] {
+  validateContent();
+  let articles = cache.get(locale);
+  if (!articles) {
+    const all = readAll(locale);
     checkLinks(locale, all);
     articles = all
       .filter((a) => SHOW_DRAFTS || !a.draft)

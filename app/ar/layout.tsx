@@ -3,8 +3,9 @@ import { body, display, mono } from '@/app/fonts';
 import { arabicBody, arabicDisplay } from '@/app/ar/fonts';
 import RootShell from '@/components/ui/RootShell';
 
-// Each Latin font is followed by an Arabic one: Latin words (SPORTTIMES,
+// Each Latin font is paired with an Arabic one: Latin words (SPORTTIMES,
 // WhatsApp, iOS) keep the brand fonts and Arabic letters fall through.
+// Mono is the exception, explained below: its Arabic font comes first.
 // The Arabic font goes right after the Latin font itself, before the
 // Latin font's fallback: those fallback faces are Arial (globals.css),
 // which has Arabic letters of its own and would take them first.

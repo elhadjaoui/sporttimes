@@ -563,6 +563,7 @@ function HoverTooltip({
   const yPx = (position.y / 60) * boardSize.h;
 
   // Pick side so the tooltip doesn't overflow the board edge.
+  // 45 is the exact mirror of the LTR 55 (x' = 100 - x).
   const goLeft = isRtl ? position.x > 45 : position.x > 55;
   const goUp = position.y > 40;
 

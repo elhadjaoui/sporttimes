@@ -47,7 +47,7 @@ const LAM_ALEF: Record<string, number> = {
   'إ': 0xfef9,
   'ا': 0xfefb,
 };
-const HARAKAT = /[ً-ٰٟ]/g;
+const HARAKAT = /[\u064B-\u065F\u0670]/g;
 
 // The pieces that keep their own order when the word turns around, as
 // in a browser: a run of Latin letters and digits (Western, Persian or
@@ -82,7 +82,10 @@ const CUT = new RegExp(`(?<=[${RENDERER_ARABIC}])(?=[${RENDERER_ARABIC}])`, 'u')
  * with no gap, from left to right.
  */
 export function drawnArabicWords(text: string): string[][] {
+  // NFC first: a decomposed hamza (letter + U+0654) would otherwise lose
+  // its mark to HARAKAT, and a decomposed lam-alef would not ligate.
   return text
+    .normalize('NFC')
     .replace(HARAKAT, '')
     .split(/\s+/)
     .filter(Boolean)
