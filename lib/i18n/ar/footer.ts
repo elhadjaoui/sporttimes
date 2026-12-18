@@ -14,7 +14,7 @@ const footer: Dictionary['footer'] = {
     lines: ['العب', 'أكثر.'],
   },
   // Echoes the hero's first line.
-  eyebrow: 'بلا مطاردة · {year}',
+  eyebrow: 'كفى رسائل · {year}',
   stats: {
     live: 'رياضة متاحة',
     soon: 'قريبًا',
