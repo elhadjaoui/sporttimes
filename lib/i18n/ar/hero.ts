@@ -6,7 +6,7 @@ const hero: Dictionary['hero'] = {
   // The lines can't wrap: two short words each. The formal alternative
   // is ['كفى ملاحقة.', 'وقت اللعب.'] (change the footer eyebrow with it).
   headline: ['بلا مطاردة.', 'يلّا نلعب.'],
-  subheadline: 'أسهل طريقة لتنظيم مباريات مجتمعك كل أسبوع.',
+  subheadline: 'أسهل طريقة لتنظيم مباريات مجتمعك كل أسبوع.',
   lede: 'من سيلعب ومن سيغيب؟ ستعرف قبل أن يصل أحد إلى الملعب.',
   joinBeta: 'انضمّ إلى النسخة التجريبية على iOS ↖',
   seeHow: 'شاهد كيف يعمل',

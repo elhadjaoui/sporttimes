@@ -351,3 +351,42 @@ html.lenis body {
   text-transform: uppercase;
   color: var(--lime);
 }
+
+/* ───── Arabic ─────
+   :lang(ar) reaches every Arabic page and the عربي link on the English
+   and French ones. Tracking pulls joined letters apart, and the site's
+   tight headline leading clips Arabic dots and tails. Components set
+   both inline or in scoped styles, hence !important: here and nowhere
+   else on the site. */
+:lang(ar) {
+  letter-spacing: normal !important;
+}
+:is(
+    .headline-display,
+    .mask-line,
+    .footer-line,
+    .film-headline,
+    .htw-headline,
+    .sports-headline,
+    .problem-headline,
+    #how-it-works h2,
+    #how-it-works h3,
+    #sports h2
+  ):lang(ar) {
+  line-height: 1.3 !important;
+}
+:is(.film-lt-title, .htw-chip-title, .receipt-total-row strong):lang(ar) {
+  line-height: 1.35 !important;
+}
+.article-body :is(h2, h3):lang(ar) {
+  line-height: 1.35;
+}
+/* Sports stacks its headlines in a box of fixed height; two Arabic lines
+   need more of it. */
+.sports-headlines:lang(ar) {
+  height: clamp(150px, 12.5vw, 200px) !important;
+}
+/* How it works' smallest labels are unreadable in Arabic below 10px. */
+:is(.htw-counter-eyebrow, .htw-chip-eyebrow):lang(ar) {
+  font-size: 10px !important;
+}

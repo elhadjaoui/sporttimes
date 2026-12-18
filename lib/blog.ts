@@ -72,7 +72,11 @@ export type Article = {
   html: string;
 };
 
-export const BLOG_PATH: Record<Locale, string> = { en: '/blog', fr: '/fr/blog' };
+export const BLOG_PATH: Record<Locale, string> = {
+  en: '/blog',
+  fr: '/fr/blog',
+  ar: '/ar/blog',
+};
 
 // Slugs are percent-encoded, so Arabic addresses reach canonical links,
 // the sitemap and the feed as plain ASCII. Browsers show them decoded.

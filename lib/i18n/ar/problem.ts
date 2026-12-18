@@ -10,7 +10,7 @@ const problem: Dictionary['problem'] = {
   headline: {
     before: 'المباريات تموت في ',
     accent: 'الواتساب',
-    after: '، لا في الملعب.',
+    after: '، لا في الملعب.',
   },
   sub: 'هذا ما تكلّفه مباراة واحدة لمجتمعك فعلًا، بندًا بندًا.',
   chat: {

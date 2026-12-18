@@ -1,7 +1,7 @@
 // Every language the site speaks, English first: it is the default for
 // search engines and for readers whose language isn't here. No
 // dictionaries in this file, so client components can import it.
-export const LOCALES = ['en', 'fr'] as const;
+export const LOCALES = ['en', 'fr', 'ar'] as const;
 export type Locale = (typeof LOCALES)[number];
 
 // How each language names itself. A link to a language is written in
@@ -34,6 +34,14 @@ export const LANGUAGES: Record<Locale, Language> = {
     read: 'Lire en français',
     dir: 'ltr',
     intl: 'fr-FR',
+  },
+  ar: {
+    short: 'عربي',
+    label: 'النسخة العربية',
+    read: 'اقرأ بالعربية',
+    dir: 'rtl',
+    // Western digits, as Morocco writes them.
+    intl: 'ar-u-nu-latn',
   },
 };
 

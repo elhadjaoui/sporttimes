@@ -4,8 +4,8 @@ const sports: Dictionary['sports'] = {
   progressLabel: 'الرياضات',
   eyebrow: 'محرّك واحد',
   // Both headlines share a fixed-height box: keep them short.
-  headlines: ['صُنع لكرة القدم.', 'وجاهز لكل رياضة جماعية.'],
-  headlineCombined: 'صُنع لكرة القدم. وجاهز لكل رياضة جماعية.',
+  headlines: ['صُنع لكرة القدم.', 'وجاهز لكل رياضة جماعية.'],
+  headlineCombined: 'صُنع لكرة القدم. وجاهز لكل رياضة جماعية.',
   sub: 'من كرة القدم الخماسية في ملعب القرب إلى دوري 11 ضد 11. محرّك واحد يتأقلم مع كل رياضة جماعية.',
   engineLabel: 'المحرّك',
   engineSpec: ['بناء التشكيلة', 'الجدولة', 'تأكيد الحضور', 'مزامنة لحظية'],

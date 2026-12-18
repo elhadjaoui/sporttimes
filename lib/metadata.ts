@@ -38,6 +38,7 @@ export const HOME_DESCRIPTION_AR =
 const HOME_DESCRIPTIONS: Record<Locale, string> = {
   en: HOME_DESCRIPTION,
   fr: HOME_DESCRIPTION_FR,
+  ar: HOME_DESCRIPTION_AR,
 };
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;

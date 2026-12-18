@@ -1,5 +1,6 @@
 import en from './en';
 import fr from './fr';
+import ar from './ar';
 import type { Locale } from './languages';
 
 export {
@@ -17,9 +18,9 @@ type Text<T> = T extends string
   : { readonly [K in keyof T]: Text<T[K]> };
 export type Dictionary = Text<typeof en>;
 
-const DICTIONARIES: Record<Locale, Dictionary> = { en, fr };
+const DICTIONARIES: Record<Locale, Dictionary> = { en, fr, ar };
 
-export const HOME_PATH: Record<Locale, string> = { en: '/', fr: '/fr' };
+export const HOME_PATH: Record<Locale, string> = { en: '/', fr: '/fr', ar: '/ar' };
 
 // Server-only: client components receive their text as props, so a page
 // only ships its own language.
