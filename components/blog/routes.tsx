@@ -73,8 +73,9 @@ export function ArticleRoute({ locale, slug }: { locale: Locale; slug: string })
 // The share image: the article's heading, with the blog's address in lime.
 export function articleImage(locale: Locale, slug: string) {
   const article = getArticle(locale, slug);
+  if (!article) return new Response('Not found', { status: 404 });
   const t = getDictionary(locale).blog;
-  return shareImage([article?.heading ?? t.index.heading, t.shareKicker], {
+  return shareImage([article.heading, t.shareKicker], {
     fontSize: 54,
     textWidth: 620,
     rtl: LANGUAGES[locale].dir === 'rtl',

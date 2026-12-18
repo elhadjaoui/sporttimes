@@ -3,7 +3,8 @@ import { articleImage, articleParams } from '@/components/blog/routes';
 // The article's link preview. A plain route rather than an
 // opengraph-image file, whose address Next changes inside route groups.
 export const dynamic = 'force-static';
-export const dynamicParams = false;
+// See ../page.tsx: Arabic slugs arrive percent-encoded.
+export const dynamicParams = true;
 
 export function generateStaticParams() {
   return articleParams('ar');
