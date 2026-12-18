@@ -14,6 +14,7 @@ export const metadata: Metadata = pageMetadata({
   path: '/ar',
   title: HOME_TITLE_AR,
   description: HOME_DESCRIPTION_AR,
+  image: '/ar/opengraph-image',
   languages: HOME_LANGUAGES,
 });
 

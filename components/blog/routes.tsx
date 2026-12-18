@@ -12,7 +12,7 @@ import {
   getArticle,
   getArticles,
 } from '@/lib/blog';
-import { getDictionary, type Locale } from '@/lib/i18n';
+import { getDictionary, LANGUAGES, type Locale } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/metadata';
 import { shareImage } from '@/lib/shareImage';
 import { SITE_URL } from '@/lib/site';
@@ -75,6 +75,7 @@ export function articleImage(locale: Locale, slug: string) {
   return shareImage([article?.heading ?? t.index.heading, t.shareKicker], {
     fontSize: 54,
     textWidth: 620,
+    rtl: LANGUAGES[locale].dir === 'rtl',
   });
 }
 
