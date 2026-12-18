@@ -70,7 +70,7 @@ export default function HomePage({
       )}
       <Hero t={dict.hero} />
       <Problem t={dict.problem} />
-      <Film t={dict.film} />
+      <Film t={dict.film} locale={locale} />
       <HowItWorks t={dict.howItWorks} />
       <Sports t={dict.sports} />
       <LockerRoom t={dict.roadmap} />

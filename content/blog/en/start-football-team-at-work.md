@@ -5,7 +5,6 @@ description: How to set up after-work football with colleagues: finding players,
 phrase: company football team
 published: 2026-12-07
 updated: 2026-12-07
-translation: creer-equipe-foot-entreprise
 ---
 
 ![A full five-a-side lineup, ten of ten, in SPORTTIMES](/images/blog/app-lineup-10-of-10.webp)

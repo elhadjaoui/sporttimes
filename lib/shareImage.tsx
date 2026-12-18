@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
+import { drawnArabicWords } from '@/lib/arabicShaping';
 
 export const SHARE_IMAGE_SIZE = { width: 1200, height: 630 };
 
@@ -17,14 +18,59 @@ const PHONE = { width: 268, height: 581, bezel: 8, statusBar: 35 };
 const SCREEN_WIDTH = PHONE.width - 2 * PHONE.bezel;
 const CONTENT_HEIGHT = PHONE.height - 2 * PHONE.bezel - PHONE.statusBar;
 const SHOT_WIDTH = Math.round((CONTENT_HEIGHT * 874) / 1600);
+
+// Arabic images draw in Cairo at 900, the one Arabic font the renderer
+// both reads and joins correctly (it crashes on Noto Kufi and Noto Sans
+// Arabic, and reads TTF, not WOFF2). The renderer lays a line's words out
+// left to right, so each word gets its own box in a row that runs right
+// to left, and goes in already joined and in drawing order, as one or
+// more text nodes side by side (lib/arabicShaping.ts says why).
+
 export async function shareImage(
   tagline: readonly [string, string],
-  { fontSize = 76, textWidth }: { fontSize?: number; textWidth?: number } = {}
+  {
+    fontSize = 76,
+    textWidth,
+    rtl = false,
+  }: { fontSize?: number; textWidth?: number; rtl?: boolean } = {}
 ) {
   const screenshot = await readFile(
     join(process.cwd(), 'public/screens/lineup.jpeg')
   );
   const screenshotSrc = `data:image/jpeg;base64,${screenshot.toString('base64')}`;
+  const fonts = rtl
+    ? [
+        {
+          name: 'Cairo',
+          data: await readFile(join(process.cwd(), 'app/fonts/cairo-black.ttf')),
+          weight: 900 as const,
+          style: 'normal' as const,
+        },
+      ]
+    : undefined;
+  // One tagline line: a plain span, or for Arabic a right-to-left row of words.
+  const line = (text: string, color?: string) =>
+    rtl ? (
+      <div
+        style={{
+          display: 'flex',
+          flexDirection: 'row-reverse',
+          flexWrap: 'wrap',
+          columnGap: '0.22em', // Cairo's space
+          ...(color && { color }),
+        }}
+      >
+        {drawnArabicWords(text).map((nodes, i) => (
+          <div key={i} style={{ display: 'flex' }}>
+            {nodes.map((node, j) => (
+              <span key={j}>{node}</span>
+            ))}
+          </div>
+        ))}
+      </div>
+    ) : (
+      <span style={color ? { color } : undefined}>{text}</span>
+    );
 
   return new ImageResponse(
     (
@@ -38,6 +84,7 @@ export async function shareImage(
           background: '#050505',
           color: '#F5F5F0',
           overflow: 'hidden',
+          ...(rtl && { flexDirection: 'row-reverse' as const, fontFamily: 'Cairo' }),
         }}
       >
         <div
@@ -47,6 +94,7 @@ export async function shareImage(
             justifyContent: 'center',
             height: '100%',
             ...(textWidth && { width: textWidth }),
+            ...(rtl && { alignItems: 'flex-end' as const }),
           }}
         >
           <div style={{ fontSize: 26, letterSpacing: 8, color: '#D4FF3A' }}>
@@ -58,12 +106,16 @@ export async function shareImage(
               flexDirection: 'column',
               marginTop: 28,
               fontSize,
-              lineHeight: 1.08,
-              letterSpacing: -2,
+              // The renderer scales lineHeight by the font's own height
+              // over 1.2, and Cairo's is tall: 0.9 sets Arabic lines 1.4em
+              // apart.
+              lineHeight: rtl ? 0.9 : 1.08,
+              letterSpacing: rtl ? 0 : -2,
+              ...(rtl && { alignItems: 'flex-end' as const }),
             }}
           >
-            <span>{tagline[0]}</span>
-            <span style={{ color: '#D4FF3A' }}>{tagline[1]}</span>
+            {line(tagline[0])}
+            {line(tagline[1], '#D4FF3A')}
           </div>
         </div>
         <div
@@ -129,6 +181,6 @@ export async function shareImage(
         </div>
       </div>
     ),
-    SHARE_IMAGE_SIZE
+    { ...SHARE_IMAGE_SIZE, ...(fonts && { fonts }) }
   );
 }

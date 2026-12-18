@@ -173,7 +173,7 @@ export default function Receipt({
         .receipt-row dd {
           font-weight: 700;
           white-space: nowrap;
-          text-align: right;
+          text-align: end;
         }
         .receipt-total {
           margin-top: -1px;
@@ -202,7 +202,7 @@ export default function Receipt({
           line-height: 1.05;
           letter-spacing: -0.01em;
           text-transform: uppercase;
-          text-align: right;
+          text-align: end;
         }
         .receipt-footnote {
           margin: 10px 0 0;

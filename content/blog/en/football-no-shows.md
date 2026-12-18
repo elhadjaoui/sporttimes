@@ -5,7 +5,6 @@ description: Players saying yes and not turning up? Seven practical ways to redu
 phrase: football no-shows
 published: 2026-12-07
 updated: 2026-12-07
-translation: joueurs-absents-desistements-foot
 ---
 
 ![A five-a-side lineup with seven of ten places filled](/images/blog/matchday-poster.webp)

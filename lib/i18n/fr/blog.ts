@@ -21,7 +21,6 @@ const blog: Dictionary['blog'] = {
   published: 'Publié le {date}',
   updated: 'Mis à jour le {date}',
   draft: 'Brouillon · pas encore sur le site',
-  otherLanguage: { label: 'Read in English →', lang: 'en' },
   related: 'À lire aussi',
   cta: {
     eyebrow: 'Essaie',

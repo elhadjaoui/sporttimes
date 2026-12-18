@@ -5,7 +5,6 @@ description: Every amateur football group runs on one person who books the pitch
 phrase: football organiser
 published: 2026-12-07
 updated: 2026-12-07
-translation: travail-invisible-organisateur-foot
 ---
 
 ![A trophy engraved Organizer of the Year, for asking who's in 312 times](/images/blog/organizer-of-the-year.webp)

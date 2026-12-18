@@ -5,7 +5,6 @@ description: SPORTTIMES began as a way to find football matches nearby. Here is 
 phrase: sporttimes
 published: 2026-12-07
 updated: 2026-12-07
-translation: pourquoi-on-a-arrete-trouver-un-match
 draft: true
 ---
 

@@ -19,7 +19,7 @@ import {
   MdFullscreen,
   MdFullscreenExit,
 } from 'react-icons/md';
-import type { Dictionary } from '@/lib/i18n';
+import type { Dictionary, Locale } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
 
 // ===================================================================
@@ -74,6 +74,10 @@ type Status = 'idle' | 'loading' | 'playing' | 'paused' | 'ended';
 
 const clamp01 = (n: number) => Math.min(1, Math.max(0, n));
 
+// Arabic pages render <html dir="rtl">: the seek bar runs right to left.
+// Only called from event handlers, so `document` always exists.
+const isRtl = () => document.documentElement.dir === 'rtl';
+
 function fmt(seconds: number) {
   const s = Math.max(0, Math.floor(seconds));
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(
@@ -83,17 +87,35 @@ function fmt(seconds: number) {
 
 type DurationWords = Dictionary['film']['duration'];
 
-const countOf = (n: number, forms: DurationWords['minutes']) =>
-  fill(n === 1 ? forms.one : forms.other, { count: n });
+// One PluralRules per language: spoken() runs on every painted frame.
+const pluralRules = new Map<Locale, Intl.PluralRules>();
 
-function spoken(seconds: number, words: DurationWords) {
+function pluralOf(n: number, locale: Locale) {
+  let rules = pluralRules.get(locale);
+  if (!rules) {
+    rules = new Intl.PluralRules(locale);
+    pluralRules.set(locale, rules);
+  }
+  return rules.select(n);
+}
+
+// Arabic's extra forms (zero, two, few, many) win when the language has
+// them; otherwise exactly 1 reads `one` and every other count `other`.
+function countOf(n: number, forms: DurationWords['minutes'], locale: Locale) {
+  const category = pluralOf(n, locale);
+  const extra =
+    category !== 'one' && category !== 'other' ? forms[category] : undefined;
+  return fill(extra ?? (n === 1 ? forms.one : forms.other), { count: n });
+}
+
+function spoken(seconds: number, words: DurationWords, locale: Locale) {
   const s = Math.max(0, Math.round(seconds));
   const m = Math.floor(s / 60);
   const r = s % 60;
-  const secs = countOf(r, words.seconds);
+  const secs = countOf(r, words.seconds, locale);
   return m > 0
     ? fill(words.minutesAndSeconds, {
-        minutes: countOf(m, words.minutes),
+        minutes: countOf(m, words.minutes, locale),
         seconds: secs,
       })
     : secs;
@@ -107,7 +129,13 @@ type FullscreenVideo = HTMLVideoElement & { webkitEnterFullscreen?: () => void }
 //  Section
 // ===================================================================
 
-export default function Film({ t }: { t: Dictionary['film'] }) {
+export default function Film({
+  t,
+  locale,
+}: {
+  t: Dictionary['film'];
+  locale: Locale;
+}) {
   const frameRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const scrubRef = useRef<HTMLDivElement>(null);
@@ -150,8 +178,8 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
       scrub.setAttribute(
         'aria-valuetext',
         fill(seekValue, {
-          current: spoken(t, durationWords),
-          total: spoken(d, durationWords),
+          current: spoken(t, durationWords, locale),
+          total: spoken(d, durationWords, locale),
         })
       );
     }
@@ -170,7 +198,7 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
       activeRef.current = idx;
       setActive(idx);
     }
-  }, [durationWords, seekValue]);
+  }, [durationWords, seekValue, locale]);
 
   // rAF loop only while the film is actually running.
   useEffect(() => {
@@ -294,7 +322,10 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
     const el = scrubRef.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    seekTo(clamp01((clientX - r.left) / r.width) * durationRef.current);
+    const p = isRtl()
+      ? (r.right - clientX) / r.width
+      : (clientX - r.left) / r.width;
+    seekTo(clamp01(p) * durationRef.current);
   };
 
   const onScrubDown = (e: ReactPointerEvent<HTMLDivElement>) => {
@@ -312,10 +343,11 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
   const onScrubKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     const v = videoRef.current;
     if (!v) return;
+    const fwd = isRtl() ? -1 : 1;
     const handled: Record<string, () => void> = {
-      ArrowLeft: () => seekTo(v.currentTime - SEEK_STEP),
+      ArrowLeft: () => seekTo(v.currentTime - fwd * SEEK_STEP),
       ArrowDown: () => seekTo(v.currentTime - SEEK_STEP),
-      ArrowRight: () => seekTo(v.currentTime + SEEK_STEP),
+      ArrowRight: () => seekTo(v.currentTime + fwd * SEEK_STEP),
       ArrowUp: () => seekTo(v.currentTime + SEEK_STEP),
       Home: () => seekTo(0),
       End: () => seekTo(durationRef.current),
@@ -331,12 +363,13 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
   const onFrameKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
     const v = videoRef.current;
     if (!v || status === 'idle') return;
+    const fwd = isRtl() ? -1 : 1;
     const key = e.key.toLowerCase();
     if (key === 'k') toggle();
     else if (key === 'm') toggleMute();
     else if (key === 'f' && canFullscreen) toggleFullscreen();
-    else if (key === 'arrowleft') seekTo(v.currentTime - SEEK_STEP);
-    else if (key === 'arrowright') seekTo(v.currentTime + SEEK_STEP);
+    else if (key === 'arrowleft') seekTo(v.currentTime - fwd * SEEK_STEP);
+    else if (key === 'arrowright') seekTo(v.currentTime + fwd * SEEK_STEP);
     else return;
     e.preventDefault();
     wake();
@@ -486,7 +519,7 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
               aria-hidden={!posterVisible}
               aria-label={fill(
                 status === 'ended' ? t.poster.replay : t.poster.play,
-                { duration: spoken(Math.ceil(duration), t.duration) }
+                { duration: spoken(Math.ceil(duration), t.duration, locale) }
               )}
               onClick={() => play(status === 'ended' ? 0 : undefined)}
             >
@@ -853,12 +886,12 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
         }
         .film-lower-third {
           position: absolute;
-          left: clamp(14px, 2.4vw, 28px);
+          inset-inline-start: clamp(14px, 2.4vw, 28px);
           bottom: clamp(14px, 2.4vw, 28px);
           display: flex;
           align-items: center;
           gap: clamp(10px, 1.4vw, 16px);
-          text-align: left;
+          text-align: start;
         }
         .film-knob {
           flex-shrink: 0;
@@ -1040,10 +1073,11 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
         .film-scrub-head {
           position: absolute;
           top: 50%;
-          left: calc(var(--p) * 100%);
+          inset-inline-start: calc(var(--p) * 100%);
           width: 12px;
           height: 12px;
-          margin: -6px 0 0 -6px;
+          margin-top: -6px;
+          margin-inline-start: -6px;
           border-radius: 999px;
           background: var(--lime);
           box-shadow: 0 0 0 4px rgba(212, 255, 58, 0.18);
@@ -1089,11 +1123,12 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
           flex-direction: column;
           gap: 10px;
           width: 100%;
-          padding: 0 8px 4px 0;
+          padding-block: 0 4px;
+          padding-inline: 0 8px;
           border: 0;
           background: none;
           color: inherit;
-          text-align: left;
+          text-align: start;
           cursor: pointer;
         }
         .film-chapter:focus-visible {
@@ -1151,6 +1186,21 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
         }
         .film-chapter[data-active='true'] .film-chapter-title {
           color: var(--ink);
+        }
+        /* Arabic (dir="rtl"): mirror what grows from or sits on a side. */
+        :global([dir='rtl']) .film-meta-link::after {
+          transform-origin: right;
+        }
+        :global([dir='rtl']) .film-poster-shade {
+          background: linear-gradient(
+            -20deg,
+            rgba(0, 0, 0, 0.7) 0%,
+            rgba(0, 0, 0, 0) 38%
+          );
+        }
+        :global([dir='rtl']) .film-scrub-fill,
+        :global([dir='rtl']) .film-chapter-bar::after {
+          transform-origin: right center;
         }
       `}</style>
     </section>

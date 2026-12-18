@@ -13,6 +13,7 @@ import {
   TIKTOK_URL,
   YOUTUBE_URL,
 } from '@/lib/site';
+import { splitHeadline } from '@/lib/splitHeadline';
 
 // ===================================================================
 //  Copyable email — click to copy, shows a brief "copied" confirmation
@@ -215,13 +216,18 @@ export default function Footer({
       const letters = Array.from(
         line.querySelectorAll<HTMLElement>('.footer-letter')
       );
+      // Arabic lines hold words, not letters: a word lights up from
+      // anywhere over it. Single letters measure from their centre.
+      const isWord = letters.map((l) => (l.textContent ?? '').length > 1);
 
       const onMove = (e: MouseEvent) => {
         const cx = e.clientX;
         const cy = e.clientY;
-        letters.forEach((letter) => {
+        letters.forEach((letter, k) => {
           const r = letter.getBoundingClientRect();
-          const lx = r.left + r.width / 2;
+          const lx = isWord[k]
+            ? Math.min(Math.max(cx, r.left), r.right)
+            : r.left + r.width / 2;
           const ly = r.top + r.height / 2;
           const dx = cx - lx;
           const dy = cy - ly;
@@ -381,7 +387,7 @@ export default function Footer({
                       whiteSpace: 'nowrap',
                     }}
                   >
-                    {line.split('').map((ch, j) => (
+                    {splitHeadline(line).map((ch, j) => (
                       <span
                         key={j}
                         className="footer-letter"
@@ -509,7 +515,7 @@ export default function Footer({
           letter-spacing: 0.22em;
           text-transform: uppercase;
           color: rgba(245, 245, 240, 0.5);
-          text-align: right;
+          text-align: end;
         }
         .footer-play-stats {
           display: flex;
@@ -568,7 +574,7 @@ export default function Footer({
             min-width: 0;
           }
           .footer-play-eyebrow {
-            text-align: left;
+            text-align: start;
           }
           .footer-play-stats {
             display: grid;

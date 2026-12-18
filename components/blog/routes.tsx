@@ -12,7 +12,7 @@ import {
   getArticle,
   getArticles,
 } from '@/lib/blog';
-import { getDictionary, type Locale } from '@/lib/i18n';
+import { getDictionary, LANGUAGES, type Locale } from '@/lib/i18n';
 import { pageMetadata } from '@/lib/metadata';
 import { shareImage } from '@/lib/shareImage';
 import { SITE_URL } from '@/lib/site';
@@ -28,6 +28,8 @@ export function blogIndexMetadata(locale: Locale): Metadata {
     path: BLOG_PATH[locale],
     title: t.index.title,
     description: t.index.description,
+    // Arabic has its own share image; French could follow.
+    image: locale === 'ar' ? '/ar/opengraph-image' : undefined,
     languages: blogLanguages(),
     feed: { title: t.feedTitle, url: feedPath(locale) },
   });
@@ -45,13 +47,12 @@ export function articleParams(locale: Locale) {
 export function articleMetadata(locale: Locale, slug: string): Metadata {
   const article = getArticle(locale, slug);
   if (!article) return {};
-  const path = articlePath(locale, slug);
   return {
     ...pageMetadata({
-      path,
+      path: articlePath(locale, article.slug),
       title: article.title,
       description: article.description,
-      image: articleImagePath(locale, slug),
+      image: articleImagePath(locale, article.slug),
       languages: articleLanguages(article),
       feed: {
         title: getDictionary(locale).blog.feedTitle,
@@ -72,10 +73,12 @@ export function ArticleRoute({ locale, slug }: { locale: Locale; slug: string })
 // The share image: the article's heading, with the blog's address in lime.
 export function articleImage(locale: Locale, slug: string) {
   const article = getArticle(locale, slug);
+  if (!article) return new Response('Not found', { status: 404 });
   const t = getDictionary(locale).blog;
-  return shareImage([article?.heading ?? t.index.heading, t.shareKicker], {
+  return shareImage([article.heading, t.shareKicker], {
     fontSize: 54,
     textWidth: 620,
+    rtl: LANGUAGES[locale].dir === 'rtl',
   });
 }
 

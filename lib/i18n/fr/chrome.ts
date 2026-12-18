@@ -13,8 +13,6 @@ const chrome: Dictionary['chrome'] = {
   launchStatus: `Lancement public ${LAUNCH_LABEL_FR} · bêta iOS ouverte`,
   chapterRange: 'Chapitres · 01 — {count}',
   pressEsc: { before: 'Appuie sur ', key: 'Échap', after: ' pour fermer' },
-  // The link to the English homepage, written in English.
-  languageSwitch: { short: 'EN', label: 'English version' },
   // The menu item after the chapters, shown once the blog has articles.
   blog: { name: 'BLOG', tagline: 'Des guides pour joueurs et organisateurs.' },
   chapters: {

@@ -5,7 +5,12 @@ import {
   articlePath,
   BLOG_PATH,
 } from '@/lib/blog';
-import { HOME_PATH, type Locale } from '@/lib/i18n';
+import {
+  HOME_PATH,
+  LOCALES,
+  languageAlternates,
+  type Locale,
+} from '@/lib/i18n';
 import {
   CONTACT_EMAIL,
   INSTAGRAM_URL,
@@ -25,9 +30,15 @@ export const HOME_TITLE_FR = 'SPORTTIMES — Le match hebdo de ta communauté, s
 export const HOME_DESCRIPTION_FR =
   'Le plus simple pour organiser les matchs de ta communauté, chaque semaine. Publie le match, regarde la compo se remplir, partage-la dans ton groupe WhatsApp. Bêta iOS ouverte.';
 
+// The Arabic homepage (app/ar/page.tsx).
+export const HOME_TITLE_AR = 'SPORTTIMES — نظّم مباراة مجتمعك كل أسبوع، بلا عناء';
+export const HOME_DESCRIPTION_AR =
+  'أسهل طريقة لتنظيم مباريات مجتمعك كل أسبوع. انشر المباراة، وتابع التشكيلة وهي تكتمل، ثم شاركها في مجموعة الواتساب. النسخة التجريبية على iOS مفتوحة الآن.';
+
 const HOME_DESCRIPTIONS: Record<Locale, string> = {
   en: HOME_DESCRIPTION,
   fr: HOME_DESCRIPTION_FR,
+  ar: HOME_DESCRIPTION_AR,
 };
 
 const ORGANIZATION_ID = `${SITE_URL}/#organization`;
@@ -55,7 +66,7 @@ export function homeStructuredData(locale: Locale) {
         name: 'SPORTTIMES',
         alternateName: ['SportTimes', 'Sport Times'],
         url: SITE_URL,
-        inLanguage: ['en', 'fr'],
+        inLanguage: [...LOCALES],
         publisher: { '@id': ORGANIZATION_ID },
       },
       ORGANIZATION,
@@ -75,7 +86,10 @@ export function homeStructuredData(locale: Locale) {
 
 // An article and where it sits: Home › Blog › the article. The company
 // is both author and publisher.
-export function articleStructuredData(article: Article, breadcrumbHome: string) {
+export function articleStructuredData(
+  article: Article,
+  breadcrumb: { home: string; blog: string }
+) {
   const url = `${SITE_URL}${articlePath(article.locale, article.slug)}`;
   const home = `${SITE_URL}${article.locale === 'en' ? '' : HOME_PATH[article.locale]}`;
   return {
@@ -97,11 +111,11 @@ export function articleStructuredData(article: Article, breadcrumbHome: string) 
       {
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: breadcrumbHome, item: home },
+          { '@type': 'ListItem', position: 1, name: breadcrumb.home, item: home },
           {
             '@type': 'ListItem',
             position: 2,
-            name: 'Blog',
+            name: breadcrumb.blog,
             item: `${SITE_URL}${BLOG_PATH[article.locale]}`,
           },
           { '@type': 'ListItem', position: 3, name: article.heading, item: url },
@@ -112,13 +126,9 @@ export function articleStructuredData(article: Article, breadcrumbHome: string) 
   };
 }
 
-// The homepage exists in both languages; each version lists both, and
-// English is the default for every other language.
-export const HOME_LANGUAGES = {
-  en: HOME_PATH.en,
-  fr: HOME_PATH.fr,
-  'x-default': HOME_PATH.en,
-};
+// Every homepage lists every language version; English is the default
+// for every other language.
+export const HOME_LANGUAGES = languageAlternates(HOME_PATH);
 
 // A page that sets its own openGraph or twitter object replaces the
 // parent's entirely, so the shared image has to be listed on each page.

@@ -167,6 +167,9 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
     if (!section || !stage || !device) return;
 
     gsap.registerPlugin(ScrollTrigger);
+    // Arabic pages render <html dir="rtl">: the layout is mirrored, so the
+    // aurora's sideways drift and the chips' outward lean mirror too.
+    const flip = document.documentElement.dir === 'rtl' ? -1 : 1;
 
     const ctx = gsap.context(() => {
       // Initial state — step 1 visible, others hidden.
@@ -181,7 +184,7 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
         // (avoids the inline-transform vs. .scale tween clash).
         gsap.set(el, {
           z: chip.z,
-          rotation: chip.rotate,
+          rotation: chip.rotate * flip,
           opacity: i === 0 ? 1 : 0,
           scale: i === 0 ? 1 : 0.9,
         });
@@ -257,8 +260,8 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
       if (auroraRef.current) {
         tl.fromTo(
           auroraRef.current,
-          { xPercent: -4, opacity: 0.85 },
-          { xPercent: 6, opacity: 1, duration: 1 },
+          { xPercent: -4 * flip, opacity: 0.85 },
+          { xPercent: 6 * flip, opacity: 1, duration: 1 },
           0
         );
       }
@@ -569,8 +572,8 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
                     style={{
                       top: chip.top,
                       bottom: chip.bottom,
-                      left: chip.left,
-                      right: chip.right,
+                      insetInlineStart: chip.left,
+                      insetInlineEnd: chip.right,
                     }}
                     aria-hidden
                   >
@@ -647,7 +650,7 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
         .htw-aurora {
           position: absolute;
           top: -220px;          /* bleed up into the top bridge */
-          right: -10%;
+          inset-inline-end: -10%;
           width: 90%;
           height: calc(100% + 440px); /* bleed down into the bottom bridge */
           background: radial-gradient(
@@ -894,7 +897,7 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
         .htw-chip-tick {
           position: absolute;
           top: 8px;
-          right: 10px;
+          inset-inline-end: 10px;
           font-size: 12px;
           font-weight: 900;
         }
@@ -917,6 +920,24 @@ export default function HowItWorks({ t }: { t: HowItWorksText }) {
             gap: 24px;
           }
           .htw-headline { font-size: clamp(2rem, 4.4vw, 3rem); }
+        }
+        /* Arabic (dir="rtl"): mirror what sits on a side. */
+        :global([dir='rtl']) .htw-grid {
+          -webkit-mask-image: radial-gradient(
+            ellipse 70% 60% at 40% 50%,
+            rgba(0, 0, 0, 1) 0%,
+            rgba(0, 0, 0, 0.5) 55%,
+            transparent 85%
+          );
+          mask-image: radial-gradient(
+            ellipse 70% 60% at 40% 50%,
+            rgba(0, 0, 0, 1) 0%,
+            rgba(0, 0, 0, 0.5) 55%,
+            transparent 85%
+          );
+        }
+        :global([dir='rtl']) .htw-rail-fill {
+          transform-origin: right center;
         }
       `}</style>
     </section>
@@ -1173,7 +1194,7 @@ function StaticConfirmedView({ t }: { t: HowItWorksText }) {
             style={{
               position: 'absolute',
               top: '38%',
-              right: '-2%',
+              insetInlineEnd: '-2%',
               padding: '10px 14px',
               borderRadius: 12,
               background: 'var(--lime)',
