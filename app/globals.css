@@ -381,6 +381,10 @@ html.lenis body {
 .article-body :is(h2, h3):lang(ar) {
   line-height: 1.35;
 }
+/* Arabic fonts have no italic, and a faked slant reads badly. */
+.article-body em:lang(ar) {
+  font-style: normal;
+}
 /* Sports stacks its headlines in a box of fixed height; two Arabic lines
    need more of it. */
 .sports-headlines:lang(ar) {
