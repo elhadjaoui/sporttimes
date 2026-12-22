@@ -24,7 +24,7 @@ Later rounds, each with its own spec:
 
 | Question | Decision |
 | --- | --- |
-| Product shown in phones | Coded screens in HTML, not screenshots. Each page shows its own language; nothing waits on new captures. The site is updated by hand when the app's design changes. |
+| Product shown in phones | Real app screenshots (`public/screens`) in an animated phone: the hero cycles match published → lineup → share; How it works shows community, lineup, share. Coded screens were tried and rejected by the founder as cheap (2026-12-22). New captures replace the files. The builder teaser keeps a coded pitch: it previews the web builder. |
 | Arabic page | Rebuilt now with adapted copy (simple MSA, Maghreb feel, أنت, Western digits) and shipped with English and French. A native reader reviews it afterwards. |
 | Lineup builder | Built this round without claims: the lineup lives in the link, no backend. |
 | 3D hero scene | Replaced by the phone. The pitch lives on inside the phone. Three.js leaves the site. |
@@ -148,7 +148,6 @@ No property carries personal data.
 
 - French meta description under 160 characters.
 - Structured data: the app entry gets the App Store link; the organisation gets LinkedIn in `sameAs`.
-- Link-preview images for the three homepages draw the coded lineup instead of the old screenshot.
 
 ## Done when
 

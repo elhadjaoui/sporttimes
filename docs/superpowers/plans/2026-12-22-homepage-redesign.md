@@ -3764,9 +3764,9 @@ export default function HomePage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       )}
-      <Hero t={dict.hero} cta={dict.cta} screens={dict.screens} builderPath={builderPath} />
+      <Hero t={dict.hero} cta={dict.cta} builderPath={builderPath} />
       <Problem t={dict.problem} />
-      <HowItWorks t={dict.howItWorks} screens={dict.screens} />
+      <HowItWorks t={dict.howItWorks} />
       <BuilderTeaser t={dict.builderTeaser} screens={dict.screens} builderPath={builderPath} />
       <Film t={dict.film} />
       <FAQ t={dict.faq} />
@@ -4129,15 +4129,15 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 ---
 
-### Task 16: Search metadata and link previews
+### Task 16: Search metadata
 
 **Files:**
-- Modify: `lib/metadata.ts`, `lib/shareImage.tsx`, `app/opengraph-image.tsx`, `app/fr/opengraph-image.tsx`, `app/ar/opengraph-image.tsx`, `components/blog/routes.tsx` (`articleImage`)
+- Modify: `lib/metadata.ts`
 - Create: `lib/metadata.test.ts`
 
 **Interfaces:**
-- Consumes: `APP_STORE_URL` (Task 1), `LINKEDIN_URL` (Task 4), `sampleLineup`, `spots`, `initial`, `Lineup` (Task 2), `drawnArabicWords` (existing).
-- Produces: `shareImage(tagline: readonly [string, string], options: { fontSize?: number; textWidth?: number; rtl?: boolean; names: readonly string[] })`; `pitchImage(lineup: Lineup, width: number)` and `glyphs(text: string)` exported from `lib/shareImage.tsx` for Task 18.
+- Consumes: `APP_STORE_URL` (Task 1), `LINKEDIN_URL` (Task 4).
+- Produces: nothing new. Link previews keep the real lineup screenshot drawn by `lib/shareImage.tsx`, unchanged: the founder wants real screens, not coded ones.
 
 - [ ] **Step 1: Write the failing test `lib/metadata.test.ts`**
 
@@ -4211,195 +4211,21 @@ and change the comment above `homeStructuredData` from "the iOS app" to "the iOS
 Run: `npm test`
 Expected: PASS.
 
-- [ ] **Step 5: Draw the coded lineup in the link previews**
-
-In `lib/shareImage.tsx`:
-
-1. Add imports: `import { initial, sampleLineup, spots, type Lineup } from '@/lib/lineup';`
-2. Delete `SHOT_WIDTH` and the comment lines about the 874 × 1600 screenshot.
-3. Add below the `PHONE` constants:
-
-```tsx
-// The phone's lineup: nine of ten in, as the hero shows it after load.
-const FILLED = 9;
-const PITCH_WIDTH = SCREEN_WIDTH - 28;
-const LINE = 'rgba(245,245,240,0.16)';
-const ARABIC = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
-
-// Text for the renderer: Arabic needs its words joined and ordered by
-// hand (lib/arabicShaping.ts says why), Latin goes in as it is.
-export function glyphs(text: string) {
-  if (!ARABIC.test(text)) return text;
-  return (
-    <div style={{ display: 'flex', flexDirection: 'row-reverse', columnGap: '0.22em' }}>
-      {drawnArabicWords(text).map((nodes, i) => (
-        <div key={i} style={{ display: 'flex' }}>
-          {nodes.map((node, j) => (
-            <span key={j}>{node}</span>
-          ))}
-        </div>
-      ))}
-    </div>
-  );
-}
-
-// The coded lineup (components/lineup/LineupPitch.tsx) for the image
-// renderer, which has no classes or container units: sizes in px, first
-// team at the bottom.
-export function pitchImage(lineup: Lineup, width: number) {
-  const height = Math.round((width * 105) / 68);
-  const size = Math.round(width * (lineup.format === 11 ? 0.085 : 0.12));
-  const circle = width * 0.27;
-  return (
-    <div
-      style={{
-        display: 'flex',
-        position: 'relative',
-        width,
-        height,
-        borderRadius: 14,
-        background: '#0b0b0b',
-        border: `1px solid ${LINE}`,
-      }}
-    >
-      <div style={{ position: 'absolute', left: 0, top: height / 2, width, height: 1, background: LINE }} />
-      <div
-        style={{
-          position: 'absolute',
-          left: (width - circle) / 2,
-          top: (height - circle) / 2,
-          width: circle,
-          height: circle,
-          borderRadius: 999,
-          border: `1px solid ${LINE}`,
-        }}
-      />
-      {([0, 1] as const).flatMap((team) =>
-        spots(lineup.format, team).map((spot, index) => {
-          const name = lineup.players[team][index];
-          return (
-            <div
-              key={`${team}-${index}`}
-              style={{
-                position: 'absolute',
-                left: spot.across * width - size,
-                top: (1 - spot.depth) * height - size / 2,
-                width: size * 2,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  width: size,
-                  height: size,
-                  borderRadius: 999,
-                  fontSize: size * 0.45,
-                  ...(name
-                    ? { background: team === 0 ? '#D4FF3A' : '#F5F5F0', color: '#050505' }
-                    : { border: '1.5px solid rgba(245,245,240,0.5)', color: 'rgba(245,245,240,0.75)' }),
-                }}
-              >
-                {name ? glyphs(initial(name)) : '+'}
-              </div>
-              {name ? (
-                <div style={{ display: 'flex', marginTop: 3, fontSize: size * 0.32, color: '#F5F5F0' }}>
-                  {glyphs(name)}
-                </div>
-              ) : null}
-            </div>
-          );
-        })
-      )}
-    </div>
-  );
-}
-```
-
-4. Change the signature of `shareImage` to require the sample names, and drop the screenshot read:
-
-```tsx
-export async function shareImage(
-  tagline: readonly [string, string],
-  {
-    fontSize = 76,
-    textWidth,
-    rtl = false,
-    names,
-  }: { fontSize?: number; textWidth?: number; rtl?: boolean; names: readonly string[] }
-) {
-```
-
-Delete the `const screenshot = await readFile(…)` and `const screenshotSrc = …` lines (keep `readFile` and `join`: the Cairo font still uses them).
-
-5. Replace the screenshot block inside the phone (the `<div style={{ display: 'flex', height: CONTENT_HEIGHT, overflow: 'hidden' }}>` that wraps the `<img>`) with:
-
-```tsx
-            <div
-              style={{
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                height: CONTENT_HEIGHT,
-                paddingTop: 12,
-              }}
-            >
-              <div
-                style={{
-                  display: 'flex',
-                  alignSelf: rtl ? 'flex-end' : 'flex-start',
-                  margin: '0 14px 10px',
-                  fontSize: 18,
-                  color: '#F5F5F0',
-                }}
-              >
-                {`${FILLED}/10`}
-              </div>
-              {pitchImage(sampleLineup(names, FILLED), PITCH_WIDTH)}
-            </div>
-```
-
-6. Update the comment at the top of the file: "the lineup screenshot in a phone" becomes "a coded lineup in a phone".
-
-- [ ] **Step 6: Pass the names at every call site**
-
-`app/opengraph-image.tsx`: add `import { getDictionary } from '@/lib/i18n';` and the option `names: getDictionary('en').screens.names,`. Do the same in `app/fr/opengraph-image.tsx` with `'fr'` and `app/ar/opengraph-image.tsx` with `'ar'`. In `components/blog/routes.tsx`, in `articleImage`'s `shareImage(…)` options, add `names: getDictionary(locale).screens.names,`.
-
-Run: `npx tsc --noEmit`
-Expected: no errors (a missing `names` would fail here).
-
-- [ ] **Step 7: Look at the images**
-
-With `npm run dev` running:
+- [ ] **Step 5: Lint, test, commit**
 
 ```bash
-S=/private/tmp/claude-501/-Users-mohamed-Desktop-Projects-SPORTTIMES-sporttimes-site/9b47da79-0afe-4dcd-bc6c-f098a4cbbc7e/scratchpad
-curl -s http://localhost:3000/opengraph-image -o $S/og-en.png
-curl -s http://localhost:3000/ar/opengraph-image -o $S/og-ar.png
-curl -s http://localhost:3000/blog/football-no-shows/share.png -o $S/og-blog.png
-file $S/og-*.png
-```
+npx next lint < /dev/null && npm test && npx tsc --noEmit
+git add lib/metadata.ts lib/metadata.test.ts
+git commit -m "feat: add the App Store and LinkedIn to search data
 
-Expected: three `PNG image data, 1200 x 630` files. Open them (Read tool): a phone with "9/10" and a pitch of lime and white circles with first names; Arabic names joined and readable on the Arabic image. The article image route is `app/(en)/blog/[slug]/share.png`.
-
-- [ ] **Step 8: Lint, test, commit**
-
-```bash
-npx next lint && npm test
-git add lib/metadata.ts lib/metadata.test.ts lib/shareImage.tsx app/opengraph-image.tsx app/fr/opengraph-image.tsx app/ar/opengraph-image.tsx components/blog/routes.tsx
-git commit -m "feat: add the App Store and LinkedIn to search data, and code the preview lineup
-
-Link previews draw the coded lineup instead of the old discovery
-screenshot. The French description fits in 160 characters.
+The French description fits in 160 characters and no description
+mentions the beta.
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 ```
 
 ---
+
 # Part C: the lineup builder
 
 ### Task 17: Lineup in a link
@@ -4569,7 +4395,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 - Modify: `lib/i18n/{en,fr,ar}/index.ts`
 
 **Interfaces:**
-- Consumes: `decodeLineup` (Task 17), `emptyLineup`, `spots`, `initial`, `Lineup` (Task 2), `glyphs` (Task 16), `LOCALES`, `getDictionary`.
+- Consumes: `decodeLineup` (Task 17), `emptyLineup`, `spots`, `initial`, `Lineup` (Task 2), `drawnArabicWords` (existing `lib/arabicShaping.ts`), `LOCALES`, `getDictionary`.
 - Produces: `Dictionary['builder']` (keys below); `lineupImage(lineup: Lineup, options: { teams: [string, string] }): Promise<ImageResponse>`; `GET /lineup-image?l=<encoded>&hl=<locale>` returning a 1200 × 630 PNG.
 
 - [ ] **Step 1: Write the three `builder` dictionaries**
@@ -4709,12 +4535,29 @@ Register `builder` in each language's `index.ts` (import after `blog`, add `buil
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { ImageResponse } from 'next/og';
+import { drawnArabicWords } from '@/lib/arabicShaping';
 import { initial, spots, type Lineup } from '@/lib/lineup';
-import { glyphs } from '@/lib/shareImage';
 
 export const LINEUP_IMAGE_SIZE = { width: 1200, height: 630 };
 
 const ARABIC = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
+
+// Text for the renderer: Arabic needs its words joined and ordered by
+// hand (lib/arabicShaping.ts says why), Latin goes in as it is.
+function glyphs(text: string) {
+  if (!ARABIC.test(text)) return text;
+  return (
+    <div style={{ display: 'flex', flexDirection: 'row-reverse', columnGap: '0.22em' }}>
+      {drawnArabicWords(text).map((nodes, i) => (
+        <div key={i} style={{ display: 'flex' }}>
+          {nodes.map((node, j) => (
+            <span key={j}>{node}</span>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
 // The pitch lies across the image: the first team on the left, the
 // second on the right.
 const PITCH = { left: 60, top: 118, width: 1080, height: 452 };
@@ -5698,3 +5541,423 @@ Expected: `0`. Tab through the hero, FAQ and builder: every control gets a visib
 - [ ] **Step 6: Hand over**
 
 Use superpowers:finishing-a-development-branch. The report lists: the three page-length numbers, LCP and CLS, the terms sentence from Task 15 for the founder to confirm, the FAQ answer "Who is behind SPORTTIMES?" for the founder to confirm, and that the Arabic page needs its native reader.
+
+---
+
+# Amendment (2026-12-22): real screens
+
+The founder saw the coded hero and rejected it as cheap: product visuals use the app's real screenshots in an animated phone. Task 22 runs right after Task 9, before Task 10. The builder teaser keeps its coded pitch (it previews the web builder, which is drawn that way). Link previews keep the real screenshot (Task 16 was cut down accordingly).
+
+### Task 22: Real screenshots in the hero and How it works
+
+**Files:**
+- Create: `components/phones/ScreenCycle.tsx`
+- Modify: `components/sections/Hero.tsx`, `components/sections/HowItWorks.tsx` (whole files), `lib/i18n/{en,fr,ar}/hero.ts` (`phoneLabel`), `lib/i18n/{en,fr,ar}/howItWorks.ts` (each step's `phone`), `lib/i18n/{en,fr,ar}/screens.ts` (whole files), `components/HomePage.tsx`
+- Delete: `components/phones/LineupScreen.tsx`, `components/phones/CommunityScreen.tsx`, `components/phones/ChatScreen.tsx`
+
+**Interfaces:**
+- Consumes: `CtaGroup` (Task 4), `PhoneMockup`, `splitHeadline`, the screenshots in `public/screens/` (`match-created.jpeg`, `lineup.jpeg`, `share-lineup.jpeg`, `communities.jpeg`).
+- Produces: `<ScreenCycle shots: readonly string[] still?: number priority?: boolean />`; `<Hero t cta builderPath />` (no `screens`); `<HowItWorks t />` (no `screens`); `Dictionary['screens']` = `{ open, names: string[10] }` (only the builder teaser uses it).
+
+- [ ] **Step 1: Write `components/phones/ScreenCycle.tsx`**
+
+```tsx
+'use client';
+
+import Image from 'next/image';
+import { useEffect, useState } from 'react';
+
+const HOLD_MS = 2800;
+
+// App screenshots shown one after another in a phone screen, each sliding
+// in over the last. Fills a PhoneMockup screen. The images are decorative:
+// the phone around them carries the description (role="img").
+export default function ScreenCycle({
+  shots,
+  still = 0,
+  priority = false,
+}: {
+  shots: readonly string[];
+  // The screen held for reduced motion.
+  still?: number;
+  // Load the first screen early: it is in the first view.
+  priority?: boolean;
+}) {
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setActive(still);
+      return;
+    }
+    const timer = window.setInterval(
+      () => setActive((i) => (i + 1) % shots.length),
+      HOLD_MS
+    );
+    return () => window.clearInterval(timer);
+  }, [shots.length, still]);
+
+  return (
+    <div className="screen-cycle">
+      {shots.map((src, i) => (
+        <Image
+          key={src}
+          src={src}
+          alt=""
+          fill
+          sizes="300px"
+          priority={priority && i === 0}
+          className={i === active ? 'screen-cycle-shot is-active' : 'screen-cycle-shot'}
+        />
+      ))}
+      {/* Global: next/image renders the <img>, out of styled-jsx's scope. */}
+      <style jsx global>{`
+        .screen-cycle {
+          position: absolute;
+          inset: 0;
+          overflow: hidden;
+          background: #000;
+        }
+        .screen-cycle-shot {
+          object-fit: cover;
+          opacity: 0;
+          transform: translateY(6%) scale(0.98);
+          transition: opacity 500ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .screen-cycle-shot.is-active {
+          opacity: 1;
+          transform: none;
+        }
+      `}</style>
+    </div>
+  );
+}
+```
+
+- [ ] **Step 2: Replace `components/sections/Hero.tsx`**
+
+```tsx
+'use client';
+
+import { useEffect, useRef } from 'react';
+import ScreenCycle from '@/components/phones/ScreenCycle';
+import CtaGroup from '@/components/ui/CtaGroup';
+import PhoneMockup from '@/components/ui/PhoneMockup';
+import type { Dictionary } from '@/lib/i18n';
+import { splitHeadline } from '@/lib/splitHeadline';
+
+// The app's own screens, in the order of the subheadline: the match is
+// published, the lineup fills, the lineup goes to the group chat. Replace
+// the files in public/screens to update them.
+const SHOTS = [
+  '/screens/match-created.jpeg',
+  '/screens/lineup.jpeg',
+  '/screens/share-lineup.jpeg',
+] as const;
+// Reduced motion holds the lineup.
+const STILL = 1;
+
+// Interpolate between ink (F5F5F0) and lime (D4FF3A) based on proximity (0..1)
+function interpolateColor(t: number): string {
+  const ink = [0xf5, 0xf5, 0xf0];
+  const lime = [0xd4, 0xff, 0x3a];
+  const r = Math.round(ink[0] * (1 - t) + lime[0] * t);
+  const g = Math.round(ink[1] * (1 - t) + lime[1] * t);
+  const b = Math.round(ink[2] * (1 - t) + lime[2] * t);
+  return `rgb(${r}, ${g}, ${b})`;
+}
+
+// The first screen: the promise beside the product. The text is readable
+// at first paint; nothing hides it for an entrance. The phone floats over
+// a lime glow and cycles through the app's real screens. It sits right of
+// the text on desktop and under the buttons on a phone.
+export default function Hero({
+  t,
+  cta,
+  builderPath,
+}: {
+  t: Dictionary['hero'];
+  cta: Dictionary['cta'];
+  builderPath: string;
+}) {
+  const rootRef = useRef<HTMLElement>(null);
+
+  // Proximity-based hover on headline letters. The nearer the cursor, the
+  // more lime the letter, and the more it lifts.
+  useEffect(() => {
+    if (!rootRef.current) return;
+    const lines = Array.from(
+      rootRef.current.querySelectorAll<HTMLElement>('.line-hover')
+    );
+    if (lines.length === 0) return;
+
+    const RADIUS = 110; // px — field of influence around cursor
+    const cleanups: Array<() => void> = [];
+
+    lines.forEach((line) => {
+      const letters = Array.from(
+        line.querySelectorAll<HTMLElement>('.letter')
+      );
+      // Arabic lines hold words, not letters: a word lights up from
+      // anywhere over it. Single letters measure from their centre.
+      const isWord = letters.map((l) => (l.textContent ?? '').length > 1);
+
+      const onMove = (e: MouseEvent) => {
+        const cx = e.clientX;
+        const cy = e.clientY;
+        letters.forEach((letter, k) => {
+          const r = letter.getBoundingClientRect();
+          const lx = isWord[k]
+            ? Math.min(Math.max(cx, r.left), r.right)
+            : r.left + r.width / 2;
+          const ly = r.top + r.height / 2;
+          const near = Math.max(0, 1 - Math.hypot(cx - lx, cy - ly) / RADIUS);
+          // Smooth the response a bit (easeOutQuad)
+          const p = 1 - (1 - near) * (1 - near);
+          letter.style.color = interpolateColor(p);
+          letter.style.transform = `translateY(${(-8 * p).toFixed(2)}px)`;
+          letter.style.transition = 'none';
+        });
+      };
+
+      const onLeave = () => {
+        letters.forEach((letter) => {
+          letter.style.transition =
+            'color 0.35s ease-out, transform 0.35s ease-out';
+          letter.style.color = '';
+          letter.style.transform = '';
+        });
+      };
+
+      line.addEventListener('mousemove', onMove);
+      line.addEventListener('mouseleave', onLeave);
+      cleanups.push(() => {
+        line.removeEventListener('mousemove', onMove);
+        line.removeEventListener('mouseleave', onLeave);
+      });
+    });
+
+    return () => cleanups.forEach((c) => c());
+  }, []);
+
+  return (
+    <section
+      ref={rootRef}
+      id="top"
+      data-progress-section
+      data-progress-label={t.progressLabel}
+      data-palette="hero"
+      className="relative w-full overflow-hidden flex items-center"
+      style={{
+        minHeight: '100svh',
+        paddingTop: 'clamp(6.5rem, 14vh, 9rem)',
+        paddingBottom: 'clamp(3rem, 8vh, 5rem)',
+      }}
+    >
+      <div className="grid-12 items-center gap-y-12">
+        <div className="col-span-12 xl:col-span-7">
+          <div className="mono-eyebrow mb-5 md:mb-7 group inline-flex items-center gap-3 cursor-default">
+            <span className="block h-px w-6 bg-lime/60 transition-all duration-500 group-hover:w-12 group-hover:bg-lime" />
+            <span className="transition-colors duration-500 group-hover:text-lime">
+              {t.eyebrow}
+            </span>
+          </div>
+
+          <h1 className="headline-display uppercase text-ink text-[clamp(1.5rem,9.2vw,4.5rem)] xl:text-[clamp(2.25rem,5vw,4.5rem)] mb-5 xl:mb-6">
+            {t.headline.map((line, i) => (
+              <span key={i} className="mask-line line-hover cursor-default">
+                <span className="line-inner whitespace-nowrap">
+                  {splitHeadline(line).map((char, j) => (
+                    <span key={j} className="letter">
+                      {char === ' ' ? ' ' : char}
+                    </span>
+                  ))}
+                </span>{' '}
+              </span>
+            ))}
+          </h1>
+
+          <p className="font-body font-semibold text-ink text-lg md:text-xl leading-snug max-w-[46ch] mb-9">
+            {t.subheadline}
+          </p>
+
+          <CtaGroup t={cta} location="hero" builderPath={builderPath} />
+        </div>
+
+        <div className="col-span-12 xl:col-start-9 xl:col-span-4 flex justify-center">
+          <div className="hero-stage">
+            <div className="hero-glow" aria-hidden />
+            <div
+              role="img"
+              aria-label={t.phoneLabel}
+              className="hero-phone w-[min(72vw,260px)] xl:w-[300px]"
+            >
+              <PhoneMockup>
+                <ScreenCycle shots={SHOTS} still={STILL} priority />
+              </PhoneMockup>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <style jsx>{`
+        .hero-stage {
+          position: relative;
+          display: flex;
+          justify-content: center;
+        }
+        .hero-glow {
+          position: absolute;
+          inset: -18% -40%;
+          background: radial-gradient(
+            closest-side,
+            rgba(212, 255, 58, 0.3),
+            rgba(212, 255, 58, 0) 72%
+          );
+          filter: blur(30px);
+          pointer-events: none;
+          animation: hero-glow 7s ease-in-out infinite;
+        }
+        .hero-phone {
+          position: relative;
+          animation: hero-float 6s ease-in-out infinite;
+        }
+        @keyframes hero-float {
+          0%,
+          100% {
+            transform: translateY(0) rotate(-2deg);
+          }
+          50% {
+            transform: translateY(-12px) rotate(-0.5deg);
+          }
+        }
+        @keyframes hero-glow {
+          0%,
+          100% {
+            opacity: 0.7;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 1;
+            transform: scale(1.06);
+          }
+        }
+      `}</style>
+    </section>
+  );
+}
+```
+
+The `' '` must be the six-character escape in the source, not a pasted character.
+
+- [ ] **Step 3: Replace `components/sections/HowItWorks.tsx`**
+
+Keep the current file's `<section>`, heading block and `<style jsx>` exactly as they are, and change only:
+1. the imports: drop the three `@/components/phones/*Screen` imports and add `import Image from 'next/image';`
+2. delete `STEP_TWO_FILLED` and add, in its place:
+
+```tsx
+// The app's own screens, one per step. Replace the files in public/screens
+// to update them.
+const SHOTS = [
+  '/screens/communities.jpeg',
+  '/screens/lineup.jpeg',
+  '/screens/share-lineup.jpeg',
+] as const;
+```
+
+3. the props: `export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] })`, and delete the `phones` array
+4. the phone inside each step:
+
+```tsx
+            <div className="hiw-phone" role="img" aria-label={step.phone}>
+              <PhoneMockup>
+                <Image src={SHOTS[i]} alt="" fill sizes="230px" style={{ objectFit: 'cover' }} />
+              </PhoneMockup>
+            </div>
+```
+
+5. in `<style jsx>`, add after the `.hiw-phone` rule:
+
+```css
+        .hiw-phone {
+          transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hiw-step:hover .hiw-phone {
+          transform: translateY(-6px);
+        }
+```
+
+(merge the `transition` into the existing `.hiw-phone` rule rather than writing the selector twice).
+
+- [ ] **Step 4: Update the dictionaries**
+
+`phoneLabel` in the hero dictionaries:
+
+| | `phoneLabel` |
+|---|---|
+| en | `'The SPORTTIMES app: a match published, its lineup, and the lineup ready to share'` |
+| fr | `'L’app SPORTTIMES : un match publié, sa compo, et la compo prête à partager'` (U+00A0 before the colon) |
+| ar | `'تطبيق SPORTTIMES: مباراة منشورة، وتشكيلتها، ثم التشكيلة جاهزة للمشاركة'` |
+
+In the English hero file, change the comment above `phoneLabel` to `// Read out for the phone beside the text, which cycles through these screens.`
+
+`phone` of each step in the howItWorks dictionaries (they now describe the screenshots):
+
+| | step 1 | step 2 | step 3 |
+|---|---|---|---|
+| en | `'The Community tab in the SPORTTIMES app, with communities and their members'` | `'A match in the SPORTTIMES app: venue, time, community, format and the lineup on a pitch'` | `'The screen for sharing a match lineup, with a Share button'` |
+| fr | `'L’onglet Communauté de l’app SPORTTIMES, avec les communautés et leurs membres'` | `'Un match dans l’app SPORTTIMES : lieu, heure, communauté, format et la compo sur le terrain'` (U+00A0 before the colon) | `'L’écran de partage de la compo, avec le bouton Share'` |
+| ar | `'تبويب المجتمعات في تطبيق SPORTTIMES، مع المجتمعات وأعضائها'` | `'مباراة في تطبيق SPORTTIMES: المكان والوقت والمجتمع ونوع المباراة والتشكيلة على الملعب'` | `'شاشة مشاركة تشكيلة المباراة، مع زر Share'` |
+
+Replace the three `screens` dictionaries with only what the builder teaser still reads. English:
+
+```ts
+// The sample players on the builder teaser's pitch
+// (components/sections/BuilderTeaser.tsx): first names plausible for this
+// page's readers.
+const screens = {
+  // Read out for an open spot.
+  open: 'Open spot',
+  names: ['Sam', 'Leo', 'Omar', 'Theo', 'Adam', 'Noah', 'Ilyes', 'Jack', 'Ryan', 'Max'],
+} as const;
+
+export default screens;
+```
+
+French and Arabic keep their current `open` and `names` values, typed `Dictionary['screens']`, and drop every other key (and the Arabic file's comment about ملعب القرب, which no longer applies).
+
+- [ ] **Step 5: Update `components/HomePage.tsx` and delete the coded screens**
+
+```tsx
+      <Hero t={dict.hero} cta={dict.cta} builderPath={BUILDER_PATH[locale]} />
+```
+
+```tsx
+      <HowItWorks t={dict.howItWorks} />
+```
+
+```bash
+git rm components/phones/LineupScreen.tsx components/phones/CommunityScreen.tsx components/phones/ChatScreen.tsx
+```
+
+Run: `grep -rnE "LineupScreen|CommunityScreen|ChatScreen|screens\.(chat|labels|community|place|time|format|count|members|invite|next)" app components lib`
+Expected: no output.
+
+- [ ] **Step 6: Typecheck, lint, test, build**
+
+Run: `npx tsc --noEmit && npx next lint < /dev/null && npm test && npm run build < /dev/null`
+Expected: all pass. The controller checks the screenshots.
+
+- [ ] **Step 7: Commit**
+
+```bash
+git add -A components lib
+git commit -m "feat: show the app's real screens in an animated phone
+
+The hero phone floats over a lime glow and cycles through match
+published, lineup and share. How it works shows the real community,
+lineup and share screens. The coded screens are gone.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+```
