@@ -137,7 +137,7 @@ export default function Hero({
                 <span className="line-inner whitespace-nowrap">
                   {splitHeadline(line).map((char, j) => (
                     <span key={j} className="letter">
-                      {char === ' ' ? ' ' : char}
+                      {char === ' ' ? '\u00A0' : char}
                     </span>
                   ))}
                 </span>{' '}
