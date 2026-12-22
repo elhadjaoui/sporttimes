@@ -1,4 +1,5 @@
 import blog from './blog';
+import builderTeaser from './builderTeaser';
 import chrome from './chrome';
 import consent from './consent';
 import cta from './cta';
@@ -25,6 +26,7 @@ const en = {
   download,
   footer,
   blog,
+  builderTeaser,
   consent,
   cta,
   screens,

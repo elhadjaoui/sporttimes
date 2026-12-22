@@ -2,6 +2,7 @@ import dynamic from 'next/dynamic';
 import Hero from '@/components/sections/Hero';
 import Problem from '@/components/sections/Problem';
 import Blog from '@/components/sections/Blog';
+import BuilderTeaser from '@/components/sections/BuilderTeaser';
 import FAQ from '@/components/sections/FAQ';
 import type { Dictionary, Locale } from '@/lib/i18n';
 import { BUILDER_PATH } from '@/lib/site';
@@ -78,6 +79,11 @@ export default function HomePage({
       <Problem t={dict.problem} />
       <Film t={dict.film} locale={locale} />
       <HowItWorks t={dict.howItWorks} screens={dict.screens} />
+      <BuilderTeaser
+        t={dict.builderTeaser}
+        screens={dict.screens}
+        builderPath={BUILDER_PATH[locale]}
+      />
       <Sports t={dict.sports} />
       <LockerRoom t={dict.roadmap} />
       <Blog locale={locale} />

@@ -1,5 +1,6 @@
 import type { Dictionary } from '@/lib/i18n';
 import blog from './blog';
+import builderTeaser from './builderTeaser';
 import chrome from './chrome';
 import consent from './consent';
 import cta from './cta';
@@ -26,6 +27,7 @@ const fr: Dictionary = {
   download,
   footer,
   blog,
+  builderTeaser,
   consent,
   cta,
   screens,
