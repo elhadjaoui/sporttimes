@@ -18,7 +18,7 @@ const problem: Dictionary['problem'] = {
     ],
     rows: [
       { label: 'Messages pour réunir 10 joueurs', value: '47' },
-      { label: 'Désistements après 22 h', value: '2' },
+      { label: 'Désistements après 22 h', value: '2' },
       { label: 'Embrouilles sur les équipes', value: '1' },
       { label: 'Matchs annulés cette saison', value: '4' },
     ],
