@@ -1,5 +1,10 @@
+'use client';
+
+import { trackFaqOpen } from '@/lib/analytics';
 import type { Dictionary } from '@/lib/i18n';
 
+// Six questions, closed until opened. The answers stay in the page's
+// HTML inside <details>, so search engines still read them.
 export default function FAQ({ t }: { t: Dictionary['faq'] }) {
   return (
     <section
@@ -8,7 +13,7 @@ export default function FAQ({ t }: { t: Dictionary['faq'] }) {
       data-progress-label={t.progressLabel}
       data-palette="hero"
       className="relative"
-      style={{ padding: 'clamp(6rem, 12vh, 9rem) 0' }}
+      style={{ padding: 'clamp(5rem, 10vh, 8rem) 0' }}
     >
       <div className="grid-12" data-reveal>
         <div className="col-span-12 xl:col-start-2 xl:col-span-4" data-reveal-child>
@@ -22,7 +27,7 @@ export default function FAQ({ t }: { t: Dictionary['faq'] }) {
               color: 'var(--ink)',
               lineHeight: 1.02,
               letterSpacing: '-0.03em',
-              marginBottom: 40,
+              marginBottom: 32,
               maxWidth: '12ch',
             }}
           >
@@ -31,55 +36,82 @@ export default function FAQ({ t }: { t: Dictionary['faq'] }) {
         </div>
 
         <div className="col-span-12 xl:col-span-6" data-reveal-child>
-          {t.questions.map(({ question, answer }) => (
-            <div
+          {t.questions.map(({ question, answer }, i) => (
+            <details
               key={question}
-              style={{
-                padding: '22px 0',
-                borderTop: '1px solid rgba(245, 245, 240, 0.10)',
+              className="faq-item"
+              onToggle={(e) => {
+                if (e.currentTarget.open) trackFaqOpen(i + 1);
               }}
             >
-              <h3
-                className="headline-display"
-                style={{
-                  fontSize: 19,
-                  color: 'var(--ink)',
-                  lineHeight: 1.2,
-                  letterSpacing: '-0.015em',
-                  marginBottom: 8,
-                }}
-              >
-                {question}
-              </h3>
-              <p
-                style={{
-                  fontFamily: 'var(--font-body), Inter, system-ui, sans-serif',
-                  fontSize: 16,
-                  lineHeight: 1.55,
-                  color: 'var(--muted)',
-                  maxWidth: '58ch',
-                }}
-              >
+              <summary className="faq-q">
+                <span>{question}</span>
+                <span className="faq-icon" aria-hidden>
+                  +
+                </span>
+              </summary>
+              <p className="faq-a">
                 {typeof answer === 'string' ? (
                   answer
                 ) : (
-                  // The Android answer, split around its waitlist link.
                   <>
                     {answer.before}{' '}
-                    <a
-                      href="#download"
-                      className="text-lime underline underline-offset-2"
-                    >
+                    <a href="#download" className="text-lime underline underline-offset-2">
                       {answer.link}
                     </a>{' '}
                     {answer.after}
                   </>
                 )}
               </p>
-            </div>
+            </details>
           ))}
         </div>
       </div>
+
+      <style jsx>{`
+        .faq-item {
+          border-top: 1px solid rgba(245, 245, 240, 0.1);
+        }
+        .faq-item:last-child {
+          border-bottom: 1px solid rgba(245, 245, 240, 0.1);
+        }
+        .faq-q {
+          list-style: none;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          padding: 20px 0;
+          font-family: var(--font-display), Inter, sans-serif;
+          font-weight: 900;
+          font-size: 19px;
+          line-height: 1.2;
+          letter-spacing: -0.015em;
+          color: var(--ink);
+        }
+        .faq-q::-webkit-details-marker {
+          display: none;
+        }
+        .faq-icon {
+          flex: none;
+          font-size: 24px;
+          line-height: 1;
+          color: var(--lime);
+          transition: transform 220ms ease;
+        }
+        .faq-item[open] .faq-icon {
+          transform: rotate(45deg);
+        }
+        .faq-a {
+          margin: 0 0 22px;
+          max-width: 58ch;
+          font-family: var(--font-body), Inter, system-ui, sans-serif;
+          font-size: 16px;
+          line-height: 1.55;
+          color: var(--muted);
+        }
+      `}</style>
     </section>
   );
 }
