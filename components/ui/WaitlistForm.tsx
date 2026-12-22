@@ -7,7 +7,7 @@ import {
   type CSSProperties,
   type FormEvent,
 } from 'react';
-import { trackWaitlistSubmit } from '@/lib/analytics';
+import { trackWaitlistSignup } from '@/lib/analytics';
 import type { Dictionary } from '@/lib/i18n';
 
 type Source = 'hero' | 'download' | 'footer' | 'sticky' | 'inline';
@@ -147,7 +147,7 @@ export default function WaitlistForm({
         body: formData,
       });
       setState('success');
-      trackWaitlistSubmit(source);
+      trackWaitlistSignup(source);
     } catch {
       setState('error');
     }
