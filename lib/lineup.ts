@@ -62,14 +62,15 @@ export function filledCount(lineup: Pick<Lineup, 'players'>): number {
 }
 
 // The spots of one team, goalkeeper first. The goalkeeper stands just off
-// the goal line; the other lines spread from 0.19 to 0.44 of the pitch, short of halfway.
-// The second team mirrors the first.
+// the goal line; the other lines spread from 0.19 to 0.42 of the pitch,
+// leaving room at halfway for both teams' names. The second team mirrors
+// the first.
 export function spots(format: Format, team: 0 | 1): Spot[] {
   const lines = FORMATIONS[format];
   const outfieldGaps = Math.max(lines.length - 2, 1);
   const result: Spot[] = [];
   lines.forEach((count, line) => {
-    const depth = line === 0 ? 0.07 : 0.19 + ((line - 1) * 0.25) / outfieldGaps;
+    const depth = line === 0 ? 0.07 : 0.19 + ((line - 1) * 0.23) / outfieldGaps;
     for (let i = 0; i < count; i++) {
       const across = (i + 1) / (count + 1);
       result.push(

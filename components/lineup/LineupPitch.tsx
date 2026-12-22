@@ -83,13 +83,13 @@ export default function LineupPitch({
           height: 100%;
         }
         .pitch-spot {
-          --s: 12cqw;
+          --s: 11cqw;
           position: absolute;
           width: 24cqw;
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 1.4cqw;
+          gap: 1cqw;
           transform: translate(-50%, -50%);
         }
         .pitch-small .pitch-spot {
