@@ -48,7 +48,7 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
           <li key={step.title} className="hiw-step" data-reveal-child>
             <div className="hiw-phone" role="img" aria-label={step.phone}>
               <PhoneMockup>
-                <Image src={SHOTS[i]} alt="" fill sizes="230px" style={{ objectFit: 'cover' }} />
+                <Image src={SHOTS[i]} alt="" fill sizes="280px" style={{ objectFit: 'cover' }} />
               </PhoneMockup>
             </div>
             <div className="hiw-num">{String(i + 1).padStart(2, '0')}</div>
@@ -74,7 +74,7 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
           align-items: flex-start;
         }
         .hiw-phone {
-          width: min(100%, 230px);
+          width: min(100%, 280px);
           margin-bottom: 24px;
           transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
         }
@@ -117,11 +117,11 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
             display: none;
           }
           .hiw-step {
-            flex: 0 0 72vw;
+            flex: 0 0 78vw;
             scroll-snap-align: center;
           }
           .hiw-phone {
-            width: min(100%, 210px);
+            width: min(100%, 250px);
           }
         }
       `}</style>

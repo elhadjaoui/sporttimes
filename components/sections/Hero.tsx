@@ -146,13 +146,13 @@ export default function Hero({
           <CtaGroup t={cta} location="hero" builderPath={builderPath} />
         </div>
 
-        <div className="col-span-12 xl:col-start-9 xl:col-span-4 flex justify-center">
+        <div className="col-span-12 xl:col-start-8 xl:col-span-5 flex justify-center">
           <div className="hero-stage">
             <div className="hero-glow" aria-hidden />
             <div
               role="img"
               aria-label={t.phoneLabel}
-              className="hero-phone w-[min(72vw,260px)] xl:w-[300px]"
+              className="hero-phone w-[min(78vw,300px)] xl:w-[340px] 2xl:w-[390px]"
             >
               <PhoneMockup>
                 <ScreenCycle shots={SHOTS} still={STILL} priority />
