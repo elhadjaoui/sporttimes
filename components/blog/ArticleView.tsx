@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
 import ArticleCard from '@/components/blog/ArticleCard';
-import BetaButton from '@/components/ui/BetaButton';
+import AppStoreButton from '@/components/ui/AppStoreButton';
 import {
   type Article,
   articlePath,
@@ -136,7 +136,7 @@ export default function ArticleView({ article }: { article: Article }) {
               {t.cta.body}
             </p>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-              <BetaButton location="blog" label={t.cta.joinBeta} />
+              <AppStoreButton location="blog" label={t.cta.appStore} />
               <a
                 href={`${HOME_PATH[article.locale]}#download`}
                 className="font-mono text-[12px] tracking-[0.18em] uppercase"

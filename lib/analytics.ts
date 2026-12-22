@@ -55,17 +55,3 @@ export function trackFaqOpen(number: number) {
 export function trackLineupShare(method: 'link' | 'image') {
   send('lineup_share', { method });
 }
-
-// The beta buttons' event, until they are gone.
-export type BetaButtonLocation =
-  | 'hero'
-  | 'footer'
-  | 'not_found'
-  | 'invite'
-  | 'blog'
-  | 'download';
-
-export function trackBetaClick(location: BetaButtonLocation) {
-  track('beta_click', { location });
-  trackGA('beta_click', { location });
-}

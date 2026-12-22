@@ -26,8 +26,8 @@ const blog = {
   cta: {
     eyebrow: 'Try it',
     heading: 'Organise your next match in the app.',
-    body: 'The iOS beta is open now. On Android? Join the waitlist and we’ll email you at launch.',
-    joinBeta: 'Join the iOS beta ↗',
+    body: 'SPORTTIMES is on the App Store. On Android? Join the waitlist and we’ll email you at launch.',
+    appStore: 'Download on the App Store',
     waitlist: 'Join the Android waitlist',
   },
   // Breadcrumb trail in search results.

@@ -1,8 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import BetaButton from '@/components/ui/BetaButton';
-import { LAUNCH_LABEL } from '@/lib/site';
+import AppStoreButton from '@/components/ui/AppStoreButton';
 
 type Kind = 'match' | 'team' | 'invite' | 'community';
 
@@ -29,7 +28,8 @@ const COPY: Record<Kind, { eyebrow: string; headline: string }> = {
   },
 };
 
-const SUB_COPY = `SPORTTIMES is in beta on iOS, and the public launch is planned for ${LAUNCH_LABEL}. Join the beta, install the app, then open this link again to see your invite.`;
+const SUB_COPY =
+  'Install SPORTTIMES from the App Store, then open this link again to see your invite.';
 
 export default function InviteFallback({ kind }: InviteFallbackProps) {
   const { eyebrow, headline } = COPY[kind];
@@ -49,9 +49,9 @@ export default function InviteFallback({ kind }: InviteFallbackProps) {
         <p className="invite-subcopy">{SUB_COPY}</p>
 
         <div className="invite-cta">
-          <BetaButton location="invite" />
+          <AppStoreButton location="invite" label="Download on the App Store" />
           <p className="invite-android">
-            iOS only for now. On Android?{' '}
+            iPhone only for now. On Android?{' '}
             <Link href="/#download" className="invite-android-link">
               Join the waitlist
             </Link>

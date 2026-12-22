@@ -4,7 +4,7 @@ heading: Compo foot à 5 : quatre formations et quand les utiliser
 description: Les quatre compos de foot à 5 qui marchent entre amis : 2-1-1, le losange 1-2-1, le carré 2-2 et le 1-1-2. Quand choisir chacune et comment placer ton équipe.
 phrase: compo foot à 5
 published: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-22
 translation: five-a-side-formations
 ---
 
@@ -77,6 +77,6 @@ Au [foot entre amis](/fr/blog/organiser-foot-entre-amis-chaque-semaine), le plus
 
 Dans SPORTTIMES, l’organisateur choisit le format en créant le match, et il s’affiche sous forme de terrain avec les postes. Chaque joueur choisit son poste en rejoignant le match : la compo est faite avant que quiconque parte de chez soi, et on voit tout de suite que personne n’a pris la défense.
 
-Le football est disponible dans la bêta iOS. C’est gratuit : [sporttimes.app](https://www.sporttimes.app/fr).
+Le football est disponible sur l’App Store. C’est gratuit : [sporttimes.app](https://www.sporttimes.app/fr).
 
 *À lire ensuite : [Comment faire des équipes équilibrées au foot à 5](/fr/blog/faire-des-equipes-equilibrees).*

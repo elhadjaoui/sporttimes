@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import BetaButton from '@/components/ui/BetaButton';
+import AppStoreButton from '@/components/ui/AppStoreButton';
 import MagneticButton from '@/components/ui/MagneticButton';
 import RootShell from '@/components/ui/RootShell';
 
 export const metadata: Metadata = {
   title: 'Page not found — SPORTTIMES',
   description:
-    "This page doesn't exist. Head back to SPORTTIMES or join the iOS beta.",
+    "This page doesn't exist. Head back to SPORTTIMES or get the app on the App Store.",
 };
 
 export default function NotFound() {
@@ -49,7 +49,7 @@ export default function NotFound() {
               <MagneticButton href="/" variant="primary">
                 Back to home
               </MagneticButton>
-              <BetaButton location="not_found" variant="ghost" />
+              <AppStoreButton location="not_found" label="Download on the App Store" variant="ghost" />
             </div>
           </div>
         </div>

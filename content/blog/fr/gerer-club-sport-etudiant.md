@@ -4,7 +4,7 @@ heading: Gérer un club de sport étudiant : ce que j’ai appris à 42
 description: Ce que j’ai appris en gérant le club de sport de 42 : attirer les étudiants, tenir les matchs chaque semaine pendant les rushs, et ce que j’ai arrêté de faire.
 phrase: club de sport étudiant
 published: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-22
 translation: running-a-student-sports-club
 draft: true
 ---
@@ -72,4 +72,4 @@ SPORTTIMES est né de ce club. L’application donne à une communauté comme la
 
 [Une phrase honnête sur la façon dont ça se passe jusqu'ici, avec un vrai chiffre si vous en avez un.]
 
-C’est gratuit, et le football est disponible dans la bêta iOS : [sporttimes.app](https://www.sporttimes.app/fr). Si tu gères un club étudiant et que tu veux l’essayer avec ta communauté, écris-moi à contact@sporttimes.app.
+C’est gratuit, et le football est disponible sur l’App Store : [sporttimes.app](https://www.sporttimes.app/fr). Si tu gères un club étudiant et que tu veux l’essayer avec ta communauté, écris-moi à contact@sporttimes.app.

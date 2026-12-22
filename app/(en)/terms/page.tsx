@@ -60,8 +60,8 @@ export default function TermsPage() {
 
           <Section title="1 · The app">
             <p>
-              SPORTTIMES is currently in beta. Features may change and data
-              may be reset.
+              SPORTTIMES is a young app. Features may change as we improve
+              it.
             </p>
             <p style={{ marginTop: '0.75rem' }}>
               SPORTTIMES helps communities organize matches, visualize

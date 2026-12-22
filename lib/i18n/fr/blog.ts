@@ -25,8 +25,8 @@ const blog: Dictionary['blog'] = {
   cta: {
     eyebrow: 'Essaie',
     heading: 'Organise ton prochain match dans l’appli.',
-    body: 'La bêta iOS est ouverte. Sur Android ? Inscris-toi sur la liste d’attente et on t’écrit au lancement.',
-    joinBeta: 'Rejoindre la bêta iOS ↗',
+    body: 'SPORTTIMES est sur l’App Store. Sur Android ? Inscris-toi sur la liste d’attente et on t’écrit au lancement.',
+    appStore: 'Télécharger sur l’App Store',
     waitlist: 'Liste d’attente Android',
   },
   breadcrumbHome: 'Accueil',

@@ -4,7 +4,7 @@ heading: Five-a-side formations: four shapes and when to use each
 description: The four 5-a-side formations that work for casual teams: 2-1-1, the 1-2-1 diamond, the 2-2 box and 1-1-2. When to use each and how to set your lineup.
 phrase: 5-a-side formations
 published: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-22
 ---
 
 ![A floodlit five-a-side pitch at night](/images/blog/header-night-pitch.webp)
@@ -78,6 +78,6 @@ The hardest part of a formation in casual football is not the tactics. It is tha
 
 In SPORTTIMES, the organiser picks the format when creating the match, and it is drawn as a pitch with positions. Players choose their position when they join, so the shape is settled before anyone leaves home, and you can see at a glance that nobody has picked defender yet.
 
-Football is live in the iOS beta. It is free: [sporttimes.app](https://www.sporttimes.app).
+Football is live on the App Store. It is free: [sporttimes.app](https://www.sporttimes.app).
 
 *Read next: [How to organise a football match without the group-chat chaos](/blog/organise-football-match).*

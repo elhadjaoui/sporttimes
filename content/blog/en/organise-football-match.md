@@ -4,7 +4,7 @@ heading: How to organise a football match without the group-chat chaos
 description: How to organise a football match step by step: pick a format, book a pitch, fill the lineup, handle dropouts and get everyone to kick-off on time.
 phrase: organise a football match
 published: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-22
 ---
 
 To organise a football match, fix four things before you invite anyone: the format, the time, the pitch and who can join. Then put the lineup where everyone can see it, so players claim a spot instead of replying "maybe" in a group chat.
@@ -110,7 +110,7 @@ Full disclosure: SPORTTIMES is our app. It's built around the lineup and does th
 
 Setting up a match takes about 30 seconds. Football is live today, from 5v5 to 11v11. Basketball, volleyball, handball, padel, futsal and rugby are coming soon.
 
-The app is in beta on iOS, through TestFlight. Android is on the way: [join the waitlist](/#download) and we'll email you at launch. The public launch is planned for Q1 2027.
+The app is on the App Store for iPhone. Android is on the way: [join the waitlist](/#download) and we'll email you when it's out.
 
 ## Quick answers
 

@@ -23,17 +23,17 @@ const OG_IMAGE_PATH = '/opengraph-image';
 
 export const HOME_TITLE = "SPORTTIMES — Run your community's weekly games";
 export const HOME_DESCRIPTION =
-  "The easiest way to run your community's weekly games. Publish the match, watch the lineup fill, share it in your group chat. iOS beta open now.";
+  "The easiest way to run your community's weekly games. Publish the match, watch the lineup fill, share it in your group chat. Now on the App Store for iPhone.";
 
 // The French homepage (app/fr/page.tsx).
 export const HOME_TITLE_FR = 'SPORTTIMES — Le match hebdo de ta communauté, sans galère';
 export const HOME_DESCRIPTION_FR =
-  'Le plus simple pour organiser les matchs de ta communauté, chaque semaine. Publie le match, regarde la compo se remplir, partage-la dans ton groupe WhatsApp. Bêta iOS ouverte.';
+  'Le plus simple pour organiser les matchs de ta communauté, chaque semaine. Publie le match, regarde la compo se remplir, partage-la dans ton groupe WhatsApp. Maintenant sur l’App Store pour iPhone.';
 
 // The Arabic homepage (app/ar/page.tsx).
 export const HOME_TITLE_AR = 'SPORTTIMES — نظّم مباراة مجتمعك كل أسبوع، بلا عناء';
 export const HOME_DESCRIPTION_AR =
-  'أسهل طريقة لتنظيم مباريات مجتمعك كل أسبوع. انشر المباراة، وتابع التشكيلة وهي تكتمل، ثم شاركها في مجموعة الواتساب. النسخة التجريبية على iOS مفتوحة الآن.';
+  'أسهل طريقة لتنظيم مباريات مجتمعك كل أسبوع. انشر المباراة، وتابع التشكيلة وهي تكتمل، ثم شاركها في مجموعة الواتساب. متوفر الآن على App Store لأجهزة iPhone.';
 
 const HOME_DESCRIPTIONS: Record<Locale, string> = {
   en: HOME_DESCRIPTION,
