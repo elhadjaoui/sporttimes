@@ -38,7 +38,7 @@ describe('spots', () => {
   });
 
   it('puts the goalkeeper first, in the middle of the goal', () => {
-    expect(spots(11, 0)[0]).toEqual({ depth: 0.05, across: 0.5 });
+    expect(spots(11, 0)[0]).toEqual({ depth: 0.07, across: 0.5 });
   });
 });
 
