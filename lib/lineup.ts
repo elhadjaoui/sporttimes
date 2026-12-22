@@ -1,0 +1,101 @@
+// A football lineup: two teams on one pitch, as the app shows it. The
+// homepage's coded screens, the lineup builder and the share images all
+// draw from this.
+
+export const FORMATS = [5, 6, 7, 11] as const;
+export type Format = (typeof FORMATS)[number];
+
+// Players per line, from the goalkeeper out. One shape per format.
+export const FORMATIONS: Record<Format, readonly number[]> = {
+  5: [1, 2, 2],
+  6: [1, 2, 2, 1],
+  7: [1, 3, 2, 1],
+  11: [1, 4, 3, 3],
+};
+
+// Longest player or team name, in characters.
+export const NAME_MAX = 20;
+
+export type Lineup = {
+  format: Format;
+  // Empty means the language's default name (Team A, Team B).
+  teams: [string, string];
+  // One name per spot, in the order of spots(): goalkeeper first, then
+  // line by line. '' is an open spot.
+  players: [string[], string[]];
+  place: string;
+  time: string;
+};
+
+// Where a spot sits, as fractions of the pitch: `depth` from the first
+// team's goal line (0) to the second team's (1), `across` from one
+// touchline (0) to the other (1).
+export type Spot = { depth: number; across: number };
+
+export function isFormat(value: unknown): value is Format {
+  return FORMATS.includes(value as Format);
+}
+
+export function emptyLineup(format: Format = 5): Lineup {
+  return {
+    format,
+    teams: ['', ''],
+    players: [Array(format).fill(''), Array(format).fill('')],
+    place: '',
+    time: '',
+  };
+}
+
+// Keeps the names that still fit when the format changes; new spots open.
+export function withFormat(lineup: Lineup, format: Format): Lineup {
+  const resize = (names: string[]) =>
+    Array.from({ length: format }, (_, i) => names[i] ?? '');
+  return {
+    ...lineup,
+    format,
+    players: [resize(lineup.players[0]), resize(lineup.players[1])],
+  };
+}
+
+export function filledCount(lineup: Pick<Lineup, 'players'>): number {
+  return lineup.players.flat().filter((name) => name.trim() !== '').length;
+}
+
+// The spots of one team, goalkeeper first. The goalkeeper stands just off
+// the goal line; the other lines spread from 0.17 to 0.40 of the pitch,
+// short of halfway. The second team mirrors the first.
+export function spots(format: Format, team: 0 | 1): Spot[] {
+  const lines = FORMATIONS[format];
+  const outfieldGaps = Math.max(lines.length - 2, 1);
+  const result: Spot[] = [];
+  lines.forEach((count, line) => {
+    const depth = line === 0 ? 0.05 : 0.17 + ((line - 1) * 0.23) / outfieldGaps;
+    for (let i = 0; i < count; i++) {
+      const across = (i + 1) / (count + 1);
+      result.push(
+        team === 0 ? { depth, across } : { depth: 1 - depth, across: 1 - across }
+      );
+    }
+  });
+  return result;
+}
+
+// The first `filled` names, placed on each team in turn, goalkeepers
+// first, the way a lineup fills in the app.
+export function sampleLineup(
+  names: readonly string[],
+  filled: number,
+  format: Format = 5
+): Lineup {
+  const lineup = emptyLineup(format);
+  const count = Math.min(filled, names.length, format * 2);
+  for (let i = 0; i < count; i++) {
+    lineup.players[i % 2][Math.floor(i / 2)] = names[i];
+  }
+  return lineup;
+}
+
+// The letter in a player's avatar.
+export function initial(name: string): string {
+  return (Array.from(name.trim())[0] ?? '').toUpperCase();
+}
