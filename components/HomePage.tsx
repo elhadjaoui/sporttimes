@@ -77,7 +77,7 @@ export default function HomePage({
       />
       <Problem t={dict.problem} />
       <Film t={dict.film} locale={locale} />
-      <HowItWorks t={dict.howItWorks} />
+      <HowItWorks t={dict.howItWorks} screens={dict.screens} />
       <Sports t={dict.sports} />
       <LockerRoom t={dict.roadmap} />
       <Blog locale={locale} />

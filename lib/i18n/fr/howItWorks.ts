@@ -1,44 +1,26 @@
 import type { Dictionary } from '@/lib/i18n';
 
 const howItWorks: Dictionary['howItWorks'] = {
-  progressLabel: 'Comment ça marche',
-  stepLabel: 'étape 0{n} — 03',
+  progressLabel: 'Le principe',
+  eyebrow: 'Le principe',
+  headline: 'Crée. Publie. Partage.',
   steps: [
     {
-      head: 'Crée ta communauté.',
-      sub: 'La bande de la fac, l’équipe du boulot, ta section au club ou tes potes du quartier. Un seul lien pour inviter tout le monde.',
-      alt: 'L’onglet Communauté de SPORTTIMES, avec les communautés populaires et proches, publiques ou privées.',
+      title: 'Crée ta communauté.',
+      body: 'Invite tout le monde avec un lien.',
+      phone: 'Une communauté dans l’app : ses membres, le prochain match et un bouton Inviter',
     },
     {
-      head: 'Publie le match.',
-      sub: 'Regarde la compo se remplir — qui joue, et à quel poste, en direct.',
-      alt: 'L’écran « Match published » de SPORTTIMES, avec les boutons pour inviter les membres ou voir le match.',
+      title: 'Publie le match.',
+      body: 'La compo se remplit toute seule.',
+      phone: 'Une compo à 5 contre 5 dans l’app, 7 places prises sur 10',
     },
     {
-      head: 'Partage la compo.',
-      sub: 'Envoie-la dans le groupe WhatsApp : tout le monde sait qui vient.',
-      alt: 'L’écran de partage d’une compo dans SPORTTIMES, avec l’organisateur, le terrain, l’horaire, le format et un bouton Partager.',
+      title: 'Partage-la dans le groupe.',
+      body: 'Tout le monde sait qui vient.',
+      phone: 'La compo partagée dans un groupe WhatsApp, avec les réponses des joueurs',
     },
   ],
-  lineupAlt:
-    'Un match dans l’app SPORTTIMES : terrain, horaire, communauté et une compo à 5 contre 5, avec deux joueurs inscrits et huit places libres.',
-  srHeading: '{num}. {head} {sub}',
-  chips: [
-    { eyebrow: 'Demande', title: 'Acceptée' },
-    // DG = défenseur gauche (LB in English).
-    { eyebrow: 'Place prise', title: 'Karim · DG' },
-    { eyebrow: 'Compo partagée', title: 'Groupe WhatsApp' },
-  ],
-  ticked: '{title} ✓',
-  counter: { eyebrow: 'compo', of: '/10' },
-  mobile: {
-    eyebrow: 'comment ça marche',
-    heading: 'Du groupe au onze confirmé.',
-  },
-  reducedMotion: {
-    heading: 'Tout le monde sait qui vient.',
-    body: 'Crée ta communauté, publie le match, envoie la compo sur WhatsApp. Fini de compter les « moi ! » dans le groupe.',
-  },
 };
 
 export default howItWorks;
