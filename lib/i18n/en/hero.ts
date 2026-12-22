@@ -1,18 +1,13 @@
+// The first screen (components/sections/Hero.tsx). The calls to action
+// under the subheadline come from cta.ts.
 const hero = {
   progressLabel: 'Welcome',
-  eyebrow: 'Made for the one who organizes · and everyone who plays',
-  // One item per line of the headline.
+  eyebrow: 'For the one who organises, and everyone who plays',
+  // One item per line of the headline. Lines never wrap.
   headline: ['Stop chasing.', 'Start playing.'],
-  subheadline: "The easiest way to run your community's weekly games.",
-  lede: "See who's playing before anyone turns up.",
-  joinBeta: 'Join the iOS beta ↗',
-  seeHow: 'See how it works',
-  android: {
-    before: 'iOS only for now. On Android?',
-    link: 'Join the waitlist',
-    after: '.',
-  },
-  scroll: 'Scroll to explore',
+  subheadline: 'Publish the match. Watch the lineup fill. Share it in the group chat.',
+  // Read out for the phone beside the text.
+  phoneLabel: 'A 5v5 lineup filling up in the SPORTTIMES app',
 } as const;
 
 export default hero;

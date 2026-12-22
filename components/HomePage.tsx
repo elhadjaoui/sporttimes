@@ -4,6 +4,7 @@ import Problem from '@/components/sections/Problem';
 import Blog from '@/components/sections/Blog';
 import FAQ from '@/components/sections/FAQ';
 import type { Dictionary, Locale } from '@/lib/i18n';
+import { BUILDER_PATH } from '@/lib/site';
 
 // Below-the-fold sections — code-split so the initial JS payload
 // stays lean. Each has a height-preserving fallback to avoid layout
@@ -68,7 +69,12 @@ export default function HomePage({
           }}
         />
       )}
-      <Hero t={dict.hero} />
+      <Hero
+        t={dict.hero}
+        cta={dict.cta}
+        screens={dict.screens}
+        builderPath={BUILDER_PATH[locale]}
+      />
       <Problem t={dict.problem} />
       <Film t={dict.film} locale={locale} />
       <HowItWorks t={dict.howItWorks} />
