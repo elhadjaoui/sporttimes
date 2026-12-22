@@ -1,16 +1,22 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import LineupScreen from '@/components/phones/LineupScreen';
+import { useEffect, useRef } from 'react';
+import ScreenCycle from '@/components/phones/ScreenCycle';
 import CtaGroup from '@/components/ui/CtaGroup';
 import PhoneMockup from '@/components/ui/PhoneMockup';
 import type { Dictionary } from '@/lib/i18n';
 import { splitHeadline } from '@/lib/splitHeadline';
 
-// The phone's lineup starts with this many players; one more joins after
-// load, so the first thing that moves on the page is the product working.
-const FIRST_FILLED = 8;
-const FILL_DELAY_MS = 1400;
+// The app's own screens, in the order of the subheadline: the match is
+// published, the lineup fills, the lineup goes to the group chat. Replace
+// the files in public/screens to update them.
+const SHOTS = [
+  '/screens/match-created.jpeg',
+  '/screens/lineup.jpeg',
+  '/screens/share-lineup.jpeg',
+] as const;
+// Reduced motion holds the lineup.
+const STILL = 1;
 
 // Interpolate between ink (F5F5F0) and lime (D4FF3A) based on proximity (0..1)
 function interpolateColor(t: number): string {
@@ -23,31 +29,19 @@ function interpolateColor(t: number): string {
 }
 
 // The first screen: the promise beside the product. The text is readable
-// at first paint; nothing hides it for an entrance. The phone sits right
-// of the text on desktop and under the buttons on a phone.
+// at first paint; nothing hides it for an entrance. The phone floats over
+// a lime glow and cycles through the app's real screens. It sits right of
+// the text on desktop and under the buttons on a phone.
 export default function Hero({
   t,
   cta,
-  screens,
   builderPath,
 }: {
   t: Dictionary['hero'];
   cta: Dictionary['cta'];
-  screens: Dictionary['screens'];
   builderPath: string;
 }) {
   const rootRef = useRef<HTMLElement>(null);
-  const [filled, setFilled] = useState(FIRST_FILLED);
-
-  useEffect(() => {
-    // Reduced motion gets the full lineup at once.
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const timer = window.setTimeout(
-      () => setFilled(FIRST_FILLED + 1),
-      reduced ? 0 : FILL_DELAY_MS
-    );
-    return () => window.clearTimeout(timer);
-  }, []);
 
   // Proximity-based hover on headline letters. The nearer the cursor, the
   // more lime the letter, and the more it lifts.
@@ -153,13 +147,64 @@ export default function Hero({
         </div>
 
         <div className="col-span-12 xl:col-start-9 xl:col-span-4 flex justify-center">
-          <div role="img" aria-label={t.phoneLabel} className="w-[min(72vw,260px)] xl:w-[300px]">
-            <PhoneMockup>
-              <LineupScreen t={screens} filled={filled} fresh={filled > FIRST_FILLED} />
-            </PhoneMockup>
+          <div className="hero-stage">
+            <div className="hero-glow" aria-hidden />
+            <div
+              role="img"
+              aria-label={t.phoneLabel}
+              className="hero-phone w-[min(72vw,260px)] xl:w-[300px]"
+            >
+              <PhoneMockup>
+                <ScreenCycle shots={SHOTS} still={STILL} priority />
+              </PhoneMockup>
+            </div>
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        .hero-stage {
+          position: relative;
+          display: flex;
+          justify-content: center;
+        }
+        .hero-glow {
+          position: absolute;
+          inset: -18% -40%;
+          background: radial-gradient(
+            closest-side,
+            rgba(212, 255, 58, 0.3),
+            rgba(212, 255, 58, 0) 72%
+          );
+          filter: blur(30px);
+          pointer-events: none;
+          animation: hero-glow 7s ease-in-out infinite;
+        }
+        .hero-phone {
+          position: relative;
+          animation: hero-float 6s ease-in-out infinite;
+        }
+        @keyframes hero-float {
+          0%,
+          100% {
+            transform: translateY(0) rotate(-2deg);
+          }
+          50% {
+            transform: translateY(-12px) rotate(-0.5deg);
+          }
+        }
+        @keyframes hero-glow {
+          0%,
+          100% {
+            opacity: 0.7;
+            transform: scale(1);
+          }
+          50% {
+            opacity: 1;
+            transform: scale(1.06);
+          }
+        }
+      `}</style>
     </section>
   );
 }

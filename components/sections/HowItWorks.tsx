@@ -1,29 +1,20 @@
 'use client';
 
-import ChatScreen from '@/components/phones/ChatScreen';
-import CommunityScreen from '@/components/phones/CommunityScreen';
-import LineupScreen from '@/components/phones/LineupScreen';
+import Image from 'next/image';
 import PhoneMockup from '@/components/ui/PhoneMockup';
 import type { Dictionary } from '@/lib/i18n';
 
-// The lineup the second phone shows.
-const STEP_TWO_FILLED = 7;
+// The app's own screens, one per step. Replace the files in public/screens
+// to update them.
+const SHOTS = [
+  '/screens/communities.jpeg',
+  '/screens/lineup.jpeg',
+  '/screens/share-lineup.jpeg',
+] as const;
 
 // How it works in one screen: three small phones, side by side on desktop
 // and a horizontal swipe on a phone.
-export default function HowItWorks({
-  t,
-  screens,
-}: {
-  t: Dictionary['howItWorks'];
-  screens: Dictionary['screens'];
-}) {
-  const phones = [
-    <CommunityScreen key="community" t={screens} />,
-    <LineupScreen key="lineup" t={screens} filled={STEP_TWO_FILLED} />,
-    <ChatScreen key="chat" t={screens} />,
-  ];
-
+export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
   return (
     <section
       id="how-it-works"
@@ -56,7 +47,9 @@ export default function HowItWorks({
         {t.steps.map((step, i) => (
           <li key={step.title} className="hiw-step" data-reveal-child>
             <div className="hiw-phone" role="img" aria-label={step.phone}>
-              <PhoneMockup>{phones[i]}</PhoneMockup>
+              <PhoneMockup>
+                <Image src={SHOTS[i]} alt="" fill sizes="230px" style={{ objectFit: 'cover' }} />
+              </PhoneMockup>
             </div>
             <div className="hiw-num">{String(i + 1).padStart(2, '0')}</div>
             <h3 className="hiw-title">{step.title}</h3>
@@ -83,6 +76,10 @@ export default function HowItWorks({
         .hiw-phone {
           width: min(100%, 230px);
           margin-bottom: 24px;
+          transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .hiw-step:hover .hiw-phone {
+          transform: translateY(-6px);
         }
         .hiw-num {
           font-family: var(--font-mono), monospace;

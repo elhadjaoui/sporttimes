@@ -8,17 +8,17 @@ const howItWorks = {
     {
       title: 'Create your community.',
       body: 'Invite everyone with one link.',
-      phone: 'A community in the app: its members, the next match and an Invite button',
+      phone: 'The Community tab in the SPORTTIMES app, with communities and their members',
     },
     {
       title: 'Publish the match.',
       body: 'The lineup fills itself.',
-      phone: 'A 5v5 lineup in the app with 7 of 10 spots filled',
+      phone: 'A match in the SPORTTIMES app: venue, time, community, format and the lineup on a pitch',
     },
     {
       title: 'Share it in the group chat.',
       body: 'Everyone knows who’s in.',
-      phone: 'The lineup shared in a group chat, with players replying',
+      phone: 'The screen for sharing a match lineup, with a Share button',
     },
   ],
 } as const;

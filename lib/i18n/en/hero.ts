@@ -6,8 +6,8 @@ const hero = {
   // One item per line of the headline. Lines never wrap.
   headline: ['Stop chasing.', 'Start playing.'],
   subheadline: 'Publish the match. Watch the lineup fill. Share it in the group chat.',
-  // Read out for the phone beside the text.
-  phoneLabel: 'A 5v5 lineup filling up in the SPORTTIMES app',
+  // Read out for the phone beside the text, which cycles through these screens.
+  phoneLabel: 'The SPORTTIMES app: a match published, its lineup, and the lineup ready to share',
 } as const;
 
 export default hero;

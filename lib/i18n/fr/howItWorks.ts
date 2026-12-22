@@ -8,17 +8,17 @@ const howItWorks: Dictionary['howItWorks'] = {
     {
       title: 'Crée ta communauté.',
       body: 'Invite tout le monde avec un lien.',
-      phone: 'Une communauté dans l’app : ses membres, le prochain match et un bouton Inviter',
+      phone: 'L’onglet Communauté de l’app SPORTTIMES, avec les communautés et leurs membres',
     },
     {
       title: 'Publie le match.',
       body: 'La compo se remplit toute seule.',
-      phone: 'Une compo à 5 contre 5 dans l’app, 7 places prises sur 10',
+      phone: 'Un match dans l’app SPORTTIMES : lieu, heure, communauté, format et la compo sur le terrain',
     },
     {
       title: 'Partage-la dans le groupe.',
       body: 'Tout le monde sait qui vient.',
-      phone: 'La compo partagée dans un groupe WhatsApp, avec les réponses des joueurs',
+      phone: 'L’écran de partage de la compo, avec le bouton Share',
     },
   ],
 };

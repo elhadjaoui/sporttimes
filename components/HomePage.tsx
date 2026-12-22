@@ -70,15 +70,10 @@ export default function HomePage({
           }}
         />
       )}
-      <Hero
-        t={dict.hero}
-        cta={dict.cta}
-        screens={dict.screens}
-        builderPath={BUILDER_PATH[locale]}
-      />
+      <Hero t={dict.hero} cta={dict.cta} builderPath={BUILDER_PATH[locale]} />
       <Problem t={dict.problem} />
       <Film t={dict.film} locale={locale} />
-      <HowItWorks t={dict.howItWorks} screens={dict.screens} />
+      <HowItWorks t={dict.howItWorks} />
       <BuilderTeaser
         t={dict.builderTeaser}
         screens={dict.screens}

@@ -5,7 +5,7 @@ const hero: Dictionary['hero'] = {
   eyebrow: 'Pour qui organise, et pour toute l’équipe',
   headline: ['Zéro relance.', 'Place au jeu.'],
   subheadline: 'Publie le match. Regarde la compo se remplir. Partage-la dans le groupe.',
-  phoneLabel: 'Une compo à 5 contre 5 qui se remplit dans l’app SPORTTIMES',
+  phoneLabel: 'L’app SPORTTIMES : un match publié, sa compo, et la compo prête à partager',
 };
 
 export default hero;
