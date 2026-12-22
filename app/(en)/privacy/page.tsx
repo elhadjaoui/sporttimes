@@ -1,6 +1,8 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
+import CookieSettingsButton from '@/components/ui/CookieSettingsButton';
 import { formatDate } from '@/lib/blog';
+import { GA_ID } from '@/lib/consent';
 import { pageMetadata } from '@/lib/metadata';
 import { CONTACT_EMAIL, PRIVACY_UPDATED } from '@/lib/site';
 
@@ -103,6 +105,16 @@ export default function PrivacyPage() {
               (app servers), and Vercel (website hosting and visitor
               analytics). Apple and Google handle sign-in if you choose them.
             </p>
+            {GA_ID && (
+              <p style={{ marginTop: '0.75rem' }}>
+                On the website, we also use Google Analytics to see which
+                pages people read and how they found us, but only if you
+                accept cookies in the banner. It sets cookies (_ga) that last
+                up to 13 months, and we don&rsquo;t use it for ads. You can
+                change your choice at any time:{' '}
+                <CookieSettingsButton>cookie settings</CookieSettingsButton>.
+              </p>
+            )}
           </Section>
 
           <Section title="4 · Your controls">

@@ -1,5 +1,6 @@
 import blog from './blog';
 import chrome from './chrome';
+import consent from './consent';
 import download from './download';
 import faq from './faq';
 import film from './film';
@@ -22,6 +23,7 @@ const en = {
   download,
   footer,
   blog,
+  consent,
 } as const;
 
 export default en;

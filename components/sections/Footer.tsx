@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { useCurrentYear } from '@/hooks/useCurrentYear';
 import { trackBetaClick } from '@/lib/analytics';
+import { GA_ID, openConsent } from '@/lib/consent';
 import type { Dictionary } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
 import {
@@ -484,6 +485,26 @@ export default function Footer({
                 {l.label}
               </a>
             ))}
+            {GA_ID && (
+              <button
+                type="button"
+                onClick={openConsent}
+                className="footer-link tap-target"
+                style={{
+                  background: 'transparent',
+                  border: 'none',
+                  padding: 0,
+                  cursor: 'pointer',
+                  font: 'inherit',
+                  letterSpacing: 'inherit',
+                  textTransform: 'inherit',
+                  color: 'rgba(245,245,240,0.55)',
+                  transition: 'color 220ms ease',
+                }}
+              >
+                {t.links.cookies}
+              </button>
+            )}
           </div>
           <CopyableEmail email={CONTACT_EMAIL} t={t.email} />
         </div>

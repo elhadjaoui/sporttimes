@@ -1,6 +1,7 @@
 import { Analytics } from '@vercel/analytics/next';
 import { body, display, mono } from '@/app/fonts';
 import '@/app/globals.css';
+import ConsentBanner from '@/components/ui/ConsentBanner';
 import GrainOverlay from '@/components/ui/GrainOverlay';
 import LenisProvider from '@/components/ui/LenisProvider';
 import Nav from '@/components/ui/Nav';
@@ -8,6 +9,7 @@ import ProgressScrubber from '@/components/ui/ProgressScrubber';
 import AmbientLayer from '@/components/ui/AmbientLayer';
 import RevealObserver from '@/components/ui/RevealObserver';
 import { blogHome } from '@/lib/blog';
+import { GA_ID } from '@/lib/consent';
 import {
   getDictionary,
   HOME_PATH,
@@ -59,6 +61,7 @@ export default function RootShell({
         <GrainOverlay />
         <RevealObserver />
         <Analytics />
+        {GA_ID && <ConsentBanner t={getDictionary(locale).consent} />}
       </body>
     </html>
   );

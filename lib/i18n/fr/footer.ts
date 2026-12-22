@@ -25,6 +25,7 @@ const footer: Dictionary['footer'] = {
     blog: 'Blog',
     privacy: 'Confidentialité',
     terms: 'Conditions',
+    cookies: 'Cookies',
   },
   email: {
     copyLabel: 'Copier {email}',

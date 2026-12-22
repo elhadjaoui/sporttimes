@@ -28,6 +28,8 @@ const footer = {
     blog: 'Blog',
     privacy: 'Privacy',
     terms: 'Terms',
+    // Opens the cookie banner again. Shown when Google Analytics is set up.
+    cookies: 'Cookies',
   },
   email: {
     copyLabel: 'Copy {email} to clipboard',
