@@ -18,7 +18,7 @@
 - French copy is adapted, not translated: casual `tu`, and a non-breaking space (U+00A0) before `?`, `!`, `:`, `;`, `»` and after `«`. Code blocks below write it as ` ` inside strings; keep it as an escape or the literal character.
 - Arabic copy: simple Modern Standard Arabic with a Maghreb feel, addressed as أنت, Western digits. Fixed words: community = مجتمع, lineup = التشكيلة, organiser = المنظّم, campus = الجامعة.
 - Say "community" for the organiser's players; "group chat" and "WhatsApp group" keep the word group.
-- No "Soon", "Coming", "beta" or TestFlight wording anywhere on the site, in any language.
+- No "Soon" or "Coming" badges, and no "beta" or TestFlight wording, anywhere on the site in any language. The doc's own lines "Free. Android coming: join the waitlist" and "On the App Store · Android coming" are allowed: they state a fact, not a badge.
 - No literal football decoration outside the coded app screens (no pitch-green bands, no drawn pitch lines as section backgrounds).
 - Layout uses logical directions (`start`/`end`, `ms-`/`me-`, `inset-inline`) so the Arabic pages mirror.
 - Every image has alt text or is `aria-hidden`; coded phones are wrapped in `role="img"` with an `aria-label`.
@@ -4111,8 +4111,8 @@ and in `lib/site.ts` set `TERMS_UPDATED = '2026-12-22'`. Flag this sentence for 
 
 - [ ] **Step 8: Search the whole site**
 
-Run: `grep -rniE "testflight|\bbeta\b|bêta|التجريبية" app components lib`
-Expected: no output.
+Run: `grep -rniE "testflight|\bbeta\b|bêta|التجريبية" app components lib | grep -v "^app/beta/route.ts"`
+Expected: no output. (`app/beta/route.ts` keeps the old address on purpose.)
 
 - [ ] **Step 9: Typecheck, lint, test, build, commit**
 
@@ -5660,7 +5660,7 @@ Expected: all pass.
 
 - [ ] **Step 2: No beta, no "Soon"**
 
-Run: `grep -rniE "testflight|\bbeta\b|bêta|التجريبية|coming soon|\bsoon\b|bientôt|قريبًا" app components lib`
+Run: `grep -rniE "testflight|\bbeta\b|bêta|التجريبية|coming soon|\bsoon\b|bientôt|قريبًا" app components lib | grep -v "^app/beta/route.ts"`
 Expected: no output.
 
 - [ ] **Step 3: Page length**
