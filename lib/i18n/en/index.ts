@@ -9,6 +9,7 @@ import footer from './footer';
 import hero from './hero';
 import howItWorks from './howItWorks';
 import problem from './problem';
+import screens from './screens';
 import roadmap from './roadmap';
 import sports from './sports';
 
@@ -26,6 +27,7 @@ const en = {
   blog,
   consent,
   cta,
+  screens,
 } as const;
 
 export default en;
