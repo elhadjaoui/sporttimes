@@ -108,7 +108,7 @@ export default function Problem({ t }: { t: Dictionary['problem'] }) {
         scrollTrigger: {
           trigger: stage,
           start: 'top top',
-          end: '+=1800',
+          end: '+=1100',
           scrub: 1,
           pin: true,
           pinSpacing: true,
