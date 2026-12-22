@@ -14,7 +14,7 @@ const blog: Dictionary['blog'] = {
     progressLabel: 'المدونة',
     eyebrow: 'من المدونة',
     heading: 'نظّم مباريات أفضل.',
-    all: 'كل المقالات ←',
+    all: 'كل الأدلّة ←',
   },
   backToHome: '→ العودة إلى الرئيسية',
   backToBlog: '→ المدونة',

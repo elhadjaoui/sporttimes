@@ -14,7 +14,7 @@ const blog = {
     progressLabel: 'Blog',
     eyebrow: 'From the blog',
     heading: 'Run better games.',
-    all: 'All articles →',
+    all: 'All guides →',
   },
   backToHome: '← Back to home',
   backToBlog: '← Blog',
