@@ -20,7 +20,7 @@ export const COLORS = {
 export const CHAPTERS = [
   { num: '01', anchor: 'problem' },
   { num: '02', anchor: 'how-it-works' },
-  { num: '03', anchor: 'sports' },
-  { num: '04', anchor: 'roadmap-features' },
+  { num: '03', anchor: 'builder' },
+  { num: '04', anchor: 'faq' },
   { num: '05', anchor: 'download' },
 ] as const;

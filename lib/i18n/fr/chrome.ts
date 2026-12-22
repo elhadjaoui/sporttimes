@@ -1,6 +1,5 @@
 import { APP_NAME_DISPLAY } from '@/lib/constants';
 import type { Dictionary } from '@/lib/i18n';
-import { LAUNCH_LABEL_FR } from '@/lib/site';
 
 const chrome: Dictionary['chrome'] = {
   homeLabel: `${APP_NAME_DISPLAY} — accueil`,
@@ -10,10 +9,9 @@ const chrome: Dictionary['chrome'] = {
   defaultTagline: 'Choisis un chapitre.',
   nowShowing: 'À l’affiche',
   madeIn: 'Pour qui organise',
-  launchStatus: `Lancement public ${LAUNCH_LABEL_FR} · bêta iOS ouverte`,
+  launchStatus: 'Sur l’App Store · Android arrive',
   chapterRange: 'Chapitres · 01 — {count}',
   pressEsc: { before: 'Appuie sur ', key: 'Échap', after: ' pour fermer' },
-  // The menu item after the chapters, shown once the blog has articles.
   blog: { name: 'BLOG', tagline: 'Des guides pour joueurs et organisateurs.' },
   chapters: {
     problem: {
@@ -24,16 +22,16 @@ const chrome: Dictionary['chrome'] = {
       name: 'LE PRINCIPE',
       tagline: 'Crée. Publie. Partage.',
     },
-    sports: {
-      name: 'LES SPORTS',
-      tagline: 'Un seul moteur, tous les sports collectifs.',
+    builder: {
+      name: 'CRÉATEUR DE COMPO',
+      tagline: 'Essaie sans l’app.',
     },
-    'roadmap-features': {
-      name: 'À VENIR',
-      tagline: 'Bientôt sur le terrain.',
+    faq: {
+      name: 'FAQ',
+      tagline: 'Questions avant le coup d’envoi.',
     },
     download: {
-      name: 'LA BÊTA',
+      name: 'L’APP',
       tagline: 'Ramène ta communauté.',
     },
   },

@@ -1,5 +1,4 @@
 import { APP_NAME_DISPLAY } from '@/lib/constants';
-import { LAUNCH_LABEL } from '@/lib/site';
 
 // The nav bar and the full-screen menu, shown on every page.
 const chrome = {
@@ -10,7 +9,7 @@ const chrome = {
   defaultTagline: 'Pick a chapter to jump to.',
   nowShowing: 'Now showing',
   madeIn: 'Made for organizers',
-  launchStatus: `Public launch ${LAUNCH_LABEL} · iOS beta open`,
+  launchStatus: 'On the App Store · Android coming',
   chapterRange: 'Chapters · 01 — {count}',
   pressEsc: { before: 'Press ', key: 'Esc', after: ' to close' },
   // The menu item after the chapters, shown once the blog has articles.
@@ -25,16 +24,16 @@ const chrome = {
       name: 'HOW IT WORKS',
       tagline: 'Create. Publish. Share.',
     },
-    sports: {
-      name: 'THE SPORTS',
-      tagline: 'One engine, every team sport.',
+    builder: {
+      name: 'LINEUP BUILDER',
+      tagline: 'Try it without the app.',
     },
-    'roadmap-features': {
-      name: 'ROADMAP',
-      tagline: 'Next on the pitch.',
+    faq: {
+      name: 'FAQ',
+      tagline: 'Questions before kickoff.',
     },
     download: {
-      name: 'JOIN THE BETA',
+      name: 'GET THE APP',
       tagline: 'Bring your community.',
     },
   },

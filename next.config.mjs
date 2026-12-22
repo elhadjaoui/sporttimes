@@ -1,10 +1,6 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
-  transpilePackages: ['three'],
-  experimental: {
-    optimizePackageImports: ['@react-three/drei'],
-  },
   // The first site was static HTML: search engines and old links still ask
   // for these files, so send them to the pages that replaced them.
   async redirects() {

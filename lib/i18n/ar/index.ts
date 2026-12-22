@@ -12,8 +12,6 @@ import hero from './hero';
 import howItWorks from './howItWorks';
 import problem from './problem';
 import screens from './screens';
-import roadmap from './roadmap';
-import sports from './sports';
 
 const ar: Dictionary = {
   chrome,
@@ -21,8 +19,6 @@ const ar: Dictionary = {
   problem,
   film,
   howItWorks,
-  sports,
-  roadmap,
   faq,
   download,
   footer,

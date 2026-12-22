@@ -1,6 +1,5 @@
 import { APP_NAME_DISPLAY } from '@/lib/constants';
 import type { Dictionary } from '@/lib/i18n';
-import { LAUNCH_LABEL_AR } from '@/lib/site';
 
 const chrome: Dictionary['chrome'] = {
   homeLabel: `${APP_NAME_DISPLAY} — الرئيسية`,
@@ -11,10 +10,9 @@ const chrome: Dictionary['chrome'] = {
   defaultTagline: 'اختر فصلًا وانتقل إليه.',
   nowShowing: 'يُعرض الآن',
   madeIn: 'صُمّم للمنظّمين',
-  launchStatus: `الإطلاق الرسمي في ${LAUNCH_LABEL_AR} · النسخة التجريبية على iOS مفتوحة`,
+  launchStatus: 'على App Store · Android في الطريق',
   chapterRange: 'الفصول · 01 — {count}',
   pressEsc: { before: 'اضغط ', key: 'Esc', after: ' للإغلاق' },
-  // The menu item after the chapters, shown once the blog has articles.
   blog: { name: 'المدونة', tagline: 'أدلّة للاعبين والمنظّمين.' },
   chapters: {
     problem: {
@@ -25,16 +23,16 @@ const chrome: Dictionary['chrome'] = {
       name: 'كيف يعمل',
       tagline: 'أنشئ. انشر. شارك.',
     },
-    sports: {
-      name: 'الرياضات',
-      tagline: 'محرّك واحد لكل رياضة جماعية.',
+    builder: {
+      name: 'صانع التشكيلة',
+      tagline: 'جرّبه بلا تطبيق.',
     },
-    'roadmap-features': {
-      name: 'القادم',
-      tagline: 'قريبًا على الملعب.',
+    faq: {
+      name: 'أسئلة شائعة',
+      tagline: 'أسئلة قبل ضربة البداية.',
     },
     download: {
-      name: 'النسخة التجريبية',
+      name: 'حمّل التطبيق',
       tagline: 'اجمع مجتمعك.',
     },
   },
