@@ -83,8 +83,8 @@ export default function HomePage({
       <LockerRoom t={dict.roadmap} />
       <Blog locale={locale} />
       <FAQ t={dict.faq} />
-      <Download t={dict.download} />
-      <Footer t={dict.footer} blogPath={blogPath} />
+      <Download t={dict.download} cta={dict.cta} builderPath={BUILDER_PATH[locale]} />
+      <Footer t={dict.footer} blogPath={blogPath} builderPath={BUILDER_PATH[locale]} />
     </main>
   );
 }

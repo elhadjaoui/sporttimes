@@ -1,25 +1,28 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { gsap } from 'gsap';
+import { useState } from 'react';
 import { useCurrentYear } from '@/hooks/useCurrentYear';
-import { trackBetaClick } from '@/lib/analytics';
 import { GA_ID, openConsent } from '@/lib/consent';
 import type { Dictionary } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
 import {
-  BETA_PATH,
   CONTACT_EMAIL,
   INSTAGRAM_URL,
+  LINKEDIN_URL,
   TIKTOK_URL,
   YOUTUBE_URL,
 } from '@/lib/site';
-import { splitHeadline } from '@/lib/splitHeadline';
 
-// ===================================================================
-//  Copyable email — click to copy, shows a brief "copied" confirmation
-// ===================================================================
+const SOCIALS = [
+  { name: 'Instagram', href: INSTAGRAM_URL },
+  { name: 'TikTok', href: TIKTOK_URL },
+  { name: 'LinkedIn', href: LINKEDIN_URL },
+  { name: 'YouTube', href: YOUTUBE_URL },
+] as const;
 
+type Network = (typeof SOCIALS)[number]['name'];
+
+// Copyable email — click to copy, shows a brief "copied" confirmation.
 function CopyableEmail({
   email,
   t,
@@ -49,7 +52,6 @@ function CopyableEmail({
       type="button"
       onClick={handleCopy}
       className="tap-target"
-
       aria-label={fill(t.copyLabel, { email })}
       title={copied ? t.copied : t.clickToCopy}
       style={{
@@ -69,24 +71,8 @@ function CopyableEmail({
   );
 }
 
-// ===================================================================
-//  Proximity color interpolation — ink ↔ lime (matches Hero)
-// ===================================================================
-
-function interpolateColor(t: number): string {
-  const ink = [0xf5, 0xf5, 0xf0];
-  const lime = [0xd4, 0xff, 0x3a];
-  const r = Math.round(ink[0] * (1 - t) + lime[0] * t);
-  const g = Math.round(ink[1] * (1 - t) + lime[1] * t);
-  const b = Math.round(ink[2] * (1 - t) + lime[2] * t);
-  return `rgb(${r}, ${g}, ${b})`;
-}
-
-// ===================================================================
-//  Minimal line-icon social glyphs
-// ===================================================================
-
-function SocialIcon({ name }: { name: 'Instagram' | 'TikTok' | 'YouTube' }) {
+// Minimal line-icon social glyphs.
+function SocialIcon({ name }: { name: Network }) {
   const common = {
     width: 20,
     height: 20,
@@ -113,6 +99,16 @@ function SocialIcon({ name }: { name: 'Instagram' | 'TikTok' | 'YouTube' }) {
           <path d="M 14 4 c 0 2.2 1.8 4 4 4" />
         </svg>
       );
+    case 'LinkedIn':
+      return (
+        <svg {...common}>
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M8 10.5V16" />
+          <circle cx="8" cy="7.6" r="0.9" fill="currentColor" stroke="none" />
+          <path d="M12 16v-5.5" />
+          <path d="M12 12.8a2.3 2.3 0 0 1 4.6 0V16" />
+        </svg>
+      );
     case 'YouTube':
       return (
         <svg {...common}>
@@ -123,161 +119,40 @@ function SocialIcon({ name }: { name: 'Instagram' | 'TikTok' | 'YouTube' }) {
   }
 }
 
-// ===================================================================
-//  Footer
-// ===================================================================
-
+// The footer: wordmark and socials, then the copyright, the site's other
+// pages, the cookie settings and the contact address.
 export default function Footer({
   t,
   blogPath,
+  builderPath,
 }: {
   t: Dictionary['footer'];
   // Set once the blog has articles in this language.
   blogPath?: string;
+  builderPath: string;
 }) {
   const year = useCurrentYear();
-  const rootRef = useRef<HTMLElement>(null);
-  const playMoreRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!rootRef.current || !playMoreRef.current) return;
-
-    const inners = playMoreRef.current.querySelectorAll<HTMLElement>(
-      '.footer-line-inner'
-    );
-    const rows = rootRef.current.querySelectorAll<HTMLElement>(
-      '.footer-row'
-    );
-
-    // Hide initially
-    gsap.set(inners, { yPercent: 100 });
-    gsap.set(rows, { opacity: 0, y: 20 });
-
-    let played = false;
-    const play = () => {
-      if (played) return;
-      played = true;
-      gsap.to(inners, {
-        yPercent: 0,
-        duration: 0.9,
-        ease: 'expo.out',
-        stagger: 0.08,
-      });
-      gsap.to(rows, {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        ease: 'power3.out',
-        stagger: 0.12,
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            play();
-            observer.disconnect();
-            break;
-          }
-        }
-      },
-      { threshold: 0.15 }
-    );
-    observer.observe(rootRef.current);
-
-    // Safety: if footer is already in view at mount (user loaded at the
-    // bottom), IO fires async — fall back to a timer.
-    const fallback = window.setTimeout(() => {
-      const rect = rootRef.current?.getBoundingClientRect();
-      if (rect && rect.top < window.innerHeight) {
-        play();
-        observer.disconnect();
-      }
-    }, 120);
-
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(fallback);
-    };
-  }, []);
-
-  // Proximity-based hover on footer headline letters — mirrors Hero pattern
-  useEffect(() => {
-    if (!playMoreRef.current) return;
-    const lines = Array.from(
-      playMoreRef.current.querySelectorAll<HTMLElement>('.footer-line')
-    );
-    if (lines.length === 0) return;
-
-    const RADIUS = 140;
-    const cleanups: Array<() => void> = [];
-
-    lines.forEach((line) => {
-      const letters = Array.from(
-        line.querySelectorAll<HTMLElement>('.footer-letter')
-      );
-      // Arabic lines hold words, not letters: a word lights up from
-      // anywhere over it. Single letters measure from their centre.
-      const isWord = letters.map((l) => (l.textContent ?? '').length > 1);
-
-      const onMove = (e: MouseEvent) => {
-        const cx = e.clientX;
-        const cy = e.clientY;
-        letters.forEach((letter, k) => {
-          const r = letter.getBoundingClientRect();
-          const lx = isWord[k]
-            ? Math.min(Math.max(cx, r.left), r.right)
-            : r.left + r.width / 2;
-          const ly = r.top + r.height / 2;
-          const dx = cx - lx;
-          const dy = cy - ly;
-          const dist = Math.hypot(dx, dy);
-          const t = Math.max(0, 1 - dist / RADIUS);
-          const p = 1 - (1 - t) * (1 - t);
-          letter.style.color = interpolateColor(p);
-          letter.style.transform = `translateY(${(-8 * p).toFixed(2)}px)`;
-          letter.style.transition = 'none';
-        });
-      };
-
-      const onLeave = () => {
-        letters.forEach((letter) => {
-          letter.style.transition =
-            'color 0.35s ease-out, transform 0.35s ease-out';
-          letter.style.color = '';
-          letter.style.transform = '';
-        });
-      };
-
-      line.addEventListener('mousemove', onMove);
-      line.addEventListener('mouseleave', onLeave);
-      cleanups.push(() => {
-        line.removeEventListener('mousemove', onMove);
-        line.removeEventListener('mouseleave', onLeave);
-      });
-    });
-
-    return () => {
-      cleanups.forEach((c) => c());
-    };
-  }, []);
+  const links = [
+    ...(blogPath ? [{ label: t.links.blog, href: blogPath }] : []),
+    { label: t.links.builder, href: builderPath },
+    { label: t.links.privacy, href: '/privacy' },
+    { label: t.links.terms, href: '/terms' },
+  ];
 
   return (
     <footer
-      ref={rootRef}
       id="footer"
       data-progress-section
       data-progress-label={t.progressLabel}
       data-palette="hero"
-      className="relative w-full overflow-hidden"
+      className="relative w-full"
       style={{
-        paddingTop: 'clamp(4rem, 8vh, 7rem)',
-        paddingBottom: 'clamp(2.5rem, 5vh, 4rem)',
+        paddingTop: 'clamp(2.5rem, 5vh, 3.5rem)',
+        paddingBottom: 'clamp(2rem, 4vh, 3rem)',
+        borderTop: '1px solid rgba(245,245,240,0.08)',
       }}
     >
-      {/* Top row — logo + tagline (left), socials (right) */}
-      <div className="grid-12 footer-row">
+      <div className="grid-12 gap-y-6">
         <div className="col-span-12 xl:col-start-2 xl:col-span-6 flex items-center gap-5 flex-wrap">
           <div
             style={{
@@ -291,197 +166,38 @@ export default function Footer({
           >
             SPORTTIMES
           </div>
-          <div
-            style={{
-              width: 1,
-              height: 16,
-              background: 'rgba(245,245,240,0.25)',
-            }}
-          />
+          <div style={{ width: 1, height: 16, background: 'rgba(245,245,240,0.25)' }} />
           <div
             className="mono-eyebrow"
-            style={{
-              color: 'rgba(245,245,240,0.55)',
-              letterSpacing: '0.22em',
-            }}
+            style={{ color: 'rgba(245,245,240,0.55)', letterSpacing: '0.22em' }}
           >
             {t.tagline}
           </div>
         </div>
 
-        <div className="col-span-12 xl:col-span-3 xl:col-start-10 flex items-center xl:justify-end gap-4 mt-4 xl:mt-0">
-          {([
-            {
-              name: 'Instagram',
-              href: INSTAGRAM_URL,
-            },
-            {
-              name: 'TikTok',
-              href: TIKTOK_URL,
-            },
-            {
-              name: 'YouTube',
-              href: YOUTUBE_URL,
-            },
-          ] as const).map((s) => (
+        <div className="col-span-12 xl:col-span-3 xl:col-start-10 flex items-center xl:justify-end gap-4">
+          {SOCIALS.map((s) => (
             <a
               key={s.name}
               href={s.href}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={t.social[s.name]}
-
               className="social-link tap-target"
-              style={{
-                color: 'rgba(245,245,240,0.6)',
-                display: 'inline-flex',
-                padding: 6,
-                transition:
-                  'color 250ms cubic-bezier(0.22, 1, 0.36, 1), transform 250ms cubic-bezier(0.22, 1, 0.36, 1)',
-              }}
             >
               <SocialIcon name={s.name} />
             </a>
           ))}
         </div>
-      </div>
 
-      {/* Middle row — giant mask-revealed "PLAY MORE." with a trailing arrow */}
-      <div
-        ref={playMoreRef}
-        className="grid-12 footer-row"
-        style={{
-          marginTop: 'clamp(3rem, 6vh, 5rem)',
-          marginBottom: 'clamp(2.5rem, 5vh, 4rem)',
-        }}
-      >
-        <div className="col-span-12 xl:col-start-2 xl:col-span-10">
-          <div className="footer-play-wrap">
-            <h3
-              aria-label={t.playMore.label}
-              className="headline-display uppercase text-ink"
-              style={{
-                fontSize: 'clamp(3.5rem, 14vw, 12rem)',
-                lineHeight: 0.9,
-                letterSpacing: '-0.04em',
-                margin: 0,
-                display: 'inline-block',
-              }}
-            >
-              {t.playMore.lines.map((line, i) => (
-                <span
-                  key={i}
-                  className="footer-line cursor-default"
-
-                  style={{
-                    display: 'block',
-                    overflow: 'hidden',
-                    lineHeight: 0.9,
-                    paddingBottom: '0.08em',
-                  }}
-                >
-                  <span
-                    className="footer-line-inner"
-                    style={{
-                      display: 'block',
-                      willChange: 'transform',
-                      whiteSpace: 'nowrap',
-                    }}
-                  >
-                    {splitHeadline(line).map((ch, j) => (
-                      <span
-                        key={j}
-                        className="footer-letter"
-                        style={{
-                          display: 'inline-block',
-                          willChange: 'color, transform',
-                        }}
-                      >
-                        {ch === ' ' ? '\u00A0' : ch}
-                      </span>
-                    ))}
-                  </span>
-                </span>
-              ))}
-            </h3>
-
-            <div className="footer-play-accent">
-              <div className="footer-play-eyebrow">
-                {fill(t.eyebrow, { year })}
-              </div>
-              <div className="footer-play-stats">
-                <div className="footer-play-stat">
-                  <span className="footer-play-stat-num">01</span>
-                  <span className="footer-play-stat-label">{t.stats.live}</span>
-                </div>
-                <div className="footer-play-stat">
-                  <span className="footer-play-stat-num">06</span>
-                  <span className="footer-play-stat-label">{t.stats.soon}</span>
-                </div>
-                <div className="footer-play-stat">
-                  <span className="footer-play-stat-num">∞</span>
-                  <span className="footer-play-stat-label">{t.stats.ahead}</span>
-                </div>
-              </div>
-              <a
-                href={BETA_PATH}
-                onClick={() => trackBetaClick('footer')}
-                className="footer-play-cta tap-target"
-              >
-                {t.joinBeta}
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Bottom row — copyright (left), links (right) */}
-      <div
-        className="grid-12 footer-row"
-        style={{
-          paddingTop: '1.5rem',
-          borderTop: '1px solid rgba(245,245,240,0.08)',
-        }}
-      >
-        <div
-          className="col-span-12 xl:col-start-2 xl:col-span-6"
-          style={{
-            fontFamily: 'var(--font-mono), monospace',
-            fontSize: 11,
-            letterSpacing: '0.18em',
-            textTransform: 'uppercase',
-            color: 'rgba(245,245,240,0.55)',
-          }}
-        >
+        <div className="col-span-12 xl:col-start-2 xl:col-span-5 footer-meta">
           {fill(t.copyright, { year })}
         </div>
-        <div
-          className="col-span-12 xl:col-span-4 xl:col-start-8 mt-4 xl:mt-0 flex flex-col xl:items-end gap-7"
-        >
-          <div
-            className="flex gap-5 flex-wrap md:justify-end"
-            style={{
-              fontFamily: 'var(--font-mono), monospace',
-              fontSize: 11,
-              letterSpacing: '0.18em',
-              textTransform: 'uppercase',
-            }}
-          >
-            {[
-              ...(blogPath ? [{ label: t.links.blog, href: blogPath }] : []),
-              { label: t.links.privacy, href: '/privacy' },
-              { label: t.links.terms, href: '/terms' },
-            ].map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
 
-                className="footer-link tap-target"
-                style={{
-                  color: 'rgba(245,245,240,0.55)',
-                  transition: 'color 220ms ease',
-                }}
-              >
+        <div className="col-span-12 xl:col-span-5 xl:col-start-7 flex flex-col xl:items-end gap-5">
+          <div className="flex gap-5 flex-wrap footer-meta">
+            {links.map((l) => (
+              <a key={l.href} href={l.href} className="footer-link tap-target">
                 {l.label}
               </a>
             ))}
@@ -489,18 +205,7 @@ export default function Footer({
               <button
                 type="button"
                 onClick={openConsent}
-                className="footer-link tap-target"
-                style={{
-                  background: 'transparent',
-                  border: 'none',
-                  padding: 0,
-                  cursor: 'pointer',
-                  font: 'inherit',
-                  letterSpacing: 'inherit',
-                  textTransform: 'inherit',
-                  color: 'rgba(245,245,240,0.55)',
-                  transition: 'color 220ms ease',
-                }}
+                className="footer-link footer-button tap-target"
               >
                 {t.links.cookies}
               </button>
@@ -511,111 +216,39 @@ export default function Footer({
       </div>
 
       <style jsx>{`
-        .social-link:hover {
-          color: var(--lime) !important;
-          transform: scale(1.15);
-        }
-        .footer-play-wrap {
-          display: flex;
-          align-items: flex-end;
-          justify-content: space-between;
-          gap: 48px;
-          flex-wrap: wrap;
-        }
-        .footer-play-accent {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-end;
-          gap: 18px;
-          padding-bottom: 0.4em;
-          min-width: 220px;
-        }
-        .footer-play-eyebrow {
+        .footer-meta {
           font-family: var(--font-mono), monospace;
           font-size: 11px;
-          letter-spacing: 0.22em;
-          text-transform: uppercase;
-          color: rgba(245, 245, 240, 0.5);
-          text-align: end;
-        }
-        .footer-play-stats {
-          display: flex;
-          gap: 24px;
-          flex-wrap: wrap;
-          justify-content: flex-end;
-        }
-        .footer-play-stat {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-end;
-          gap: 4px;
-        }
-        .footer-play-stat-num {
-          font-family: var(--font-display), Inter, sans-serif;
-          font-weight: 900;
-          font-size: 36px;
-          letter-spacing: -0.02em;
-          line-height: 1;
-          color: var(--lime, #d4ff3a);
-        }
-        .footer-play-stat-label {
-          font-family: var(--font-mono), monospace;
-          font-size: 9px;
-          letter-spacing: 0.2em;
+          letter-spacing: 0.18em;
           text-transform: uppercase;
           color: rgba(245, 245, 240, 0.55);
         }
-        .footer-play-cta {
-          font-family: var(--font-mono), monospace;
-          font-size: 10px;
-          letter-spacing: 0.24em;
-          text-transform: uppercase;
-          color: #f5f5f0;
-          text-decoration: none;
-          padding: 10px 18px;
-          border: 1px solid rgba(245, 245, 240, 0.22);
-          border-radius: 100px;
-          transition: color 220ms ease, border-color 220ms ease,
-            background 220ms ease;
-        }
-        .footer-play-cta:hover {
-          color: #050505;
-          background: var(--lime, #d4ff3a);
-          border-color: var(--lime, #d4ff3a);
-        }
-        @media (max-width: 1279px) {
-          .footer-play-wrap {
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 28px;
-          }
-          .footer-play-accent {
-            align-items: flex-start;
-            width: 100%;
-            min-width: 0;
-          }
-          .footer-play-eyebrow {
-            text-align: start;
-          }
-          .footer-play-stats {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px 16px;
-            width: 100%;
-            justify-content: stretch;
-          }
-          .footer-play-stat {
-            align-items: flex-start;
-          }
-          .footer-play-stat-num {
-            font-size: 28px;
-          }
+        .footer-link {
+          color: rgba(245, 245, 240, 0.55);
+          transition: color 220ms ease;
         }
         .footer-link:hover {
-          color: var(--lime) !important;
+          color: var(--lime);
         }
-        .footer-email:hover {
-          color: var(--lime) !important;
+        .footer-button {
+          background: transparent;
+          border: 0;
+          padding: 0;
+          cursor: pointer;
+          font: inherit;
+          letter-spacing: inherit;
+          text-transform: inherit;
+        }
+        .social-link {
+          display: inline-flex;
+          padding: 6px;
+          color: rgba(245, 245, 240, 0.6);
+          transition: color 250ms cubic-bezier(0.22, 1, 0.36, 1),
+            transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .social-link:hover {
+          color: var(--lime);
+          transform: scale(1.15);
         }
       `}</style>
     </footer>

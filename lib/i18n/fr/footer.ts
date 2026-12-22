@@ -6,23 +6,14 @@ const footer: Dictionary['footer'] = {
   social: {
     Instagram: 'Instagram',
     TikTok: 'TikTok',
+    LinkedIn: 'LinkedIn',
     YouTube: 'YouTube',
   },
-  playMore: {
-    label: 'Joue plus.',
-    lines: ['Joue', 'plus.'],
-  },
-  eyebrow: 'Zéro relance · {year}',
-  stats: {
-    live: 'Sport dispo',
-    soon: 'Bientôt',
-    ahead: 'Matchs à venir',
-  },
-  joinBeta: 'Rejoins la bêta ↗',
   copyright: '© {year} SPORTTIMES',
-  // Both pages exist in English only.
+  // Privacy and terms exist in English only.
   links: {
     blog: 'Blog',
+    builder: 'Créateur de compo',
     privacy: 'Confidentialité',
     terms: 'Conditions',
     cookies: 'Cookies',
