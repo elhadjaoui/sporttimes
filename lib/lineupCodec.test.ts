@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { emptyLineup, NAME_MAX, sampleLineup, SUBSTITUTES_MAX, type Lineup } from '@/lib/lineup';
-import { decodeLineup, encodeLineup } from '@/lib/lineupCodec';
+import { decodeLineup, encodeLineup, encodeLineupFitted, LINK_MAX } from '@/lib/lineupCodec';
 
 // A raw value, as someone could type it into a link.
 const raw = (data: unknown) => Buffer.from(JSON.stringify(data)).toString('base64url');
@@ -252,5 +252,59 @@ describe('lineup links', () => {
     const name = 'x'.repeat(NAME_MAX - 1) + ' tail';
     const lineup = decodeLineup(raw([1, 5, '', '', '', '', name, ...Array(9).fill('')]));
     expect(lineup?.players[0][0]).toBe('x'.repeat(NAME_MAX - 1));
+  });
+});
+
+describe('link length', () => {
+  const arabic = (n: number, length = NAME_MAX) =>
+    Array.from({ length: n }, (_, i) => String.fromCodePoint(0x0621 + (i % 26)).repeat(length - 1) + String.fromCodePoint(0x0630 + (i % 9)));
+  const big = (substitutes: string[], names = arabic(22)): Lineup => ({
+    ...sampleLineup(names, 22, 11),
+    substitutes,
+  });
+
+  it('leaves a lineup that fits alone', () => {
+    const lineup = sampleLineup(['Sam', 'Leo', 'Omar', 'Noah', 'Max', 'Ali', 'Amin', 'Nabil', 'Salma', 'Akram'], 10);
+    const result = encodeLineupFitted({ ...lineup, substitutes: ['Zoé'] });
+    expect(result).toEqual({ value: encodeLineup({ ...lineup, substitutes: ['Zoé'] }), droppedSubstitutes: 0, truncated: false });
+    expect(decodeLineup(result.value)?.substitutes).toEqual(['Zoé']);
+  });
+
+  it('trims trailing substitutes first, never a player', () => {
+    const lineup = big(arabic(11), arabic(22, 20));
+    const result = encodeLineupFitted(lineup);
+    expect(result.value.length).toBeLessThanOrEqual(LINK_MAX);
+    expect(result.droppedSubstitutes).toBeGreaterThan(0);
+    expect(result.truncated).toBe(false);
+    const back = decodeLineup(result.value);
+    expect(back?.players).toEqual(lineup.players);
+    expect(back?.substitutes).toEqual(lineup.substitutes.slice(0, lineup.substitutes.length - result.droppedSubstitutes));
+  });
+
+  it('keeps 22 players of 32 Arabic characters under the limit, cutting names only when it must', () => {
+    const lineup = big(arabic(3));
+    const result = encodeLineupFitted(lineup);
+    expect(result.value.length).toBeLessThanOrEqual(LINK_MAX);
+    expect(result.droppedSubstitutes).toBe(3);
+    expect(result.truncated).toBe(true);
+    const back = decodeLineup(result.value);
+    expect(back).not.toBeNull();
+    expect(back?.players.flat().every(Boolean)).toBe(true);
+    expect(back?.players.flat()).toHaveLength(22);
+    back?.players.flat().forEach((name, i) => expect(lineup.players.flat()[i].startsWith(name)).toBe(true));
+  });
+
+  it('encodeLineup returns the fitted value', () => {
+    expect(encodeLineup(big(arabic(5))).length).toBeLessThanOrEqual(LINK_MAX);
+  });
+});
+
+describe('long values', () => {
+  it('rejects a value over 6000 characters before decoding it', () => {
+    expect(decodeLineup('A'.repeat(6001))).toBeNull();
+    const padded = raw([1, 5, '', '', '', '', ...Array(9).fill('x'), 'y'.repeat(7000)]);
+    expect(padded.length).toBeGreaterThan(6000);
+    expect(decodeLineup(padded)).toBeNull();
+    expect(decodeLineup(raw([1, 5, '', '', '', '', ...Array(9).fill('x'), 'y'.repeat(100)]))).not.toBeNull();
   });
 });

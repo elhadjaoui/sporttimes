@@ -30,12 +30,31 @@ import { clean } from '@/lib/lineupCodec';
 //   only, one-letter junk) and times like 18h30 or 8pm go, and so do links,
 //   WhatsApp's placeholders ("<Media omitted>") and sentences (more than
 //   five words, or over PIECE_MAX characters before cleaning).
+// - People who said no are not players: a piece with ❌ ✗ ✘ ❎ 🚫 ⛔, or
+//   starting or ending with a decline word or phrase (out, no, non, nope,
+//   maybe, peut-être, absent(e), pas là, pas dispo, je peux pas, لا, غايب,
+//   غائب, مايمكنش, ربما) is dropped whole, not kept as the bare name. Whole
+//   words only, so Martin, Nonie and Absalon stay.
+// - A header that is neither a question nor a time ("Salut les gars", "Qui
+//   est dispo ce soir") is the chat's first line dropped by a heuristic
+//   (isHeader): it has three or more words, no list marker or comma, and
+//   something follows it; and either it is longer, in words, than the median
+//   of the lines that follow, or it is in Latin script with no capitalised
+//   word while the following lines have some. A line of capitalised words
+//   (name particles like de, la, van, ben allowed) is a full name and stays:
+//   "Jean Pierre Dupont". Caseless scripts (Arabic) have no capitals to
+//   check, so only the length rule applies to them.
+// - "Karim (+1 Reda)" is Karim: the guest has no place of their own in the
+//   lineup, so a named +1 is not added.
+// - Duplicates also merge across Latin accents ("Zoé", "Zoe"), the first
+//   spelling stays. Arabic letters are never folded.
+// - "Ali/Omar" is two names when both sides are one word each.
 // - Each name is composed (NFC), trimmed, its inner spaces collapsed, cleaned
 //   as a link cleans it (lib/lineupCodec.ts clean(): no control or bidi
 //   characters) and cut at NAME_MAX characters, never inside an emoji pair.
 //   Arabic diacritics and tatweel stay.
-// - Duplicates go, case-insensitively; the first spelling stays.
-// - At most two teams of 11 and SUBSTITUTES_MAX substitutes are kept.
+// - At most two teams of 11 and SUBSTITUTES_MAX substitutes are kept; the
+//   count of names beyond that comes back as `dropped`.
 
 export type PastedNames = {
   // Every name found, in the order pasted: the players, then the bench.
@@ -47,6 +66,9 @@ export type PastedNames = {
   players: string[];
   // The names beyond two full teams, in the order pasted.
   substitutes: string[];
+  // How many more names were pasted than two teams of 11 and a full bench
+  // hold: not in `names`.
+  dropped: number;
 };
 
 // The format for a head count: the biggest whose two teams everyone could
@@ -73,22 +95,22 @@ const SEPARATORS = /[,،;؛]/;
 const INVISIBLE = /[\u00AD\u061C\u200B\u200E\u200F\uFEFF\u202A-\u202E\u2066-\u2069]/g;
 
 // The pieces emoji sequences are made of besides the pictographs: skin
-// tones, variation selectors, the zero-width joiner, the keycap ring, flag
-// letters and tag letters. Then the ticks that aren't emoji.
+// tones, variation selectors, the keycap ring, flag letters and tag letters.
+// Then the ticks that aren't emoji. The zero-width joiner is not one of them:
+// it also lives inside Arabic words, so it goes only next to one of these.
 const EMOJI_PARTS =
-  '\\u{1F3FB}-\\u{1F3FF}\\uFE0E\\uFE0F\\u200D\\u20E3\\u{1F1E6}-\\u{1F1FF}\\u{E0020}-\\u{E007F}\\u2713\\u2717\\u2718\\u221A';
+  '\\u{1F3FB}-\\u{1F3FF}\\uFE0E\\uFE0F\\u20E3\\u{1F1E6}-\\u{1F1FF}\\u{E0020}-\\u{E007F}\\u2713\\u2717\\u2718\\u221A';
 
 // Built at load time so a browser without the Extended_Pictographic
 // property (it came after the other Unicode properties) falls back to the
-// emoji blocks instead of failing to load the builder.
+// emoji blocks instead of failing to load the builder. A joiner goes when
+// it follows one of the pieces or comes right before one.
 function emojiPattern(): RegExp {
+  const join = (set: string) => new RegExp(`\\u200D(?=[${set}])|[${set}]\\u200D*`, 'gu');
   try {
-    return new RegExp(`[\\p{Extended_Pictographic}${EMOJI_PARTS}]`, 'gu');
+    return join(`\\p{Extended_Pictographic}${EMOJI_PARTS}`);
   } catch {
-    return new RegExp(
-      `[\\u{1F000}-\\u{1FAFF}\\u2300-\\u23FF\\u2600-\\u27BF\\u2B00-\\u2BFF${EMOJI_PARTS}]`,
-      'gu',
-    );
+    return join(`\\u{1F000}-\\u{1FAFF}\\u2300-\\u23FF\\u2600-\\u27BF\\u2B00-\\u2BFF${EMOJI_PARTS}`);
   }
 }
 const EMOJI = emojiPattern();
@@ -106,10 +128,13 @@ const LIST_NUMBER = new RegExp(
 const EDGE_START = /^[\s\-–—•*·●▪◦‣⁃>~@+:;,.!|/\\]+/u;
 const EDGE_END = /[\s\-–—•*·:;,.!|/\\]+$/u;
 
+// "(+1 Reda)", "(+2 Reda et Sam)": a friend brought, named. The guest is
+// not added to the lineup.
+const PLUS_ONE_NAMED = new RegExp(`\\(\\s*\\+\\s?${'[0-9]{1,2}'}(?![0-9])[^)]*\\)`, 'gu');
 // "+1", "+ 1", "(+1)", "( +2 )": someone bringing a friend.
 const PLUS_ONE = /\(?\s*\+\s?[0-9]{1,2}(?![0-9])\s*\)?/gu;
 
-const MARKER = 'in|yes|ok(?:ay)?|pr[ée]sente?|dispo|partante?|oui|حاضر|موجود|نعم|معاك';
+const MARKER = 'in|yes|ok(?:ay)?|pr[ée]sente?|dispo|partante?|oui|حاضرة?|موجودة?|نعم|معاك';
 // A marker before the name, as its own word: "in Yassine", "IN: Yassine",
 // "(in) Yassine", or alone.
 const MARKER_START = new RegExp(`^\\(?\\s*(?:${MARKER})\\s*\\)?(?:\\s*:\\s*|\\s+[-–—]?\\s*|$)`, 'iu');
@@ -174,15 +199,89 @@ function isTime(text: string): boolean {
   return TIME_ONLY.test(text.replace(/\s+/g, ' ').trim());
 }
 
+
+// A decline: these symbols anywhere, or one of these words or phrases at
+// the start or the end of the piece.
+const DECLINE_SYMBOLS = /[❌✗✘❎⛔]|\u{1F6AB}/u;
+const DECLINE_PHRASES = [
+  'out',
+  'no',
+  'non',
+  'nope',
+  'maybe',
+  'peut être',
+  'peut etre',
+  'absent',
+  'absente',
+  'pas là',
+  'pas la',
+  'pas dispo',
+  'je peux pas',
+  'لا',
+  'غايب',
+  'غائب',
+  'مايمكنش',
+  'ربما',
+];
+// What separates words when the piece is read as a list of them.
+const NOT_WORD = /[^\p{L}\p{M}\p{N}]+/gu;
+
+function declines(piece: string): boolean {
+  if (DECLINE_SYMBOLS.test(piece)) return true;
+  const words = ` ${piece.toLowerCase().replace(NOT_WORD, ' ').trim()} `;
+  return DECLINE_PHRASES.some((phrase) => words.startsWith(` ${phrase} `) || words.endsWith(` ${phrase} `));
+}
+
+// Small words inside a name that are written in lowercase.
+const PARTICLES = new Set(['de', 'du', 'des', 'la', 'le', 'van', 'von', 'der', 'den', 'di', 'da', 'dos', 'el', 'al', 'ben', 'bin', 'ibn', 'ould', 'ait', 'aït']);
+const CAPITAL = /^\p{Lu}/u;
+const LATIN = /\p{Script=Latin}/u;
+const HEADER_WORDS_MIN = 3;
+
+function median(values: number[]): number {
+  const sorted = [...values].sort((a, b) => a - b);
+  const mid = sorted.length >> 1;
+  return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+// Whether the chat's first line (words: its words) is a header and not a
+// name; `following` is the cleaned lines after it. See the notes on the
+// heading of this file.
+function isHeader(words: string[], following: string[]): boolean {
+  if (words.length < HEADER_WORDS_MIN || following.length === 0) return false;
+  const latin = LATIN.test(words.join(''));
+  const capitals = words.filter((word) => CAPITAL.test(word)).length;
+  const fullName = latin && words.every((word) => CAPITAL.test(word) || PARTICLES.has(word.toLowerCase()));
+  if (fullName) return false;
+  if (words.length > median(following.map((line) => line.split(' ').length))) return true;
+  return latin && capitals === 0 && following.some((line) => line.split(' ').some((word) => CAPITAL.test(word)));
+}
+
+const SLASH_PAIR = /^([\p{L}\p{M}'’.-]+)\s*\/\s*([\p{L}\p{M}'’.-]+)$/u;
+const LIST_START = new RegExp(`^(?:[\\-–—•*·●▪◦‣⁃>@#№(]|${DIGIT}{1,3}[.)\\]:\\-–—\\s])`, 'u');
+
+// "Ali/Omar" as two pieces, when both sides are one word.
+function splitSlash(piece: string): string[] {
+  const match = withoutEmoji(piece).replace(LIST_NUMBER, '').replace(EDGE_START, '').match(SLASH_PAIR);
+  return match ? [match[1], match[2]] : [piece];
+}
+
+// The key two spellings of a name share: Latin accents and case folded.
+// Arabic is left as written: a hamza or a dot changes the name.
+function nameKey(name: string): string {
+  return name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+}
+
 // One pasted piece as a name, or '' when nothing name-like is left.
 function toName(piece: string): string {
-  if (piece.length > PIECE_MAX) return '';
+  if (piece.length > PIECE_MAX || declines(piece)) return '';
   let name = withoutEmoji(piece);
   if (isTime(name) || NOT_A_NAME.test(name)) return '';
   let before;
   do {
     before = name;
     name = name
+      .replace(PLUS_ONE_NAMED, ' ')
       .replace(PLUS_ONE, ' ')
       .replace(LIST_NUMBER, '')
       .replace(EDGE_START, '')
@@ -199,38 +298,61 @@ function toName(piece: string): string {
 }
 
 export function parseNames(text: string): PastedNames {
-  const pieces: string[] = [];
+  // Text lines, in order, with senders (already names) between.
+  type Entry = { piece: string; line: boolean };
+  const entries: Entry[] = [];
+  let headerAt = -1;
+  let headerWords: string[] = [];
   let first = true;
   for (const raw of text.normalize('NFC').replace(INVISIBLE, '').split(LINES)) {
     if (!raw.trim()) continue;
     const line = readLine(raw.trim());
     if (line.kind === 'skip') continue;
     if (line.kind === 'sender') {
-      pieces.push(line.name);
+      entries.push({ piece: line.name, line: false });
       continue;
     }
     const bare = withoutEmoji(line.text);
     // Lines without a letter (emoji, rules, numbers) come to nothing, and
     // don't count as the first line.
     if (!LETTER.test(bare)) continue;
+    const pieces = line.text.split(SEPARATORS);
     if (first) {
       first = false;
       if (QUESTION.test(bare) || CLOCK.test(bare)) continue;
+      const name = pieces.length === 1 && !LIST_START.test(bare) ? toName(line.text) : '';
+      if (name) {
+        headerAt = entries.length;
+        headerWords = name.split(' ');
+      }
     }
-    for (const piece of line.text.split(SEPARATORS)) {
-      if (!QUESTION.test(withoutEmoji(piece))) pieces.push(piece);
+    for (const piece of pieces) {
+      if (!QUESTION.test(withoutEmoji(piece))) entries.push({ piece, line: pieces.length === 1 });
     }
+  }
+
+  // The first line is a header when it reads like one next to what follows.
+  if (headerAt >= 0) {
+    const following = entries
+      .slice(headerAt + 1)
+      .filter((entry) => entry.line)
+      .map((entry) => toName(entry.piece))
+      .filter(Boolean);
+    if (isHeader(headerWords, following)) entries.splice(headerAt, 1);
   }
 
   const names: string[] = [];
   const seen = new Set<string>();
-  for (const piece of pieces) {
-    const name = toName(piece);
-    const key = name.toLowerCase();
-    if (!name || seen.has(key)) continue;
-    seen.add(key);
-    names.push(name);
-    if (names.length === NAMES_MAX) break;
+  let dropped = 0;
+  for (const entry of entries) {
+    for (const piece of splitSlash(entry.piece)) {
+      const name = toName(piece);
+      const key = nameKey(name);
+      if (!name || seen.has(key)) continue;
+      seen.add(key);
+      if (names.length === NAMES_MAX) dropped++;
+      else names.push(name);
+    }
   }
 
   const format = formatForCount(names.length);
@@ -239,5 +361,6 @@ export function parseNames(text: string): PastedNames {
     format,
     players: names.slice(0, 2 * format),
     substitutes: names.slice(2 * format),
+    dropped,
   };
 }

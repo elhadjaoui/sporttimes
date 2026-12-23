@@ -64,7 +64,24 @@ export function clean(value: unknown, max: number): string {
     .trim();
 }
 
-export function encodeLineup(lineup: Lineup): string {
+// Longest encoded value a link carries (the ?l= value). Chat apps and
+// crawlers cut long URLs; this keeps a whole link well under 2000.
+export const LINK_MAX = 1800;
+// The longest a value may be to be read at all: well over what this file
+// writes, and checked before any decoding.
+const READ_MAX = 6000;
+
+export type EncodedLineup = {
+  // The value for ?l=, at most LINK_MAX characters.
+  value: string;
+  // Substitutes left out to fit, from the end of the bench.
+  droppedSubstitutes: number;
+  // True when names had to be cut shorter to fit, after the whole bench
+  // went. Players are never removed.
+  truncated: boolean;
+};
+
+function pack(lineup: Lineup, substitutes: string[]): string {
   return toBase64Url(
     JSON.stringify([
       VERSION,
@@ -77,9 +94,44 @@ export function encodeLineup(lineup: Lineup): string {
       lineup.layout,
       ...lineup.players[0],
       ...lineup.players[1],
-      ...lineup.substitutes.filter(Boolean).slice(0, SUBSTITUTES_MAX),
+      ...substitutes,
     ])
   );
+}
+
+function clip(name: string, max: number): string {
+  return Array.from(name).slice(0, max).join('').trim();
+}
+
+// The lineup as a link value that fits LINK_MAX: trailing substitutes go
+// first, one at a time; if the players alone are still too long (22 names
+// of 32 Arabic letters are about 2,400 characters), the player and team
+// names are cut to a common length, as long as it takes. Nobody is removed.
+// The result says what was lost, so the builder can say "2 substitutes
+// didn't fit in the link".
+export function encodeLineupFitted(lineup: Lineup): EncodedLineup {
+  const bench = lineup.substitutes.filter(Boolean).slice(0, SUBSTITUTES_MAX);
+  for (let count = bench.length; count >= 0; count--) {
+    const value = pack(lineup, bench.slice(0, count));
+    if (value.length <= LINK_MAX) return { value, droppedSubstitutes: bench.length - count, truncated: false };
+  }
+  let value = '';
+  for (let max = NAME_MAX - 1; max >= 1; max--) {
+    value = pack(
+      {
+        ...lineup,
+        teams: [clip(lineup.teams[0], max), clip(lineup.teams[1], max)],
+        players: [lineup.players[0].map((name) => clip(name, max)), lineup.players[1].map((name) => clip(name, max))],
+      },
+      []
+    );
+    if (value.length <= LINK_MAX) break;
+  }
+  return { value, droppedSubstitutes: bench.length, truncated: true };
+}
+
+export function encodeLineup(lineup: Lineup): string {
+  return encodeLineupFitted(lineup).value;
 }
 
 // One of a list's values, or `fallback` for anything else.
@@ -107,7 +159,7 @@ function readNames(lineup: Lineup, format: Format, names: unknown[]) {
 // The lineup in a link, or null when the value isn't one: cut short,
 // edited by hand, or from a later version.
 export function decodeLineup(value: string | null | undefined): Lineup | null {
-  if (!value) return null;
+  if (!value || value.length > READ_MAX) return null;
   try {
     const data: unknown = JSON.parse(fromBase64Url(value));
     if (!Array.isArray(data) || !isFormat(data[1])) return null;

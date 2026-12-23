@@ -31,12 +31,13 @@ describe('parseNames', () => {
       format: 5,
       players: ['Yassine', 'Amin', 'Nabil', 'Salma', 'Akram', 'Ali', 'Omar', 'Sam', 'Leo', 'Max'],
       substitutes: [],
+      dropped: 0,
     });
   });
 
   it('returns nothing for empty or blank text', () => {
-    expect(parseNames('')).toEqual({ names: [], format: 5, players: [], substitutes: [] });
-    expect(parseNames('  \n\n \t ')).toEqual({ names: [], format: 5, players: [], substitutes: [] });
+    expect(parseNames('')).toEqual({ names: [], format: 5, players: [], substitutes: [], dropped: 0 });
+    expect(parseNames('  \n\n \t ')).toEqual({ names: [], format: 5, players: [], substitutes: [], dropped: 0 });
   });
 
   it('splits on new lines, commas, Arabic commas and semicolons', () => {
@@ -360,9 +361,10 @@ describe('parseNames', () => {
   });
 
   it('keeps a 22-character Arabic name and a 28-character Latin name whole', () => {
-    expect(names('عبد الرحمن بن عبد الله\nJean-Baptiste Dupont-Lefèvre')).toEqual([
-      'عبد الرحمن بن عبد الله',
+    // Not first: a five-word first line over short ones reads as a header.
+    expect(names('Jean-Baptiste Dupont-Lefèvre\nعبد الرحمن بن عبد الله')).toEqual([
       'Jean-Baptiste Dupont-Lefèvre',
+      'عبد الرحمن بن عبد الله',
     ]);
   });
 
@@ -385,6 +387,7 @@ describe('parseNames', () => {
       format: 5,
       players: ['Yassine', 'Amin', 'Nabil'],
       substitutes: [],
+      dropped: 0,
     });
   });
 
@@ -418,6 +421,148 @@ describe('formatForCount', () => {
     [40, 11],
   ])('%i players play %i-a-side', (count, format) => {
     expect(formatForCount(count)).toBe(format);
+  });
+});
+
+describe('people who said no', () => {
+  it.each([
+    '❌ Akram',
+    'Nabil ❌',
+    '✗ Sam',
+    'Sam ✘',
+    '❎ Leo',
+    '🚫 Max',
+    'Max ⛔',
+    'Karim out',
+    'out Karim',
+    'Karim OUT',
+    'Karim (absent)',
+    'Salma absente',
+    'Nabil — maybe',
+    'Nabil non',
+    'Karim nope',
+    'Karim peut-être',
+    'Karim peut etre',
+    'Karim pas là',
+    'Karim pas dispo',
+    'Karim je peux pas',
+    'سامي ❌',
+    'مهدي غايب',
+    'مهدي غائب',
+    'مهدي لا',
+    'مهدي مايمكنش',
+    'مهدي ربما',
+  ])('drops "%s"', (line) => {
+    expect(names(`Amin\n${line}\nOmar`)).toEqual(['Amin', 'Omar']);
+  });
+
+  it('keeps names that only contain a decline word', () => {
+    expect(names('Martin\nNonie\nAbsalon\nOutman\nNoah\nMaybelle\nلاعب')).toEqual([
+      'Martin',
+      'Nonie',
+      'Absalon',
+      'Outman',
+      'Noah',
+      'Maybelle',
+      'لاعب',
+    ]);
+  });
+
+  it('drops a WhatsApp sender who answered no', () => {
+    expect(names('[12/05, 18:32] Amin: out\n[12/05, 18:33] Omar: in')).toEqual(['Omar']);
+  });
+});
+
+describe('chat headers that are not questions or times', () => {
+  it.each([
+    ['Salut les gars\nAmin\nOmar'],
+    ['Qui est dispo ce soir\nAmin\nOmar'],
+    ['salut tout le monde\nAmin\nOmar'],
+    ['هيا يا شباب\nأمين\nعمر'],
+  ])('drops the first line of %j', (text) => {
+    expect(names(text)).toHaveLength(2);
+  });
+
+  it('gives the names after a header', () => {
+    expect(names('Salut les gars\nAmin\nOmar')).toEqual(['Amin', 'Omar']);
+    expect(names('Qui est dispo ce soir\nAmin\nOmar')).toEqual(['Amin', 'Omar']);
+  });
+
+  it('keeps a first line of capitalised words: a full name', () => {
+    expect(names('Jean Pierre Dupont\nAmin')).toEqual(['Jean Pierre Dupont', 'Amin']);
+    expect(names('Jean de la Fontaine\nAmin\nOmar')).toEqual(['Jean de la Fontaine', 'Amin', 'Omar']);
+  });
+
+  it('keeps a first line that is as long as the others', () => {
+    expect(names('Jean Pierre Dupont\nMarie Claire Martin\nAmin Ben Ali')).toHaveLength(3);
+    expect(names('amin ben ali\nomar ben ali\nsam ben ali')).toHaveLength(3);
+  });
+
+  it('keeps a short first line, a list on one line and a numbered one', () => {
+    expect(names('Amin\nOmar\nSam')).toEqual(['Amin', 'Omar', 'Sam']);
+    expect(names('Amin, Omar, Sam\nLeo')).toEqual(['Amin', 'Omar', 'Sam', 'Leo']);
+    expect(names('1. Salut les gars\nAmin')).toContain('Salut les gars');
+  });
+
+  it('keeps a lone line: nothing follows to compare with', () => {
+    expect(names('Jean Pierre Dupont')).toEqual(['Jean Pierre Dupont']);
+    expect(names('Salut les gars')).toEqual(['Salut les gars']);
+  });
+
+  it('drops an all-lowercase header when the names that follow are capitalised', () => {
+    expect(names('qui vient ce soir\nAmin Ben\nOmar Ali\nSam Lee')).toEqual(['Amin Ben', 'Omar Ali', 'Sam Lee']);
+  });
+});
+
+describe('the 33-name cap', () => {
+  it('counts the names that did not fit', () => {
+    const result = parseNames(players(36).join('\n'));
+    expect(result.names).toHaveLength(22 + SUBSTITUTES_MAX);
+    expect(result.dropped).toBe(3);
+  });
+
+  it('is zero when everything fits', () => {
+    expect(parseNames(players(33).join('\n')).dropped).toBe(0);
+    expect(parseNames('Amin').dropped).toBe(0);
+  });
+
+  it('does not count duplicates or junk past the cap', () => {
+    expect(parseNames([...players(33), 'Player 01', '18h30', 'Extra One'].join('\n')).dropped).toBe(1);
+  });
+});
+
+describe('small reading details', () => {
+  it('keeps the name when a guest is named in the +1 note', () => {
+    expect(names('Karim (+1 Reda)\nAmin')).toEqual(['Karim', 'Amin']);
+    expect(names('Karim (+2 Reda et Sam)')).toEqual(['Karim']);
+  });
+
+  it('merges names that differ only by Latin accents, keeping the first spelling', () => {
+    expect(names('Zoé\nZoe\nÉlodie\nelodie')).toEqual(['Zoé', 'Élodie']);
+    expect(names('Zoe\nZoé')).toEqual(['Zoe']);
+  });
+
+  it('does not fold Arabic letters', () => {
+    expect(names('أمين\nامين')).toEqual(['أمين', 'امين']);
+  });
+
+  it('splits "Ali/Omar" when both sides are one word', () => {
+    expect(names('Ali/Omar\nSam / Leo\n3. Max/Noah ✅')).toEqual(['Ali', 'Omar', 'Sam', 'Leo', 'Max', 'Noah']);
+  });
+
+  it('leaves slashes alone otherwise', () => {
+    expect(names('Jean Pierre/Omar')).toEqual(['Jean Pierre/Omar']);
+    expect(names('Ali Ben/Omar')).toEqual(['Ali Ben/Omar']);
+  });
+
+  it('reads the Arabic feminine markers', () => {
+    expect(names('سلمى حاضرة\nمنى موجودة\nموجودة: ليلى')).toEqual(['سلمى', 'منى', 'ليلى']);
+  });
+
+  it('strips a joiner next to an emoji but keeps one inside Arabic text', () => {
+    expect(names('Yassine 👨‍👩‍👧')).toEqual(['Yassine']);
+    expect(names('Yassine ‍⚽')).toEqual(['Yassine']);
+    expect(names('كـ‍ـريم')).toEqual(['كـ‍ـريم']);
   });
 });
 
