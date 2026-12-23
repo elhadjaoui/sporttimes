@@ -21,10 +21,20 @@ function fromBase64Url(value: string): string {
   return new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0)));
 }
 
-// A string from the link, trimmed and cut to `max` characters; anything
-// else becomes ''.
+// Characters a name must not carry: C0 and C1 controls (line breaks and
+// tabs too), the bidi overrides and isolates that can flip the text around
+// it, and surrogates with no partner.
+const UNWANTED =
+  /[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
+
+// A string from the link without its unwanted characters, trimmed and cut
+// to `max` characters; anything else becomes ''.
 function clean(value: unknown, max: number): string {
-  return typeof value === 'string' ? Array.from(value.trim()).slice(0, max).join('') : '';
+  if (typeof value !== 'string') return '';
+  return Array.from(value.replace(UNWANTED, '').trim())
+    .slice(0, max)
+    .join('')
+    .trim();
 }
 
 export function encodeLineup(lineup: Lineup): string {

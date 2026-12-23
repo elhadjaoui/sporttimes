@@ -50,4 +50,48 @@ describe('lineup links', () => {
     expect(lineup?.place).toHaveLength(40);
     expect(lineup?.players[0][0]).toBe('x'.repeat(20));
   });
+
+  it('turns non-string items into open spots', () => {
+    const lineup = decodeLineup(
+      raw([1, 5, 1, null, {}, [], 7, null, 'a', ...Array(7).fill('')])
+    );
+    expect(lineup?.teams).toEqual(['', '']);
+    expect(lineup?.players[0]).toEqual(['', '', 'a', '', '']);
+  });
+
+  it('returns null for too many names', () => {
+    expect(decodeLineup(raw([1, 5, '', '', '', '', ...Array(11).fill('')]))).toBeNull();
+  });
+
+  it('removes line breaks, control and bidi characters from names', () => {
+    const lineup = decodeLineup(
+      raw([1, 5, 'A\nB', 'C\tD', '', '', 'Sa\u202Em\u2066\u0007', ...Array(9).fill('')])
+    );
+    expect(lineup?.teams).toEqual(['AB', 'CD']);
+    expect(lineup?.players[0][0]).toBe('Sam');
+  });
+
+  it('removes lone surrogates', () => {
+    const lineup = decodeLineup(raw([1, 5, '', '', '', '', 'a\uD800b', ...Array(9).fill('')]));
+    expect(lineup?.players[0][0]).toBe('ab');
+  });
+
+  it('returns null for bytes that are not UTF-8', () => {
+    expect(decodeLineup(Buffer.from([0xff, 0xfe]).toString('base64url'))).toBeNull();
+  });
+
+  it('returns null for a value whose length is 1 mod 4', () => {
+    expect(decodeLineup(encodeLineup(emptyLineup()).slice(0, 5))).toBeNull();
+  });
+
+  it('returns null for non-ASCII characters in the value', () => {
+    expect(decodeLineup('é' + encodeLineup(emptyLineup()))).toBeNull();
+    expect(decodeLineup(encodeLineup(emptyLineup()) + '٣')).toBeNull();
+  });
+
+  it('does not end a clipped name in a space', () => {
+    const name = 'x'.repeat(19) + ' tail';
+    const lineup = decodeLineup(raw([1, 5, '', '', '', '', name, ...Array(9).fill('')]));
+    expect(lineup?.players[0][0]).toBe('x'.repeat(19));
+  });
 });
