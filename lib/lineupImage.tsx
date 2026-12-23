@@ -19,12 +19,25 @@ const LIME = '#D4FF3A';
 // letters, so every Arabic text is set in Cairo, the one Arabic font
 // the renderer both reads and joins correctly. Each path is written out
 // in full so the deployment's file tracing finds it.
+// Each file is read once per server process and kept; a failed read is
+// forgotten so the next request tries again.
+const files = new Map<string, Promise<Buffer>>();
+function cached(path: string) {
+  let file = files.get(path);
+  if (!file) {
+    file = readFile(path);
+    file.catch(() => files.delete(path));
+    files.set(path, file);
+  }
+  return file;
+}
+
 async function loadFonts(arabic: boolean) {
   const [anton, interSemiBold, interBold, cairo] = await Promise.all([
-    readFile(join(process.cwd(), 'app/fonts/anton-regular.ttf')),
-    readFile(join(process.cwd(), 'app/fonts/inter-semibold.ttf')),
-    readFile(join(process.cwd(), 'app/fonts/inter-bold.ttf')),
-    arabic ? readFile(join(process.cwd(), 'app/fonts/cairo-black.ttf')) : null,
+    cached(join(process.cwd(), 'app/fonts/anton-regular.ttf')),
+    cached(join(process.cwd(), 'app/fonts/inter-semibold.ttf')),
+    cached(join(process.cwd(), 'app/fonts/inter-bold.ttf')),
+    arabic ? cached(join(process.cwd(), 'app/fonts/cairo-black.ttf')) : null,
   ]);
   const font = (name: string, data: Buffer, weight: 400 | 600 | 700 | 900) => ({
     name,
@@ -43,9 +56,17 @@ async function loadFonts(arabic: boolean) {
 // The night-pitch photo behind the poster, as on the builder page: a
 // JPEG copy of public/images/blog/header-night-pitch.webp, a format the
 // renderer is sure to read.
-async function photo() {
-  const data = await readFile(join(process.cwd(), 'public/images/lineup-poster-bg.jpg'));
-  return `data:image/jpeg;base64,${data.toString('base64')}`;
+let photoUrl: Promise<string> | undefined;
+function photo() {
+  if (!photoUrl) {
+    photoUrl = cached(join(process.cwd(), 'public/images/lineup-poster-bg.jpg')).then(
+      (data) => `data:image/jpeg;base64,${data.toString('base64')}`
+    );
+    photoUrl.catch(() => {
+      photoUrl = undefined;
+    });
+  }
+  return photoUrl;
 }
 
 // One Arabic text as the renderer should get it: its words, each one a

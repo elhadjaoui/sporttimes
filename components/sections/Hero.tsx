@@ -52,6 +52,7 @@ export default function Hero({
           fill
           sizes="100vw"
           quality={50}
+          fetchPriority="low"
           className="object-cover"
           style={{ objectPosition: 'center 72%' }}
         />

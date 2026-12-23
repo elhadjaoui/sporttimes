@@ -92,9 +92,8 @@ export default function Footer({
 
   return (
     <footer id="footer" data-progress-section data-progress-label={t.progressLabel} data-palette="hero" className="foot">
-      <div className="foot-word" aria-hidden dir="ltr">
-        SPORTTIMES
-      </div>
+      {/* Decoration, not text: drawn from the attribute so nothing reads it. */}
+      <div className="foot-word" aria-hidden dir="ltr" data-word="SPORTTIMES" />
       <div className="foot-links">
         <div className="foot-row">
           {links.map((l) => (
@@ -152,12 +151,14 @@ export default function Footer({
           font-weight: 400;
           font-size: calc((100vw - 2 * var(--pad)) / 4.5);
           line-height: 0.8;
-          letter-spacing: -0.01em;
           color: #141414;
           white-space: nowrap;
           text-align: center;
           overflow: hidden;
           user-select: none;
+        }
+        .foot-word::before {
+          content: attr(data-word);
         }
         .foot-links {
           display: flex;

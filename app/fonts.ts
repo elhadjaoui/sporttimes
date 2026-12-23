@@ -27,11 +27,14 @@ export const body = localFont({
   fallback: ['Inter Fallback'],
 });
 
+// Only the receipts (below the fold) and the blog's tables use it: not
+// preloaded, so it never competes with the hero's first screen.
 export const mono = localFont({
   src: './fonts/jetbrains-mono-latin.woff2',
   weight: '100 800',
   variable: '--font-mono',
   display: 'swap',
+  preload: false,
   adjustFontFallback: false,
   fallback: ['JetBrains Mono Fallback'],
 });
