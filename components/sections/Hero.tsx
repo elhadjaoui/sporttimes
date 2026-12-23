@@ -183,7 +183,7 @@ export default function Hero({
         .hero-title {
           margin: 0;
           padding-inline: 16px;
-          font-size: clamp(2.75rem, 15.8vw, 5.5rem);
+          font-size: clamp(2.5rem, 15.2vw, 5.5rem);
           line-height: 0.9;
         }
         .hero-line {
@@ -195,6 +195,7 @@ export default function Hero({
           padding-inline: 20px;
           font: 500 17px/1.3 var(--font-body), Inter, system-ui, sans-serif;
           color: rgba(245, 245, 240, 0.78);
+          text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
           text-wrap: balance;
         }
         .hero-ctas {
@@ -380,7 +381,7 @@ export default function Hero({
           .hero .hero-photo,
           .hero .hero-in,
           .hero-fan .hero-phone {
-            animation: none;
+            animation: none !important;
           }
         }
       `}</style>

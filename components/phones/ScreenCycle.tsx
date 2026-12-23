@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import Image from 'next/image';
-import { useEffect, useState } from 'react';
+import Image from "next/image";
+import { useEffect, useState } from "react";
 
 // Each screen holds this long before the next one comes in.
 const HOLD_MS = 3000;
@@ -14,7 +14,7 @@ export default function ScreenCycle({
   shots,
   still = 0,
   priority = false,
-  sizes = '200px',
+  sizes = "200px",
   delay = 0,
 }: {
   shots: readonly string[];
@@ -29,21 +29,21 @@ export default function ScreenCycle({
 }) {
   const [active, setActive] = useState(0);
   // The other shots mount after the first paint, so they don't compete
-  // with the first image.
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  // with the first image, and only when they will be shown: reduced motion
+  // holds one screen and never downloads the rest.
+  const [cycling, setCycling] = useState(false);
 
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setActive(still);
       return;
     }
+    setCycling(true);
     let timer: number | undefined;
     const start = window.setTimeout(() => {
       timer = window.setInterval(
         () => setActive((i) => (i + 1) % shots.length),
-        HOLD_MS
+        HOLD_MS,
       );
     }, delay);
     return () => {
@@ -54,17 +54,24 @@ export default function ScreenCycle({
 
   return (
     <div className="screen-cycle">
-      {(mounted ? shots : shots.slice(0, 1)).map((src, i) => (
-        <Image
-          key={src}
-          src={src}
-          alt=""
-          fill
-          sizes={sizes}
-          priority={priority && i === 0}
-          className={i === active ? 'screen-cycle-shot is-active' : 'screen-cycle-shot'}
-        />
-      ))}
+      {shots.map(
+        (src, i) =>
+          (cycling || i === 0 || i === active) && (
+            <Image
+              key={src}
+              src={src}
+              alt=""
+              fill
+              sizes={sizes}
+              priority={priority && i === 0}
+              className={
+                i === active
+                  ? "screen-cycle-shot is-active"
+                  : "screen-cycle-shot"
+              }
+            />
+          ),
+      )}
       {/* Global: next/image renders the <img>, out of styled-jsx's scope. */}
       <style jsx global>{`
         .screen-cycle {
@@ -83,7 +90,9 @@ export default function ScreenCycle({
           object-position: top;
           opacity: 0;
           transform: translateY(4%);
-          transition: opacity 540ms ease, transform 0s linear 540ms;
+          transition:
+            opacity 540ms ease,
+            transform 0s linear 540ms;
           will-change: opacity, transform;
         }
         /* Arriving: rises and fades in over the screen it replaces. */
@@ -91,7 +100,9 @@ export default function ScreenCycle({
           z-index: 1;
           opacity: 1;
           transform: none;
-          transition: opacity 540ms ease, transform 540ms ease;
+          transition:
+            opacity 540ms ease,
+            transform 540ms ease;
         }
       `}</style>
     </div>
