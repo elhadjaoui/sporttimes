@@ -7,13 +7,15 @@ import BuilderButton from '@/components/ui/BuilderButton';
 import PhoneMockup from '@/components/ui/PhoneMockup';
 import type { Dictionary } from '@/lib/i18n';
 
-// The app's own screens. The middle phone cycles through all three,
-// starting on the full lineup; the side phones hold the match as published
+// The app's own screens. The side phones hold the match as published
 // (start side) and the lineup ready to share (end side).
 const MATCH = '/screens/match-created.jpeg';
 const SHARE = '/screens/share-lineup.jpeg';
 const LINEUP = '/images/blog/app-lineup-10-of-10.webp';
-const CYCLE = [LINEUP, MATCH, SHARE] as const;
+// The middle phone tells the week in a loop: the lineup full, then the
+// community created, then the lineup filling up. The side phones show the
+// other two screens, so no screen appears twice at once.
+const CYCLE = [LINEUP, '/screens/publish_community.jpeg', '/screens/lineup.jpeg'] as const;
 // Every phone's screen is at most this wide. One value for all three, so
 // a screen the side phones loaded is the same file when the middle one
 // cycles to it.
