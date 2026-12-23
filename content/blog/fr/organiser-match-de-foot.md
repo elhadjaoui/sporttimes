@@ -111,7 +111,7 @@ Pour être transparent : SPORTTIMES, c’est notre app. Elle est construite auto
 
 Créer un match prend environ 30 secondes. Le foot est dispo aujourd’hui, du 5 contre 5 au 11 contre 11. Le basket, le volley, le handball, le padel, le futsal et le rugby arrivent bientôt.
 
-L’app est sur l’App Store pour iPhone. Android arrive : [inscris-toi sur la liste d’attente](/fr#download) et on t’envoie un e-mail dès que c’est prêt.
+L’app est sur l’App Store pour iPhone. Android arrive bientôt.
 
 ## Réponses rapides
 
