@@ -1,0 +1,338 @@
+import { describe, expect, it } from 'vitest';
+import {
+  crestTextColor,
+  defaultTeamName,
+  describeGraphic,
+  fitScale,
+  formationFor,
+  hasArabic,
+  headline,
+  headlineScale,
+  initials,
+  KIT_IDS,
+  kitNeedsEdge,
+  KITS,
+  nameScale,
+  tagScale,
+} from '@/lib/matchday';
+
+const ZWNJ = '‌';
+
+describe('KITS', () => {
+  it('has the six kits with their colours', () => {
+    expect(KITS).toEqual({
+      lime: '#D4FF3A',
+      white: '#FFFFFF',
+      red: '#E5484D',
+      blue: '#3E63DD',
+      orange: '#F5A524',
+      black: '#0B0B0B',
+    });
+  });
+
+  it('lists the kits in swatch order', () => {
+    expect(KIT_IDS).toEqual(['lime', 'white', 'red', 'blue', 'orange', 'black']);
+  });
+});
+
+describe('initials', () => {
+  it.each([
+    ['Thursday FC', 'TF'],
+    ['Bad Knees', 'BK'],
+    ['team lime', 'TL'],
+    ['the  red   devils', 'TR'],
+    ['Équipe Blanche', 'ÉB'],
+    ['FC 2000', 'F2'],
+  ])('takes the first letter of the first two words: %s → %s', (name, expected) => {
+    expect(initials(name)).toBe(expected);
+  });
+
+  it('gives one letter for a one-word name', () => {
+    expect(initials('lions')).toBe('L');
+  });
+
+  it('skips emojis and punctuation', () => {
+    expect(initials('⚽ Bad Knees')).toBe('BK');
+    expect(initials('"Bad" (Knees)')).toBe('BK');
+  });
+
+  it('splits on hyphens', () => {
+    expect(initials('Saint-Étienne')).toBe('SÉ');
+  });
+
+  it('gives ? for an empty name or one without letters', () => {
+    expect(initials('')).toBe('?');
+    expect(initials('   ')).toBe('?');
+    expect(initials('⚽ 🔥')).toBe('?');
+  });
+
+  it('keeps two Arabic initials apart, so they read as letters, not a word', () => {
+    expect(initials('فريق الأحمر')).toBe(`ف${ZWNJ}ا`);
+    expect(initials('نجوم الحي')).toBe(`ن${ZWNJ}ح`);
+  });
+
+  it('looks past the article al- in Arabic', () => {
+    expect(initials('الوداد')).toBe('و');
+    expect(initials('فريق الليموني')).toBe(`ف${ZWNJ}ل`);
+  });
+
+  it('draws an Arabic alef with hamza or madda as a plain alef', () => {
+    expect(initials('أسود')).toBe('ا');
+    expect(initials('آخر')).toBe('ا');
+  });
+});
+
+describe('crestTextColor', () => {
+  it('writes black on light kits and white on dark ones', () => {
+    expect(crestTextColor('lime')).toBe('#0B0B0B');
+    expect(crestTextColor('white')).toBe('#0B0B0B');
+    expect(crestTextColor('orange')).toBe('#0B0B0B');
+    expect(crestTextColor('red')).toBe('#FFFFFF');
+    expect(crestTextColor('blue')).toBe('#FFFFFF');
+    expect(crestTextColor('black')).toBe('#FFFFFF');
+  });
+});
+
+describe('kitNeedsEdge', () => {
+  it('outlines a kit that would vanish into the background', () => {
+    expect(kitNeedsEdge('lime', 'lime')).toBe(true);
+    expect(kitNeedsEdge('black', 'night')).toBe(true);
+    expect(kitNeedsEdge('white', 'paper')).toBe(true);
+  });
+
+  it('leaves kits that stand out alone', () => {
+    expect(kitNeedsEdge('white', 'night')).toBe(false);
+    expect(kitNeedsEdge('lime', 'night')).toBe(false);
+    expect(kitNeedsEdge('white', 'lime')).toBe(false);
+    expect(kitNeedsEdge('black', 'lime')).toBe(false);
+    expect(kitNeedsEdge('red', 'paper')).toBe(false);
+    expect(kitNeedsEdge('blue', 'paper')).toBe(false);
+  });
+});
+
+describe('defaultTeamName', () => {
+  it('names a team after its kit in English', () => {
+    expect(KIT_IDS.map((kit) => defaultTeamName(kit, 'en'))).toEqual([
+      'Team Lime',
+      'Team White',
+      'Team Red',
+      'Team Blue',
+      'Team Orange',
+      'Team Black',
+    ]);
+  });
+
+  it('agrees the colour with équipe in French', () => {
+    expect(KIT_IDS.map((kit) => defaultTeamName(kit, 'fr'))).toEqual([
+      'Équipe Lime',
+      'Équipe Blanche',
+      'Équipe Rouge',
+      'Équipe Bleue',
+      'Équipe Orange',
+      'Équipe Noire',
+    ]);
+  });
+
+  it('names a team in Arabic', () => {
+    expect(KIT_IDS.map((kit) => defaultTeamName(kit, 'ar'))).toEqual([
+      'فريق الليموني',
+      'فريق الأبيض',
+      'فريق الأحمر',
+      'فريق الأزرق',
+      'فريق البرتقالي',
+      'فريق الأسود',
+    ]);
+  });
+});
+
+describe('headline', () => {
+  it('shows the day and the time', () => {
+    expect(headline({ day: 'Thu', time: '19:00' })).toEqual({ day: 'Thu', time: '19:00' });
+  });
+
+  it('shows the day alone when there is no time', () => {
+    expect(headline({ day: 'Thu' })).toEqual({ day: 'Thu', time: null });
+    expect(headline({ day: 'Thu', time: '  ' })).toEqual({ day: 'Thu', time: null });
+  });
+
+  it('shows the time alone when there is no day', () => {
+    expect(headline({ time: '19:00' })).toEqual({ day: null, time: '19:00' });
+  });
+
+  it('gives null, the MATCHDAY word, when there is neither', () => {
+    expect(headline(undefined)).toBeNull();
+    expect(headline({})).toBeNull();
+    expect(headline({ day: ' ', time: '' })).toBeNull();
+  });
+
+  it('trims', () => {
+    expect(headline({ day: ' Thu ', time: ' 19:00 ' })).toEqual({ day: 'Thu', time: '19:00' });
+  });
+});
+
+describe('nameScale', () => {
+  it('keeps the full size up to 5 a side', () => {
+    expect(nameScale(5)).toEqual({ size: 1, leading: 1.75 });
+    expect(nameScale(3)).toEqual(nameScale(5));
+    expect(nameScale(0)).toEqual(nameScale(5));
+  });
+
+  it('steps the type down for 6, 7 and 11 a side', () => {
+    const [five, six, seven, eleven] = [5, 6, 7, 11].map(nameScale);
+    expect(six.size).toBeLessThan(five.size);
+    expect(seven.size).toBeLessThan(six.size);
+    expect(eleven.size).toBeLessThan(seven.size);
+    expect(six.leading).toBeLessThanOrEqual(five.leading);
+    expect(seven.leading).toBeLessThanOrEqual(six.leading);
+    expect(eleven.leading).toBeLessThanOrEqual(seven.leading);
+  });
+
+  it('keeps 6 and 7 names in about the room 5 take', () => {
+    const height = (n: number) => n * nameScale(n).size * nameScale(n).leading;
+    expect(height(6)).toBeLessThanOrEqual(height(5) * 1.03);
+    expect(height(7)).toBeLessThanOrEqual(height(5) * 1.03);
+  });
+
+  it('never grows past 11', () => {
+    expect(nameScale(14)).toEqual(nameScale(11));
+    expect(nameScale(9).size).toBeGreaterThanOrEqual(nameScale(11).size);
+  });
+});
+
+describe('fitScale', () => {
+  it('keeps a line that fits at full size', () => {
+    expect(fitScale(['Thursday FC'], 11)).toBe(1);
+  });
+
+  it('shrinks a longer line in proportion', () => {
+    expect(fitScale(['ABCDEFGHIJ'], 5)).toBe(0.5);
+  });
+
+  it('measures the longest line', () => {
+    expect(fitScale(['AB', 'ABCDEFGHIJ'], 5)).toBe(0.5);
+  });
+
+  it('stops at the floor given', () => {
+    expect(fitScale(['Los Galácticos del Barrio'], 10, 0.6)).toBe(0.6);
+  });
+
+  it('counts Arabic letters about 1.35 Anton capitals wide (Cairo Black)', () => {
+    // نادي الخميس: 10 letters and a space.
+    expect(fitScale(['نادي الخميس'], 14)).toBe(1);
+    expect(fitScale(['نادي الخميس'], 13)).toBeLessThan(1);
+  });
+
+  it('gives 1 for nothing to fit', () => {
+    expect(fitScale([], 5)).toBe(1);
+    expect(fitScale([''], 5)).toBe(1);
+  });
+});
+
+describe('headlineScale', () => {
+  it('keeps short words at full size', () => {
+    expect(headlineScale(['Thu', '19:00'], 5)).toBe(1);
+  });
+
+  it('shrinks a long word to fit, the longer the smaller', () => {
+    const thursday = headlineScale(['Thursday', '19:00'], 5);
+    const today = headlineScale(["Aujourd'hui", '19:00'], 5);
+    expect(thursday).toBeLessThan(1);
+    expect(today).toBeLessThan(thursday);
+  });
+
+  it('counts Arabic letters wider than Anton capitals', () => {
+    expect(headlineScale(['الخميس'], 5)).toBeLessThan(headlineScale(['THURSD'], 5));
+  });
+
+  it('counts the colon and spaces narrow', () => {
+    expect(headlineScale(['19:00'], 5)).toBe(1);
+    expect(headlineScale(['Thu 19:00'], 5, 9)).toBe(1);
+  });
+
+  it('gives an 11-a-side list more room', () => {
+    expect(headlineScale(['Thu', '19:00'], 11)).toBeLessThan(1);
+  });
+
+  it('never goes below 0.4', () => {
+    expect(headlineScale(['A very long headline indeed'], 11)).toBe(0.4);
+  });
+
+  it('measures against the room given', () => {
+    expect(headlineScale(['Thursday'], 5, 10)).toBe(1);
+  });
+});
+
+describe('tagScale', () => {
+  it('shrinks the pitch name tags as the lines fill up', () => {
+    expect(tagScale(5)).toBe(1);
+    expect(tagScale(6)).toBeLessThanOrEqual(tagScale(5));
+    expect(tagScale(7)).toBeLessThan(tagScale(5));
+    expect(tagScale(11)).toBeLessThan(tagScale(7));
+  });
+});
+
+describe('formationFor', () => {
+  it('picks the smallest format that seats everyone', () => {
+    expect(formationFor(0)).toBe(5);
+    expect(formationFor(4)).toBe(5);
+    expect(formationFor(5)).toBe(5);
+    expect(formationFor(6)).toBe(6);
+    expect(formationFor(7)).toBe(7);
+    expect(formationFor(8)).toBe(11);
+    expect(formationFor(11)).toBe(11);
+    expect(formationFor(15)).toBe(11);
+  });
+});
+
+describe('hasArabic', () => {
+  it('spots Arabic letters', () => {
+    expect(hasArabic('فريق الأبيض')).toBe(true);
+    expect(hasArabic('Team يوسف')).toBe(true);
+    expect(hasArabic('Équipe Blanche')).toBe(false);
+    expect(hasArabic('')).toBe(false);
+  });
+});
+
+describe('describeGraphic', () => {
+  const teams = [
+    { name: 'Thursday FC', players: ['Yassine', 'Amin', ''] },
+    { name: 'Bad Knees', players: ['Ali', ' Omar '] },
+  ] as const;
+
+  it('reads the headline, the place and format, then each team', () => {
+    expect(
+      describeGraphic({
+        when: { day: 'Thursday', time: '19:00' },
+        where: 'East Field',
+        formatLabel: '5-a-side',
+        teams,
+        matchday: 'Matchday',
+      })
+    ).toBe(
+      'Thursday 19:00, East Field, 5-a-side. Thursday FC: Yassine, Amin. Bad Knees: Ali, Omar.'
+    );
+  });
+
+  it('says MATCHDAY when there is no day or time, and skips a missing place', () => {
+    expect(
+      describeGraphic({ formatLabel: '5-a-side', teams, matchday: 'Matchday' })
+    ).toBe('Matchday, 5-a-side. Thursday FC: Yassine, Amin. Bad Knees: Ali, Omar.');
+  });
+
+  it('uses the Arabic comma right to left', () => {
+    expect(
+      describeGraphic(
+        {
+          when: { day: 'الخميس', time: '19:00' },
+          formatLabel: '5 ضد 5',
+          teams: [
+            { name: 'فريق الأحمر', players: ['ياسين', 'أمين'] },
+            { name: 'فريق الأزرق', players: ['علي'] },
+          ],
+          matchday: 'يوم المباراة',
+        },
+        'rtl'
+      )
+    ).toBe('الخميس 19:00، 5 ضد 5. فريق الأحمر: ياسين، أمين. فريق الأزرق: علي.');
+  });
+});
