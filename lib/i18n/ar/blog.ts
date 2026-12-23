@@ -12,8 +12,8 @@ const blog: Dictionary['blog'] = {
   },
   home: {
     progressLabel: 'المدونة',
-    eyebrow: 'من المدونة',
-    heading: 'نظّم مباريات أفضل.',
+    label: 'من المدونة',
+    headline: { before: 'نظّم مباريات ', accent: 'أفضل.' },
     all: 'كل الأدلّة ←',
   },
   backToHome: '→ العودة إلى الرئيسية',

@@ -12,8 +12,8 @@ const blog = {
   // The newest articles on the homepage (components/sections/Blog.tsx).
   home: {
     progressLabel: 'Blog',
-    eyebrow: 'From the blog',
-    heading: 'Run better games.',
+    label: 'From the blog',
+    headline: { before: 'Run better ', accent: 'games.' },
     all: 'All guides →',
   },
   backToHome: '← Back to home',

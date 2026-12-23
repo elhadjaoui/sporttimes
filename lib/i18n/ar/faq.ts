@@ -4,8 +4,8 @@ import type { Dictionary } from '@/lib/i18n';
 
 const faq: Dictionary['faq'] = {
   progressLabel: 'الأسئلة الشائعة',
-  eyebrow: 'أسئلة شائعة',
-  headline: 'أسئلة قبل ضربة البداية.',
+  label: 'أسئلة شائعة',
+  headline: { before: 'أسئلة قبل ', accent: 'ضربة البداية.' },
   questions: [
     {
       question: 'كيف أنشئ مجتمعي؟',

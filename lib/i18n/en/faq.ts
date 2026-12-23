@@ -3,8 +3,8 @@
 // shows them. The Android answer is split around its waitlist link.
 const faq = {
   progressLabel: 'FAQ',
-  eyebrow: 'FAQ',
-  headline: 'Questions before kickoff.',
+  label: 'FAQ',
+  headline: { before: 'Questions before ', accent: 'kickoff.' },
   questions: [
     {
       question: 'How do I start my community?',
