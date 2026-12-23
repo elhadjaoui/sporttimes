@@ -4,6 +4,7 @@ const howItWorks: Dictionary['howItWorks'] = {
   progressLabel: 'كيف يعمل',
   eyebrow: 'كيف يعمل',
   headline: 'أنشئ. انشر. شارك.',
+  stepsLabel: 'كيف يعمل، في ثلاث خطوات',
   steps: [
     {
       title: 'أنشئ مجتمعك.',

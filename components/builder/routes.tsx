@@ -36,7 +36,17 @@ export function builderMetadata(
         : `/${locale}/opengraph-image`,
     languages: languageAlternates(BUILDER_PATH),
   });
-  return shared ? { ...metadata, robots: { index: false, follow: true } } : metadata;
+  if (!shared) return metadata;
+  // The canonical stays the plain builder; the lineup's own address is what
+  // Facebook and Messenger read the preview image from.
+  return {
+    ...metadata,
+    openGraph: {
+      ...metadata.openGraph,
+      url: `${BUILDER_PATH[locale]}?l=${encodeLineup(shared)}`,
+    },
+    robots: { index: false, follow: true },
+  };
 }
 
 export function BuilderRoute({

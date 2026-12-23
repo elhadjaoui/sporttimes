@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { trackFilmPlay } from '@/lib/analytics';
 import type { Dictionary } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
@@ -17,6 +17,12 @@ const RUNTIME = '01:33';
 export default function Film({ t }: { t: Dictionary['film'] }) {
   const [playing, setPlaying] = useState(false);
   const tracked = useRef(false);
+  const video = useRef<HTMLVideoElement>(null);
+
+  // The poster button is gone once the video mounts: keep focus on the video.
+  useEffect(() => {
+    if (playing) video.current?.focus();
+  }, [playing]);
 
   const onPlay = () => {
     if (tracked.current) return;
@@ -79,6 +85,7 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
           <div className="film-frame">
             {playing ? (
               <video
+                ref={video}
                 src={SRC}
                 poster={POSTER}
                 controls

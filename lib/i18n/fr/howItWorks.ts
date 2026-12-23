@@ -4,6 +4,7 @@ const howItWorks: Dictionary['howItWorks'] = {
   progressLabel: 'Le principe',
   eyebrow: 'Le principe',
   headline: 'Crée. Publie. Partage.',
+  stepsLabel: 'Le principe, en trois étapes',
   steps: [
     {
       title: 'Crée ta communauté.',

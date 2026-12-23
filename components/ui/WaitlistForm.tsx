@@ -146,11 +146,13 @@ export default function WaitlistForm({
         mode: 'no-cors',
         body: formData,
       });
-      setState('success');
-      trackWaitlistSignup(source);
     } catch {
       setState('error');
+      return;
     }
+    setState('success');
+    // Outside the try: a tracker that throws must not turn a sent form into an error.
+    trackWaitlistSignup(source);
   };
 
   const isPaper = resolvedVariant === 'paper';

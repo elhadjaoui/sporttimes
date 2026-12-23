@@ -96,7 +96,8 @@ export function sampleLineup(
   return lineup;
 }
 
-// The letter in a player's avatar.
+// The letter in a player's avatar. Alef with a hamza or madda, or with wasla,
+// is drawn as a plain alef: alone it reads as punctuation.
 export function initial(name: string): string {
-  return (Array.from(name.trim())[0] ?? '').toUpperCase();
+  return (Array.from(name.trim())[0] ?? '').replace(/[إأآٱ]/, 'ا').toUpperCase();
 }

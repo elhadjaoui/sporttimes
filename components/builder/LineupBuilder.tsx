@@ -59,6 +59,9 @@ export default function LineupBuilder({
   const [status, setStatus] = useState('');
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
 
+  // A link made for an earlier lineup no longer describes this one.
+  useEffect(() => setFallbackUrl(null), [lineup]);
+
   useEffect(() => {
     if (!shared) {
       const draft = readDraft();

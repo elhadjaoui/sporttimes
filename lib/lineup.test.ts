@@ -77,6 +77,10 @@ describe('helpers', () => {
     expect(initial('  leo')).toBe('L');
     expect(initial('يوسف')).toBe('ي');
     expect(initial('')).toBe('');
+    expect(initial('إلياس')).toBe('ا');
+    expect(initial('أمين')).toBe('ا');
+    expect(initial('آية')).toBe('ا');
+    expect(initial('ٱلله')).toBe('ا');
   });
 
   it('ignores blank names when counting', () => {

@@ -43,7 +43,13 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
         </div>
       </div>
 
-      <ol className="hiw-steps" data-reveal>
+      <ol
+        className="hiw-steps"
+        data-reveal
+        tabIndex={0}
+        role="region"
+        aria-label={t.stepsLabel}
+      >
         {t.steps.map((step, i) => (
           <li key={step.title} className="hiw-step" data-reveal-child>
             <div className="hiw-phone" role="img" aria-label={step.phone}>
@@ -67,6 +73,10 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
           display: grid;
           grid-template-columns: repeat(3, minmax(0, 1fr));
           gap: clamp(24px, 4vw, 56px);
+        }
+        .hiw-steps:focus-visible {
+          outline: 2px solid var(--lime);
+          outline-offset: 4px;
         }
         .hiw-step {
           display: flex;

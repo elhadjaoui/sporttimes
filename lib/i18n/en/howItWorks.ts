@@ -4,6 +4,8 @@ const howItWorks = {
   progressLabel: 'How it works',
   eyebrow: 'How it works',
   headline: 'Create. Publish. Share.',
+  // The steps row's name for screen readers: it scrolls on narrow screens.
+  stepsLabel: 'How it works, three steps',
   steps: [
     {
       title: 'Create your community.',

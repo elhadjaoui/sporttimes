@@ -56,7 +56,7 @@ const ORGANIZATION = {
 
 // Tells search engines what SPORTTIMES is: the site and the ways people
 // spell its name, the company and its profiles, and the iOS app and its
-// App Store page. Both
+// App Store page. All three
 // homepages carry it, each with its own description. No prices, ratings
 // or reviews: the app has none to show yet.
 export function homeStructuredData(locale: Locale) {
