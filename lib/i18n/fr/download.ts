@@ -3,7 +3,7 @@ import type { Dictionary } from '@/lib/i18n';
 const download: Dictionary['download'] = {
   progressLabel: 'L’app',
   eyebrow: 'Sur l’App Store',
-  headline: 'Ramène ta communauté.',
+  headline: { before: 'Ramène ta ', accent: 'communauté.' },
   intro: 'Crée ta communauté, publie le premier match et envoie le lien à tout le monde.',
   android: 'Sur Android ? Laisse ton e-mail et on t’enverra un seul message le jour du lancement.',
   waitlist: {

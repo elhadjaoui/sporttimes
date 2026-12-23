@@ -3,7 +3,7 @@
 const download = {
   progressLabel: 'Get the app',
   eyebrow: 'On the App Store',
-  headline: 'Bring your community.',
+  headline: { before: 'Bring your ', accent: 'community.' },
   intro: 'Create your community, publish the first match and send everyone the link.',
   android: "On Android? Drop your email and we'll send one note on launch day.",
   // The email form (components/ui/WaitlistForm.tsx).

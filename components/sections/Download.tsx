@@ -1,15 +1,15 @@
 'use client';
 
+import Image from 'next/image';
 import CtaGroup from '@/components/ui/CtaGroup';
 import WaitlistForm from '@/components/ui/WaitlistForm';
-import { Component as EtherealShadow } from '@/components/ui/etheral-shadow';
 import type { Dictionary } from '@/lib/i18n';
 
-const FADE = 'linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent)';
+const PHOTO = '/images/blog/header-night-pitch.webp';
 
-// The closing call: the App Store (with a QR code on desktop) or, on
-// Android, the lineup builder; then the Android waitlist. id="download"
-// stays: old links and every waitlist link land here.
+// The closing call over the floodlit pitch: the App Store (with a QR code on
+// desktop) or, on Android, the lineup builder; then the Android waitlist.
+// id="download" stays: old links and every waitlist link land here.
 export default function Download({
   t,
   cta,
@@ -25,60 +25,22 @@ export default function Download({
       data-progress-section
       data-progress-label={t.progressLabel}
       data-palette="hero"
-      className="relative"
-      style={{
-        padding: 'clamp(5rem, 10vh, 8rem) 0 clamp(3rem, 6vh, 4rem)',
-        overflow: 'hidden',
-        isolation: 'isolate',
-      }}
+      className="close"
     >
-      <div
-        aria-hidden
-        style={{
-          position: 'absolute',
-          inset: 0,
-          zIndex: 0,
-          pointerEvents: 'none',
-          opacity: 0.85,
-          maskImage: FADE,
-          WebkitMaskImage: FADE,
-        }}
-      >
-        <EtherealShadow
-          color="rgba(212, 255, 58, 0.55)"
-          animation={{ scale: 80, speed: 60 }}
-          noise={{ opacity: 0.6, scale: 1.2 }}
-          sizing="fill"
-        />
-      </div>
-
-      <div className="grid-12" data-reveal style={{ position: 'relative', zIndex: 1 }}>
-        <div className="col-span-12 xl:col-start-2 xl:col-span-7" data-reveal-child>
-          <div className="mono-eyebrow" style={{ marginBottom: 24 }}>
-            {t.eyebrow}
-          </div>
-          <h2
-            className="headline-display uppercase text-ink"
-            style={{
-              fontSize: 'clamp(2.5rem, 7vw, 5.5rem)',
-              lineHeight: 0.95,
-              margin: 0,
-            }}
-          >
-            {t.headline}
-          </h2>
-          <p
-            className="font-body"
-            style={{
-              fontSize: 17,
-              lineHeight: 1.55,
-              color: 'var(--muted)',
-              maxWidth: '44ch',
-              margin: '20px 0 32px',
-            }}
-          >
-            {t.intro}
-          </p>
+      <Image src={PHOTO} alt="" fill quality={50} sizes="100vw" className="close-photo" />
+      <div className="close-shade" aria-hidden />
+      <div className="close-inner" data-reveal>
+        <div className="mono-eyebrow" data-reveal-child>
+          {t.eyebrow}
+        </div>
+        <h2 className="close-headline headline-display" data-reveal-child>
+          {t.headline.before}
+          <em>{t.headline.accent}</em>
+        </h2>
+        <p className="close-intro" data-reveal-child>
+          {t.intro}
+        </p>
+        <div className="close-cta" data-reveal-child>
           <CtaGroup
             t={cta}
             location="closing"
@@ -86,28 +48,88 @@ export default function Download({
             waitlistHref="#waitlist-download"
             showFree={false}
           />
-          <div style={{ marginTop: 36, maxWidth: 460 }}>
-            <p
-              className="font-body"
-              style={{
-                fontSize: 15,
-                lineHeight: 1.5,
-                color: 'rgba(245,245,240,0.72)',
-                marginBottom: 12,
-              }}
-            >
-              {t.android}
-            </p>
-            <WaitlistForm source="download" t={t.waitlist} />
-            <p
-              className="font-body"
-              style={{ fontSize: 12, color: 'rgba(245,245,240,0.5)', marginTop: 10 }}
-            >
-              {t.emailNote}
-            </p>
-          </div>
+        </div>
+        <div className="close-wait" data-reveal-child>
+          <p className="close-android">{t.android}</p>
+          <WaitlistForm source="download" t={t.waitlist} />
+          <p className="close-note">{t.emailNote}</p>
         </div>
       </div>
+      <style jsx>{`
+        .close {
+          position: relative;
+          overflow: hidden;
+          isolation: isolate;
+          text-align: center;
+        }
+        .close :global(.close-photo) {
+          object-fit: cover;
+          object-position: center 30%;
+          opacity: 0.7;
+          z-index: 0;
+        }
+        .close-shade {
+          position: absolute;
+          inset: 0;
+          z-index: 1;
+          pointer-events: none;
+          background: radial-gradient(
+            60% 70% at 50% 45%,
+            rgba(5, 5, 5, 0.35),
+            #050505 85%
+          );
+        }
+        .close-inner {
+          position: relative;
+          z-index: 2;
+          max-width: 1240px;
+          margin: 0 auto;
+          padding: clamp(5rem, 12vh, 7rem) clamp(20px, 4vw, 64px) clamp(4rem, 8vh, 6rem);
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+        }
+        .close-headline {
+          margin: 16px 0 24px;
+          font-size: clamp(3.2rem, 14vw, 8rem);
+          color: var(--ink, #f5f5f0);
+        }
+        .close-intro {
+          margin: 0 0 32px;
+          max-width: 44ch;
+          font-family: var(--font-body), Inter, sans-serif;
+          font-size: 17px;
+          line-height: 1.55;
+          color: rgba(245, 245, 240, 0.72);
+        }
+        .close-cta {
+          text-align: center;
+        }
+        .close-cta :global(.flex) {
+          justify-content: center;
+        }
+        .close-wait {
+          margin-top: 36px;
+          width: 100%;
+          max-width: 460px;
+          text-align: start;
+        }
+        .close-android {
+          margin: 0 0 12px;
+          font-family: var(--font-body), Inter, sans-serif;
+          font-size: 15px;
+          line-height: 1.5;
+          text-align: center;
+          color: rgba(245, 245, 240, 0.72);
+        }
+        .close-note {
+          margin: 10px 0 0;
+          font-family: var(--font-body), Inter, sans-serif;
+          font-size: 12px;
+          text-align: center;
+          color: rgba(245, 245, 240, 0.5);
+        }
+      `}</style>
     </section>
   );
 }
