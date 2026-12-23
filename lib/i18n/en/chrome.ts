@@ -20,15 +20,15 @@ const chrome = {
   chapters: {
     problem: {
       name: 'THE PROBLEM',
-      tagline: 'What one match really costs.',
+      tagline: 'From group chat to community.',
     },
     'how-it-works': {
       name: 'HOW IT WORKS',
-      tagline: 'Create. Publish. Share.',
+      tagline: 'Three steps. One link.',
     },
     builder: {
       name: 'LINEUP BUILDER',
-      tagline: 'Try it without the app.',
+      tagline: 'Your lineup, poster-ready.',
     },
     faq: {
       name: 'FAQ',

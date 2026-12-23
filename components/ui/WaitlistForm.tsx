@@ -196,7 +196,7 @@ export default function WaitlistForm({
           alignItems: "center",
           gap: 10,
           padding: "13px 18px",
-          borderRadius: 100,
+          borderRadius: 10,
           background: isPaper ? "#FFFFFF" : "rgba(212, 255, 58, 0.10)",
           border: `1px solid ${isPaper ? "var(--paper-line, rgba(11,13,16,0.07))" : "rgba(212, 255, 58, 0.35)"}`,
           color: isPaper ? "var(--paper-ink, #0B0D10)" : "var(--ink)",

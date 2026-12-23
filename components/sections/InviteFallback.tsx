@@ -42,7 +42,7 @@ export default function InviteFallback({ kind }: InviteFallbackProps) {
   return (
     <main className="invite-fallback">
       <div className="invite-fallback-inner">
-        <div className="mono-eyebrow invite-eyebrow">[ {eyebrow} ]</div>
+        <div className="mono-eyebrow invite-eyebrow">{eyebrow}</div>
 
         <h1 className="headline-display invite-headline">{headline}</h1>
 

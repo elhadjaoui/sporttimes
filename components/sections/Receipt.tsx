@@ -1,3 +1,5 @@
+'use client';
+
 type Row = { readonly label: string; readonly value: string };
 
 export type ReceiptText = {

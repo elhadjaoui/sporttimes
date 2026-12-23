@@ -18,15 +18,15 @@ const chrome: Dictionary['chrome'] = {
   chapters: {
     problem: {
       name: 'LE PROBLÈME',
-      tagline: 'Ce qu’un match coûte vraiment.',
+      tagline: 'Du groupe WhatsApp à la communauté.',
     },
     'how-it-works': {
       name: 'LE PRINCIPE',
-      tagline: 'Crée. Publie. Partage.',
+      tagline: 'Trois étapes. Un lien.',
     },
     builder: {
       name: 'CRÉATEUR DE COMPO',
-      tagline: 'Essaie sans l’app.',
+      tagline: 'Ta compo, façon affiche.',
     },
     faq: {
       name: 'FAQ',

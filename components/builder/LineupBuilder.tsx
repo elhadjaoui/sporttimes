@@ -364,8 +364,7 @@ export default function LineupBuilder({
 
       <style jsx>{`
         .lb {
-          /* Above the fixed ambient layer (AmbientLayer, z-index 0), like
-             the other pages' content. */
+          /* Above the fixed grain overlay, like the other pages' content. */
           position: relative;
           z-index: 5;
           min-height: 100vh;

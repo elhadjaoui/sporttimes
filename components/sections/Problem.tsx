@@ -46,7 +46,7 @@ export default function Problem({ t }: { t: Dictionary['problem'] }) {
       id="problem"
       data-progress-section
       data-progress-label={t.progressLabel}
-      data-palette="problem"
+      data-palette="hero"
       className="problem"
     >
       <div className="problem-inner">

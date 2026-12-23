@@ -19,15 +19,15 @@ const chrome: Dictionary['chrome'] = {
   chapters: {
     problem: {
       name: 'المشكلة',
-      tagline: 'ما تكلّفه مباراة واحدة فعلًا.',
+      tagline: 'من مجموعة الواتساب إلى مجتمع.',
     },
     'how-it-works': {
       name: 'كيف يعمل',
-      tagline: 'أنشئ. انشر. شارك.',
+      tagline: 'ثلاث خطوات. رابط واحد.',
     },
     builder: {
       name: 'صانع التشكيلة',
-      tagline: 'جرّبه بلا تطبيق.',
+      tagline: 'تشكيلتك، جاهزة كملصق.',
     },
     faq: {
       name: 'أسئلة شائعة',

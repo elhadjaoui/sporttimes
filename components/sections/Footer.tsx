@@ -137,6 +137,7 @@ export default function Footer({
           --pad: clamp(20px, 4vw, 56px);
           position: relative;
           width: 100%;
+          container-type: inline-size;
           padding: clamp(2rem, 5vh, 2.5rem) var(--pad) clamp(1.5rem, 3vh, 1.75rem);
           border-top: 1px solid rgba(245, 245, 240, 0.08);
           font-family: var(--font-body), Inter, sans-serif;
@@ -149,7 +150,7 @@ export default function Footer({
         .foot-word {
           font-family: var(--font-display), Anton, sans-serif;
           font-weight: 400;
-          font-size: calc((100vw - 2 * var(--pad)) / 4.5);
+          font-size: calc(100cqw / 4.5);
           line-height: 0.8;
           color: #141414;
           white-space: nowrap;

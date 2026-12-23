@@ -5,7 +5,6 @@ import GrainOverlay from '@/components/ui/GrainOverlay';
 import LenisProvider from '@/components/ui/LenisProvider';
 import Nav from '@/components/ui/Nav';
 import ProgressScrubber from '@/components/ui/ProgressScrubber';
-import AmbientLayer from '@/components/ui/AmbientLayer';
 import RevealObserver from '@/components/ui/RevealObserver';
 import SiteAnalytics from '@/components/ui/SiteAnalytics';
 import StyledJsxRegistry from '@/components/ui/StyledJsxRegistry';
@@ -42,7 +41,6 @@ export default function RootShell({
     >
       <body className="bg-bg text-ink antialiased">
         <StyledJsxRegistry>
-          <AmbientLayer />
           <LenisProvider>
             <Nav
               t={getDictionary(locale).chrome}
