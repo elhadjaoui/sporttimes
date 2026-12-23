@@ -2,25 +2,56 @@
 
 import Image from 'next/image';
 import ScreenCycle from '@/components/phones/ScreenCycle';
-import CtaGroup from '@/components/ui/CtaGroup';
+import AppStoreButton from '@/components/ui/AppStoreButton';
+import BuilderButton from '@/components/ui/BuilderButton';
 import PhoneMockup from '@/components/ui/PhoneMockup';
 import type { Dictionary } from '@/lib/i18n';
 
-// The app's own screens, in the order of the subheadline: the match is
-// published, the lineup fills, the lineup goes to the group chat. Replace
-// the files in public/screens to update them.
-const SHOTS = [
-  '/screens/match-created.jpeg',
-  '/screens/lineup.jpeg',
-  '/screens/share-lineup.jpeg',
-] as const;
-// Reduced motion holds the lineup.
-const STILL = 1;
+// The app's own screens. The middle phone cycles through all three,
+// starting on the full lineup; the side phones hold the match as published
+// (start side) and the lineup ready to share (end side).
+const MATCH = '/screens/match-created.jpeg';
+const SHARE = '/screens/share-lineup.jpeg';
+const LINEUP = '/images/blog/app-lineup-10-of-10.webp';
+const CYCLE = [LINEUP, MATCH, SHARE] as const;
+// Every phone's screen is at most this wide. One value for all three, so
+// a screen the side phones loaded is the same file when the middle one
+// cycles to it.
+const SCREEN_SIZES = '(min-width: 640px) 200px, 170px';
+// The middle phone has risen by then (its entrance below), so its first
+// screen holds for a full cycle once it is up.
+const CYCLE_DELAY_MS = 1600;
+// The phones fill these boxes instead of keeping PhoneMockup's ratio, as
+// in the approved mockup.
+const FILL = { height: '100%', aspectRatio: 'auto' } as const;
 
-// The first screen: the promise beside the product. The text is readable
-// at first paint; nothing hides it for an entrance. The phone floats and
-// cycles through the app's real screens. It sits right of
-// the text on desktop and under the buttons on a phone.
+// A side phone's screen. Fetched at once (eager, the browser's own
+// priority: low priority loaded too late on a throttled 4G test) so it
+// paints while its phone is still invisible, before the fan-out. A paint
+// at opacity 0 never counts for the Largest Contentful Paint, and the
+// phones stay on their own layers (the float), so the side screens are
+// never repainted visible and can't take the LCP from the middle one.
+function SideScreen({ src }: { src: string }) {
+  return (
+    <Image
+      src={src}
+      alt=""
+      fill
+      sizes={SCREEN_SIZES}
+      loading="eager"
+      style={{ objectFit: 'contain', objectPosition: 'top' }}
+    />
+  );
+}
+
+// The first screen, from the approved mockup (hero-b-animated-3.html):
+// centred over the night pitch, the headline (one line from 1024px, two on
+// phones), the subline and the two calls to action, then three real app
+// screens fanned out underneath, running off the bottom. On load the photo
+// pushes in and keeps drifting, the text rises in, the phones rise and fan
+// out, then float while the middle screen cycles. Reduced motion: the
+// final state, still. The phones sit in the flow under the buttons, so
+// they never cover them whatever the text's length.
 export default function Hero({
   t,
   cta,
@@ -32,170 +63,321 @@ export default function Hero({
 }) {
   return (
     <section
-      id="top"
+      id="hero"
       data-progress-section
       data-progress-label={t.progressLabel}
       data-palette="hero"
-      className="relative w-full overflow-hidden flex items-center"
-      style={{
-        minHeight: '100svh',
-        paddingTop: 'clamp(6.5rem, 14vh, 9rem)',
-        paddingBottom: 'clamp(3.5rem, 8vh, 5rem)',
-      }}
+      className="hero"
     >
-      {/* The night pitch: decorative, and never the LCP element (the first
-          phone screen is), so a low quality and no priority. */}
+      {/* The night pitch: decorative. Never the LCP element (the middle
+          phone's first screen is), so a low quality, no priority, and the
+          hero is at least the viewport's height: a full-viewport image
+          counts as a background. */}
       <div className="hero-photo" aria-hidden>
         <Image
           src="/images/blog/header-night-pitch.webp"
           alt=""
           fill
           sizes="100vw"
-          quality={50}
+          quality={60}
           fetchPriority="low"
-          className="object-cover"
-          style={{ objectPosition: 'center 72%' }}
+          style={{ objectFit: 'cover', objectPosition: 'center 70%' }}
         />
       </div>
       <div className="hero-shade" aria-hidden />
 
-      <div className="grid-12 items-center gap-y-14 relative z-10">
-        <div className="col-span-12 xl:col-span-7">
-          <div className="mono-eyebrow mb-4 md:mb-5">{t.eyebrow}</div>
-
-          <h1 className="headline-display text-ink text-[clamp(2.5rem,14vw,6.5rem)] xl:text-[clamp(5rem,8.4vw,7.5rem)] mb-5 md:mb-6">
-            <span className="block whitespace-nowrap">{t.headline[0]}</span>
-            <span className="block whitespace-nowrap">
-              <em>{t.headline[1]}</em>
-            </span>
-          </h1>
-
-          <p className="font-body text-[17px] md:text-[19px] leading-normal text-ink/66 max-w-[440px] mb-8">
-            {t.subheadline}
-          </p>
-
-          <CtaGroup t={cta} location="hero" builderPath={builderPath} />
+      <div className="hero-copy">
+        <h1 className="headline-display hero-title hero-in hero-in-1">
+          <span className="hero-line">{t.headline[0]}</span>{' '}
+          <span className="hero-line">
+            <em>{t.headline[1]}</em>
+          </span>
+        </h1>
+        <p className="hero-sub hero-in hero-in-2">{t.subheadline}</p>
+        <div className="hero-ctas hero-in hero-in-3">
+          <AppStoreButton
+            location="hero"
+            label={cta.appStore}
+            lines={[cta.appStoreTop, cta.appStoreBottom]}
+          />
+          <BuilderButton location="hero" href={builderPath} label={cta.makeLineup} />
         </div>
+      </div>
 
-        <div className="col-span-12 xl:col-start-8 xl:col-span-5 flex justify-center">
-          <div className="hero-stage">
-            <div
-              role="img"
-              aria-label={t.phoneLabel}
-              className="hero-tilt w-[min(64vw,250px)] xl:w-[270px] 2xl:w-[300px]"
-            >
-              <div className="hero-phone">
-                <PhoneMockup>
-                  <ScreenCycle shots={SHOTS} still={STILL} priority />
-                </PhoneMockup>
-              </div>
-            </div>
-            <div className="hero-sticker" aria-hidden>
-              <div className="font-display" style={{ fontWeight: 400 }}>
-                {t.sticker.number}
-              </div>
-              <small>{t.sticker.caption}</small>
-            </div>
-          </div>
+      <div className="hero-fan" role="img" aria-label={t.phoneLabel}>
+        <div className="hero-phone hero-phone-start">
+          <PhoneMockup style={FILL}>
+            <SideScreen src={MATCH} />
+          </PhoneMockup>
+        </div>
+        <div className="hero-phone hero-phone-mid">
+          <PhoneMockup style={FILL}>
+            <ScreenCycle
+              shots={CYCLE}
+              still={0}
+              priority
+              sizes={SCREEN_SIZES}
+              delay={CYCLE_DELAY_MS}
+            />
+          </PhoneMockup>
+        </div>
+        <div className="hero-phone hero-phone-end">
+          <PhoneMockup style={FILL}>
+            <SideScreen src={SHARE} />
+          </PhoneMockup>
         </div>
       </div>
 
       <style jsx>{`
+        /* At least the viewport's height; any spare height goes above and
+           below the text, and the phones stay at the bottom. */
+        .hero {
+          position: relative;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+          min-height: 100vh;
+          min-height: 100svh;
+          padding-top: 100px;
+          background: var(--night);
+          color: var(--ink-light);
+          text-align: center;
+        }
+        @media (min-width: 768px) {
+          .hero {
+            padding-top: 110px;
+          }
+        }
+        @media (min-width: 1024px) {
+          .hero {
+            padding-top: 143px;
+          }
+        }
+
         .hero-photo {
           position: absolute;
-          inset: 0;
-          opacity: 0.6;
+          inset: -4%;
+          opacity: 0.85;
+          transform: scale(1.02);
+          animation: hero-push 22s ease-out both,
+            hero-drift 30s 22s ease-in-out infinite alternate;
         }
         .hero-shade {
           position: absolute;
           inset: 0;
-          background: linear-gradient(
-              180deg,
-              rgba(5, 5, 5, 0.5) 0%,
-              #050505 92%
+          background: radial-gradient(
+              80% 55% at 50% 28%,
+              rgba(11, 11, 11, 0.55),
+              rgba(11, 11, 11, 0.2) 75%
             ),
-            linear-gradient(0deg, #050505 2%, transparent 45%);
+            linear-gradient(0deg, #0b0b0b 4%, transparent 30%);
         }
-        @media (min-width: 1280px) {
-          .hero-shade {
-            background: linear-gradient(
-                90deg,
-                #050505 28%,
-                rgba(5, 5, 5, 0.15) 68%,
-                #050505 100%
-              ),
-              linear-gradient(0deg, #050505 2%, transparent 45%);
-          }
-          :global(html[dir='rtl']) .hero-shade {
-            background: linear-gradient(
-                270deg,
-                #050505 28%,
-                rgba(5, 5, 5, 0.15) 68%,
-                #050505 100%
-              ),
-              linear-gradient(0deg, #050505 2%, transparent 45%);
-          }
-        }
-        .hero-stage {
+
+        .hero-copy {
           position: relative;
-          display: flex;
-          justify-content: center;
+          margin-block: auto;
+          padding-bottom: 134px;
         }
-        .hero-tilt {
-          transform: rotate(4deg);
-        }
-        .hero-phone {
-          animation: hero-float 6s ease-in-out infinite;
-        }
-        .hero-sticker {
-          position: absolute;
-          inset-inline-start: 4%;
-          bottom: -42px;
-          z-index: 2;
-          transform: rotate(-7deg);
-          background: #d4ff3a;
-          color: #050505;
-          padding: 10px 14px 9px;
-          border-radius: 6px;
-          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-          max-width: 190px;
-        }
-        .hero-sticker :global(.font-display) {
-          font-size: 34px;
+        .hero-title {
+          margin: 0;
+          padding-inline: 16px;
+          font-size: clamp(2.75rem, 15.8vw, 5.5rem);
           line-height: 0.9;
         }
-        .hero-sticker small {
+        .hero-line {
           display: block;
-          font: 700 11px/1.3 var(--font-body), Inter, system-ui, sans-serif;
-          margin-top: 4px;
+          white-space: nowrap;
         }
-        :global(html[dir='rtl']) .hero-sticker {
-          transform: rotate(7deg);
+        .hero-sub {
+          margin: 14px 0 20px;
+          padding-inline: 20px;
+          font: 500 17px/1.3 var(--font-body), Inter, system-ui, sans-serif;
+          color: rgba(245, 245, 240, 0.78);
+          text-wrap: balance;
         }
-        @media (min-width: 1280px) {
-          .hero-sticker {
-            inset-inline-start: -72%;
-            bottom: 12%;
-            padding: 14px 18px 12px;
+        .hero-ctas {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 16px;
+          padding-inline: 20px;
+        }
+        .hero-ctas :global(.btn-app) {
+          width: 100%;
+          max-width: 420px;
+        }
+        @media (min-width: 640px) {
+          .hero-copy {
+            padding-bottom: 72px;
           }
-          .hero-sticker :global(.font-display) {
-            font-size: 40px;
+          .hero-sub {
+            margin: 20px 0 28px;
+            font-size: 21px;
           }
-          .hero-sticker small {
-            font-size: 12px;
+          .hero-ctas {
+            flex-direction: row;
+            justify-content: center;
+            gap: 22px;
+          }
+          .hero-ctas :global(.btn-app) {
+            width: auto;
           }
         }
-        @keyframes hero-float {
-          0%,
-          100% {
-            transform: translateY(0);
+        @media (min-width: 1024px) {
+          .hero-title {
+            font-size: clamp(4.5rem, 8vw, 7rem);
+            white-space: nowrap;
           }
+          .hero-line {
+            display: inline;
+          }
+        }
+
+        .hero-in {
+          animation: hero-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+        }
+        .hero-in-1 {
+          animation-delay: 0.1s;
+        }
+        .hero-in-2 {
+          animation-delay: 0.25s;
+        }
+        .hero-in-3 {
+          animation-delay: 0.4s;
+        }
+
+        /* The phones: explicit sizes, side phones fanned to -8 / +8 deg
+           and partly off-screen on a phone. The start-side phone is on the
+           left in English and French and on the right in Arabic; each
+           side phone tilts outward. */
+        .hero-fan {
+          --mid-w: 180px;
+          --mid-h: 374px;
+          --side-w: 150px;
+          --side-h: 312px;
+          --side-gap: 75px;
+          --side-top: 40px;
+          position: relative;
+          flex: none;
+          height: 360px;
+        }
+        @media (min-width: 640px) {
+          .hero-fan {
+            --mid-w: 210px;
+            --mid-h: 436px;
+            --side-w: 190px;
+            --side-h: 395px;
+            --side-gap: 150px;
+            --side-top: 50px;
+            height: 460px;
+          }
+        }
+        .hero-phone {
+          position: absolute;
+          top: var(--side-top);
+          width: var(--side-w);
+          height: var(--side-h);
+        }
+        .hero-phone-mid {
+          z-index: 2;
+          top: 0;
+          width: var(--mid-w);
+          height: var(--mid-h);
+          inset-inline-start: calc(50% - var(--mid-w) / 2);
+          animation: hero-rise 1.1s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+            hero-float-b 7s 1.6s ease-in-out infinite;
+        }
+        .hero-phone-start {
+          inset-inline-start: calc(50% - var(--side-gap) - var(--side-w));
+          transform: rotate(-8deg);
+          animation: hero-fan-left 1.2s 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+            hero-float-a 6s 1.8s ease-in-out infinite;
+        }
+        .hero-phone-end {
+          inset-inline-start: calc(50% + var(--side-gap));
+          transform: rotate(8deg);
+          animation: hero-fan-right 1.2s 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+            hero-float-a 6.5s 1.9s ease-in-out infinite;
+        }
+        :global(html[dir='rtl']) .hero-phone-start {
+          transform: rotate(8deg);
+          animation: hero-fan-right 1.2s 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+            hero-float-a 6s 1.8s ease-in-out infinite;
+        }
+        :global(html[dir='rtl']) .hero-phone-end {
+          transform: rotate(-8deg);
+          animation: hero-fan-left 1.2s 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+            hero-float-a 6.5s 1.9s ease-in-out infinite;
+        }
+
+        @keyframes hero-push {
+          from {
+            transform: scale(1.16) translateY(2%);
+          }
+          to {
+            transform: scale(1.02);
+          }
+        }
+        @keyframes hero-drift {
+          from {
+            transform: scale(1.02) translateX(0);
+          }
+          to {
+            transform: scale(1.06) translateX(-1.5%);
+          }
+        }
+        @keyframes hero-up {
+          from {
+            opacity: 0;
+            transform: translateY(24px);
+          }
+        }
+        /* Starts at 0.01, not 0: a paint at opacity 0 never counts as the
+           Largest Contentful Paint, and the first screen in this phone is
+           the page's LCP element. */
+        @keyframes hero-rise {
+          from {
+            opacity: 0.01;
+            transform: translateY(160px);
+          }
+        }
+        @keyframes hero-fan-left {
+          from {
+            opacity: 0;
+            transform: translate(110px, 140px) rotate(0);
+          }
+          to {
+            opacity: 1;
+            transform: rotate(-8deg);
+          }
+        }
+        @keyframes hero-fan-right {
+          from {
+            opacity: 0;
+            transform: translate(-110px, 140px) rotate(0);
+          }
+          to {
+            opacity: 1;
+            transform: rotate(8deg);
+          }
+        }
+        @keyframes hero-float-a {
           50% {
-            transform: translateY(-12px);
+            translate: 0 -8px;
           }
         }
+        @keyframes hero-float-b {
+          50% {
+            translate: 0 -12px;
+          }
+        }
+
+        /* Reduced motion: the final state, still (selectors outrank the
+           Arabic ones above). */
         @media (prefers-reduced-motion: reduce) {
-          .hero-phone {
+          .hero .hero-photo,
+          .hero .hero-in,
+          .hero-fan .hero-phone {
             animation: none;
           }
         }

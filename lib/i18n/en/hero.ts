@@ -1,14 +1,13 @@
-// The first screen (components/sections/Hero.tsx). The calls to action
-// under the subheadline come from cta.ts.
+// The first screen (components/sections/Hero.tsx). The App Store button
+// and "Make a lineup" under the subheadline come from cta.ts.
 const hero = {
   progressLabel: 'Welcome',
-  eyebrow: 'For the one who organises, and everyone who plays',
-  // One item per line of the headline. Lines never wrap.
+  // One item per line on phones; one line from 1024px. Lines never wrap.
   headline: ['Stop chasing.', 'Start playing.'],
-  subheadline: 'Publish the match. Watch the lineup fill. Share it in the group chat.',
-  // Read out for the phone beside the text, which cycles through these screens.
-  // The lime sticker on the phone.
-  sticker: { number: '10/10', caption: 'Lineup full. Nobody chased.' },
+  subheadline: 'Your weekly game, organised in one link.',
+  // Read out for the three phones under the buttons: a match published
+  // (start side), its lineup cycling through the screens (middle), and the
+  // lineup ready to share (end side).
   phoneLabel: 'The SPORTTIMES app: a match published, its lineup, and the lineup ready to share',
 } as const;
 
