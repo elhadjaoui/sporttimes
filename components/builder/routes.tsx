@@ -46,6 +46,8 @@ export function builderMetadata(
       url: `${BUILDER_PATH[locale]}?l=${encodeLineup(shared)}`,
     },
     robots: { index: false, follow: true },
+    // Links clicked on a shared page must not send its ?l= as the referrer.
+    referrer: 'strict-origin',
   };
 }
 
