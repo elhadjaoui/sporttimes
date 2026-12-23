@@ -1,13 +1,11 @@
 'use client';
 
-import Image from 'next/image';
 import CtaGroup from '@/components/ui/CtaGroup';
 import type { Dictionary } from '@/lib/i18n';
 
-const PHOTO = '/images/blog/header-night-pitch.webp';
-
-// The closing call over the floodlit pitch: the App Store (with a QR code on
-// desktop), then the lineup builder.
+// Homepage section 9, full lime, no photo: one huge centred line, then the
+// App Store button in black (with the QR code beside it on desktop) and
+// "Make a lineup →".
 // id="download" stays: old links land here.
 export default function Download({
   t,
@@ -24,10 +22,8 @@ export default function Download({
       data-progress-section
       data-progress-label={t.progressLabel}
       data-palette="hero"
-      className="close"
+      className="close sec-lime"
     >
-      <Image src={PHOTO} alt="" fill quality={50} sizes="100vw" className="close-photo" />
-      <div className="close-shade" aria-hidden />
       <div className="close-inner" data-reveal>
         <div className="mono-eyebrow" data-reveal-child>
           {t.eyebrow}
@@ -39,62 +35,43 @@ export default function Download({
         <p className="close-intro" data-reveal-child>
           {t.intro}
         </p>
-        <div className="close-cta" data-reveal-child>
-          <CtaGroup t={cta} location="closing" builderPath={builderPath} />
+        <div data-reveal-child>
+          <CtaGroup t={cta} location="closing" builderPath={builderPath} onLime />
         </div>
       </div>
       <style jsx>{`
         .close {
           position: relative;
-          overflow: hidden;
-          isolation: isolate;
           text-align: center;
         }
-        .close :global(.close-photo) {
-          object-fit: cover;
-          object-position: center 30%;
-          opacity: 0.7;
-          z-index: 0;
-        }
-        .close-shade {
-          position: absolute;
-          inset: 0;
-          z-index: 1;
-          pointer-events: none;
-          background: radial-gradient(
-            60% 70% at 50% 45%,
-            rgba(5, 5, 5, 0.35),
-            #050505 85%
-          );
-        }
         .close-inner {
-          position: relative;
-          z-index: 2;
           max-width: 1240px;
           margin: 0 auto;
-          padding: clamp(5rem, 12vh, 7rem) clamp(20px, 4vw, 64px) clamp(4rem, 8vh, 6rem);
+          padding: clamp(5rem, 12vh, 7rem) clamp(20px, 4vw, 56px);
           display: flex;
           flex-direction: column;
           align-items: center;
         }
         .close-headline {
-          margin: 16px 0 24px;
-          font-size: clamp(3.2rem, 14vw, 8rem);
-          color: var(--ink, #f5f5f0);
+          margin: 18px 0 26px;
+          font-size: clamp(3.4rem, 15vw, 9.375rem);
+        }
+        /* "Bring your / community." on two lines. */
+        .close-headline em {
+          display: block;
         }
         .close-intro {
-          margin: 0 0 32px;
-          max-width: 44ch;
+          margin: 0 0 30px;
+          max-width: 520px;
           font-family: var(--font-body), Inter, sans-serif;
-          font-size: 17px;
+          font-size: 18px;
           line-height: 1.55;
-          color: rgba(245, 245, 240, 0.72);
+          color: rgba(11, 11, 11, 0.75);
         }
-        .close-cta {
-          text-align: center;
-        }
-        .close-cta :global(.flex) {
-          justify-content: center;
+        .close :global(.qr-link:focus-visible) {
+          outline: 2px solid var(--night);
+          outline-offset: 4px;
+          border-radius: 14px;
         }
       `}</style>
     </section>

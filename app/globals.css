@@ -181,6 +181,21 @@ html[dir='rtl'] .btn:hover i { transform: scaleX(-1) translateX(5px); }
 .btn-light-ghost { color: var(--night); border: 1.5px solid var(--night); }
 .btn-light-ghost:hover { background: rgba(11, 11, 11, 0.06); }
 
+/* The App Store button on lime: black, light text and logo, a fainter
+   sheen, an ink shadow instead of the lime glow. */
+.btn-app.btn-app-dark {
+  background: var(--night);
+  color: var(--ink-light);
+  box-shadow: 0 12px 30px -14px rgba(11, 11, 11, 0.55);
+}
+.btn-app.btn-app-dark:hover {
+  box-shadow: 0 0 0 4px rgba(11, 11, 11, 0.12), 0 18px 40px -14px rgba(11, 11, 11, 0.7);
+}
+.btn-app-dark::after {
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.2) 45%, transparent 60%);
+}
+.btn-app-dark .btn-logo { fill: var(--ink-light); }
+
 /* A lime outline vanishes on lime and paper: ink there. */
 .btn-dark:focus-visible,
 .btn-light-ghost:focus-visible,
@@ -911,86 +926,128 @@ a.lang-item:hover { background: rgba(245, 245, 240, 0.07); }
   font-style: normal;
 }
 
-/* Homepage blog cards (components/sections/Blog.tsx, a server component) */
-.blog-inner {
+/* Homepage guides (components/sections/Blog.tsx, a server component):
+   dark, the founder's posters as 4:5 covers (direction-v3c.html, "8 ·
+   Guides"). Three across from 880px; a sideways swipe of cards on a
+   phone (each card is a link, so the keyboard reaches every one). */
+.guides {
+  position: relative;
+  background: var(--night);
+}
+.guides-inner {
   max-width: 1240px;
   margin: 0 auto;
-  padding: clamp(3rem, 6vh, 5rem) clamp(20px, 4vw, 64px) clamp(5rem, 10vh, 8rem);
+  padding: clamp(4.5rem, 9vh, 6rem) clamp(20px, 4vw, 56px) clamp(5rem, 10vh, 7rem);
 }
-.blog-head {
+.guides-head {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: 16px;
 }
-.blog-headline {
+.guides-headline {
   margin: 0;
-  font-size: clamp(2.8rem, 11vw, 3.5rem);
-  color: var(--ink, #f5f5f0);
+  font-size: clamp(2.8rem, 11vw, 4.5rem);
+  color: var(--ink-light);
 }
-.blog-row {
+.guides-row {
   list-style: none;
-  margin: 30px 0 28px;
-  padding: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+  margin: 36px calc(-1 * clamp(20px, 4vw, 56px)) 30px;
+  padding: 0 clamp(20px, 4vw, 56px) 6px;
+  display: flex;
   gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: clamp(20px, 4vw, 56px);
+  scrollbar-width: none;
 }
-.blog-row .blog-card {
-  display: grid;
-  grid-template-columns: 96px minmax(0, 1fr);
-  gap: 16px;
-  align-items: center;
-  height: 100%;
-  padding: 14px;
-  border-radius: 6px;
-  background: #0d0d0d;
-  border: 1px solid rgba(245, 245, 240, 0.08);
-  color: var(--ink, #f5f5f0);
+.guides-row::-webkit-scrollbar {
+  display: none;
+}
+.guides-row > li {
+  flex: 0 0 74%;
+  scroll-snap-align: start;
+}
+.guide-card {
+  display: block;
+  color: var(--ink-light);
   text-decoration: none;
-  transition: border-color 200ms ease;
+  border-radius: 8px;
 }
-.blog-row .blog-card:hover,
-.blog-row .blog-card:focus-visible {
-  border-color: rgba(212, 255, 58, 0.5);
+.guide-card:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
 }
-.blog-row .blog-cover {
+.guide-cover {
   position: relative;
   display: block;
   aspect-ratio: 4 / 5;
-  border-radius: 4px;
+  border-radius: 6px;
   overflow: hidden;
   background: #141414;
 }
-.blog-row .blog-cover img {
+.guide-cover img {
   object-fit: cover;
+  transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.blog-row .blog-title {
+.guide-card:hover .guide-cover img {
+  transform: scale(1.03);
+}
+.guide-kicker {
+  display: block;
+  margin-top: 14px;
   font-family: var(--font-body), Inter, sans-serif;
   font-weight: 600;
-  font-size: 15px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.guide-title {
+  margin: 6px 0 0;
+  font-family: var(--font-body), Inter, sans-serif;
+  font-weight: 600;
+  font-size: 18px;
   line-height: 1.35;
 }
-.blog-inner .blog-all {
+.guide-card:hover .guide-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.guides-inner .guides-all {
   font-family: var(--font-body), Inter, sans-serif;
   font-weight: 600;
   font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--lime, #d4ff3a);
+  color: var(--lime);
   text-decoration: none;
 }
-.blog-inner .blog-all:hover,
-.blog-inner .blog-all:focus-visible {
+.guides-inner .guides-all:hover,
+.guides-inner .guides-all:focus-visible {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
+.guides-inner .guides-all:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
 @media (min-width: 880px) {
-  .blog-headline {
-    font-size: clamp(3.2rem, 5vw, 3.5rem);
-  }
-  .blog-row {
+  .guides-row {
+    margin-inline: 0;
+    padding: 0;
+    display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
+    overflow: visible;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-cover img {
+    transition: none;
+  }
+  .guide-card:hover .guide-cover img {
+    transform: none;
   }
 }

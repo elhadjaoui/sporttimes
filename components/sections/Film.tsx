@@ -6,14 +6,15 @@ import { trackFilmPlay } from '@/lib/analytics';
 import type { Dictionary } from '@/lib/i18n';
 
 const SRC = '/film/sporttimes-launch.mp4';
-// The video's own poster, shown while it loads once playing starts.
+// The film's own title card ("One app. Your community. Every sport."): the
+// frame before it plays, and the video's poster while it loads. Its words
+// are in the picture, so nothing is written over its middle.
 const POSTER = '/film/sporttimes-launch-poster.jpg';
-// The frame itself is a plain night photo with the headline over it: the
-// film's poster has words of its own, which a play button would cover.
-const PHOTO = '/images/blog/header-night-pitch.webp';
 const YOUTUBE_URL = 'https://youtu.be/MgtT_ZJWX5U';
 
-// Homepage section 5: one wide frame that plays the launch film in place.
+// Homepage section 6, dark: one wide frame that plays the launch film in
+// place. The label (the section's heading) and the round lime play button
+// sit at the bottom of the title card; the YouTube link sits under it.
 export default function Film({ t }: { t: Dictionary['film'] }) {
   const [playing, setPlaying] = useState(false);
   const tracked = useRef(false);
@@ -39,16 +40,12 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
       className="film"
     >
       <div className="film-inner" data-reveal>
+        {playing && <h2 className="sr-only">{t.label}</h2>}
         <div
           className={playing ? 'film-frame is-playing' : 'film-frame'}
           data-reveal-child
         >
           {playing ? (
-            <>
-            <h2 className="sr-only">
-              {t.headline.before}
-              {t.headline.accent}
-            </h2>
             <video
               ref={video}
               src={SRC}
@@ -59,74 +56,75 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
               aria-label={t.videoLabel}
               onPlay={onPlay}
             />
-            </>
           ) : (
             <>
               <Image
-                src={PHOTO}
+                src={POSTER}
                 alt=""
                 fill
-                sizes="(min-width: 1240px) 1240px, 100vw"
-                className="film-photo"
+                quality={70}
+                sizes="(min-width: 1240px) 1128px, 100vw"
+                className="film-poster"
               />
               <div className="film-shade" aria-hidden />
-              <div className="film-copy">
-                <div className="mono-eyebrow">{t.label}</div>
-                <h2 className="film-headline headline-display">
-                  {t.headline.before}
-                  <em>{t.headline.accent}</em>
-                </h2>
-                <div className="film-actions">
-                  <button
-                    type="button"
-                    className="film-play"
-                    onClick={() => setPlaying(true)}
-                    aria-label={t.play}
-                  >
-                    <span className="film-disc" aria-hidden>
-                      <svg viewBox="0 0 24 24" width="22" height="22">
-                        <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
-                      </svg>
-                    </span>
-                    <span aria-hidden>{t.watch}</span>
-                  </button>
-                  <a
-                    href={YOUTUBE_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="film-link"
-                  >
-                    {t.youtube}
-                  </a>
-                </div>
+              <div className="film-bar">
+                <h2 className="film-label mono-eyebrow">{t.label}</h2>
+                <button
+                  type="button"
+                  className="film-play"
+                  onClick={() => setPlaying(true)}
+                  aria-label={t.play}
+                >
+                  <span className="film-disc" aria-hidden>
+                    <svg viewBox="0 0 24 24" width="22" height="22">
+                      <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+                    </svg>
+                  </span>
+                  <span className="film-watch" aria-hidden>
+                    {t.watch}
+                  </span>
+                </button>
               </div>
             </>
           )}
         </div>
+        <a
+          href={YOUTUBE_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="film-link"
+          data-reveal-child
+        >
+          {t.youtube}
+        </a>
       </div>
 
       <style jsx>{`
         .film {
           position: relative;
+          background: var(--night);
         }
         .film-inner {
           max-width: 1240px;
           margin: 0 auto;
-          padding: 0 clamp(20px, 4vw, 64px) clamp(4rem, 8vh, 6rem);
+          padding: clamp(4rem, 9vh, 5.5rem) clamp(20px, 4vw, 56px);
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 18px;
         }
         .film-frame {
           position: relative;
-          aspect-ratio: 4 / 5;
+          width: 100%;
+          aspect-ratio: 4 / 3;
           border-radius: 6px;
           overflow: hidden;
-          background: #0a0a0a;
+          background: #000;
         }
         /* Once playing, the frame takes the film's own shape and the film
            is never cropped. */
         .film-frame.is-playing {
           aspect-ratio: 16 / 9;
-          min-height: 0;
-          background: #000;
         }
         .film-frame video {
           position: absolute;
@@ -136,39 +134,29 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
           object-fit: contain;
           display: block;
         }
-        .film-frame :global(.film-photo) {
+        .film-frame :global(.film-poster) {
           object-fit: cover;
-          object-position: 62% 60%;
+          object-position: center;
         }
+        /* Only the bottom darkens, under the label and the button. */
         .film-shade {
           position: absolute;
           inset: 0;
-          background: linear-gradient(
-            0deg,
-            rgba(5, 5, 5, 0.92) 28%,
-            rgba(5, 5, 5, 0.25)
-          );
+          background: linear-gradient(0deg, rgba(11, 11, 11, 0.7), transparent 40%);
         }
-        .film-copy {
+        .film-bar {
           position: absolute;
-          inset-inline: 24px;
-          bottom: 28px;
+          inset-inline: 16px;
+          bottom: 14px;
           z-index: 2;
           display: flex;
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 14px;
-        }
-        .film-headline {
-          margin: 0 0 8px;
-          font-size: clamp(3rem, 15vw, 4.6rem);
-          color: var(--ink, #f5f5f0);
-        }
-        .film-actions {
-          display: flex;
-          flex-wrap: wrap;
+          justify-content: space-between;
           align-items: center;
-          gap: 14px 28px;
+          gap: 16px;
+        }
+        .film-label {
+          margin: 0;
+          min-width: 0;
         }
         .film-play {
           display: inline-flex;
@@ -178,19 +166,20 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
           border: 0;
           background: none;
           cursor: pointer;
-          color: var(--ink, #f5f5f0);
+          color: var(--ink-light);
           font-family: var(--font-body), Inter, sans-serif;
           font-weight: 700;
           font-size: 15px;
         }
         .film-disc {
-          width: 64px;
-          height: 64px;
+          flex: none;
+          width: 48px;
+          height: 48px;
           border-radius: 50%;
           display: grid;
           place-items: center;
-          background: var(--lime, #d4ff3a);
-          color: #050505;
+          background: var(--lime);
+          color: var(--night);
           transition: transform 220ms ease;
         }
         .film-play:hover .film-disc,
@@ -198,9 +187,12 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
           transform: scale(1.08);
         }
         .film-play:focus-visible {
-          outline: 2px solid var(--lime, #d4ff3a);
-          outline-offset: 6px;
+          outline: 2px solid var(--lime);
+          outline-offset: 4px;
           border-radius: 40px;
+        }
+        .film-watch {
+          display: none;
         }
         .film-link {
           font-family: var(--font-body), Inter, sans-serif;
@@ -208,7 +200,7 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
           font-size: 13px;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: var(--lime, #d4ff3a);
+          color: var(--lime);
           text-decoration: none;
         }
         .film-link:hover,
@@ -216,35 +208,39 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
           text-decoration: underline;
           text-underline-offset: 4px;
         }
+        .film-link:focus-visible {
+          outline: 2px solid var(--lime);
+          outline-offset: 3px;
+        }
+        @media (min-width: 640px) {
+          .film-watch {
+            display: inline;
+          }
+          .film-bar {
+            inset-inline: 32px;
+            bottom: 26px;
+          }
+          .film-disc {
+            width: 56px;
+            height: 56px;
+          }
+        }
         @media (min-width: 880px) {
           .film-frame {
-            aspect-ratio: 16 / 9;
-            min-height: 420px;
+            aspect-ratio: 16 / 7;
           }
-          .film-shade {
-            background: linear-gradient(
-              90deg,
-              rgba(5, 5, 5, 0.92) 30%,
-              rgba(5, 5, 5, 0.3)
-            );
+          .film-bar {
+            inset-inline: 40px;
+            bottom: 30px;
           }
-          :global([dir='rtl']) .film-shade {
-            background: linear-gradient(
-              270deg,
-              rgba(5, 5, 5, 0.92) 30%,
-              rgba(5, 5, 5, 0.3)
-            );
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .film-disc {
+            transition: none;
           }
-          .film-copy {
-            inset-inline-start: 48px;
-            inset-inline-end: auto;
-            bottom: auto;
-            top: 50%;
-            transform: translateY(-50%);
-          }
-          .film-headline {
-            font-size: clamp(4rem, 7vw, 5.25rem);
-            margin: 4px 0 14px;
+          .film-play:hover .film-disc,
+          .film-play:focus-visible .film-disc {
+            transform: none;
           }
         }
       `}</style>

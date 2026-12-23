@@ -13,6 +13,7 @@ import hero from './hero';
 import howItWorks from './howItWorks';
 import problem from './problem';
 import screens from './screens';
+import story from './story';
 
 const fr: Dictionary = {
   chrome,
@@ -29,6 +30,7 @@ const fr: Dictionary = {
   consent,
   cta,
   screens,
+  story,
 };
 
 export default fr;

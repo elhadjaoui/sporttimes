@@ -12,6 +12,7 @@ import hero from './hero';
 import howItWorks from './howItWorks';
 import problem from './problem';
 import screens from './screens';
+import story from './story';
 
 const en = {
   chrome,
@@ -28,6 +29,7 @@ const en = {
   consent,
   cta,
   screens,
+  story,
 } as const;
 
 export default en;

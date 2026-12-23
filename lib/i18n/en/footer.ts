@@ -13,6 +13,8 @@ const footer = {
     // Shown once the blog has articles.
     blog: 'Blog',
     builder: 'Lineup builder',
+    // The homepage's Our story section.
+    story: 'Our story',
     privacy: 'Privacy',
     terms: 'Terms',
     // Opens the cookie banner again. Shown when Google Analytics is set up.

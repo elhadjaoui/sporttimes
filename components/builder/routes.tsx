@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import LineupBuilder from '@/components/builder/LineupBuilder';
 import Footer from '@/components/sections/Footer';
 import { blogHome } from '@/lib/blog';
-import { getDictionary, languageAlternates, type Locale } from '@/lib/i18n';
+import { getDictionary, HOME_PATH, languageAlternates, type Locale } from '@/lib/i18n';
 import { decodeLineup, encodeLineup } from '@/lib/lineupCodec';
 import { pageMetadata } from '@/lib/metadata';
 import { BUILDER_PATH } from '@/lib/site';
@@ -62,7 +62,12 @@ export function BuilderRoute({
   return (
     <>
       <LineupBuilder locale={locale} t={dict.builder} shared={sharedLineup(searchParams)} />
-      <Footer t={dict.footer} blogPath={blogHome(locale)} builderPath={BUILDER_PATH[locale]} />
+      <Footer
+        t={dict.footer}
+        homePath={HOME_PATH[locale]}
+        blogPath={blogHome(locale)}
+        builderPath={BUILDER_PATH[locale]}
+      />
     </>
   );
 }

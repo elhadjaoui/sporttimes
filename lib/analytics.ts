@@ -13,6 +13,7 @@ export type CtaLocation =
   | 'nav'
   | 'hero'
   | 'builder_teaser'
+  | 'story'
   | 'closing'
   | 'footer'
   | 'blog'

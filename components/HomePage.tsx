@@ -5,7 +5,8 @@ import FAQ from '@/components/sections/FAQ';
 import Hero from '@/components/sections/Hero';
 import HowItWorks from '@/components/sections/HowItWorks';
 import Problem from '@/components/sections/Problem';
-import type { Dictionary, Locale } from '@/lib/i18n';
+import Story from '@/components/sections/Story';
+import { HOME_PATH, type Dictionary, type Locale } from '@/lib/i18n';
 import { BUILDER_PATH } from '@/lib/site';
 
 // Below-the-fold sections that carry their own heavier code, split out so
@@ -26,8 +27,8 @@ function SectionFallback({ minH }: { minH: string }) {
 }
 
 // The homepage in one language: every section gets its own part of the
-// dictionary. Order follows the redesign spec
-// (docs/superpowers/specs/2026-12-22-homepage-redesign-design.md).
+// dictionary. Order follows the matchday editorial spec
+// (docs/superpowers/specs/2026-12-23-matchday-editorial-design.md).
 export default function HomePage({
   locale,
   dict,
@@ -58,11 +59,17 @@ export default function HomePage({
         locale={locale}
         dir={locale === 'ar' ? 'rtl' : 'ltr'}
       />
+      <Story t={dict.story} />
       <Film t={dict.film} />
       <FAQ t={dict.faq} />
       <Blog locale={locale} />
       <Download t={dict.download} cta={dict.cta} builderPath={builderPath} />
-      <Footer t={dict.footer} blogPath={blogPath} builderPath={builderPath} />
+      <Footer
+        t={dict.footer}
+        homePath={HOME_PATH[locale]}
+        blogPath={blogPath}
+        builderPath={builderPath}
+      />
     </main>
   );
 }

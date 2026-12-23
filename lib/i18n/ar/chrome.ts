@@ -34,6 +34,10 @@ const chrome: Dictionary['chrome'] = {
       name: 'صانع التشكيلة',
       tagline: 'تشكيلتك، جاهزة كملصق.',
     },
+    story: {
+      name: 'قصتنا',
+      tagline: 'لماذا بنينا SPORTTIMES.',
+    },
     faq: {
       name: 'أسئلة شائعة',
       tagline: 'أسئلة قبل ضربة البداية.',

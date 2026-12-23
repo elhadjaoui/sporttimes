@@ -13,6 +13,7 @@ const footer: Dictionary['footer'] = {
   links: {
     blog: 'المدونة',
     builder: 'صانع التشكيلة',
+    story: 'قصتنا',
     privacy: 'الخصوصية',
     terms: 'الشروط',
     cookies: 'الكوكيز',

@@ -15,6 +15,8 @@ const blog = {
     label: 'From the blog',
     headline: { before: 'Run better ', accent: 'games.' },
     all: 'All guides →',
+    // Above each card's title.
+    kicker: 'Guide',
   },
   backToHome: '← Back to home',
   backToBlog: '← Blog',

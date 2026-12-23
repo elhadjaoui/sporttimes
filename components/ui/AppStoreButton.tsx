@@ -11,6 +11,9 @@ import { appStoreUrl } from '@/lib/appStore';
 //            voice control and screen readers hear
 //   compact  one line ("Get the app") for the header; pass the text as `text`
 //            (falls back to `label`)
+//   arrow    one line of `text` and a sliding arrow, no logo (the Our story
+//            band); `label` is then its spoken name and starts with `text`
+//   tone     'dark' on lime sections: black, light text, the same sheen
 //   describedBy  id of an element that describes the button (the header's
 //            QR card)
 export default function AppStoreButton({
@@ -18,6 +21,8 @@ export default function AppStoreButton({
   label,
   lines,
   compact = false,
+  arrow = false,
+  tone = 'lime',
   text,
   className,
   describedBy,
@@ -26,15 +31,19 @@ export default function AppStoreButton({
   label: string;
   lines?: readonly [string, string];
   compact?: boolean;
+  arrow?: boolean;
+  tone?: 'lime' | 'dark';
   text?: string;
   className?: string;
   describedBy?: string;
 }) {
-  const twoLines = !compact && lines;
+  const twoLines = !compact && !arrow && lines;
   // "Gratuit sur l’" + "App Store" joins without a space.
   const spoken = twoLines
     ? `${lines[0]}${/[’']$/.test(lines[0]) ? '' : ' '}${lines[1]}`
-    : undefined;
+    : arrow
+      ? label
+      : undefined;
   // The click is recorded on a layout-neutral wrapper, so the anchor stays a
   // plain link.
   return (
@@ -44,16 +53,30 @@ export default function AppStoreButton({
         variant="app"
         ariaLabel={spoken}
         ariaDescribedBy={describedBy}
-        className={clsx('justify-center', compact && 'btn-compact', className)}
+        className={clsx(
+          'justify-center',
+          compact && 'btn-compact',
+          tone === 'dark' && 'btn-app-dark',
+          className
+        )}
       >
-        <AppleLogo />
-        {twoLines ? (
-          <span className="two" aria-hidden="true">
-            <small>{lines[0]}</small>
-            <b>{lines[1]}</b>
-          </span>
+        {arrow ? (
+          <>
+            <span>{text ?? label}</span>
+            <i aria-hidden="true">→</i>
+          </>
         ) : (
-          <span>{text ?? label}</span>
+          <>
+            <AppleLogo />
+            {twoLines ? (
+              <span className="two" aria-hidden="true">
+                <small>{lines[0]}</small>
+                <b>{lines[1]}</b>
+              </span>
+            ) : (
+              <span>{text ?? label}</span>
+            )}
+          </>
         )}
       </Button>
     </span>

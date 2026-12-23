@@ -3,8 +3,9 @@
 import { trackFaqOpen } from '@/lib/analytics';
 import type { Dictionary } from '@/lib/i18n';
 
-// Six questions, closed until opened. The answers stay in the page's
-// HTML inside <details>, so search engines still read them.
+// Homepage section 7, on white: the questions, closed until opened (the
+// open one's square turns lime). The answers stay in the page's HTML
+// inside <details>, so search engines still read them.
 export default function FAQ({ t }: { t: Dictionary['faq'] }) {
   return (
     <section
@@ -12,7 +13,7 @@ export default function FAQ({ t }: { t: Dictionary['faq'] }) {
       data-progress-section
       data-progress-label={t.progressLabel}
       data-palette="hero"
-      className="faq"
+      className="faq sec-white"
     >
       <div className="faq-inner" data-reveal>
         <div className="faq-title" data-reveal-child>
@@ -47,7 +48,6 @@ export default function FAQ({ t }: { t: Dictionary['faq'] }) {
       <style jsx>{`
         .faq {
           position: relative;
-          background: #0a0a0a;
         }
         .faq-inner {
           max-width: 1240px;
@@ -65,14 +65,13 @@ export default function FAQ({ t }: { t: Dictionary['faq'] }) {
         }
         .faq-headline {
           margin: 0;
-          font-size: clamp(3rem, 13vw, 4.75rem);
-          color: var(--ink, #f5f5f0);
+          font-size: clamp(3rem, 13vw, 4.5rem);
         }
         .faq-item {
-          border-bottom: 1px solid rgba(245, 245, 240, 0.1);
+          border-bottom: 1px solid rgba(11, 11, 11, 0.14);
         }
         .faq-item:first-child {
-          border-top: 1px solid rgba(245, 245, 240, 0.1);
+          border-top: 1px solid rgba(11, 11, 11, 0.14);
         }
         .faq-q {
           list-style: none;
@@ -81,28 +80,32 @@ export default function FAQ({ t }: { t: Dictionary['faq'] }) {
           align-items: center;
           justify-content: space-between;
           gap: 16px;
-          padding: 22px 0;
+          padding: 20px 0;
           font-family: var(--font-body), Inter, sans-serif;
           font-weight: 600;
           font-size: 18px;
           line-height: 1.3;
-          color: var(--ink, #f5f5f0);
+          color: var(--night);
         }
         .faq-q::-webkit-details-marker {
           display: none;
         }
+        /* Lime would vanish on white: an ink ring. */
         .faq-q:focus-visible {
-          outline: 2px solid var(--lime, #d4ff3a);
-          outline-offset: 2px;
+          outline: 2px solid var(--night);
+          outline-offset: 3px;
         }
         .faq-icon {
           position: relative;
           flex: none;
           width: 28px;
           height: 28px;
-          border: 1px solid rgba(212, 255, 58, 0.5);
-          border-radius: 6px;
-          color: var(--lime, #d4ff3a);
+          border: 1.5px solid var(--night);
+          color: var(--night);
+          transition: background-color 160ms ease;
+        }
+        .faq-item[open] .faq-icon {
+          background: var(--lime);
         }
         .faq-icon::before,
         .faq-icon::after {
@@ -132,11 +135,11 @@ export default function FAQ({ t }: { t: Dictionary['faq'] }) {
           font-family: var(--font-body), Inter, system-ui, sans-serif;
           font-size: 16px;
           line-height: 1.55;
-          color: var(--muted);
+          color: rgba(11, 11, 11, 0.7);
         }
         @media (min-width: 880px) {
           .faq-inner {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
             gap: 56px;
             align-items: start;
           }
@@ -145,7 +148,7 @@ export default function FAQ({ t }: { t: Dictionary['faq'] }) {
             top: 96px;
           }
           .faq-headline {
-            font-size: clamp(4rem, 6.4vw, 4.75rem);
+            font-size: clamp(3.8rem, 6vw, 4.5rem);
           }
         }
       `}</style>

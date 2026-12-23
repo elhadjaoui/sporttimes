@@ -15,6 +15,7 @@ const blog: Dictionary['blog'] = {
     label: 'Sur le blog',
     headline: { before: 'Des matchs mieux ', accent: 'organisés.' },
     all: 'Tous les guides →',
+    kicker: 'Guide',
   },
   backToHome: '← Retour à l’accueil',
   backToBlog: '← Blog',

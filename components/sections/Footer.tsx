@@ -52,9 +52,9 @@ function CopyableEmail({
     <button
       type="button"
       onClick={handleCopy}
-      className="tap-target"
       aria-label={fill(t.copyLabel, { email })}
       title={copied ? t.copied : t.clickToCopy}
+      className="footer-mail tap-target"
       style={{
         background: 'transparent',
         border: 'none',
@@ -123,14 +123,17 @@ function SocialIcon({ name }: { name: Network }) {
   }
 }
 
-// The footer: wordmark and socials, then the copyright, the site's other
-// pages, the cookie settings and the contact address.
+// The footer: the wordmark, then the site's other pages and the cookie
+// settings, the socials and the contact address, then the copyright.
 export default function Footer({
   t,
+  homePath,
   blogPath,
   builderPath,
 }: {
   t: Dictionary['footer'];
+  // The homepage in this language (Our story is a section of it).
+  homePath: string;
   // Set once the blog has articles in this language.
   blogPath?: string;
   builderPath: string;
@@ -139,6 +142,7 @@ export default function Footer({
   const links = [
     ...(blogPath ? [{ label: t.links.blog, href: blogPath }] : []),
     { label: t.links.builder, href: builderPath },
+    { label: t.links.story, href: `${homePath}#story` },
     { label: t.links.privacy, href: '/privacy' },
     { label: t.links.terms, href: '/terms' },
   ];
@@ -178,12 +182,10 @@ export default function Footer({
               <SocialIcon name={s.name} />
             </a>
           ))}
+          <CopyableEmail email={CONTACT_EMAIL} t={t.email} />
         </div>
       </div>
-      <div className="foot-links foot-sub">
-        <span>{fill(t.copyright, { year })}</span>
-        <CopyableEmail email={CONTACT_EMAIL} t={t.email} />
-      </div>
+      <div className="foot-sub">{fill(t.copyright, { year })}</div>
 
       <style jsx>{`
         .foot {
@@ -192,20 +194,20 @@ export default function Footer({
           width: 100%;
           container-type: inline-size;
           padding: clamp(2rem, 5vh, 2.5rem) var(--pad) clamp(1.5rem, 3vh, 1.75rem);
-          border-top: 1px solid rgba(245, 245, 240, 0.08);
+          background: var(--night);
           font-family: var(--font-body), Inter, sans-serif;
           font-weight: 600;
           font-size: 12px;
           letter-spacing: 0.14em;
           text-transform: uppercase;
-          color: rgba(245, 245, 240, 0.5);
+          color: rgba(245, 245, 240, 0.6);
         }
         .foot-word {
           font-family: var(--font-display), Anton, sans-serif;
           font-weight: 400;
           font-size: calc(100cqw / 4.5);
           line-height: 0.8;
-          color: #141414;
+          color: #161616;
           white-space: nowrap;
           text-align: center;
           overflow: hidden;
@@ -218,8 +220,9 @@ export default function Footer({
           display: flex;
           flex-wrap: wrap;
           justify-content: space-between;
+          align-items: center;
           gap: 16px 32px;
-          margin-top: 22px;
+          margin-top: 26px;
         }
         .foot-row {
           display: flex;
@@ -227,7 +230,7 @@ export default function Footer({
           gap: 4px 22px;
         }
         .foot-sub {
-          margin-top: 10px;
+          margin-top: 14px;
         }
         .foot-icons {
           align-items: center;
@@ -239,11 +242,21 @@ export default function Footer({
           justify-content: center;
         }
         .footer-link {
-          color: rgba(245, 245, 240, 0.5);
+          color: rgba(245, 245, 240, 0.6);
           transition: color 220ms ease;
         }
-        .footer-link:hover {
+        .foot-icons .footer-link {
+          color: rgba(245, 245, 240, 0.75);
+        }
+        .footer-link:hover,
+        .foot-icons .footer-link:hover {
           color: var(--lime);
+        }
+        .footer-link:focus-visible,
+        .foot :global(.footer-mail:focus-visible) {
+          outline: 2px solid var(--lime);
+          outline-offset: 3px;
+          border-radius: 2px;
         }
         .footer-button {
           background: transparent;

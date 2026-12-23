@@ -34,6 +34,10 @@ const chrome: Dictionary['chrome'] = {
       name: 'CRÉATEUR DE COMPO',
       tagline: 'Ta compo, façon affiche.',
     },
+    story: {
+      name: 'NOTRE HISTOIRE',
+      tagline: 'Pourquoi on a créé SPORTTIMES.',
+    },
     faq: {
       name: 'FAQ',
       tagline: 'Questions avant le coup d’envoi.',

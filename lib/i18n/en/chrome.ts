@@ -38,6 +38,10 @@ const chrome = {
       name: 'LINEUP BUILDER',
       tagline: 'Your lineup, poster-ready.',
     },
+    story: {
+      name: 'OUR STORY',
+      tagline: 'Why we built SPORTTIMES.',
+    },
     faq: {
       name: 'FAQ',
       tagline: 'Questions before kickoff.',
