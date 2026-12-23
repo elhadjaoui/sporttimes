@@ -55,6 +55,7 @@ export default function HomePage({
         t={dict.builderTeaser}
         screens={dict.screens}
         builderPath={builderPath}
+        locale={locale}
         dir={locale === 'ar' ? 'rtl' : 'ltr'}
       />
       <Film t={dict.film} />

@@ -2,7 +2,8 @@
 
 import MatchdayGraphic from '@/components/lineup/MatchdayGraphic';
 import BuilderButton from '@/components/ui/BuilderButton';
-import type { Dictionary } from '@/lib/i18n';
+import type { Dictionary, Locale } from '@/lib/i18n';
+import { resolveTeamName } from '@/lib/matchday';
 
 // Homepage section 4: the lineup builder on full lime. Black Anton
 // headline, one line of body, three numbered steps, a dark button, and the
@@ -11,11 +12,13 @@ export default function BuilderTeaser({
   t,
   screens,
   builderPath,
+  locale,
   dir = 'ltr',
 }: {
   t: Dictionary['builderTeaser'];
   screens: Dictionary['screens'];
   builderPath: string;
+  locale: Locale;
   dir?: 'ltr' | 'rtl';
 }) {
   const g = t.graphic;
@@ -59,8 +62,8 @@ export default function BuilderTeaser({
               where={g.where}
               formatLabel={g.formatLabel}
               teams={[
-                { name: g.teams.a, kit: 'lime', players: screens.names.slice(0, 5) },
-                { name: g.teams.b, kit: 'white', players: screens.names.slice(5, 10) },
+                { name: resolveTeamName(g.teams.a, 'lime', locale), kit: 'lime', players: screens.names.slice(0, 5) },
+                { name: resolveTeamName(g.teams.b, 'white', locale), kit: 'white', players: screens.names.slice(5, 10) },
               ]}
               labels={{ matchday: g.matchday, organisedOn: g.organisedOn }}
               dir={dir}

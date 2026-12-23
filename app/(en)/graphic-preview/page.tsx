@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { body, display } from '@/app/fonts';
 import { arabicBody, arabicDisplay } from '@/app/ar/fonts';
 import MatchdayGraphic, { type MatchdayGraphicProps } from '@/components/lineup/MatchdayGraphic';
-import { defaultTeamName } from '@/lib/matchday';
+import { defaultTeamName, resolveTeamName } from '@/lib/matchday';
 
 // TEMPORARY, dev only: every kind of share graphic side by side, so the
 // design can be checked before the teaser and the builder use it. Delete
@@ -157,8 +157,8 @@ const ITEMS: Item[] = [
       style: 'lime',
       layout: 'list',
       teams: [
-        { name: defaultTeamName('lime', 'en'), kit: 'lime', players: ['Yassine', 'Amin', '', 'Salma', 'Akram'] },
-        { name: defaultTeamName('white', 'en'), kit: 'white', players: ['Ali', 'Omar', 'Sam', 'Leo', 'Max'] },
+        { name: resolveTeamName('', 'lime', 'en'), kit: 'lime', players: ['Yassine', 'Amin', '', 'Salma', 'Akram'] },
+        { name: resolveTeamName('   ', 'white', 'en'), kit: 'white', players: ['Ali', 'Omar', 'Sam', 'Leo', 'Max'] },
       ],
     },
   },
@@ -195,6 +195,34 @@ const ITEMS: Item[] = [
           kit: 'orange',
           players: ['Ali', 'Omar', 'Sam', 'Léo', 'Max', 'Chloé', ''],
         },
+      ],
+    },
+  },
+  {
+    caption: '13 and 12 players · Night · list · Story (+N after the last name)',
+    props: {
+      ...EN,
+      formatLabel: '11-a-side',
+      format: 'story',
+      style: 'night',
+      layout: 'list',
+      teams: [
+        { ...ELEVEN[0], players: [...ELEVEN[0].players, 'Extra One', 'Extra Two'] },
+        { ...ELEVEN[1], players: [...ELEVEN[1].players, 'Extra Three'] },
+      ],
+    },
+  },
+  {
+    caption: '13 and 12 players · Paper · formation · Story (+N on the pitch)',
+    props: {
+      ...EN,
+      formatLabel: '11-a-side',
+      format: 'story',
+      style: 'paper',
+      layout: 'formation',
+      teams: [
+        { ...ELEVEN[0], kit: 'red', players: [...ELEVEN[0].players, 'Extra One', 'Extra Two'] },
+        { ...ELEVEN[1], players: [...ELEVEN[1].players, 'Extra Three'] },
       ],
     },
   },

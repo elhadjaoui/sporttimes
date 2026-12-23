@@ -114,6 +114,32 @@ export function defaultTeamName(kit: KitId, locale: Locale): string {
   return DEFAULT_NAMES[locale][kit];
 }
 
+// A team name as the graphic shows it: trimmed, and the kit's default when
+// nothing is left (undefined, '' or only whitespace).
+export function resolveTeamName(name: string | undefined, kit: KitId, locale: Locale): string {
+  return name?.trim() || defaultTeamName(kit, locale);
+}
+
+// Rows a list can hold without clipping: the type scale (nameScale) is
+// built for 11 a side, the biggest format.
+export const LIST_CAPACITY = 11;
+
+// The players a list or pitch can show, and how many named players that
+// leaves out (shown as "+N"). Open spots ('') are not players. With
+// `reserve`, the last slot is kept for the "+N" row when anyone is cut.
+export function visiblePlayers(
+  players: readonly string[],
+  capacity: number,
+  reserve = false,
+): { shown: string[]; extra: number } {
+  if (players.length <= capacity) return { shown: [...players], extra: 0 };
+  const cut = Math.max(0, reserve ? capacity - 1 : capacity);
+  return {
+    shown: players.slice(0, cut),
+    extra: players.slice(cut).filter((name) => name.trim()).length,
+  };
+}
+
 const ARABIC = /\p{Script=Arabic}/u;
 const LETTER = /[\p{L}\p{N}]/u;
 
@@ -125,14 +151,18 @@ export function hasArabic(text: string): boolean {
 // skipped (al-Wydad → W, not A), and an alef with a hamza or madda is drawn
 // plain: alone it reads as punctuation (as initial() in lib/lineup.ts).
 function wordInitial(word: string): string {
-  const chars = Array.from(word);
+  // Composed (É, not E + accent), and without tatweel, which is a stretch
+  // of the line and counts as a letter to Unicode.
+  const chars = Array.from(word.normalize('NFC').replace(/\u0640/g, ''));
   const start = chars.findIndex((c) => LETTER.test(c));
   if (start < 0) return '';
   let rest = chars.slice(start);
   if (ARABIC.test(rest[0]) && rest.length > 3 && rest[0] === 'ا' && rest[1] === 'ل') {
     rest = rest.slice(2);
   }
-  return rest[0].replace(/[إأآٱ]/, 'ا').toUpperCase();
+  // A capital can be two letters (ß → SS): keep the first, so the crest
+  // never holds more than its two initials.
+  return Array.from(rest[0].replace(/[إأآٱ]/, 'ا').toUpperCase())[0];
 }
 
 // The crest's initials: the first letters of the first two words of the
@@ -163,7 +193,10 @@ export function headline(when?: When): Headline | null {
 // The list's type, as multiples of the 5-a-side size and its line height.
 // Six and seven names take about the room five do; 8 to 11 take a little
 // more, which headlineScale gives back by shrinking the headline.
-export function nameScale(playerCount: number): { size: number; leading: number } {
+export function nameScale(playerCount: number): {
+  size: number;
+  leading: number;
+} {
   if (playerCount <= 5) return { size: 1, leading: 1.75 };
   if (playerCount === 6) return { size: 0.92, leading: 1.6 };
   if (playerCount === 7) return { size: 0.86, leading: 1.48 };
@@ -226,7 +259,7 @@ export function describeGraphic(
     teams: readonly { name: string; players: readonly string[] }[];
     matchday: string;
   },
-  dir: 'ltr' | 'rtl' = 'ltr'
+  dir: 'ltr' | 'rtl' = 'ltr',
 ): string {
   const comma = dir === 'rtl' ? '، ' : ', ';
   const head = headline(graphic.when);

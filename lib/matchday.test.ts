@@ -13,7 +13,9 @@ import {
   kitNeedsEdge,
   KITS,
   nameScale,
+  resolveTeamName,
   tagScale,
+  visiblePlayers,
 } from '@/lib/matchday';
 
 const ZWNJ = '‌';
@@ -80,6 +82,40 @@ describe('initials', () => {
     expect(initials('أسود')).toBe('ا');
     expect(initials('آخر')).toBe('ا');
   });
+
+  it('mixes Arabic and Latin names, in the order they are written', () => {
+    expect(initials('FC الوداد')).toBe(`F${ZWNJ}و`);
+    expect(initials('الوداد FC')).toBe(`و${ZWNJ}F`);
+  });
+
+  it('takes the letter next to an emoji', () => {
+    expect(initials('⚽Lions')).toBe('L');
+    expect(initials('Lions⚽')).toBe('L');
+  });
+
+  it('never takes a tatweel (U+0640) as an initial', () => {
+    expect(initials('ـــفريق')).toBe('ف');
+    expect(initials('ـ الوداد')).toBe('و');
+    expect(initials('الـوداد')).toBe('و');
+    expect(initials('ـ')).toBe('?');
+  });
+
+  it('keeps the accent of a decomposed letter (NFC)', () => {
+    expect(initials('E\u0301quipe')).toBe('\u00C9');
+    expect(initials('e\u0301quipe Blanche')).toBe('\u00C9B');
+  });
+
+  it('stays at two characters for a very long name', () => {
+    const name = Array.from({ length: 300 }, (_, i) => `Word${i}`).join(' ');
+    expect(initials(name)).toBe('WW');
+    expect(initials('A'.repeat(5000))).toBe('A');
+  });
+
+  it('never grows past two characters when a capital is two letters (ß → SS)', () => {
+    expect(initials('ß')).toBe('S');
+    expect(initials('ßtrasse Club')).toBe('SC');
+    expect(Array.from(initials('ßß ßß')).length).toBeLessThanOrEqual(2);
+  });
 });
 
 describe('crestTextColor', () => {
@@ -90,6 +126,16 @@ describe('crestTextColor', () => {
     expect(crestTextColor('red')).toBe('#FFFFFF');
     expect(crestTextColor('blue')).toBe('#FFFFFF');
     expect(crestTextColor('black')).toBe('#FFFFFF');
+  });
+
+  // Red is the close call, so it is pinned on its own. APCA Lc, ink / white
+  // text: lime 99/11, white 108/0, red 41/74, blue 31/83, orange 67/47,
+  // black 1/110. White wins on red (74 against 41), though WCAG 2 would
+  // pick ink. White on red is only 3.9:1 by WCAG 2, and ink on orange is
+  // Lc 67: both below body-text targets, acceptable for two bold letters
+  // at crest size.
+  it('writes white on red (APCA Lc 74 against 41), as in the mockup', () => {
+    expect(crestTextColor('red')).toBe('#FFFFFF');
   });
 });
 
@@ -107,6 +153,56 @@ describe('kitNeedsEdge', () => {
     expect(kitNeedsEdge('black', 'lime')).toBe(false);
     expect(kitNeedsEdge('red', 'paper')).toBe(false);
     expect(kitNeedsEdge('blue', 'paper')).toBe(false);
+  });
+});
+
+describe('resolveTeamName', () => {
+  it('keeps a name, trimmed', () => {
+    expect(resolveTeamName('Thursday FC', 'lime', 'en')).toBe('Thursday FC');
+    expect(resolveTeamName('  Bad Knees \n', 'white', 'en')).toBe('Bad Knees');
+  });
+
+  it('falls back to the kit name for nothing, empty or whitespace-only', () => {
+    expect(resolveTeamName(undefined, 'red', 'en')).toBe('Team Red');
+    expect(resolveTeamName('', 'red', 'fr')).toBe(defaultTeamName('red', 'fr'));
+    expect(resolveTeamName('   ', 'blue', 'ar')).toBe(defaultTeamName('blue', 'ar'));
+    expect(resolveTeamName('\u00A0\t', 'black', 'en')).toBe('Team Black');
+  });
+});
+
+describe('visiblePlayers', () => {
+  const names = ['a', 'b', 'c', 'd', 'e', 'f'];
+
+  it('shows everyone who fits', () => {
+    expect(visiblePlayers(names, 6)).toEqual({ shown: names, extra: 0 });
+    expect(visiblePlayers(names, 11)).toEqual({ shown: names, extra: 0 });
+    expect(visiblePlayers([], 5)).toEqual({ shown: [], extra: 0 });
+  });
+
+  it('cuts at the capacity and counts the named players left out', () => {
+    expect(visiblePlayers(names, 4)).toEqual({
+      shown: ['a', 'b', 'c', 'd'],
+      extra: 2,
+    });
+  });
+
+  it('does not count open spots or blank names as players', () => {
+    expect(visiblePlayers(['a', 'b', 'c', '', ' ', 'f'], 3)).toEqual({
+      shown: ['a', 'b', 'c'],
+      extra: 1,
+    });
+    expect(visiblePlayers(['a', 'b', 'c', '', ''], 3)).toEqual({
+      shown: ['a', 'b', 'c'],
+      extra: 0,
+    });
+  });
+
+  it('can keep the last slot for the +N marker', () => {
+    expect(visiblePlayers(names, 4, true)).toEqual({
+      shown: ['a', 'b', 'c'],
+      extra: 3,
+    });
+    expect(visiblePlayers(names, 6, true)).toEqual({ shown: names, extra: 0 });
   });
 });
 
@@ -147,12 +243,18 @@ describe('defaultTeamName', () => {
 
 describe('headline', () => {
   it('shows the day and the time', () => {
-    expect(headline({ day: 'Thu', time: '19:00' })).toEqual({ day: 'Thu', time: '19:00' });
+    expect(headline({ day: 'Thu', time: '19:00' })).toEqual({
+      day: 'Thu',
+      time: '19:00',
+    });
   });
 
   it('shows the day alone when there is no time', () => {
     expect(headline({ day: 'Thu' })).toEqual({ day: 'Thu', time: null });
-    expect(headline({ day: 'Thu', time: '  ' })).toEqual({ day: 'Thu', time: null });
+    expect(headline({ day: 'Thu', time: '  ' })).toEqual({
+      day: 'Thu',
+      time: null,
+    });
   });
 
   it('shows the time alone when there is no day', () => {
@@ -166,7 +268,10 @@ describe('headline', () => {
   });
 
   it('trims', () => {
-    expect(headline({ day: ' Thu ', time: ' 19:00 ' })).toEqual({ day: 'Thu', time: '19:00' });
+    expect(headline({ day: ' Thu ', time: ' 19:00 ' })).toEqual({
+      day: 'Thu',
+      time: '19:00',
+    });
   });
 });
 
@@ -307,16 +412,16 @@ describe('describeGraphic', () => {
         formatLabel: '5-a-side',
         teams,
         matchday: 'Matchday',
-      })
+      }),
     ).toBe(
-      'Thursday 19:00, East Field, 5-a-side. Thursday FC: Yassine, Amin. Bad Knees: Ali, Omar.'
+      'Thursday 19:00, East Field, 5-a-side. Thursday FC: Yassine, Amin. Bad Knees: Ali, Omar.',
     );
   });
 
   it('says MATCHDAY when there is no day or time, and skips a missing place', () => {
-    expect(
-      describeGraphic({ formatLabel: '5-a-side', teams, matchday: 'Matchday' })
-    ).toBe('Matchday, 5-a-side. Thursday FC: Yassine, Amin. Bad Knees: Ali, Omar.');
+    expect(describeGraphic({ formatLabel: '5-a-side', teams, matchday: 'Matchday' })).toBe(
+      'Matchday, 5-a-side. Thursday FC: Yassine, Amin. Bad Knees: Ali, Omar.',
+    );
   });
 
   it('uses the Arabic comma right to left', () => {
@@ -331,8 +436,8 @@ describe('describeGraphic', () => {
           ],
           matchday: 'يوم المباراة',
         },
-        'rtl'
-      )
+        'rtl',
+      ),
     ).toBe('الخميس 19:00، 5 ضد 5. فريق الأحمر: ياسين، أمين. فريق الأزرق: علي.');
   });
 });

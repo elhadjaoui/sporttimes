@@ -11,8 +11,10 @@ import {
   initials,
   kitNeedsEdge,
   KITS,
+  LIST_CAPACITY,
   nameScale,
   tagScale,
+  visiblePlayers,
   type GraphicFormat,
   type GraphicLayout,
   type GraphicStyle,
@@ -32,8 +34,10 @@ export type MatchdayGraphicProps = {
   where?: string;
   // "5-a-side", from the dictionary.
   formatLabel: string;
-  // Names already resolved: an empty name is the caller's
-  // defaultTeamName(kit, locale). '' in players is an open spot.
+  // Names already resolved: the caller's resolveTeamName(name, kit, locale)
+  // (trimmed, the kit's default when empty). '' in players is an open spot.
+  // More players than the list or pitch holds (11) end in a "+N" marker;
+  // the label still names everyone.
   teams: [MatchdayTeam, MatchdayTeam];
   // organisedOn is the whole footer line: "Organised on SPORTTIMES".
   labels: { matchday: string; organisedOn: string };
@@ -57,7 +61,9 @@ const FITS = {
 // aspect ratio; every size is in container units (--u is 1/270 of the
 // width, the mockup's Story; 1/480 for the link preview), so it scales as
 // one picture. No state and no hooks: server and client components can
-// both render it.
+// both render it. Where container query units are missing (iOS < 16) --u
+// falls back to a width set by --g-width on the caller's className,
+// else the homepage's phone column (see the module).
 //
 // To assistive tech it is one image whose label reads the day, place and
 // both lists (describeGraphic); the drawn text inside is hidden, since
@@ -78,7 +84,11 @@ export default function MatchdayGraphic(props: MatchdayGraphicProps) {
         <div className={s.top}>
           <span dir="ltr">SPORTTIMES</span>
           {/* With no day or time the headline is the MATCHDAY word itself. */}
-          {head && <span className={s.acc} {...ar(labels.matchday)}>{labels.matchday}</span>}
+          {head && (
+            <span className={s.acc} {...ar(labels.matchday)}>
+              {labels.matchday}
+            </span>
+          )}
         </div>
         <Headline
           head={head}
@@ -109,7 +119,9 @@ export default function MatchdayGraphic(props: MatchdayGraphicProps) {
                 <span
                   key={i}
                   className={s.side}
-                  style={vars({ '--fs': fitScale([team.name], fits.side, 0.6) })}
+                  style={vars({
+                    '--fs': fitScale([team.name], fits.side, 0.6),
+                  })}
                 >
                   <Crest team={team} style={style} />
                   <span className={s.sideName} {...ar(team.name)}>
@@ -142,7 +154,7 @@ export default function MatchdayGraphic(props: MatchdayGraphicProps) {
       role="img"
       aria-label={describeGraphic(
         { when, where, formatLabel, teams, matchday: labels.matchday },
-        dir
+        dir,
       )}
     >
       <div className={[s.g, s[format], s[style], s[layout]].join(' ')} aria-hidden="true">
@@ -266,7 +278,10 @@ function Crest({ team, style }: { team: MatchdayTeam; style: GraphicStyle }) {
   return (
     <span
       className={[s.crest, kitNeedsEdge(team.kit, style) ? s.edged : ''].join(' ')}
-      style={vars({ '--kit': KITS[team.kit], '--kit-ink': crestTextColor(team.kit) })}
+      style={vars({
+        '--kit': KITS[team.kit],
+        '--kit-ink': crestTextColor(team.kit),
+      })}
     >
       <span className={s.crestIn} {...ar(letters)}>
         {letters}
@@ -291,29 +306,40 @@ function Lists({
   const scale = nameScale(count);
   return (
     <div className={s.teams} style={vars({ '--ns': scale.size, '--lead': scale.leading })}>
-      {teams.map((team, t) => (
-        <div
-          key={t}
-          className={s.tm}
-          style={vars({ '--kit': KITS[team.kit], '--kit-ink': crestTextColor(team.kit) })}
-        >
-          <div className={[s.bar, kitNeedsEdge(team.kit, style) ? s.edged : ''].join(' ')} />
-          <div className={s.nm} style={vars({ '--fs': fitScale([team.name], fits, 0.6) })}>
-            <Crest team={team} style={style} />
-            <span className={s.tn} {...ar(team.name)}>
-              {team.name}
-            </span>
+      {teams.map((team, t) => {
+        const { shown, extra } = visiblePlayers(team.players, LIST_CAPACITY, true);
+        return (
+          <div
+            key={t}
+            className={s.tm}
+            style={vars({
+              '--kit': KITS[team.kit],
+              '--kit-ink': crestTextColor(team.kit),
+            })}
+          >
+            <div className={[s.bar, kitNeedsEdge(team.kit, style) ? s.edged : ''].join(' ')} />
+            <div className={s.nm} style={vars({ '--fs': fitScale([team.name], fits, 0.6) })}>
+              <Crest team={team} style={style} />
+              <span className={s.tn} {...ar(team.name)}>
+                {team.name}
+              </span>
+            </div>
+            <ol className={s.pl}>
+              {shown.map((name, i) => (
+                <li key={i} {...ar(name)}>
+                  {numbered && <span className={s.no}>{String(i + 1).padStart(2, '0')}</span>}
+                  {name.trim() ? <bdi>{name.trim()}</bdi> : <span className={s.open}>—</span>}
+                </li>
+              ))}
+              {extra > 0 && (
+                <li className={s.more} dir="ltr">
+                  +{extra}
+                </li>
+              )}
+            </ol>
           </div>
-          <ol className={s.pl}>
-            {team.players.map((name, i) => (
-              <li key={i} {...ar(name)}>
-                {numbered && <span className={s.no}>{String(i + 1).padStart(2, '0')}</span>}
-                {name.trim() ? <bdi>{name.trim()}</bdi> : <span className={s.open}>—</span>}
-              </li>
-            ))}
-          </ol>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }
@@ -336,27 +362,56 @@ function Pitch({
   const lineSizes = FORMATIONS[format].flatMap((n) => Array<number>(n).fill(n));
   return (
     <div className={s.pitch} style={vars({ '--ts': tagScale(format) })}>
-      {teams.map((team, t) =>
-        spots(format, t as 0 | 1).map((spot, i) => {
-          const name = team.players[i]?.trim() ?? '';
-          const across = rtl ? 1 - spot.across : spot.across;
-          const place = vars({
-            left: `${across * 100}%`,
-            top: `${(1 - spot.depth) * 100}%`,
-            maxWidth: `${Math.min(40, 82 / (lineSizes[i] + 1))}%`,
-            '--kit': KITS[team.kit],
-            '--kit-ink': crestTextColor(team.kit),
-          });
-          const edged = kitNeedsEdge(team.kit, style) ? s.edged : '';
-          return name ? (
-            <span key={`${t}-${i}`} className={[s.tag, edged].join(' ')} style={place} {...ar(name)}>
-              {name}
+      {teams.map((team, t) => {
+        // Beyond the pitch's 11 spots, a "+N" tag in the team's corner.
+        const { extra } = visiblePlayers(team.players, spots(format, t as 0 | 1).length);
+        return [
+          ...spots(format, t as 0 | 1).map((spot, i) => {
+            const name = team.players[i]?.trim() ?? '';
+            const across = rtl ? 1 - spot.across : spot.across;
+            const place = vars({
+              left: `${across * 100}%`,
+              top: `${(1 - spot.depth) * 100}%`,
+              maxWidth: `${Math.min(40, 82 / (lineSizes[i] + 1))}%`,
+              '--kit': KITS[team.kit],
+              '--kit-ink': crestTextColor(team.kit),
+            });
+            const edged = kitNeedsEdge(team.kit, style) ? s.edged : '';
+            return name ? (
+              <span
+                key={`${t}-${i}`}
+                className={[s.tag, edged].join(' ')}
+                style={place}
+                {...ar(name)}
+              >
+                {name}
+              </span>
+            ) : (
+              <span key={`${t}-${i}`} className={[s.spot, edged].join(' ')} style={place} />
+            );
+          }),
+          extra > 0 && (
+            <span
+              key={`${t}-more`}
+              dir="ltr"
+              className={[
+                s.tag,
+                s.moreTag,
+                t === 0 ? s.moreA : s.moreB,
+                kitNeedsEdge(team.kit, style) ? s.edged : '',
+              ]
+                .filter(Boolean)
+                .join(' ')}
+              style={vars({
+                '--kit': KITS[team.kit],
+                '--kit-ink': crestTextColor(team.kit),
+              })}
+            >
+              +{extra}
             </span>
-          ) : (
-            <span key={`${t}-${i}`} className={[s.spot, edged].join(' ')} style={place} />
-          );
-        })
-      )}
+          ),
+        ];
+      })}
     </div>
   );
 }
