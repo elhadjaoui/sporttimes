@@ -7,7 +7,7 @@ import type { Dictionary } from '@/lib/i18n';
 // ===================================================================
 //  Problem — from group chat to community, as two receipts.
 //
-//  Copy on the left, the cream group-chat receipt and the lime community
+//  Copy on the left, the white group-chat receipt and the lime community
 //  receipt overlapping on the right (stacked on a phone). Each receipt
 //  prints in once, when it scrolls into view. The server render and
 //  reduced motion show both, printed.
@@ -47,7 +47,7 @@ export default function Problem({ t }: { t: Dictionary['problem'] }) {
       data-progress-section
       data-progress-label={t.progressLabel}
       data-palette="hero"
-      className="problem"
+      className="problem sec-paper"
     >
       <div className="problem-inner">
         <div className="problem-copy" data-reveal>
@@ -97,15 +97,14 @@ export default function Problem({ t }: { t: Dictionary['problem'] }) {
         .problem-headline {
           margin: 0;
           font-size: clamp(2.6rem, 11vw, 4rem);
-          color: var(--ink, #f5f5f0);
-        }
+                }
         .problem-sub {
           margin: 0;
           max-width: 470px;
           font-family: var(--font-body), Inter, sans-serif;
           font-size: 18px;
           line-height: 1.55;
-          color: rgba(245, 245, 240, 0.66);
+          color: rgba(11, 11, 11, 0.7);
         }
         .problem-receipts {
           display: flex;
@@ -114,7 +113,7 @@ export default function Problem({ t }: { t: Dictionary['problem'] }) {
         }
         .problem-slot {
           width: min(300px, 88%);
-          filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.5));
+          filter: drop-shadow(0 24px 30px rgba(11, 11, 11, 0.18));
           transition:
             opacity 700ms cubic-bezier(0.22, 0.61, 0.36, 1),
             transform 700ms cubic-bezier(0.22, 0.61, 0.36, 1);

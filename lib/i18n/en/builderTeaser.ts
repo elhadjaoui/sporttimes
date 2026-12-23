@@ -1,18 +1,22 @@
 // Homepage section 4 (components/sections/BuilderTeaser.tsx): the way in
-// to the lineup builder, shown as the matchday poster it makes.
+// to the lineup builder, shown as the matchday graphic it makes.
 const builderTeaser = {
   progressLabel: 'Lineup builder',
   label: 'Lineup builder · no app needed',
-  headline: { before: 'Your lineup, ', accent: 'poster-ready.' },
-  body: 'Pick the format, drop in the names, send the poster to the group chat. Free, no account.',
+  headline: 'Paste the names. Post the lineup.',
+  body: 'Copy the list from the group chat and paste it. We pick the format, split fair teams and make a matchday graphic worth posting.',
+  // The three numbered steps.
+  steps: ['Paste', 'Shuffle', 'Share'],
   button: 'Make a lineup →',
-  // The white tag on the poster's corner.
-  tag: 'Made in 20 seconds',
-  // The sample poster: title, the two teams, the line under the pitch.
-  poster: {
-    title: { before: 'Starting ', accent: 'lineup' },
-    teams: { a: 'Thursday FC', b: 'Bad Knees United', vs: 'vs' },
-    footer: 'Thursday · 19:00 · Pitch 2',
+  // The sample graphic (MatchdayGraphic). The players come from
+  // screens.names: the first five for team A, the next five for team B.
+  graphic: {
+    teams: { a: 'Thursday FC', b: 'Bad Knees' },
+    when: { day: 'Thursday', time: '19:00' },
+    where: 'East Field',
+    formatLabel: '5-a-side',
+    matchday: 'Matchday',
+    organisedOn: 'Organised on SPORTTIMES',
   },
 } as const;
 

@@ -39,7 +39,7 @@ export default function Receipt({
       </div>
       <style jsx>{`
         .receipt {
-          --paper: #f4f1e8;
+          --paper: #ffffff;
           position: relative;
           width: 100%;
           max-width: 320px;

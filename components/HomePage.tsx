@@ -51,7 +51,12 @@ export default function HomePage({
       <Hero t={dict.hero} cta={dict.cta} builderPath={builderPath} />
       <Problem t={dict.problem} />
       <HowItWorks t={dict.howItWorks} />
-      <BuilderTeaser t={dict.builderTeaser} screens={dict.screens} builderPath={builderPath} />
+      <BuilderTeaser
+        t={dict.builderTeaser}
+        screens={dict.screens}
+        builderPath={builderPath}
+        dir={locale === 'ar' ? 'rtl' : 'ltr'}
+      />
       <Film t={dict.film} />
       <FAQ t={dict.faq} />
       <Blog locale={locale} />

@@ -12,8 +12,8 @@ const SHOTS = [
   '/screens/share-lineup.jpeg',
 ] as const;
 
-// How it works in one screen: three dark plates, each with an outlined
-// number and a whole phone tilted 3° inside it. Side by side on desktop,
+// How it works in one screen: a numbered track of three steps, each with a
+// 2 px lime top rule, the number, title, body and a whole phone below. Side by side on desktop,
 // a horizontal swipe (one plate at a time) on a phone.
 export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
   return (
@@ -41,24 +41,22 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
         <ol className="hiw-steps" data-reveal tabIndex={0} aria-label={t.stepsLabel}>
           {t.steps.map((step, i) => (
             <li key={step.title} className="hiw-step" data-reveal-child>
-              <div className="hiw-plate">
-                <span className="hiw-num" aria-hidden>
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <div className="hiw-phone" role="img" aria-label={step.phone}>
-                  <PhoneMockup>
-                    <Image
-                      src={SHOTS[i]}
-                      alt=""
-                      fill
-                      sizes="200px"
-                      style={{ objectFit: 'contain', objectPosition: 'top' }}
-                    />
-                  </PhoneMockup>
-                </div>
-              </div>
+              <span className="hiw-num" aria-hidden>
+                {String(i + 1).padStart(2, '0')}
+              </span>
               <h3 className="hiw-title">{step.title}</h3>
               <p className="hiw-body">{step.body}</p>
+              <div className="hiw-phone" role="img" aria-label={step.phone}>
+                <PhoneMockup>
+                  <Image
+                    src={SHOTS[i]}
+                    alt=""
+                    fill
+                    sizes="220px"
+                    style={{ objectFit: 'contain', objectPosition: 'top' }}
+                  />
+                </PhoneMockup>
+              </div>
             </li>
           ))}
         </ol>
@@ -110,51 +108,38 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
           outline: 2px solid var(--lime);
           outline-offset: 6px;
         }
-        .hiw-plate {
-          position: relative;
-          height: 500px;
-          border-radius: 6px;
-          background: #121212;
-          overflow: hidden;
+        .hiw-step {
+          border-top: 2px solid var(--lime);
+          padding-top: 18px;
         }
         .hiw-num {
-          position: absolute;
-          inset-inline-start: 18px;
-          top: 6px;
+          display: block;
           font-family: var(--font-display), Impact, sans-serif;
-          font-weight: 400;
-          font-size: 130px;
-          line-height: 1;
-          color: transparent;
-          -webkit-text-stroke: 1.5px rgba(212, 255, 58, 0.55);
-        }
-        .hiw-phone {
-          position: absolute;
-          inset-inline-end: 28px;
-          top: 44px;
-          width: min(180px, 56%);
-          transform: rotate(3deg);
-          transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .hiw-step:hover .hiw-phone {
-          transform: translateY(-6px) rotate(3deg);
+          font-weight: var(--display-weight);
+          font-size: 15px;
+          letter-spacing: 0.04em;
+          color: var(--lime);
         }
         .hiw-title {
           font-family: var(--font-display), Impact, sans-serif;
           font-weight: var(--display-weight);
-          font-size: 30px;
+          font-size: 32px;
           line-height: 1.05;
           text-transform: uppercase;
           letter-spacing: 0.005em;
           color: var(--ink, #f5f5f0);
-          margin: 20px 0 6px;
+          margin: 8px 0 6px;
         }
         .hiw-body {
           font-family: var(--font-body), Inter, sans-serif;
           font-size: 16px;
           line-height: 1.5;
-          color: rgba(245, 245, 240, 0.66);
-          margin: 0;
+          color: rgba(245, 245, 240, 0.65);
+          margin: 0 0 26px;
+        }
+        .hiw-phone {
+          width: min(220px, 100%);
+          margin: 0 auto;
         }
         @media (min-width: 880px) {
           .hiw-head {
@@ -183,9 +168,6 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
           .hiw-step {
             flex: 0 0 82%;
             scroll-snap-align: start;
-          }
-          .hiw-plate {
-            height: 480px;
           }
         }
       `}</style>

@@ -1,61 +1,70 @@
 'use client';
 
-import LineupPitch from '@/components/lineup/LineupPitch';
-import LineupPoster from '@/components/lineup/LineupPoster';
+import MatchdayGraphic from '@/components/lineup/MatchdayGraphic';
 import BuilderButton from '@/components/ui/BuilderButton';
 import type { Dictionary } from '@/lib/i18n';
-import { sampleLineup } from '@/lib/lineup';
 
-// Homepage section 4: the lineup builder, shown as the matchday poster it
-// makes (a full 5v5 sample, tilted) beside one button to the builder.
+// Homepage section 4: the lineup builder on full lime. Black Anton
+// headline, one line of body, three numbered steps, a dark button, and the
+// Story graphic it makes (night style, list) tilted -3° with sample data.
 export default function BuilderTeaser({
   t,
   screens,
   builderPath,
+  dir = 'ltr',
 }: {
   t: Dictionary['builderTeaser'];
   screens: Dictionary['screens'];
   builderPath: string;
+  dir?: 'ltr' | 'rtl';
 }) {
+  const g = t.graphic;
   return (
     <section
       id="builder"
       data-progress-section
       data-progress-label={t.progressLabel}
       data-palette="hero"
-      className="builder"
+      className="builder sec-lime"
     >
       <div className="builder-inner" data-reveal>
         <div className="builder-copy" data-reveal-child>
           <div className="mono-eyebrow">{t.label}</div>
-          <h2 className="builder-headline headline-display">
-            {t.headline.before}
-            <em>{t.headline.accent}</em>
-          </h2>
+          <h2 className="builder-headline headline-display">{t.headline}</h2>
           <p className="builder-body">{t.body}</p>
+          <ol className="builder-steps">
+            {t.steps.map((step, i) => (
+              <li key={step}>
+                <i aria-hidden>{i + 1}</i>
+                {step}
+              </li>
+            ))}
+          </ol>
           <div>
             <BuilderButton
               location="builder_teaser"
               href={builderPath}
               label={t.button}
-              variant="ghost"
+              variant="dark"
             />
           </div>
         </div>
         <div className="builder-art" data-reveal-child>
-          <div className="builder-tilt" aria-hidden>
-            <LineupPoster
-              title={t.poster.title}
-              teams={t.poster.teams}
-              footer={t.poster.footer}
-            >
-              <LineupPitch
-                className="pitch-bare"
-                lineup={sampleLineup(screens.names, 10, 5)}
-                openLabel={screens.open}
-              />
-            </LineupPoster>
-            <span className="builder-tag">{t.tag}</span>
+          <div className="builder-tilt">
+            <MatchdayGraphic
+              format="story"
+              style="night"
+              layout="list"
+              when={g.when}
+              where={g.where}
+              formatLabel={g.formatLabel}
+              teams={[
+                { name: g.teams.a, kit: 'lime', players: screens.names.slice(0, 5) },
+                { name: g.teams.b, kit: 'white', players: screens.names.slice(5, 10) },
+              ]}
+              labels={{ matchday: g.matchday, organisedOn: g.organisedOn }}
+              dir={dir}
+            />
           </div>
         </div>
       </div>
@@ -82,47 +91,65 @@ export default function BuilderTeaser({
         .builder-headline {
           margin: 0;
           font-size: clamp(2.8rem, 12vw, 4.4rem);
-          color: var(--ink, #f5f5f0);
         }
         .builder-body {
-          margin: 0 0 10px;
-          max-width: 440px;
+          margin: 0;
+          max-width: 470px;
           font-family: var(--font-body), Inter, sans-serif;
           font-size: 18px;
           line-height: 1.5;
-          color: rgba(245, 245, 240, 0.66);
+          color: rgba(11, 11, 11, 0.75);
+        }
+        .builder-steps {
+          list-style: none;
+          margin: 4px 0 10px;
+          padding: 0;
+          display: flex;
+          flex-wrap: wrap;
+          gap: 14px 20px;
+          font-family: var(--font-body), Inter, sans-serif;
+          font-weight: 700;
+          font-size: 14px;
+        }
+        .builder-steps li {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+        }
+        .builder-steps i {
+          font-style: normal;
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          background: var(--night);
+          color: var(--lime);
+          display: grid;
+          place-items: center;
+          font-size: 12px;
         }
         .builder-art {
           display: flex;
           justify-content: center;
-          padding: 0 24px;
+          padding: 20px 0;
         }
         .builder-tilt {
-          position: relative;
-          width: min(100%, 390px);
-          transform: rotate(-2.5deg);
-        }
-        .builder-tag {
-          position: absolute;
-          inset-inline-start: -24px;
-          bottom: 46px;
-          padding: 8px 12px;
-          border-radius: 4px;
-          background: var(--ink, #f5f5f0);
-          color: #050505;
-          font-family: var(--font-body), Inter, sans-serif;
-          font-weight: 700;
-          font-size: 12px;
-          transform: rotate(-4deg);
-          box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4);
+          width: min(100%, 300px);
+          border-radius: 14px;
+          overflow: hidden;
+          transform: rotate(-3deg);
+          box-shadow: 0 40px 80px rgba(11, 11, 11, 0.35);
         }
         @media (min-width: 880px) {
           .builder-inner {
-            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-            gap: 56px;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 30px;
           }
           .builder-headline {
-            font-size: clamp(3.8rem, 6.4vw, 5rem);
+            font-size: clamp(3.8rem, 6.4vw, 5.75rem);
+          }
+          .builder-tilt {
+            width: min(100%, 310px);
+            margin: -20px 0 -40px;
           }
         }
       `}</style>
