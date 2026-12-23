@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import Tilt from '@/components/ui/Tilt';
 import { type Article, articlePath, BLOG_PATH, getArticle } from '@/lib/blog';
 import { getDictionary, type Locale } from '@/lib/i18n';
 
@@ -34,8 +35,9 @@ const FEATURED: Record<Locale, readonly { slug: string; poster: string }[]> = {
 
 // Homepage section 8, dark: three guides with the posters as 4:5 covers,
 // then the rest of the blog. The covers are decoration: each card's title
-// is its link text. Renders nothing while none of them is published in
-// this language.
+// is its link text. With a mouse a card turns a little towards it and
+// lifts (Tilt, the one client part). Renders nothing while none of them
+// is published in this language.
 export default function Blog({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).blog.home;
   const guides = FEATURED[locale]
@@ -62,18 +64,20 @@ export default function Blog({ locale }: { locale: Locale }) {
         <ul className="guides-row" data-reveal-child>
           {guides.map(({ article, poster }) => (
             <li key={article.slug}>
-              <Link href={articlePath(locale, article.slug)} className="guide-card">
-                <span className="guide-cover">
-                  <Image
-                    src={poster}
-                    alt=""
-                    fill
-                    sizes="(min-width: 880px) 380px, 74vw"
-                  />
-                </span>
-                <span className="guide-kicker">{t.kicker}</span>
-                <h3 className="guide-title">{article.heading}</h3>
-              </Link>
+              <Tilt className="guide-tilt">
+                <Link href={articlePath(locale, article.slug)} className="guide-card">
+                  <span className="guide-cover">
+                    <Image
+                      src={poster}
+                      alt=""
+                      fill
+                      sizes="(min-width: 880px) 380px, 74vw"
+                    />
+                  </span>
+                  <span className="guide-kicker">{t.kicker}</span>
+                  <h3 className="guide-title">{article.heading}</h3>
+                </Link>
+              </Tilt>
             </li>
           ))}
         </ul>

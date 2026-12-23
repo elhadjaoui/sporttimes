@@ -83,6 +83,7 @@ function GetApp({ t, cta }: { t: Dictionary['chrome']; cta: Dictionary['cta'] })
         label={t.links.getApp}
         compact
         describedBy={cardId}
+        reactions={false}
       />
       <div id={cardId} className="nav-qr" data-open={open}>
         {/* eslint-disable-next-line @next/next/no-img-element */}

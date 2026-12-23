@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useCurrentYear } from '@/hooks/useCurrentYear';
 import { trackBuilderClick } from '@/lib/analytics';
 import { GA_ID, openConsent } from '@/lib/consent';
@@ -123,6 +123,73 @@ function SocialIcon({ name }: { name: Network }) {
   }
 }
 
+// The cursor light: a soft lime glow that eases after the mouse inside the
+// footer and lights the dark wordmark as it passes, exactly as the old
+// page-wide ambient layer did (cb4cefb^ components/ui/AmbientLayer.tsx):
+// 600px, blurred, screen blend, a 4.5% step towards the pointer each
+// frame. Mouse and trackpad only; none under reduced motion. The frame
+// loop runs only while the light is still moving.
+function useCursorLight() {
+  const foot = useRef<HTMLElement>(null);
+  const light = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const root = foot.current;
+    const blob = light.current;
+    if (!root || !blob) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const target = { x: 0, y: 0 };
+    const pos = { x: 0, y: 0 };
+    const client = { x: 0, y: 0 };
+    let started = false;
+    let inside = false;
+    let raf = 0;
+    const tick = () => {
+      pos.x += (target.x - pos.x) * 0.045;
+      pos.y += (target.y - pos.y) * 0.045;
+      blob.style.transform = `translate3d(${pos.x - 300}px, ${pos.y - 300}px, 0)`;
+      const moving = Math.abs(target.x - pos.x) > 0.3 || Math.abs(target.y - pos.y) > 0.3;
+      raf = moving ? requestAnimationFrame(tick) : 0;
+    };
+    // The pointer's place in the footer (the light is positioned in it).
+    const aim = () => {
+      const box = root.getBoundingClientRect();
+      target.x = client.x - box.left;
+      target.y = client.y - box.top;
+      if (!started) {
+        pos.x = target.x;
+        pos.y = target.y;
+        started = true;
+      }
+      if (!raf) raf = requestAnimationFrame(tick);
+    };
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch') return;
+      client.x = e.clientX;
+      client.y = e.clientY;
+      inside = true;
+      aim();
+    };
+    const onLeave = () => {
+      inside = false;
+    };
+    // Scrolling under a still pointer moves the footer, not the pointer.
+    const onScroll = () => {
+      if (inside) aim();
+    };
+    root.addEventListener('pointermove', onMove);
+    root.addEventListener('pointerleave', onLeave);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      cancelAnimationFrame(raf);
+      root.removeEventListener('pointermove', onMove);
+      root.removeEventListener('pointerleave', onLeave);
+      window.removeEventListener('scroll', onScroll);
+    };
+  }, []);
+  return { foot, light };
+}
+
 // The footer: the wordmark, then the site's other pages and the cookie
 // settings, the socials and the contact address, then the copyright.
 export default function Footer({
@@ -139,6 +206,7 @@ export default function Footer({
   builderPath: string;
 }) {
   const year = useCurrentYear();
+  const { foot, light } = useCursorLight();
   const links = [
     ...(blogPath ? [{ label: t.links.blog, href: blogPath }] : []),
     { label: t.links.builder, href: builderPath },
@@ -148,7 +216,15 @@ export default function Footer({
   ];
 
   return (
-    <footer id="footer" data-progress-section data-progress-label={t.progressLabel} data-palette="hero" className="foot">
+    <footer
+      ref={foot}
+      id="footer"
+      data-progress-section
+      data-progress-label={t.progressLabel}
+      data-palette="hero"
+      className="foot"
+    >
+      <div ref={light} className="foot-light" aria-hidden />
       {/* Decoration, not text: drawn from the attribute so nothing reads it. */}
       <div className="foot-word" aria-hidden dir="ltr" data-word="SPORTTIMES" />
       <div className="foot-links">
@@ -188,9 +264,13 @@ export default function Footer({
       <div className="foot-sub">{fill(t.copyright, { year })}</div>
 
       <style jsx>{`
+        /* Isolated, so the light (under everything else in it) blends with
+           the footer's own black; clipped, so it never leaves the footer. */
         .foot {
           --pad: clamp(20px, 4vw, 56px);
           position: relative;
+          isolation: isolate;
+          overflow: hidden;
           width: 100%;
           container-type: inline-size;
           padding: clamp(2rem, 5vh, 2.5rem) var(--pad) clamp(1.5rem, 3vh, 1.75rem);
@@ -207,7 +287,7 @@ export default function Footer({
           font-weight: 400;
           font-size: calc(100cqw / 4.5);
           line-height: 0.8;
-          color: #161616;
+          color: #141414;
           white-space: nowrap;
           text-align: center;
           overflow: hidden;
@@ -215,6 +295,26 @@ export default function Footer({
         }
         .foot-word::before {
           content: attr(data-word);
+        }
+        .foot-light {
+          position: absolute;
+          left: 0;
+          top: 0;
+          z-index: -1;
+          width: 600px;
+          height: 600px;
+          border-radius: 50%;
+          background: radial-gradient(circle, rgba(212, 255, 58, 0.28) 0%, transparent 62%);
+          filter: blur(90px);
+          mix-blend-mode: screen;
+          will-change: transform;
+          transform: translate3d(-9999px, -9999px, 0);
+          pointer-events: none;
+        }
+        @media (prefers-reduced-motion: reduce), not (pointer: fine) {
+          .foot-light {
+            display: none;
+          }
         }
         .foot-links {
           display: flex;

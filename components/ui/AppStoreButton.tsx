@@ -1,9 +1,11 @@
 'use client';
 
+import { useRef, type PointerEvent } from 'react';
 import clsx from 'clsx';
 import Button, { AppleLogo } from '@/components/ui/Button';
 import { trackAppStoreClick, type CtaLocation } from '@/lib/analytics';
 import { appStoreUrl } from '@/lib/appStore';
+import { burst } from '@/lib/reactions';
 
 // The App Store button, tagged with where it sits on the site.
 //   lines    the two visible lines ("Free on the" / "App Store"); they are
@@ -16,6 +18,9 @@ import { appStoreUrl } from '@/lib/appStore';
 //   tone     'dark' on lime sections: black, light text, the same sheen
 //   describedBy  id of an element that describes the button (the header's
 //            QR card)
+//   reactions  chat reactions float out of it when a mouse comes over it or
+//            it is pressed (lib/reactions.ts); on by default, off in the
+//            header, where they would leave the screen at once
 export default function AppStoreButton({
   location,
   label,
@@ -26,6 +31,7 @@ export default function AppStoreButton({
   text,
   className,
   describedBy,
+  reactions = true,
 }: {
   location: CtaLocation;
   label: string;
@@ -36,7 +42,13 @@ export default function AppStoreButton({
   text?: string;
   className?: string;
   describedBy?: string;
+  reactions?: boolean;
 }) {
+  const wrap = useRef<HTMLSpanElement>(null);
+  const react = () => {
+    const button = wrap.current?.firstElementChild;
+    if (reactions && button) burst(button);
+  };
   const twoLines = !compact && !arrow && lines;
   // "Gratuit sur l’" + "App Store" joins without a space.
   const spoken = twoLines
@@ -45,9 +57,17 @@ export default function AppStoreButton({
       ? label
       : undefined;
   // The click is recorded on a layout-neutral wrapper, so the anchor stays a
-  // plain link.
+  // plain link; the wrapper also sets off the reactions.
   return (
-    <span style={{ display: 'contents' }} onClick={() => trackAppStoreClick(location)}>
+    <span
+      ref={wrap}
+      style={{ display: 'contents' }}
+      onClick={() => trackAppStoreClick(location)}
+      onPointerEnter={(e: PointerEvent<HTMLSpanElement>) => {
+        if (e.pointerType === 'mouse' && window.matchMedia('(pointer: fine)').matches) react();
+      }}
+      onPointerDown={react}
+    >
       <Button
         href={appStoreUrl(location)}
         variant="app"

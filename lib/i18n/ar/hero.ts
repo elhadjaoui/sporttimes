@@ -8,6 +8,11 @@ const hero: Dictionary['hero'] = {
   headline: ['كفى رسائل.', 'يلّا نلعب.'],
   subheadline: 'مباراتك الأسبوعية، منظّمة برابط واحد.',
   phoneLabel: 'تطبيق SPORTTIMES: مباراة منشورة، وتشكيلتها، ثم التشكيلة جاهزة للمشاركة',
+  chips: {
+    in: 'أمين معنا',
+    when: '⚽ الخميس 19:00 · الملعب الشرقي',
+    full: '🔥 10/10',
+  },
 };
 
 export default hero;

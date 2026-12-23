@@ -9,8 +9,9 @@ import type { Dictionary } from '@/lib/i18n';
 //
 //  Copy on the left, the white group-chat receipt and the lime community
 //  receipt overlapping on the right (stacked on a phone). Each receipt
-//  prints in once, when it scrolls into view. The server render and
-//  reduced motion show both, printed. From 1024px the group-chat receipt pokes up across
+//  prints in once, when it scrolls into view, and the group chat's 47
+//  messages count up as it does. The server render and reduced motion
+//  show both, printed. From 1024px the group-chat receipt pokes up across
 //  the section's top edge into the bottom of the hero (the section is the
 //  first sheet laid over it, see .sheets in app/globals.css).
 // ===================================================================
@@ -68,7 +69,7 @@ export default function Problem({ t }: { t: Dictionary['problem'] }) {
             className="problem-slot problem-slot-chat"
             data-print={chat}
           >
-            <Receipt text={t.chat} tone="paper" />
+            <Receipt text={t.chat} tone="paper" count={chat === 'printed'} />
           </div>
           <div
             ref={appRef}

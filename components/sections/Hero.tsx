@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import ScreenCycle from '@/components/phones/ScreenCycle';
 import AppStoreButton from '@/components/ui/AppStoreButton';
@@ -53,9 +54,12 @@ function SideScreen({ src }: { src: string }) {
 // pushes in and keeps drifting, the text rises in, the phones rise and fan
 // out, then float while the middle screen cycles. Reduced motion: the
 // final state, still. The phones sit in the flow under the buttons, so
-// they never cover them whatever the text's length. The bottom of the
-// photo fades to the page's black, where the first sheet (the problem
-// section) slides over it.
+// they never cover them whatever the text's length. From 1024px three
+// chips float around the phones (decoration, motion-v6.html "4 · Play"):
+// they come in once the phones have fanned out, bob, and rise a little
+// faster than the page as the hero scrolls away. The loops pause while the
+// hero is out of view. The bottom of the photo fades to the page's black,
+// where the first sheet (the problem section) slides over it.
 export default function Hero({
   t,
   cta,
@@ -65,8 +69,20 @@ export default function Hero({
   cta: Dictionary['cta'];
   builderPath: string;
 }) {
+  // data-away while the hero is out of view (set directly: no re-render).
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([entry]) =>
+      node.toggleAttribute('data-away', !entry.isIntersecting)
+    );
+    io.observe(node);
+    return () => io.disconnect();
+  }, []);
   return (
     <section
+      ref={ref}
       id="hero"
       data-progress-section
       data-progress-label={t.progressLabel}
@@ -129,6 +145,14 @@ export default function Hero({
           <PhoneMockup style={FILL}>
             <SideScreen src={SHARE} />
           </PhoneMockup>
+        </div>
+        <div className="hero-chips" aria-hidden="true">
+          <span className="hero-chip hero-chip-in">
+            <i>✓</i>
+            {t.chips.in}
+          </span>
+          <span className="hero-chip hero-chip-when">{t.chips.when}</span>
+          <span className="hero-chip hero-chip-full">{t.chips.full}</span>
         </div>
       </div>
 
@@ -381,12 +405,122 @@ export default function Hero({
           }
         }
 
+        /* The floating chips, from 1024px: two off the start-side phone's
+           outer edge, one over the end-side phone's top corner (logical
+           sides, so the Arabic page mirrors them), clear of the buttons and
+           of what the screens show. Each one comes in (opacity, scale),
+           bobs (transform) and, where scroll-driven animations exist, rises
+           as the hero scrolls away (translate, --rise). */
+        .hero-chips {
+          display: none;
+        }
+        @media (min-width: 1024px) {
+          .hero-chips {
+            display: block;
+          }
+        }
+        .hero-chip {
+          position: absolute;
+          z-index: 3;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 10px 14px;
+          border-radius: 14px;
+          background: var(--ink-light);
+          color: var(--night);
+          font: 600 13px/1.2 var(--font-body), Inter, system-ui, sans-serif;
+          white-space: nowrap;
+          box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+          animation: hero-chip-in 0.7s 1.7s cubic-bezier(0.2, 1.4, 0.4, 1) both,
+            hero-bob 5s 1.7s ease-in-out infinite;
+        }
+        .hero-chip i {
+          flex: none;
+          display: grid;
+          place-items: center;
+          width: 24px;
+          height: 24px;
+          border-radius: 50%;
+          background: var(--lime);
+          font: normal 800 11px/1 var(--font-body), Inter, system-ui, sans-serif;
+        }
+        .hero-chip-in {
+          top: 64px;
+          inset-inline-end: calc(50% + var(--side-gap) + var(--side-w) - 30px);
+          --rise: -70px;
+        }
+        /* Above the end-side phone's top corner, clear of the middle phone:
+           the outer side is too narrow for it at 1024px. */
+        .hero-chip-when {
+          top: -4px;
+          inset-inline-start: calc(50% + var(--side-gap) + 20px);
+          background: #1b1b1b;
+          color: var(--ink-light);
+          box-shadow:
+            0 18px 40px rgba(0, 0, 0, 0.6),
+            0 0 0 1px rgba(245, 245, 240, 0.1);
+          animation-delay: 1.85s, 0.1s;
+          --rise: -40px;
+        }
+        .hero-chip-full {
+          top: 300px;
+          inset-inline-end: calc(50% + var(--side-gap) + var(--side-w) - 4px);
+          animation-delay: 2s, -1.6s;
+          --rise: -50px;
+        }
+        @supports (animation-timeline: view()) {
+          .hero {
+            view-timeline: --hero block;
+          }
+          .hero-chip {
+            animation: hero-chip-in 0.7s 1.7s cubic-bezier(0.2, 1.4, 0.4, 1) both,
+              hero-bob 5s 1.7s ease-in-out infinite,
+              hero-rise linear both;
+            animation-timeline: auto, auto, --hero;
+            animation-range: normal, normal, exit 0% exit 100%;
+          }
+          .hero-chip-when {
+            animation-delay: 1.85s, 0.1s, 0s;
+          }
+          .hero-chip-full {
+            animation-delay: 2s, -1.6s, 0s;
+          }
+        }
+        @keyframes hero-chip-in {
+          from {
+            opacity: 0;
+            scale: 0.85;
+          }
+        }
+        @keyframes hero-bob {
+          50% {
+            transform: translateY(-10px) rotate(-1deg);
+          }
+        }
+        @keyframes hero-rise {
+          to {
+            translate: 0 var(--rise);
+          }
+        }
+
+        /* Out of view: the loops (photo drift, phones floating, chips
+           bobbing) hold still. */
+        .hero[data-away] .hero-photo,
+        .hero[data-away] .hero-phone {
+          animation-play-state: paused;
+        }
+        .hero[data-away] .hero-chip {
+          animation-play-state: paused, paused, running;
+        }
+
         /* Reduced motion: the final state, still (selectors outrank the
            Arabic ones above). */
         @media (prefers-reduced-motion: reduce) {
           .hero .hero-photo,
           .hero .hero-in,
-          .hero-fan .hero-phone {
+          .hero-fan .hero-phone,
+          .hero-fan .hero-chip {
             animation: none !important;
           }
         }

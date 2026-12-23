@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+
 type Row = { readonly label: string; readonly value: string };
 
 export type ReceiptText = {
@@ -14,22 +16,26 @@ export type ReceiptText = {
 // A printed receipt: Anton title, mono rows with dashed rules, an Anton
 // total in a rotated stamp box, and a torn bottom edge (CSS only). Rows
 // are real text. JetBrains Mono is used here and nowhere else.
+//   count  when it turns true (the receipt printing in), the first row's
+//          number counts up from 0
 export default function Receipt({
   text,
   tone,
+  count = false,
 }: {
   text: ReceiptText;
   tone: 'paper' | 'lime';
+  count?: boolean;
 }) {
   return (
     <figure className={`receipt receipt-${tone}`} aria-label={text.label}>
       <h3 className="receipt-title">{text.title}</h3>
       <p className="receipt-meta">{text.meta}</p>
       <dl className="receipt-rows">
-        {text.rows.map((row) => (
+        {text.rows.map((row, i) => (
           <div key={row.label} className="receipt-row">
             <dt>{row.label}</dt>
-            <dd>{row.value}</dd>
+            <dd>{i === 0 ? <CountUp value={row.value} play={count} /> : row.value}</dd>
           </div>
         ))}
       </dl>
@@ -127,5 +133,44 @@ export default function Receipt({
         }
       `}</style>
     </figure>
+  );
+}
+
+const COUNT_MS = 900;
+
+// A whole number that counts up from 0 to `value` once `play` turns true
+// (ease-out, one requestAnimationFrame per frame). It renders `value`
+// itself before and after, so the server's HTML, a page without
+// JavaScript and reduced motion all show the final number; its width is
+// kept from the start, so the row never reflows while it counts.
+function CountUp({ value, play }: { value: string; play: boolean }) {
+  const [shown, setShown] = useState<number | null>(null);
+  useEffect(() => {
+    if (!play || !/^\d+$/.test(value)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const to = Number(value);
+    const start = performance.now();
+    let raf = 0;
+    const step = (now: number) => {
+      const p = Math.min(1, (now - start) / COUNT_MS);
+      if (p >= 1) {
+        setShown(null);
+        return;
+      }
+      setShown(Math.round(to * (1 - Math.pow(1 - p, 3))));
+      raf = requestAnimationFrame(step);
+    };
+    setShown(0);
+    raf = requestAnimationFrame(step);
+    return () => {
+      cancelAnimationFrame(raf);
+      setShown(null);
+    };
+  }, [play, value]);
+  if (!/^\d+$/.test(value)) return <>{value}</>;
+  return (
+    <span style={{ display: 'inline-block', minWidth: `${value.length}ch` }}>
+      {shown ?? value}
+    </span>
   );
 }

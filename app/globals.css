@@ -336,6 +336,32 @@ html[dir='rtl'] .tlink:hover i { transform: scaleX(-1) translateX(4px); }
   12% { transform: translateY(24px) scale(0.96); animation-timing-function: ease-out; }
 }
 
+/* ===== Reactions =====
+   Chat reactions that float out of the App Store buttons (lib/reactions.ts):
+   on a fixed layer over everything, so no section clips them, they never
+   take a click and never widen the page. */
+.reactions {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.reaction {
+  position: absolute;
+  font-size: 24px;
+  line-height: 1;
+  translate: -50% -50%;
+  opacity: 0;
+  animation: reaction-fly 1.6s ease-out both;
+}
+@keyframes reaction-fly {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  15% { opacity: 1; transform: translate(0, -20px) scale(1.1); }
+  100% { opacity: 0; transform: translate(var(--dx, 0px), -150px) scale(1); }
+}
+
 /* ===== Header =====
    components/ui/Nav.tsx (and its parts: LanguageMenu, StickyAppBar, the
    phone MenuOverlay). Values from the approved mockups
@@ -1101,6 +1127,22 @@ a.lang-item:hover { background: rgba(245, 245, 240, 0.07); }
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 22px;
     overflow: visible;
+  }
+}
+/* The tilt (components/ui/Tilt.tsx sets data-tilt and the angles): the
+   poster turns up to 4° towards the mouse and the card lifts. Mouse and
+   trackpad only; still under reduced motion. */
+.guide-tilt .guide-card,
+.guide-tilt .guide-cover {
+  transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .guide-tilt:hover .guide-card {
+    transform: translateY(-6px);
+  }
+  .guide-tilt[data-tilt] .guide-cover {
+    transform: perspective(800px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition-duration: 150ms;
   }
 }
 @media (prefers-reduced-motion: reduce) {
