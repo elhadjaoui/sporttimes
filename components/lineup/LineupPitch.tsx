@@ -21,7 +21,10 @@ export default function LineupPitch({
   // A spot that just filled: it pops in.
   fresh?: { team: 0 | 1; index: number };
   // Replaces a spot's content (the builder's buttons and inputs). The
-  // pitch-avatar, pitch-name and pitch-open classes are there to reuse.
+  // pitch-avatar, pitch-name and pitch-open classes are there to reuse,
+  // and pitch-tap (a spot's button) and pitch-input (its name field) to
+  // style them: renderSpot's JSX is written in the caller, where that
+  // component's scoped styles don't reach it.
   renderSpot?: (team: 0 | 1, index: number, name: string) => ReactNode;
   className?: string;
   style?: CSSProperties;
@@ -76,10 +79,13 @@ export default function LineupPitch({
           background: radial-gradient(120% 80% at 50% 50%, #131313 0%, #070707 100%);
           overflow: hidden;
         }
-        /* On a poster: no background, no corners, as tall as its parent. */
+        /* On a poster: no background and no corners, so the poster's photo
+           shows through; the pitch keeps its 68:105 shape. Nothing to clip,
+           so the builder's name field can reach past the touchlines. */
         .pitch-bare {
           background: none;
           border-radius: 0;
+          overflow: visible;
         }
         .pitch-lines {
           position: absolute;
@@ -136,6 +142,64 @@ export default function LineupPitch({
           line-height: 1.25;
           color: #f5f5f0;
           text-align: center;
+        }
+        /* The spot being edited stays above its neighbours. */
+        .pitch-spot:focus-within {
+          z-index: 1;
+        }
+        /* The builder's spots: a bare button around the avatar and name, */
+        .pitch-tap {
+          all: unset;
+          box-sizing: border-box;
+          width: 100%;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 1cqw;
+          cursor: pointer;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .pitch-tap:hover .pitch-open {
+          border-color: var(--lime);
+          color: var(--lime);
+        }
+        .pitch-tap:focus-visible .pitch-open,
+        .pitch-tap:focus-visible .pitch-avatar {
+          outline: 2px solid var(--lime);
+          outline-offset: 2px;
+        }
+        /* and the name field that replaces it while typing. Wider than a
+           spot, centred on it. */
+        .pitch-input {
+          box-sizing: border-box;
+          width: max(100%, 104px);
+          min-height: 32px;
+          margin: 0;
+          padding: 6px 8px;
+          border: 1px solid var(--lime);
+          border-radius: 6px;
+          background: rgba(5, 5, 5, 0.82);
+          color: #f5f5f0;
+          font-family: var(--font-body), Inter, sans-serif;
+          font-weight: 600;
+          font-size: 13px;
+          line-height: 1.2;
+          text-align: center;
+          outline: none;
+          appearance: none;
+          -webkit-appearance: none;
+        }
+        .pitch-input:focus-visible {
+          outline: 2px solid var(--lime);
+          outline-offset: 2px;
+        }
+        /* iOS zooms into any field under 16px; on touch screens the field
+           is a little bigger rather than the page zooming. */
+        @media (pointer: coarse) {
+          .pitch-input {
+            width: max(100%, 120px);
+            font-size: 16px;
+          }
         }
         .pitch-fresh {
           animation: pitch-pop 700ms cubic-bezier(0.22, 1, 0.36, 1) both;

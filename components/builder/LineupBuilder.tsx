@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import LineupPitch from '@/components/lineup/LineupPitch';
+import LineupPoster from '@/components/lineup/LineupPoster';
 import AppStoreButton from '@/components/ui/AppStoreButton';
+import { buttonClassName } from '@/components/ui/MagneticButton';
 import { trackLineupShare } from '@/lib/analytics';
 import type { Dictionary, Locale } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
@@ -156,11 +158,14 @@ export default function LineupBuilder({
     window.history.replaceState(null, '', BUILDER_PATH[locale]);
   };
 
+
+  // Inside LineupPitch, so styled by its global pitch-tap and pitch-input
+  // classes: this component's scoped styles don't reach JSX it hands over.
   const renderSpot = (team: 0 | 1, index: number, name: string) =>
     editing?.team === team && editing.index === index ? (
       <input
         autoFocus
-        className="lb-input"
+        className="pitch-input"
         defaultValue={name}
         maxLength={NAME_MAX}
         aria-label={t.playerName}
@@ -184,7 +189,7 @@ export default function LineupBuilder({
     ) : (
       <button
         type="button"
-        className="lb-spot"
+        className="pitch-tap"
         data-spot={`${team}-${index}`}
         onClick={() => {
           cancelEdit.current = false;
@@ -208,50 +213,40 @@ export default function LineupBuilder({
       </button>
     );
 
+  const headline = viewing ? t.sharedHeadline : t.headline;
+  // The poster's last line is the match's place and time. While editing,
+  // an empty one shows what goes there; a shared lineup without them
+  // leaves it empty.
+  const details = [lineup.place, lineup.time].filter(Boolean).join(' · ');
+  const footer = details || (viewing ? '' : `${t.place} · ${t.time}`);
+
   return (
     <main className="lb" data-palette="hero">
       <div className="lb-grid">
         <div className="lb-head">
-          <div className="mono-eyebrow">{t.eyebrow}</div>
-          <h1 className="headline-display lb-title">{viewing ? t.sharedHeadline : t.headline}</h1>
+          <div className="mono-eyebrow">{t.label}</div>
+          <h1 className="headline-display lb-title">
+            {headline.before}
+            <em>{headline.accent}</em>
+          </h1>
           <p className="lb-intro">{viewing ? t.sharedIntro : t.intro}</p>
-          {viewing && (lineup.place || lineup.time) && (
-            <p className="lb-details">{[lineup.place, lineup.time].filter(Boolean).join(' · ')}</p>
-          )}
-          {!viewing && (
-            <fieldset className="lb-field">
-              <legend className="lb-label">{t.format}</legend>
-              <div className="lb-formats">
-                {FORMATS.map((n) => (
-                  <button
-                    key={n}
-                    type="button"
-                    className="lb-format"
-                    aria-pressed={lineup.format === n}
-                    onClick={() => setLineup((current) => withFormat(current, n))}
-                  >
-                    {fill(t.formatOption, { n })}
-                  </button>
-                ))}
-              </div>
-            </fieldset>
-          )}
         </div>
 
+        {/* The board is the matchday poster the visitor will share. */}
         <div className="lb-board">
-          <div className="lb-team">
-            <span className="lb-dot lb-dot-1" aria-hidden />
-            {teamName(1)}
-          </div>
-          <LineupPitch
-            lineup={lineup}
-            openLabel={t.openSpot}
-            renderSpot={viewing ? undefined : renderSpot}
-          />
-          <div className="lb-team">
-            <span className="lb-dot lb-dot-0" aria-hidden />
-            {teamName(0)}
-          </div>
+          <LineupPoster
+            title={t.posterTitle}
+            titleAs="h2"
+            teams={{ a: teamName(0), b: teamName(1), vs: t.vs }}
+            footer={footer}
+          >
+            <LineupPitch
+              className="pitch-bare"
+              lineup={lineup}
+              openLabel={t.openSpot}
+              renderSpot={viewing ? undefined : renderSpot}
+            />
+          </LineupPoster>
           <div className="lb-count">
             {fill(t.filled, { count: filledCount(lineup), total: lineup.format * 2 })}
           </div>
@@ -260,6 +255,22 @@ export default function LineupBuilder({
         <div className="lb-side">
           {!viewing && (
             <>
+              <fieldset className="lb-field">
+                <legend className="lb-label">{t.format}</legend>
+                <div className="lb-formats">
+                  {FORMATS.map((n) => (
+                    <button
+                      key={n}
+                      type="button"
+                      className="lb-format"
+                      aria-pressed={lineup.format === n}
+                      onClick={() => setLineup((current) => withFormat(current, n))}
+                    >
+                      {fill(t.formatOption, { n })}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
               <div className="lb-row">
                 {([0, 1] as const).map((team) => (
                   <label key={team} className="lb-field">
@@ -310,21 +321,21 @@ export default function LineupBuilder({
 
           <div className="lb-actions">
             {viewing ? (
-              <button type="button" className="lb-button lb-primary" onClick={makeOwn}>
+              <button type="button" className={buttonClassName('primary')} onClick={makeOwn}>
                 {t.makeOwn}
               </button>
             ) : (
-              <button type="button" className="lb-button lb-primary" onClick={share}>
+              <button type="button" className={buttonClassName('primary')} onClick={share}>
                 {t.share}
               </button>
             )}
-            <button type="button" className="lb-button" onClick={download}>
+            <button type="button" className={buttonClassName('ghost')} onClick={download}>
               {t.download}
             </button>
             {!viewing && (
               <button
                 type="button"
-                className="lb-button lb-quiet"
+                className={buttonClassName('ghost')}
                 onClick={() => setLineup(emptyLineup(lineup.format))}
               >
                 {t.clear}
@@ -360,60 +371,71 @@ export default function LineupBuilder({
           min-height: 100vh;
           padding: clamp(7rem, 14vh, 9rem) 0 clamp(4rem, 8vh, 6rem);
         }
+        /* Phones: the head, the poster, then the controls. Wide screens:
+           head and controls on the start side, the poster on the end side. */
         .lb-grid {
-          max-width: 1100px;
+          max-width: 1160px;
           margin: 0 auto;
-          padding: 0 20px;
+          padding: 0 clamp(20px, 4vw, 64px);
           display: grid;
+          grid-template-columns: minmax(0, 1fr);
           grid-template-areas: 'head' 'board' 'side';
-          gap: 28px;
+          gap: 36px;
         }
-        @media (min-width: 900px) {
+        @media (min-width: 980px) {
           .lb-grid {
-            grid-template-columns: minmax(0, 1fr) 400px;
+            grid-template-columns: minmax(0, 1fr) 420px;
             grid-template-rows: auto 1fr;
             grid-template-areas: 'head board' 'side board';
-            column-gap: 64px;
+            column-gap: clamp(48px, 6vw, 96px);
+            row-gap: 40px;
             align-items: start;
           }
         }
         .lb-head {
           grid-area: head;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 16px;
+        }
+        .lb-title {
+          margin: 0;
+          font-size: clamp(3rem, 13vw, 4.75rem);
+          color: var(--ink);
+        }
+        @media (min-width: 980px) {
+          .lb-title {
+            font-size: clamp(4rem, 6.2vw, 5.5rem);
+          }
+        }
+        .lb-intro {
+          margin: 0;
+          max-width: 44ch;
+          font-family: var(--font-body), Inter, sans-serif;
+          font-size: 18px;
+          line-height: 1.5;
+          color: rgba(245, 245, 240, 0.66);
         }
         .lb-board {
           grid-area: board;
-          justify-self: center;
-          width: min(100%, 400px);
+          width: min(100%, 420px);
           display: flex;
           flex-direction: column;
-          gap: 10px;
+          gap: 14px;
+        }
+        /* The names on the poster's pitch stay readable on a phone. */
+        .lb-board :global(.pitch-name) {
+          font-size: max(10px, calc(var(--s) * 0.3));
         }
         .lb-side {
           grid-area: side;
-        }
-        .lb-title {
-          margin: 16px 0 14px;
-          font-size: clamp(2.25rem, 6vw, 4rem);
-          line-height: 0.95;
-          text-transform: uppercase;
-          color: var(--ink);
-        }
-        .lb-intro {
-          margin: 0 0 24px;
-          max-width: 44ch;
-          font-family: var(--font-body), Inter, sans-serif;
-          font-size: 17px;
-          line-height: 1.55;
-          color: var(--muted);
-        }
-        .lb-details {
-          margin: 0;
-          font-family: var(--font-body), Inter, sans-serif;
-          font-size: 16px;
-          color: var(--ink);
+          max-width: 560px;
+          display: flex;
+          flex-direction: column;
+          gap: 22px;
         }
         .lb-field {
-          flex: 1 1 160px;
           min-width: 0;
           display: flex;
           flex-direction: column;
@@ -421,17 +443,21 @@ export default function LineupBuilder({
           padding: 0;
           border: 0;
         }
+        .lb-label,
+        .lb-count {
+          font-family: var(--font-body), Inter, sans-serif;
+          font-weight: 600;
+          font-size: 12px;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: rgba(245, 245, 240, 0.66);
+        }
         .lb-label {
           display: flex;
           align-items: center;
           gap: 8px;
-          margin-bottom: 8px;
+          margin-bottom: 10px;
           padding: 0;
-          font-family: var(--font-mono), monospace;
-          font-size: 11px;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: rgba(245, 245, 240, 0.6);
         }
         .lb-formats {
           display: flex;
@@ -439,41 +465,63 @@ export default function LineupBuilder({
           gap: 8px;
         }
         .lb-format {
+          min-width: 64px;
+          min-height: 44px;
           padding: 10px 16px;
-          border-radius: 999px;
-          border: 1px solid rgba(245, 245, 240, 0.22);
+          border-radius: 10px;
+          border: 1px solid rgba(245, 245, 240, 0.28);
           background: transparent;
           color: var(--ink);
-          font-family: var(--font-mono), monospace;
-          font-size: 12px;
-          letter-spacing: 0.12em;
+          font-family: var(--font-body), Inter, sans-serif;
+          font-weight: 700;
+          font-size: 15px;
           cursor: pointer;
+          transition:
+            border-color 0.2s,
+            background-color 0.2s;
+        }
+        .lb-format:hover {
+          border-color: rgba(245, 245, 240, 0.5);
         }
         .lb-format[aria-pressed='true'] {
           background: var(--lime);
           border-color: var(--lime);
           color: #050505;
         }
+        .lb-format:focus-visible {
+          outline: 2px solid var(--lime);
+          outline-offset: 2px;
+        }
         .lb-row {
           display: flex;
           flex-wrap: wrap;
           gap: 12px;
-          margin-bottom: 18px;
         }
+        .lb-row .lb-field {
+          flex: 1 1 160px;
+        }
+        /* The same field as the waitlist's, at 16px so iOS doesn't zoom. */
         .lb-text {
           width: 100%;
           min-height: 44px;
-          padding: 11px 16px;
-          border-radius: 12px;
-          border: 1px solid rgba(245, 245, 240, 0.14);
+          padding: 13px 18px;
+          border-radius: 10px;
+          border: 1px solid rgba(245, 245, 240, 0.12);
           background: rgba(245, 245, 240, 0.04);
           color: var(--ink);
           font-family: var(--font-body), Inter, sans-serif;
           font-size: 16px;
           outline: none;
+          transition:
+            border-color 0.2s,
+            box-shadow 0.2s;
+        }
+        .lb-text::placeholder {
+          color: rgba(245, 245, 240, 0.45);
         }
         .lb-text:focus {
           border-color: var(--lime);
+          box-shadow: 0 0 0 1px var(--lime);
         }
         .lb-dot {
           display: inline-block;
@@ -487,89 +535,22 @@ export default function LineupBuilder({
         .lb-dot-1 {
           background: #f5f5f0;
         }
-        .lb-team {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          font-family: var(--font-display), Inter, sans-serif;
-          font-weight: var(--display-weight);
-          font-size: 16px;
-          text-transform: uppercase;
-          color: var(--ink);
-        }
-        .lb-count {
-          font-family: var(--font-mono), monospace;
-          font-size: 11px;
-          letter-spacing: 0.18em;
-          text-transform: uppercase;
-          color: rgba(245, 245, 240, 0.6);
-        }
-        .lb-spot {
-          all: unset;
-          width: 100%;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 1.4cqw;
-          cursor: pointer;
-        }
-        .lb-spot:hover .pitch-open {
-          border-color: var(--lime);
-          color: var(--lime);
-        }
-        .lb-spot:focus-visible .pitch-open,
-        .lb-spot:focus-visible .pitch-avatar {
-          outline: 2px solid var(--lime);
-          outline-offset: 2px;
-        }
-        .lb-input {
-          width: 100%;
-          padding: 6px 8px;
-          border-radius: 8px;
-          border: 1px solid var(--lime);
-          background: #050505;
-          color: var(--ink);
-          font-family: var(--font-body), Inter, sans-serif;
-          font-size: 16px;
-          text-align: center;
-          outline: none;
-        }
         .lb-actions {
           display: flex;
           flex-wrap: wrap;
           gap: 10px;
-          margin-top: 10px;
-        }
-        .lb-button {
-          padding: 14px 22px;
-          border-radius: 999px;
-          border: 1px solid rgba(245, 245, 240, 0.22);
-          background: transparent;
-          color: var(--ink);
-          font-family: var(--font-mono), monospace;
-          font-size: 12px;
-          letter-spacing: 0.16em;
-          text-transform: uppercase;
-          cursor: pointer;
-        }
-        .lb-primary {
-          background: var(--lime);
-          border-color: var(--lime);
-          color: #050505;
-        }
-        .lb-quiet {
-          border-color: transparent;
-          color: rgba(245, 245, 240, 0.6);
+          margin-top: 6px;
         }
         .lb-status {
           min-height: 1.5em;
-          margin: 10px 0 0;
+          margin: -10px 0 0;
           font-family: var(--font-body), Inter, sans-serif;
           font-size: 14px;
           color: var(--lime);
         }
         .lb-app {
-          margin-top: 20px;
+          padding-top: 22px;
+          border-top: 1px solid rgba(245, 245, 240, 0.12);
         }
       `}</style>
     </main>

@@ -7,20 +7,31 @@ import type { ReactNode } from 'react';
 // so the photo shows through it. The pitch keeps its own proportions
 // (a whole pitch is tall), so the poster's height follows its content,
 // about 2:3. Sizes are in cqw (% of the poster's width), so it scales as
-// a whole.
+// a whole. The title is an h3 in a homepage section; the builder page,
+// where the poster is the board, makes it an h2.
 export default function LineupPoster({
   title,
+  titleAs = 'h3',
   teams,
   footer,
   children,
   className,
 }: {
   title: { before: string; accent: string };
-  teams: { a: string; b: string; vs?: string };
+  titleAs?: 'h2' | 'h3';
+  // `vs` comes from the dictionary: "vs" in English and French, ضد in Arabic.
+  teams: { a: string; b: string; vs: string };
   footer: string;
   children: ReactNode;
   className?: string;
 }) {
+  const titleText = (
+    <>
+      {title.before}
+      <em>{title.accent}</em>
+    </>
+  );
+
   return (
     <div className={['poster', className].filter(Boolean).join(' ')}>
       <Image
@@ -32,13 +43,16 @@ export default function LineupPoster({
       />
       <div className="poster-shade" aria-hidden />
       <div className="poster-body">
-        <h3 className="poster-title headline-display">
-          {title.before}
-          <em>{title.accent}</em>
-        </h3>
+        {/* Two literal tags, not a variable one: styled-jsx only scopes
+            lowercase elements. */}
+        {titleAs === 'h2' ? (
+          <h2 className="poster-title headline-display">{titleText}</h2>
+        ) : (
+          <h3 className="poster-title headline-display">{titleText}</h3>
+        )}
         <p className="poster-teams">
           <span>{teams.a}</span>
-          <i>{teams.vs ?? 'vs'}</i>
+          <i>{teams.vs}</i>
           <span>{teams.b}</span>
         </p>
         <div className="poster-pitch">{children}</div>

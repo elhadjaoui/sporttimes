@@ -4,15 +4,20 @@ const builder = {
   title: 'Lineup builder: make your football lineup and share it',
   description:
     'Make a 5, 6, 7 or 11-a-side football lineup in your browser and share it in the group chat. Free, no app or account needed.',
-  eyebrow: 'Lineup builder',
-  headline: 'Make your lineup.',
+  label: 'Lineup builder',
+  // The accent is drawn in lime.
+  headline: { before: 'Make your ', accent: 'lineup.' },
   intro: 'Pick the format, tap a spot, type a name. Then share it in the group chat.',
   // When someone opens a lineup from a link.
-  sharedHeadline: 'Here’s the lineup.',
+  sharedHeadline: { before: 'Here’s the ', accent: 'lineup.' },
   sharedIntro: 'Someone made this lineup with SPORTTIMES. Make your own, or run every match in the app.',
   format: 'Format',
   // {n} is the number of players per team.
   formatOption: '{n}v{n}',
+  // The poster the lineup is drawn on: its title (same words as the
+  // homepage teaser's poster) and the word between the two teams.
+  posterTitle: { before: 'Starting ', accent: 'lineup' },
+  vs: 'vs',
   // The teams' names when left empty.
   teamA: 'Team A',
   teamB: 'Team B',
