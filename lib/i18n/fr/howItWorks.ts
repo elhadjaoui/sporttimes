@@ -9,7 +9,7 @@ const howItWorks: Dictionary['howItWorks'] = {
     {
       title: 'Crée ta communauté.',
       body: 'Invite tout le monde avec un lien.',
-      phone: 'L’onglet Communauté de l’app SPORTTIMES, avec les communautés et leurs membres',
+      phone: 'L’app SPORTTIMES juste après la création d’une communauté, avec le bouton Invite Members',
     },
     {
       title: 'Publie le match.',

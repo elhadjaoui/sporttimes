@@ -9,7 +9,7 @@ const howItWorks: Dictionary['howItWorks'] = {
     {
       title: 'أنشئ مجتمعك.',
       body: 'ادعُ الجميع برابط واحد.',
-      phone: 'تبويب المجتمعات في تطبيق SPORTTIMES، مع المجتمعات وأعضائها',
+      phone: 'تطبيق SPORTTIMES بعد إنشاء مجتمع مباشرةً، مع زر Invite Members',
     },
     {
       title: 'انشر المباراة.',

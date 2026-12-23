@@ -7,7 +7,7 @@ import type { Dictionary } from '@/lib/i18n';
 // The app's own screens, one per step. Replace the files in public/screens
 // to update them.
 const SHOTS = [
-  '/screens/communities.jpeg',
+  '/screens/publish_community.jpeg',
   '/screens/lineup.jpeg',
   '/screens/share-lineup.jpeg',
 ] as const;

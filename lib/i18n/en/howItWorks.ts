@@ -10,7 +10,7 @@ const howItWorks = {
     {
       title: 'Create your community.',
       body: 'Invite everyone with one link.',
-      phone: 'The Community tab in the SPORTTIMES app, with communities and their members',
+      phone: 'The SPORTTIMES app right after creating a community, with an Invite Members button',
     },
     {
       title: 'Publish the match.',
