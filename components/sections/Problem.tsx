@@ -142,6 +142,16 @@ export default function Problem({ t }: { t: Dictionary['problem'] }) {
         .problem-slot-app[data-print='armed'] {
           transform: translateY(-36px) rotate(3deg);
         }
+        @media print {
+          .problem-slot-chat[data-print='armed'] {
+            opacity: 1;
+            transform: rotate(-4deg);
+          }
+          .problem-slot-app[data-print='armed'] {
+            opacity: 1;
+            transform: rotate(3deg);
+          }
+        }
         @media (min-width: 1024px) {
           .problem-inner {
             grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);

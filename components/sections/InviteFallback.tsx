@@ -135,9 +135,10 @@ export default function InviteFallback({ kind }: InviteFallbackProps) {
           background: transparent;
           border: none;
           padding: 0;
-          font-family: var(--font-mono), monospace;
-          font-size: 12px;
-          letter-spacing: 0.16em;
+          font-family: var(--font-body), Inter, sans-serif;
+          font-weight: 600;
+          font-size: 13px;
+          letter-spacing: 0.14em;
           text-transform: uppercase;
           color: var(--lime, #d4ff3a);
           cursor: pointer;
@@ -149,9 +150,10 @@ export default function InviteFallback({ kind }: InviteFallbackProps) {
           transform: translateX(2px);
         }
         .invite-back {
-          font-family: var(--font-mono), monospace;
-          font-size: 10.5px;
-          letter-spacing: 0.2em;
+          font-family: var(--font-body), Inter, sans-serif;
+          font-weight: 600;
+          font-size: 12px;
+          letter-spacing: 0.14em;
           text-transform: uppercase;
           color: rgba(245, 245, 240, 0.45);
           text-decoration: none;

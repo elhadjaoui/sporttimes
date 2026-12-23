@@ -1,7 +1,6 @@
 // The footer, on the homepage and the lineup builder.
 const footer = {
   progressLabel: 'Footer',
-  tagline: 'See the lineup · Join the match',
   // aria-labels of the social icons, keyed by network (SOCIALS in Footer.tsx).
   social: {
     Instagram: 'Instagram',

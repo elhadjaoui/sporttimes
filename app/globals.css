@@ -259,13 +259,6 @@ html.lenis body {
 
 /* ───── Responsive section tuning ───── */
 
-/* Problem section pin duration — desktop-only pin (≥1280px).
-   Anything below collapses to a 100vh frame showing beat 1 statically. */
-:root { --problem-height: 350vh; }
-@media (max-width: 1279px) {
-  :root { --problem-height: 100vh; }
-}
-
 /* ───── Blog article text ─────
    Markdown rendered by components/blog/ArticleView.tsx, in the same type
    and colours as the Privacy and Terms pages. */

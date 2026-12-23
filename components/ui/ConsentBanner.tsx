@@ -98,15 +98,14 @@ export default function ConsentBanner({ t }: { t: Dictionary['consent'] }) {
           gap: 10px;
         }
         .consent-button {
-          font-family: var(--font-mono), monospace;
-          font-size: 11px;
-          letter-spacing: 0.2em;
-          text-transform: uppercase;
+          font-family: var(--font-body), Inter, sans-serif;
+          font-size: 14px;
+          font-weight: 700;
           color: #f5f5f0;
           background: transparent;
           padding: 12px 16px;
-          border: 1px solid rgba(245, 245, 240, 0.22);
-          border-radius: 100px;
+          border: 1px solid rgba(245, 245, 240, 0.28);
+          border-radius: 10px;
           cursor: pointer;
           transition: color 220ms ease, border-color 220ms ease,
             background 220ms ease;

@@ -2,7 +2,6 @@ import type { Dictionary } from '@/lib/i18n';
 
 const footer: Dictionary['footer'] = {
   progressLabel: 'Pied de page',
-  tagline: 'Vois la compo · Rejoins le match',
   social: {
     Instagram: 'Instagram',
     TikTok: 'TikTok',
