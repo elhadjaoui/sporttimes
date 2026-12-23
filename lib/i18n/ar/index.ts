@@ -12,7 +12,6 @@ import footer from './footer';
 import hero from './hero';
 import howItWorks from './howItWorks';
 import problem from './problem';
-import screens from './screens';
 import story from './story';
 
 const ar: Dictionary = {
@@ -29,7 +28,6 @@ const ar: Dictionary = {
   builderTeaser,
   consent,
   cta,
-  screens,
   story,
 };
 

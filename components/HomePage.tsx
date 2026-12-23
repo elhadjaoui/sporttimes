@@ -54,7 +54,6 @@ export default function HomePage({
       <HowItWorks t={dict.howItWorks} />
       <BuilderTeaser
         t={dict.builderTeaser}
-        screens={dict.screens}
         builderPath={builderPath}
         locale={locale}
         dir={locale === 'ar' ? 'rtl' : 'ltr'}

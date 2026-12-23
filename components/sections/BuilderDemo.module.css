@@ -1,0 +1,391 @@
+/* The builder teaser's demo (BuilderDemo.tsx), from the approved mockup
+   (motion-v6.html, section 2). Every size is written as mockup pixels
+   times --du: a 560th of the window's width, or a 360th in the narrow
+   layout (phones), so the window scales as one picture at a fixed aspect
+   ratio. The phase is data-phase on .demo: 0 paste, 1 names found and
+   flying, 2 share sheet, 3 posted; 'end' is the last frame held still. */
+
+.demo {
+  container: builder-demo / inline-size;
+  width: 100%;
+  max-width: 600px;
+  /* 1, or -1 in Arabic: the sign of every sideways move and tilt. */
+  --dir: 1;
+}
+.demo[dir='rtl'] {
+  --dir: -1;
+}
+
+.win {
+  /* Without container query units (iOS < 16), from the viewport: the
+     phone column, or half the desktop row. The @supports block below
+     replaces it with the real width. */
+  --du: calc(min(100vw - 40px, 600px) / 560);
+  position: relative;
+  width: 100%;
+  aspect-ratio: 560 / 500;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: calc(16 * var(--du));
+  background: #f3f1ea;
+  color: #0b0b0b;
+  box-shadow: 0 calc(40 * var(--du)) calc(80 * var(--du)) rgba(11, 11, 11, 0.35);
+  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  text-align: start;
+}
+@media (min-width: 880px) {
+  .win {
+    --du: calc((min(100vw, 1240px) - 2 * clamp(20px, 4vw, 64px) - 30px) * 0.512 / 560);
+  }
+}
+/* The unit from the window's real width, where container query units
+   exist (the narrow layout's comes later, in its container query). */
+@supports (width: 1cqw) {
+  .win {
+    --du: calc(100cqw / 560);
+  }
+}
+
+/* ---- The browser's bar ---- */
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--du));
+  height: calc(34 * var(--du));
+  padding: 0 calc(12 * var(--du));
+  background: #e6e3d9;
+  color: rgba(11, 11, 11, 0.5);
+  font-size: calc(11 * var(--du));
+  font-weight: 600;
+  white-space: nowrap;
+}
+.bar i {
+  flex: none;
+  width: calc(10 * var(--du));
+  height: calc(10 * var(--du));
+  border-radius: 50%;
+  background: #cfcabb;
+}
+.url {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-inline-start: calc(12 * var(--du));
+  padding: calc(3 * var(--du)) calc(10 * var(--du));
+  border-radius: calc(6 * var(--du));
+  background: #f3f1ea;
+}
+
+/* ---- The pasted list ---- */
+
+.paste {
+  position: absolute;
+  inset-inline-start: calc(22 * var(--du));
+  top: calc(54 * var(--du));
+  box-sizing: border-box;
+  width: calc(220 * var(--du));
+  padding: calc(12 * var(--du)) calc(14 * var(--du));
+  border: max(1px, calc(1.5 * var(--du))) solid #0b0b0b;
+  border-radius: calc(12 * var(--du));
+  background: #fff;
+  font-size: calc(13 * var(--du));
+  font-weight: 500;
+  line-height: 1.6;
+  /* It steps back towards its top, clear of the chip under it. */
+  transform-origin: 50% 0;
+  transition:
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.pasteTitle {
+  margin-bottom: calc(6 * var(--du));
+  font-family: var(--font-display), Impact, sans-serif;
+  font-weight: var(--display-weight, 400);
+  font-size: calc(22 * var(--du));
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ln {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 0.3s;
+}
+/* The chat's question wraps, as a message does; names stay on one line. */
+.chat {
+  white-space: normal;
+  color: rgba(11, 11, 11, 0.4);
+}
+/* A line whose name has left for the graphic. */
+.ln[data-gone],
+.demo[data-phase='end'] .ln[data-line] {
+  opacity: 0.25;
+}
+/* The caret after the last name, blinking while the list is fresh. */
+.cur {
+  display: inline-block;
+  width: max(1px, calc(2 * var(--du)));
+  height: calc(14 * var(--du));
+  margin-inline-start: calc(1 * var(--du));
+  vertical-align: middle;
+  background: #0b0b0b;
+  visibility: hidden;
+  animation: blink 1s steps(1) infinite;
+  animation-play-state: paused;
+}
+.demo[data-phase='0'] .cur {
+  visibility: visible;
+}
+.demo[data-playing] .cur {
+  animation-play-state: running;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* "✓ 10 players · 5-a-side" */
+.found {
+  position: absolute;
+  inset-inline-start: calc(22 * var(--du));
+  top: calc(330 * var(--du));
+  padding: calc(6 * var(--du)) calc(12 * var(--du));
+  border: max(1px, calc(1.5 * var(--du))) solid #0b0b0b;
+  border-radius: 999px;
+  background: #d4ff3a;
+  font-size: calc(12 * var(--du));
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(calc(8 * var(--du)));
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+
+/* ---- The graphic ---- */
+
+.gfx {
+  position: absolute;
+  inset-inline-end: calc(26 * var(--du));
+  top: calc(54 * var(--du));
+  width: calc(230 * var(--du));
+  /* The graphic's own radius: 10 of its 270 units. */
+  border-radius: calc(230 / 27 * var(--du));
+  box-shadow: 0 calc(30 * var(--du)) calc(60 * var(--du)) rgba(11, 11, 11, 0.4);
+  opacity: 0;
+  transform: translateY(calc(20 * var(--du))) rotate(calc(2deg * var(--dir)));
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.8, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* MatchdayGraphic's unit where container query units are missing. */
+.graphic {
+  --g-width: calc(230 * var(--du));
+}
+/* While the demo plays, each row waits for its name to land. */
+.demo:not([data-phase='end']) .gfx ol > li {
+  opacity: 0;
+  transform: translateX(calc(-0.5em * var(--dir)));
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+}
+.demo:not([data-phase='end']) .gfx ol > li[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+/* A name in flight: placed and moved by transform only (BuilderDemo). */
+.fly {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  padding: calc(2 * var(--du)) calc(8 * var(--du));
+  border: 1px solid rgba(11, 11, 11, 0.2);
+  border-radius: calc(8 * var(--du));
+  background: #fff;
+  color: #0b0b0b;
+  font-size: calc(13 * var(--du));
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+/* ---- The share sheet and the toast ---- */
+
+.sheet {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 6;
+  padding: calc(14 * var(--du)) calc(18 * var(--du)) calc(18 * var(--du));
+  border-radius: calc(18 * var(--du)) calc(18 * var(--du)) 0 0;
+  background: #fff;
+  box-shadow: 0 calc(-20 * var(--du)) calc(40 * var(--du)) rgba(11, 11, 11, 0.15);
+  /* Down far enough that its shadow is gone too. */
+  transform: translateY(calc(100% + 70 * var(--du)));
+  transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.grip {
+  width: calc(36 * var(--du));
+  height: calc(4 * var(--du));
+  margin: 0 auto calc(12 * var(--du));
+  border-radius: calc(2 * var(--du));
+  background: #ddd;
+}
+.apps {
+  display: flex;
+  justify-content: space-around;
+}
+.app {
+  font-size: calc(11 * var(--du));
+  font-weight: 600;
+  line-height: 1.3;
+  color: #333;
+  text-align: center;
+  white-space: nowrap;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: calc(46 * var(--du));
+  height: calc(46 * var(--du));
+  margin: 0 auto calc(6 * var(--du));
+  border-radius: calc(12 * var(--du));
+  color: #fff;
+}
+.icon svg {
+  width: calc(22 * var(--du));
+  height: calc(22 * var(--du));
+}
+.story {
+  background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7);
+}
+.whatsapp {
+  background: #25d366;
+}
+.link {
+  background: #0b0b0b;
+}
+.save {
+  background: #e6e3d9;
+  color: #0b0b0b;
+}
+
+.toast {
+  /* Under the chip, in the list's column: the graphic stays whole. */
+  position: absolute;
+  inset-inline-start: calc(22 * var(--du));
+  top: calc(372 * var(--du));
+  z-index: 7;
+  padding: calc(9 * var(--du)) calc(16 * var(--du));
+  border-radius: 999px;
+  background: #0b0b0b;
+  color: #d4ff3a;
+  font-size: calc(13 * var(--du));
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(calc(12 * var(--du)));
+  transition:
+    opacity 0.4s,
+    transform 0.4s;
+}
+
+/* ---- Phases ---- */
+
+/* From 1 on the list has been read: it steps back. */
+.demo:is([data-phase='1'], [data-phase='2'], [data-phase='3'], [data-phase='end']) .paste {
+  opacity: 0.35;
+  transform: translateX(calc(-10 * var(--du) * var(--dir))) scale(0.86);
+}
+.demo[data-phase='1'] .paste {
+  opacity: 0.55;
+}
+.demo:is([data-phase='1'], [data-phase='2'], [data-phase='3'], [data-phase='end']) .found {
+  opacity: 1;
+  transform: none;
+}
+.demo:is([data-phase='1'], [data-phase='2']) .gfx {
+  opacity: 1;
+  transform: rotate(calc(2deg * var(--dir)));
+}
+.demo:is([data-phase='3'], [data-phase='end']) .gfx {
+  opacity: 1;
+  transform: rotate(calc(2deg * var(--dir))) scale(1.02);
+}
+.demo[data-phase='2'] .sheet {
+  transform: none;
+}
+.demo:is([data-phase='3'], [data-phase='end']) .toast {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---- Narrow: phones ----
+   A taller window, 360 units wide. The list starts in the middle, then
+   steps back to the start side as the graphic comes in over its end;
+   the "10 players" chip goes under them, then gives way to the toast. */
+@container builder-demo (max-width: 459.98px) {
+  .win {
+    --du: calc(100cqw / 360);
+    aspect-ratio: 360 / 430;
+  }
+  .bar {
+    height: calc(30 * var(--du));
+    font-size: calc(10 * var(--du));
+  }
+  .paste {
+    inset-inline-start: calc(14 * var(--du));
+    top: calc(48 * var(--du));
+    width: calc(200 * var(--du));
+    padding: calc(10 * var(--du)) calc(12 * var(--du));
+    font-size: calc(12 * var(--du));
+    line-height: 1.55;
+    transform: translateX(calc(66 * var(--du) * var(--dir)));
+    transform-origin: 0 0;
+  }
+  .demo[dir='rtl'] .paste {
+    transform-origin: 100% 0;
+  }
+  .pasteTitle {
+    font-size: calc(19 * var(--du));
+  }
+  .demo:is([data-phase='1'], [data-phase='2'], [data-phase='3'], [data-phase='end']) .paste {
+    transform: scale(0.86);
+  }
+  /* Under the graphic: beside it there's no room. */
+  .found {
+    inset-inline-start: calc(14 * var(--du));
+    top: calc(394 * var(--du));
+  }
+  .gfx {
+    inset-inline-end: calc(14 * var(--du));
+    top: calc(50 * var(--du));
+    width: calc(186 * var(--du));
+    border-radius: calc(186 / 27 * var(--du));
+  }
+  .graphic {
+    --g-width: calc(186 * var(--du));
+  }
+  /* Posted: the toast takes the chip's place. */
+  .toast {
+    inset-inline-start: calc(14 * var(--du));
+    top: calc(394 * var(--du));
+  }
+  .demo:is([data-phase='3'], [data-phase='end']) .found {
+    opacity: 0;
+    transform: translateY(calc(-8 * var(--du)));
+  }
+}

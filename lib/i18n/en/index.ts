@@ -11,7 +11,6 @@ import footer from './footer';
 import hero from './hero';
 import howItWorks from './howItWorks';
 import problem from './problem';
-import screens from './screens';
 import story from './story';
 
 const en = {
@@ -28,7 +27,6 @@ const en = {
   builderTeaser,
   consent,
   cta,
-  screens,
   story,
 } as const;
 

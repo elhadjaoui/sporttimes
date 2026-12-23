@@ -1,27 +1,29 @@
 'use client';
 
-import MatchdayGraphic from '@/components/lineup/MatchdayGraphic';
+import { useState } from 'react';
+import BuilderDemo, { demoStep, type DemoPhase } from '@/components/sections/BuilderDemo';
 import BuilderButton from '@/components/ui/BuilderButton';
 import type { Dictionary, Locale } from '@/lib/i18n';
-import { resolveTeamName } from '@/lib/matchday';
 
 // Homepage section 4: the lineup builder on full lime. Black Anton
-// headline, one line of body, three numbered steps, a dark button, and the
-// Story graphic it makes (night style, list) tilted -3° with sample data.
+// headline, one line of body, three numbered step pills, a dark button,
+// and the builder shown working (BuilderDemo): the pill of the step the
+// demo is on lights up.
 export default function BuilderTeaser({
   t,
-  screens,
   builderPath,
   locale,
   dir = 'ltr',
 }: {
   t: Dictionary['builderTeaser'];
-  screens: Dictionary['screens'];
   builderPath: string;
   locale: Locale;
   dir?: 'ltr' | 'rtl';
 }) {
-  const g = t.graphic;
+  // The demo's last frame until it plays (and for good under reduced
+  // motion): the Share pill lit.
+  const [phase, setPhase] = useState<DemoPhase>('end');
+  const step = demoStep(phase);
   return (
     <section
       id="builder"
@@ -36,10 +38,10 @@ export default function BuilderTeaser({
           <h2 className="builder-headline headline-display">{t.headline}</h2>
           <p className="builder-body">{t.body}</p>
           <ol className="builder-steps">
-            {t.steps.map((step, i) => (
-              <li key={step}>
+            {t.steps.map((label, i) => (
+              <li key={label} className={i === step ? 'on' : undefined}>
                 <i aria-hidden>{i + 1}</i>
-                {step}
+                {label}
               </li>
             ))}
           </ol>
@@ -53,22 +55,15 @@ export default function BuilderTeaser({
           </div>
         </div>
         <div className="builder-art" data-reveal-child>
-          <div className="builder-tilt">
-            <MatchdayGraphic
-              format="story"
-              style="night"
-              layout="list"
-              when={g.when}
-              where={g.where}
-              formatLabel={g.formatLabel}
-              teams={[
-                { name: resolveTeamName(g.teams.a, 'lime', locale), kit: 'lime', players: screens.names.slice(0, 5) },
-                { name: resolveTeamName(g.teams.b, 'white', locale), kit: 'white', players: screens.names.slice(5, 10) },
-              ]}
-              labels={{ matchday: g.matchday, organisedOn: g.organisedOn }}
-              dir={dir}
-            />
-          </div>
+          <p className="sr-only">{t.demo.description}</p>
+          <BuilderDemo
+            t={t}
+            locale={locale}
+            dir={dir}
+            builderPath={builderPath}
+            phase={phase}
+            onPhase={setPhase}
+          />
         </div>
       </div>
       <style jsx>{`
@@ -103,56 +98,69 @@ export default function BuilderTeaser({
           line-height: 1.5;
           color: rgba(11, 11, 11, 0.75);
         }
+        /* Pills, the active one (the demo's step) in ink. */
         .builder-steps {
           list-style: none;
           margin: 4px 0 10px;
           padding: 0;
           display: flex;
           flex-wrap: wrap;
-          gap: 14px 20px;
+          gap: 10px;
           font-family: var(--font-body), Inter, sans-serif;
           font-weight: 700;
           font-size: 14px;
+          line-height: 1.2;
         }
         .builder-steps li {
           display: flex;
           align-items: center;
           gap: 8px;
+          padding-block: 8px;
+          padding-inline: 8px 14px;
+          border: 1.5px solid rgba(11, 11, 11, 0.2);
+          border-radius: 999px;
+          transition:
+            background-color 0.3s,
+            color 0.3s,
+            border-color 0.3s;
+        }
+        .builder-steps li.on {
+          background: var(--night);
+          border-color: var(--night);
+          color: var(--lime);
         }
         .builder-steps i {
           font-style: normal;
-          width: 24px;
-          height: 24px;
+          width: 22px;
+          height: 22px;
           border-radius: 50%;
           background: var(--night);
           color: var(--lime);
           display: grid;
           place-items: center;
-          font-size: 12px;
+          font-size: 11px;
         }
         .builder-art {
           display: flex;
           justify-content: center;
-          padding: 20px 0;
         }
-        .builder-tilt {
-          width: min(100%, 300px);
-          border-radius: 14px;
-          overflow: hidden;
-          transform: rotate(-3deg);
-          box-shadow: 0 40px 80px rgba(11, 11, 11, 0.35);
+        @media (max-width: 399px) {
+          .builder-steps {
+            gap: 8px;
+            font-size: 13px;
+          }
+          .builder-steps li {
+            gap: 6px;
+            padding-inline: 6px 11px;
+          }
         }
         @media (min-width: 880px) {
           .builder-inner {
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
             gap: 30px;
           }
           .builder-headline {
             font-size: clamp(3.8rem, 6.4vw, 5.75rem);
-          }
-          .builder-tilt {
-            width: min(100%, 310px);
-            margin: -20px 0 -40px;
           }
         }
       `}</style>
