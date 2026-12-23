@@ -366,16 +366,13 @@ html.lenis body {
     .mask-line,
     .footer-line,
     .film-headline,
-    .htw-headline,
-    .sports-headline,
     .problem-headline,
     #how-it-works h2,
-    #how-it-works h3,
-    #sports h2
+    #how-it-works h3
   ):lang(ar) {
   line-height: 1.3 !important;
 }
-:is(.film-lt-title, .htw-chip-title, .receipt-total-row strong):lang(ar) {
+.receipt-total-row strong:lang(ar) {
   line-height: 1.35 !important;
 }
 .article-body :is(h2, h3):lang(ar) {
@@ -384,13 +381,4 @@ html.lenis body {
 /* Arabic fonts have no italic, and a faked slant reads badly. */
 .article-body em:lang(ar) {
   font-style: normal;
-}
-/* Sports stacks its headlines in a box of fixed height; two Arabic lines
-   need more of it. */
-.sports-headlines:lang(ar) {
-  height: clamp(150px, 12.5vw, 200px) !important;
-}
-/* How it works' smallest labels are unreadable in Arabic below 10px. */
-:is(.htw-counter-eyebrow, .htw-chip-eyebrow):lang(ar) {
-  font-size: 10px !important;
 }

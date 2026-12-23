@@ -1,6 +1,6 @@
 // The Problem section (components/sections/Problem.tsx): two receipts for
-// the same community and the same week. The group chat prints the long
-// one, SPORTTIMES the short one. Rows read label, then value
+// the same community and the same week, four rows each. The group chat's
+// has the longer header and the footnote. Rows read label, then value
 // (components/sections/Receipt.tsx). No money rows, so no currency; only
 // the Arabic page names a venue.
 const problem = {

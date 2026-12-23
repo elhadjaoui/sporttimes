@@ -41,7 +41,7 @@ export default function Receipt({
       <div className="receipt-body">
         <div className="receipt-header">
           {tone === 'lime' && (
-            // Inline rather than react-icons: this section ships in the
+            // Inline, not an icon library: this section ships in the
             // homepage's first load.
             <svg
               className="receipt-mark"
