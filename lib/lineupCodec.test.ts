@@ -1,9 +1,17 @@
 import { describe, expect, it } from 'vitest';
-import { emptyLineup, sampleLineup, type Lineup } from '@/lib/lineup';
+import { emptyLineup, sampleLineup, SUBSTITUTES_MAX, type Lineup } from '@/lib/lineup';
 import { decodeLineup, encodeLineup } from '@/lib/lineupCodec';
 
 // A raw value, as someone could type it into a link.
 const raw = (data: unknown) => Buffer.from(JSON.stringify(data)).toString('base64url');
+
+// What a link holds, read back.
+const unpack = (value: string): unknown => JSON.parse(Buffer.from(value, 'base64url').toString('utf8'));
+
+// A version 2 value: format, then team names, place, time, kits, style,
+// layout, then the names.
+const v2 = (format: number, names: unknown[], head: unknown[] = ['', '', '', '', 'lime', 'white', 'night', 'list']) =>
+  raw([2, format, ...head, ...names]);
 
 describe('lineup links', () => {
   it('round-trips a lineup', () => {
@@ -14,6 +22,44 @@ describe('lineup links', () => {
       time: 'Thu 20:00',
     };
     expect(decodeLineup(encodeLineup(lineup))).toEqual(lineup);
+  });
+
+  it('round-trips kits, style, layout and the bench', () => {
+    const lineup: Lineup = {
+      ...sampleLineup(['Yassine', 'Amin', 'Nabil', 'Salma', 'Akram', 'Ali', 'Omar', 'Sam', 'Leo', 'Max'], 10),
+      kits: ['red', 'black'],
+      style: 'paper',
+      layout: 'formation',
+      substitutes: ['Karim', 'يوسف'],
+    };
+    expect(decodeLineup(encodeLineup(lineup))).toEqual(lineup);
+  });
+
+  it('writes version 2: kits, style and layout after the time, the bench after the teams', () => {
+    const lineup: Lineup = {
+      ...emptyLineup(5),
+      teams: ['Thursday FC', 'Bad Knees'],
+      kits: ['blue', 'orange'],
+      players: [
+        ['A', 'B', 'C', 'D', 'E'],
+        ['F', 'G', 'H', 'I', ''],
+      ],
+      substitutes: ['Sub 1', 'Sub 2'],
+      place: 'East Field',
+      time: 'Thu 19:00',
+      style: 'lime',
+      layout: 'formation',
+    };
+    expect(unpack(encodeLineup(lineup))).toEqual([
+      2, 5, 'Thursday FC', 'Bad Knees', 'East Field', 'Thu 19:00', 'blue', 'orange', 'lime', 'formation',
+      'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', '', 'Sub 1', 'Sub 2',
+    ]);
+  });
+
+  it('writes no empty substitutes and at most SUBSTITUTES_MAX', () => {
+    const bench = Array.from({ length: SUBSTITUTES_MAX + 3 }, (_, i) => (i === 1 ? '' : `Sub ${i}`));
+    const decoded = decodeLineup(encodeLineup({ ...emptyLineup(5), substitutes: bench }));
+    expect(decoded?.substitutes).toEqual(bench.filter(Boolean).slice(0, SUBSTITUTES_MAX));
   });
 
   it('only uses characters that are safe in a URL', () => {
@@ -34,7 +80,11 @@ describe('lineup links', () => {
     ['not base64', '%%%'],
     ['not JSON', Buffer.from('hello').toString('base64url')],
     ['not a list', raw({ a: 1 })],
-    ['a future version', raw([2, 5, '', '', '', '', ...Array(10).fill('')])],
+    ['a future version', raw([3, 5, '', '', '', '', 'lime', 'white', 'night', 'list', ...Array(10).fill('')])],
+    ['version 0', raw([0, 5, '', '', '', '', ...Array(10).fill('')])],
+    ['a version 2 value with too few names', v2(5, Array(9).fill(''))],
+    ['a version 2 value with an unknown format', v2(8, Array(16).fill(''))],
+    ['a version 2 value cut before its names', raw([2, 5, '', '', '', '', 'lime'])],
     ['an unknown format', raw([1, 8, '', '', '', '', ...Array(16).fill('')])],
     ['too few names', raw([1, 5, '', '', '', '', 'a'])],
   ])('returns null for %s', (_, value) => {
@@ -106,6 +156,75 @@ describe('lineup links', () => {
   it('returns null for non-ASCII characters in the value', () => {
     expect(decodeLineup('é' + encodeLineup(emptyLineup()))).toBeNull();
     expect(decodeLineup(encodeLineup(emptyLineup()) + '٣')).toBeNull();
+  });
+
+  describe('version 1 links, from before kits and styles', () => {
+    it('decode with lime and white kits, Night, the list and no bench', () => {
+      const lineup = decodeLineup(
+        raw([1, 5, 'Bibs', 'No bibs', 'East Field', 'Thu 19:00', 'Sam', 'Leo', '', '', '', 'Omar', '', '', '', ''])
+      );
+      expect(lineup).toEqual({
+        format: 5,
+        teams: ['Bibs', 'No bibs'],
+        kits: ['lime', 'white'],
+        players: [
+          ['Sam', 'Leo', '', '', ''],
+          ['Omar', '', '', '', ''],
+        ],
+        substitutes: [],
+        place: 'East Field',
+        time: 'Thu 19:00',
+        style: 'night',
+        layout: 'list',
+      });
+    });
+
+    it('keep needing exactly two teams of names', () => {
+      expect(decodeLineup(raw([1, 5, '', '', '', '', ...Array(12).fill('')]))).toBeNull();
+    });
+  });
+
+  describe('version 2 links', () => {
+    it('read kits, style and layout', () => {
+      const lineup = decodeLineup(v2(5, Array(10).fill(''), ['', '', '', '', 'red', 'black', 'lime', 'formation']));
+      expect(lineup).toMatchObject({ kits: ['red', 'black'], style: 'lime', layout: 'formation' });
+    });
+
+    it.each([
+      ['unknown values', ['purple', 'WHITE', 'neon', 'grid']],
+      ['non-strings', [1, null, {}, []]],
+      ['inherited names', ['toString', '__proto__', 'constructor', 'hasOwnProperty']],
+    ])('take the defaults for %s', (_, values) => {
+      const lineup = decodeLineup(v2(5, Array(10).fill(''), ['', '', '', '', ...values]));
+      expect(lineup).toMatchObject({ kits: ['lime', 'white'], style: 'night', layout: 'list' });
+    });
+
+    it('read the names beyond the two teams as the bench, cleaned, without empty ones', () => {
+      const lineup = decodeLineup(
+        v2(5, [...'ABCDEFGHIJ'.split(''), ' Karim ', '', 'x'.repeat(30), 'Sa\u202Em', 7, null])
+      );
+      expect(lineup?.players).toEqual([
+        ['A', 'B', 'C', 'D', 'E'],
+        ['F', 'G', 'H', 'I', 'J'],
+      ]);
+      expect(lineup?.substitutes).toEqual(['Karim', 'x'.repeat(20), 'Sam']);
+    });
+
+    it(`take up to ${SUBSTITUTES_MAX} names on the bench, and no more`, () => {
+      expect(decodeLineup(v2(11, Array(22 + SUBSTITUTES_MAX).fill('a')))?.substitutes).toHaveLength(SUBSTITUTES_MAX);
+      expect(decodeLineup(v2(11, Array(22 + SUBSTITUTES_MAX + 1).fill('a')))).toBeNull();
+    });
+
+    it('trim and shorten what a hand-made link puts in, as version 1 does', () => {
+      const long = 'x'.repeat(30);
+      const lineup = decodeLineup(
+        v2(5, [` ${long}`, ...Array(9).fill('')], [`  ${long}`, 3, long + long, 'A\nB', 'blue', 'red', 'paper', 'list'])
+      );
+      expect(lineup?.teams).toEqual(['x'.repeat(20), '']);
+      expect(lineup?.place).toHaveLength(40);
+      expect(lineup?.time).toBe('AB');
+      expect(lineup?.players[0][0]).toBe('x'.repeat(20));
+    });
   });
 
   it('does not end a clipped name in a space', () => {

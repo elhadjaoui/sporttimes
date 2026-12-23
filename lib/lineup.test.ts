@@ -8,6 +8,7 @@ import {
   sampleLineup,
   spots,
   withFormat,
+  type Lineup,
 } from '@/lib/lineup';
 
 const NAMES = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j'];
@@ -42,6 +43,31 @@ describe('spots', () => {
   });
 });
 
+describe('emptyLineup', () => {
+  it('opens every spot, in lime and white, Night and listed, with nobody on the bench', () => {
+    expect(emptyLineup(6)).toEqual({
+      format: 6,
+      teams: ['', ''],
+      kits: ['lime', 'white'],
+      players: [Array(6).fill(''), Array(6).fill('')],
+      substitutes: [],
+      place: '',
+      time: '',
+      style: 'night',
+      layout: 'list',
+    });
+  });
+
+  it('gives each lineup its own lists', () => {
+    const a = emptyLineup();
+    const b = emptyLineup();
+    a.kits[0] = 'red';
+    a.substitutes.push('Max');
+    expect(b.kits[0]).toBe('lime');
+    expect(b.substitutes).toEqual([]);
+  });
+});
+
 describe('withFormat', () => {
   it('keeps the names that fit and opens the new spots', () => {
     const five = { ...emptyLineup(5), players: [['A', 'B', 'C', 'D', 'E'], ['F', '', '', '', '']] as [string[], string[]] };
@@ -50,6 +76,22 @@ describe('withFormat', () => {
     expect(seven.players[0]).toEqual(['A', 'B', 'C', 'D', 'E', '', '']);
     expect(seven.players[1]).toEqual(['F', '', '', '', '', '', '']);
     expect(withFormat(seven, 5).players[0]).toEqual(['A', 'B', 'C', 'D', 'E']);
+  });
+
+  it('keeps the kits, the style, the layout and the bench', () => {
+    const five: Lineup = {
+      ...emptyLineup(5),
+      kits: ['red', 'blue'],
+      style: 'paper',
+      layout: 'formation',
+      substitutes: ['Max'],
+    };
+    expect(withFormat(five, 11)).toMatchObject({
+      kits: ['red', 'blue'],
+      style: 'paper',
+      layout: 'formation',
+      substitutes: ['Max'],
+    });
   });
 });
 

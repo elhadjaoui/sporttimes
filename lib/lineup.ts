@@ -2,6 +2,8 @@
 // homepage's coded screens, the lineup builder and the share images all
 // draw from this.
 
+import type { GraphicLayout, GraphicStyle, KitId } from '@/lib/matchday';
+
 export const FORMATS = [5, 6, 7, 11] as const;
 export type Format = (typeof FORMATS)[number];
 
@@ -16,16 +18,34 @@ export const FORMATIONS: Record<Format, readonly number[]> = {
 // Longest player or team name, in characters.
 export const NAME_MAX = 20;
 
+// Most names on the bench, beyond the two teams: a third team's worth.
+export const SUBSTITUTES_MAX = 11;
+
 export type Lineup = {
   format: Format;
-  // Empty means the language's default name (Team A, Team B).
+  // Empty means a default name: on the graphic, the kit's (Team Lime).
   teams: [string, string];
+  // Each team's kit, one of the six in lib/matchday.ts.
+  kits: [KitId, KitId];
   // One name per spot, in the order of spots(): goalkeeper first, then
   // line by line. '' is an open spot.
   players: [string[], string[]];
+  // Names beyond the two teams, in the order given: at most
+  // SUBSTITUTES_MAX, none empty.
+  substitutes: string[];
   place: string;
   time: string;
+  // How the share graphic looks: Night, Paper or Lime, the lists or the
+  // pitch.
+  style: GraphicStyle;
+  layout: GraphicLayout;
 };
+
+// What a lineup wears and looks like until someone picks otherwise, and
+// what links from before kits and styles (version 1) decode to.
+export const DEFAULT_KITS: readonly [KitId, KitId] = ['lime', 'white'];
+export const DEFAULT_STYLE: GraphicStyle = 'night';
+export const DEFAULT_LAYOUT: GraphicLayout = 'list';
 
 // Where a spot sits, as fractions of the pitch: `depth` from the first
 // team's goal line (0) to the second team's (1), `across` from one
@@ -40,9 +60,13 @@ export function emptyLineup(format: Format = 5): Lineup {
   return {
     format,
     teams: ['', ''],
+    kits: [DEFAULT_KITS[0], DEFAULT_KITS[1]],
     players: [Array(format).fill(''), Array(format).fill('')],
+    substitutes: [],
     place: '',
     time: '',
+    style: DEFAULT_STYLE,
+    layout: DEFAULT_LAYOUT,
   };
 }
 

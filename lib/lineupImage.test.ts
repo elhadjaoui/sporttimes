@@ -191,6 +191,34 @@ describe('lineupGraphic', () => {
       '7 contre 7',
     );
   });
+
+  it("draws the lineup's own kits, style and layout", () => {
+    const lineup = lineupWith(5, 'Sam', 'Leo', {
+      teams: ['', 'Bad Knees'],
+      kits: ['red', 'black'],
+      style: 'paper',
+      layout: 'formation',
+    });
+    const graphic = lineupGraphic(lineup, { locale: 'fr', format: 'story' });
+    expect(graphic.style).toBe('paper');
+    expect(graphic.layout).toBe('formation');
+    expect(graphic.teams.map((team) => [team.name, team.kit])).toEqual([
+      ['Équipe Rouge', 'red'],
+      ['Bad Knees', 'black'],
+    ]);
+  });
+
+  it("lets the options' style and layout override the lineup's", () => {
+    const lineup = lineupWith(5, 'Sam', 'Leo', { style: 'paper', layout: 'formation' });
+    expect(lineupGraphic(lineup, { locale: 'en', format: 'post', style: 'lime', layout: 'list' })).toMatchObject({
+      style: 'lime',
+      layout: 'list',
+    });
+    expect(lineupGraphic(lineup, { locale: 'en', format: 'post', style: 'lime' })).toMatchObject({
+      style: 'lime',
+      layout: 'formation',
+    });
+  });
 });
 
 describe('lineup-image route', () => {
@@ -222,10 +250,33 @@ describe('lineup-image route', () => {
     expect(cornerColour(post.image)).toBe('#F3F1EA');
   });
 
-  it('falls back to the link preview in Night for unknown values', async () => {
-    const { image } = await get(`l=${encodeLineup(lineupWith(5, 'Sam', 'Leo'))}&f=poster&s=neon&y=grid`);
-    expect(pngSize(image)).toEqual({ width: 1200, height: 630 });
+  it("falls back to the link preview in the link's own style for unknown values", async () => {
+    const night = await get(`l=${encodeLineup(lineupWith(5, 'Sam', 'Leo'))}&f=poster&s=neon&y=grid`);
+    expect(pngSize(night.image)).toEqual({ width: 1200, height: 630 });
+    expect(cornerColour(night.image)).toBe('#0B0B0B');
+    const lime = await get(`l=${encodeLineup(lineupWith(5, 'Sam', 'Leo', { style: 'lime' }))}&s=neon`);
+    expect(cornerColour(lime.image)).toBe('#D4FF3A');
+  });
+
+  it("draws the link's own style when the URL names none, and the URL's when it does", async () => {
+    const lineup = encodeLineup(lineupWith(5, 'Sam', 'Leo', { style: 'paper', layout: 'formation', kits: ['red', 'blue'] }));
+    const own = await get(`l=${lineup}&f=story`);
+    expect(pngSize(own.image)).toEqual({ width: 1080, height: 1920 });
+    expect(cornerColour(own.image)).toBe('#F3F1EA');
+    expect(own.errors).not.toHaveBeenCalled();
+    const asked = await get(`l=${lineup}&f=story&s=lime&y=list`);
+    expect(cornerColour(asked.image)).toBe('#D4FF3A');
+  });
+
+  it('draws a version 1 link, from before kits and styles, without falling back', async () => {
+    const v1 = Buffer.from(
+      JSON.stringify([1, 5, 'Bibs', '', 'East Field', 'Thu 19:00', 'Sam', 'Leo', '', '', '', 'Omar', 'Ali', '', '', '']),
+    ).toString('base64url');
+    const { res, image, errors } = await get(`l=${v1}&f=story`);
+    expect(pngSize(image)).toEqual({ width: 1080, height: 1920 });
     expect(cornerColour(image)).toBe('#0B0B0B');
+    expect(res.headers.get('Cache-Control')).toBe('public, max-age=31536000, immutable');
+    expect(errors).not.toHaveBeenCalled();
   });
 
   it('draws an Arabic Story without falling back', async () => {

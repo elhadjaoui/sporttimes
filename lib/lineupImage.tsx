@@ -27,7 +27,6 @@ import {
   type GraphicFormat,
   type GraphicLayout,
   type GraphicStyle,
-  type KitId,
   type MatchdayGraphicData,
   type MatchdayTeam,
 } from '@/lib/matchday';
@@ -1196,20 +1195,21 @@ export async function lineupImage(graphic: MatchdayGraphicData) {
 
 // A builder lineup (lib/lineupCodec.ts) as the graphic's data, in the
 // page's language: the place, the one "when" text split into its day and
-// time, the format's label, and the lime and white kits (version 1 links
-// carry no kits; the format, style and layout come from the image's URL).
-// Team names left empty take their kit's name ("Team Lime").
+// time, the format's label, and the lineup's kits, style and layout (a
+// version 1 link decodes to lime and white, Night, the list). A `style` or
+// `layout` given here (the image URL's ?s= and ?y=) wins over the
+// lineup's. Team names left empty take their kit's name ("Team Lime").
 export function lineupGraphic(
   lineup: Lineup,
   {
     locale,
     format,
-    style,
-    layout,
-  }: { locale: Locale; format: GraphicFormat; style: GraphicStyle; layout: GraphicLayout },
+    style = lineup.style,
+    layout = lineup.layout,
+  }: { locale: Locale; format: GraphicFormat; style?: GraphicStyle; layout?: GraphicLayout },
 ): MatchdayGraphicData {
   const t = getDictionary(locale).builder.graphic;
-  const kits: [KitId, KitId] = ['lime', 'white'];
+  const kits = lineup.kits;
   return {
     format,
     style,
