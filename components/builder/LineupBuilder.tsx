@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import LineupPitch from '@/components/lineup/LineupPitch';
 import AppStoreButton from '@/components/ui/AppStoreButton';
 import { trackLineupShare } from '@/lib/analytics';
@@ -56,7 +56,7 @@ export default function LineupBuilder({
   const [viewing, setViewing] = useState(shared !== null);
   const [editing, setEditing] = useState<SpotRef | null>(null);
   const [draftLoaded, setDraftLoaded] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState('');
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
 
   useEffect(() => {
@@ -72,10 +72,23 @@ export default function LineupBuilder({
   }, [draftLoaded, viewing, lineup]);
 
   useEffect(() => {
-    if (!copied) return;
-    const timer = window.setTimeout(() => setCopied(false), 2500);
+    if (!status) return;
+    const timer = window.setTimeout(() => setStatus(''), 2500);
     return () => window.clearTimeout(timer);
-  }, [copied]);
+  }, [status]);
+
+  // Escape discards the edit; the input unmounting can still fire a blur
+  // in some browsers, which must not save.
+  const cancelEdit = useRef(false);
+  // The spot to hand focus back to once a keyboard edit closes.
+  const refocus = useRef<SpotRef | null>(null);
+
+  useEffect(() => {
+    if (editing || !refocus.current) return;
+    const { team, index } = refocus.current;
+    refocus.current = null;
+    document.querySelector<HTMLElement>(`[data-spot="${team}-${index}"]`)?.focus();
+  }, [editing]);
 
   const teamName = (team: 0 | 1) => lineup.teams[team] || (team === 0 ? t.teamA : t.teamB);
   const linkPath = () => `${BUILDER_PATH[locale]}?l=${encodeLineup(lineup)}`;
@@ -109,24 +122,28 @@ export default function LineupBuilder({
     }
     try {
       await navigator.clipboard.writeText(url);
-      setCopied(true);
+      setStatus(t.copied);
     } catch {
       setFallbackUrl(url);
     }
   };
 
   const download = async () => {
-    trackLineupShare('image');
-    const response = await fetch(`/lineup-image?l=${encodeLineup(lineup)}&hl=${locale}`);
-    if (!response.ok) return;
-    const href = URL.createObjectURL(await response.blob());
-    const link = document.createElement('a');
-    link.href = href;
-    link.download = 'sporttimes-lineup.png';
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(href), 1000);
+    try {
+      const response = await fetch(`/lineup-image?l=${encodeLineup(lineup)}&hl=${locale}`);
+      if (!response.ok) throw new Error('image request failed');
+      const href = URL.createObjectURL(await response.blob());
+      const link = document.createElement('a');
+      link.href = href;
+      link.download = 'sporttimes-lineup.png';
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(href), 1000);
+      trackLineupShare('image');
+    } catch {
+      setStatus(t.downloadFailed);
+    }
   };
 
   // Turns a shared lineup into the visitor's own copy, and drops ?l= so a
@@ -145,19 +162,32 @@ export default function LineupBuilder({
         maxLength={NAME_MAX}
         aria-label={t.playerName}
         onBlur={(e) => {
-          setPlayer({ team, index }, e.currentTarget.value);
+          if (cancelEdit.current) cancelEdit.current = false;
+          else setPlayer({ team, index }, e.currentTarget.value);
           setEditing(null);
         }}
         onKeyDown={(e) => {
-          if (e.key === 'Enter') e.currentTarget.blur();
-          if (e.key === 'Escape') setEditing(null);
+          if (e.key === 'Enter') {
+            refocus.current = { team, index };
+            e.currentTarget.blur();
+          }
+          if (e.key === 'Escape') {
+            cancelEdit.current = true;
+            refocus.current = { team, index };
+            setEditing(null);
+          }
         }}
       />
     ) : (
       <button
         type="button"
         className="lb-spot"
-        onClick={() => setEditing({ team, index })}
+        data-spot={`${team}-${index}`}
+        onClick={() => {
+          cancelEdit.current = false;
+          refocus.current = null;
+          setEditing({ team, index });
+        }}
         aria-label={name ? fill(t.editSpot, { name }) : t.openSpot}
       >
         {name ? (
@@ -299,7 +329,7 @@ export default function LineupBuilder({
             )}
           </div>
           <p className="lb-status" role="status">
-            {copied ? t.copied : ''}
+            {status}
           </p>
           {fallbackUrl && (
             <label className="lb-field">

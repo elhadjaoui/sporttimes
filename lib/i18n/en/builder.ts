@@ -32,6 +32,7 @@ const builder = {
   // Labels the link shown when it can't be copied.
   copyLink: 'Copy this link',
   download: 'Download image',
+  downloadFailed: 'Couldn’t make the image. Try again?',
   clear: 'Start over',
   makeOwn: 'Make your own',
   runInApp: 'Run it every week in the app',

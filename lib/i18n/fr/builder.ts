@@ -26,6 +26,7 @@ const builder: Dictionary['builder'] = {
   copied: 'Lien copié',
   copyLink: 'Copie ce lien',
   download: 'Télécharger l’image',
+  downloadFailed: 'L’image n’a pas pu être créée. Tu réessaies ?',
   clear: 'Recommencer',
   makeOwn: 'Fais ta compo',
   runInApp: 'Gère-le chaque semaine dans l’app',
