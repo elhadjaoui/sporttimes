@@ -19,12 +19,13 @@ const builder = {
   posterTitle: { before: 'Starting ', accent: 'lineup' },
   vs: 'vs',
   // The share graphic's own words (lib/lineupImage.tsx, the PNG people
-  // post): the top label, the footer line and the format, where {n} is
-  // the number of players per team.
+  // post): the top label, the footer line, the format, where {n} is the
+  // number of players per team, and the label of the bench line.
   graphic: {
     matchday: 'Matchday',
     organisedOn: 'Organised on SPORTTIMES',
     formatLabel: '{n}-a-side',
+    substitutes: 'Subs',
   },
   // The teams' names when left empty.
   teamA: 'Team A',

@@ -6,12 +6,16 @@ import {
   fitScale,
   formationFor,
   hasArabic,
+  BENCH_LINE,
   headline,
+  headlineLines,
   headlineScale,
   initials,
   KIT_IDS,
   kitNeedsEdge,
   KITS,
+  LIST_LAYOUT,
+  listScales,
   nameScale,
   resolveTeamName,
   splitWhen,
@@ -326,7 +330,7 @@ describe('nameScale', () => {
   });
 
   it('steps the type down for 6, 7 and 11 a side', () => {
-    const [five, six, seven, eleven] = [5, 6, 7, 11].map(nameScale);
+    const [five, six, seven, eleven] = [5, 6, 7, 11].map((n) => nameScale(n));
     expect(six.size).toBeLessThan(five.size);
     expect(seven.size).toBeLessThan(six.size);
     expect(eleven.size).toBeLessThan(seven.size);
@@ -344,6 +348,81 @@ describe('nameScale', () => {
   it('never grows past 11', () => {
     expect(nameScale(14)).toEqual(nameScale(11));
     expect(nameScale(9).size).toBeGreaterThanOrEqual(nameScale(11).size);
+  });
+
+  // Cairo's letters reach higher and lower than Anton's capitals: from the
+  // top of أ to the dots of ي is 1.5em.
+  it('spaces Arabic lists so rows clear Cairo’s tallest letters: 0.35 more at 11 a side', () => {
+    for (const count of [3, 5, 6, 7, 8, 9, 10, 11, 14]) {
+      const [latin, arabic] = [nameScale(count), nameScale(count, true)];
+      expect(arabic.leading).toBeGreaterThanOrEqual(1.65);
+      expect(arabic.leading).toBeGreaterThanOrEqual(latin.leading);
+      expect(arabic.size).toBe(latin.size);
+    }
+    expect(nameScale(11, true).leading).toBeCloseTo(nameScale(11).leading + 0.35, 5);
+    expect(nameScale(9, true).leading).toBeGreaterThan(nameScale(9).leading);
+    expect(nameScale(5, true)).toEqual(nameScale(5));
+  });
+});
+
+describe('headlineLines', () => {
+  it('puts the day and time on two lines, or one, or MATCHDAY alone', () => {
+    const head = { day: 'Thu', time: '19:00' };
+    expect(headlineLines(head, 'Matchday', false)).toEqual(['Thu', '19:00']);
+    expect(headlineLines(head, 'Matchday', true)).toEqual(['Thu 19:00']);
+    expect(headlineLines({ day: null, time: '19:00' }, 'Matchday', true)).toEqual(['19:00']);
+    expect(headlineLines(null, 'Matchday', false)).toEqual(['Matchday']);
+  });
+});
+
+describe('listScales', () => {
+  // The list layout's height, in u, at the scales given.
+  function height(
+    o: Parameters<typeof listScales>[0],
+    scales: ReturnType<typeof listScales>,
+  ) {
+    const layout = LIST_LAYOUT[o.format];
+    const lines = o.lines.reduce((sum, line) => sum + (hasArabic(line) ? 1.25 : 0.84), 0);
+    return (
+      layout.fixed +
+      layout.headline * scales.headline * lines +
+      Math.min(o.count, 11) * layout.player * scales.names.size * scales.names.leading +
+      (o.bench ? layout.bench + BENCH_LINE : 0)
+    );
+  }
+  const latin11 = { format: 'story', lines: ['Sunday', '18:30'], count: 11, arabic: false, bench: false, fits: 6.6 } as const;
+  const arabic11 = { ...latin11, lines: ['الأحد', '18:30'], arabic: true } as const;
+
+  it('keeps the scales of what already fits', () => {
+    expect(listScales(latin11)).toEqual({ headline: headlineScale(latin11.lines, 11), names: nameScale(11) });
+    const five = { ...latin11, lines: ['Thu', '19:00'], count: 5 };
+    expect(listScales(five)).toEqual({ headline: 1, names: nameScale(5) });
+  });
+
+  it.each([
+    ['an Arabic 11-a-side Story', arabic11],
+    ['an Arabic 11-a-side Story with a bench', { ...arabic11, bench: true }],
+    ['an Arabic 11-a-side Post with a bench', { ...arabic11, format: 'post', lines: ['الأحد 18:30'], fits: 9.4, bench: true }],
+    ['a Latin 11-a-side Post with a bench', { ...latin11, format: 'post', lines: ['Thursday 19:00'], fits: 9.4, bench: true }],
+    ['a 5-a-side Story with a bench', { ...latin11, lines: ['Thu', '19:00'], count: 5, bench: true }],
+    ['an Arabic 7-a-side Story with a bench', { ...arabic11, lines: ['الخميس', '19:00'], count: 7, bench: true }],
+    ['14 Arabic names (11 rows) in a Post', { ...arabic11, format: 'post', lines: ['الأحد 18:30'], fits: 9.4, count: 14 }],
+  ] as const)('fits %s in its height, shrinking the headline first, the leading never', (_, o) => {
+    const scales = listScales(o);
+    expect(height(o, scales)).toBeLessThanOrEqual(LIST_LAYOUT[o.format].content);
+    const preferred = headlineScale(o.lines, o.count, o.fits);
+    expect(scales.headline).toBeLessThanOrEqual(preferred);
+    expect(scales.headline).toBeGreaterThanOrEqual(Math.min(preferred, Math.max(0.4, preferred * 0.6)) - 0.001);
+    expect(scales.names.leading).toBe(nameScale(o.count, o.arabic).leading);
+    // The names shrink only once the headline is as small as it goes.
+    if (scales.names.size < nameScale(o.count, o.arabic).size) {
+      expect(scales.headline).toBeCloseTo(Math.min(preferred, Math.max(0.4, preferred * 0.6)), 2);
+    }
+  });
+
+  it('gives a bench its line', () => {
+    const five = { ...latin11, lines: ['Thu', '19:00'], count: 5 };
+    expect(listScales({ ...five, bench: true }).headline).toBeLessThan(listScales(five).headline);
   });
 });
 
@@ -417,6 +496,14 @@ describe('tagScale', () => {
     expect(tagScale(7)).toBeLessThan(tagScale(5));
     expect(tagScale(11)).toBeLessThan(tagScale(7));
   });
+
+  it('sets Arabic tags smaller on a full 11-a-side pitch, where they are taller and wider', () => {
+    expect(tagScale(11, true)).toBeLessThan(tagScale(11));
+    expect(tagScale(5, true)).toBe(tagScale(5));
+    for (const format of [5, 6, 7, 11] as const) {
+      expect(tagScale(format, true)).toBeLessThanOrEqual(tagScale(format));
+    }
+  });
 });
 
 describe('formationFor', () => {
@@ -467,6 +554,21 @@ describe('describeGraphic', () => {
     );
   });
 
+  it('reads the bench last, after its label', () => {
+    expect(
+      describeGraphic({
+        formatLabel: '5-a-side',
+        teams,
+        matchday: 'Matchday',
+        substitutes: ['Karim', ' ', ' Zak '],
+        substitutesLabel: 'Subs',
+      }),
+    ).toBe('Matchday, 5-a-side. Thursday FC: Yassine, Amin. Bad Knees: Ali, Omar. Subs: Karim, Zak.');
+    expect(
+      describeGraphic({ formatLabel: '5-a-side', teams, matchday: 'Matchday', substitutes: [' '], substitutesLabel: 'Subs' }),
+    ).toBe('Matchday, 5-a-side. Thursday FC: Yassine, Amin. Bad Knees: Ali, Omar.');
+  });
+
   it('uses the Arabic comma right to left', () => {
     expect(
       describeGraphic(
@@ -482,5 +584,17 @@ describe('describeGraphic', () => {
         'rtl',
       ),
     ).toBe('الخميس 19:00، 5 ضد 5. فريق الأحمر: ياسين، أمين. فريق الأزرق: علي.');
+    expect(
+      describeGraphic(
+        {
+          formatLabel: '5 ضد 5',
+          teams: [{ name: 'فريق الأحمر', players: ['ياسين'] }],
+          matchday: 'يوم المباراة',
+          substitutes: ['كريم', 'زكرياء'],
+          substitutesLabel: 'احتياط',
+        },
+        'rtl',
+      ),
+    ).toBe('يوم المباراة، 5 ضد 5. فريق الأحمر: ياسين. احتياط: كريم، زكرياء.');
   });
 });

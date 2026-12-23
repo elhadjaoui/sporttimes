@@ -15,8 +15,11 @@ export const FORMATIONS: Record<Format, readonly number[]> = {
   11: [1, 4, 3, 3],
 };
 
-// Longest player or team name, in characters.
-export const NAME_MAX = 20;
+// Longest player or team name, in characters: room for a full name
+// ("عبد الرحمن بن عبد الله", "Jean-Baptiste Dupont-Lefèvre"). The share
+// graphic cuts a name to its column with an ellipsis, so the link keeps
+// it whole.
+export const NAME_MAX = 32;
 
 // Most names on the bench, beyond the two teams: a third team's worth.
 export const SUBSTITUTES_MAX = 11;

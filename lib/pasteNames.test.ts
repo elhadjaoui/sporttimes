@@ -351,12 +351,19 @@ describe('parseNames', () => {
   });
 
   it('cuts long names at NAME_MAX characters without splitting an emoji pair or ending in a space', () => {
-    const [long, spaced] = names(`${'x'.repeat(30)}\n${'y'.repeat(19)} tail`);
+    const [long, spaced] = names(`${'x'.repeat(NAME_MAX + 10)}\n${'y'.repeat(NAME_MAX - 1)} tail`);
     expect(long).toBe('x'.repeat(NAME_MAX));
-    expect(spaced).toBe('y'.repeat(19));
-    const [astral] = names('𝒜'.repeat(25));
+    expect(spaced).toBe('y'.repeat(NAME_MAX - 1));
+    const [astral] = names('𝒜'.repeat(NAME_MAX + 5));
     expect(Array.from(astral)).toHaveLength(NAME_MAX);
     expect(astral).toBe('𝒜'.repeat(NAME_MAX));
+  });
+
+  it('keeps a 22-character Arabic name and a 28-character Latin name whole', () => {
+    expect(names('عبد الرحمن بن عبد الله\nJean-Baptiste Dupont-Lefèvre')).toEqual([
+      'عبد الرحمن بن عبد الله',
+      'Jean-Baptiste Dupont-Lefèvre',
+    ]);
   });
 
   it('removes control and bidi characters, as the link does', () => {

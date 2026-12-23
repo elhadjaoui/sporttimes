@@ -19,7 +19,7 @@ const EN = {
   when: { day: 'Thu', time: '19:00' },
   where: 'East Field',
   formatLabel: '5-a-side',
-  labels: { matchday: 'Matchday', organisedOn: 'Organised on SPORTTIMES' },
+  labels: { matchday: 'Matchday', organisedOn: 'Organised on SPORTTIMES', substitutes: 'Subs' },
 };
 
 const FIVE: MatchdayGraphicProps['teams'] = [
@@ -33,13 +33,13 @@ const withKits = (a: MatchdayGraphicProps['teams'][0]['kit'], b: typeof a) =>
     { ...FIVE[1], kit: b },
   ] as MatchdayGraphicProps['teams'];
 
-// Names at NAME_MAX (20 characters) and long team names.
+// Long names (up to 28 characters; NAME_MAX is 32) and long team names.
 const ELEVEN: MatchdayGraphicProps['teams'] = [
   {
     name: 'Los Galácticos del Barrio',
     kit: 'orange',
     players: [
-      'Jean-Baptiste Dupont',
+      'Jean-Baptiste Dupont-Lefèvre',
       'Mohamed Amine Alaoui',
       'Abdelilah Benkirane',
       'Salma',
@@ -79,11 +79,45 @@ const AR: MatchdayGraphicProps = {
   when: { day: 'الخميس', time: '19:00' },
   where: 'الملعب الشرقي',
   formatLabel: '5 ضد 5',
-  labels: { matchday: 'يوم المباراة', organisedOn: 'نُظّمت على SPORTTIMES' },
+  labels: { matchday: 'يوم المباراة', organisedOn: 'نظمت على SPORTTIMES', substitutes: 'احتياط' },
   teams: [
     { name: 'نادي الخميس', kit: 'lime', players: ['ياسين', 'أمين', 'نبيل', 'سلمى', 'أكرم'] },
     { name: defaultTeamName('red', 'ar'), kit: 'red', players: ['علي', 'عمر', 'سامي', 'إلياس', 'مهدي'] },
   ],
+};
+
+// 11 a side in Arabic: long names (a 22-character one), a long team name
+// and place, and two on the bench.
+const AR11: MatchdayGraphicProps = {
+  ...AR,
+  when: { day: 'الأحد', time: '18:30' },
+  where: 'المركب الرياضي محمد الخامس بالدار البيضاء',
+  formatLabel: '11 ضد 11',
+  teams: [
+    {
+      name: 'نجوم الحي الشرقي المتحدون',
+      kit: 'lime',
+      players: [
+        'عبد الرحمن بن عبد الله',
+        'محمد أمين العلوي',
+        'ياسين',
+        'سفيان الإدريسي',
+        'أمين',
+        'نبيل',
+        'عبد الإله بنكيران',
+        'سلمى',
+        'أكرم',
+        'حمزة',
+        'يوسف النصيري',
+      ],
+    },
+    {
+      name: 'الفريق ب',
+      kit: 'white',
+      players: ['علي', 'عمر', 'سامي', 'إلياس', 'مهدي', 'زكرياء الحمداوي', 'أنس', 'كريم', 'رشيد بنموسى', 'إسماعيل', 'طارق'],
+    },
+  ],
+  substitutes: ['أيوب', 'بلال الشرقاوي'],
 };
 
 // The Arabic graphics get the fonts /ar pages load (app/ar/layout.tsx):
@@ -245,7 +279,7 @@ const ITEMS: Item[] = [
       when: { day: 'Aujourd’hui', time: '20:00' },
       where: 'Five de Lyon',
       formatLabel: '6 contre 6',
-      labels: { matchday: 'Jour de match', organisedOn: 'Organisé sur SPORTTIMES' },
+      labels: { matchday: 'Jour de match', organisedOn: 'Organisé sur SPORTTIMES', substitutes: 'Remplaçants' },
       format: 'post',
       style: 'lime',
       layout: 'list',
@@ -253,6 +287,7 @@ const ITEMS: Item[] = [
         { name: 'Les Chèvres', kit: 'black', players: ['Yassine', 'Amin', 'Nabil', 'Salma', 'Akram', 'Inès'] },
         { name: 'Les Genoux', kit: 'red', players: ['Ali', 'Omar', 'Sam', 'Léo', 'Max', 'Chloé'] },
       ],
+      substitutes: ['Hugo', 'Théo', 'Jean-Baptiste Dupont-Lefèvre', 'Maximilien'],
     },
   },
   {
@@ -278,6 +313,47 @@ const ITEMS: Item[] = [
     props: { ...AR, format: 'og', style: 'paper' },
     arabic: true,
     wide: true,
+  },
+  // Long names, Arabic leading and the bench.
+  {
+    caption: 'Night · list · Story with two on the bench',
+    props: { ...EN, format: 'story', style: 'night', layout: 'list', teams: FIVE, substitutes: ['Karim', 'Zak'] },
+  },
+  {
+    caption: 'Arabic · 11-a-side, long names, bench · Night · list · Story',
+    props: AR11,
+    arabic: true,
+  },
+  {
+    caption: 'Arabic · 11-a-side · Paper · formation · Story',
+    props: { ...AR11, style: 'paper', layout: 'formation' },
+    arabic: true,
+  },
+  {
+    caption: 'Arabic · 11-a-side, bench · Lime · list · Post',
+    props: { ...AR11, format: 'post', style: 'lime' },
+    arabic: true,
+  },
+  {
+    caption: 'Arabic · 11-a-side, bench · Lime · formation · Post',
+    props: { ...AR11, format: 'post', style: 'lime', layout: 'formation' },
+    arabic: true,
+  },
+  {
+    caption: 'Arabic · 11-a-side, bench · Night · link preview',
+    props: { ...AR11, format: 'og', style: 'night' },
+    arabic: true,
+    wide: true,
+  },
+  {
+    caption: 'A Chinese name (the PNG fetches a font, or drops it) · Night · list · Story',
+    props: {
+      ...EN,
+      format: 'story',
+      style: 'night',
+      layout: 'list',
+      teams: [{ ...FIVE[0], players: ['山田太郎', ...FIVE[0].players.slice(1)] }, FIVE[1]],
+    },
   },
 ];
 

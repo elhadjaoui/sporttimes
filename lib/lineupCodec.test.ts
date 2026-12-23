@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { emptyLineup, sampleLineup, SUBSTITUTES_MAX, type Lineup } from '@/lib/lineup';
+import { emptyLineup, NAME_MAX, sampleLineup, SUBSTITUTES_MAX, type Lineup } from '@/lib/lineup';
 import { decodeLineup, encodeLineup } from '@/lib/lineupCodec';
 
 // A raw value, as someone could type it into a link.
@@ -92,13 +92,34 @@ describe('lineup links', () => {
   });
 
   it('trims and shortens what a hand-made link puts in', () => {
-    const long = 'x'.repeat(30);
+    const long = 'x'.repeat(NAME_MAX + 10);
     const lineup = decodeLineup(
       raw([1, 5, `  ${long}`, 3, long + long, '', ` ${long}`, ...Array(9).fill('')])
     );
-    expect(lineup?.teams).toEqual(['x'.repeat(20), '']);
+    expect(lineup?.teams).toEqual(['x'.repeat(NAME_MAX), '']);
     expect(lineup?.place).toHaveLength(40);
-    expect(lineup?.players[0][0]).toBe('x'.repeat(20));
+    expect(lineup?.players[0][0]).toBe('x'.repeat(NAME_MAX));
+  });
+
+  // Names are kept whole up to NAME_MAX; the graphic cuts them to its
+  // columns with an ellipsis, not the link.
+  it.each([
+    ['a 22-character Arabic name', 'عبد الرحمن بن عبد الله'],
+    ['a 28-character Latin name', 'Jean-Baptiste Dupont-Lefèvre'],
+  ])('keeps %s whole, as a player, a team and on the bench', (_, name) => {
+    const lineup: Lineup = {
+      ...sampleLineup([name, 'Leo', 'Omar', 'Sam', 'Ali', 'Max', 'Noah', 'Théo', 'Amin', 'Zak'], 10),
+      teams: [name, ''],
+      substitutes: [name],
+    };
+    const decoded = decodeLineup(encodeLineup(lineup));
+    expect(decoded?.players[0][0]).toBe(name);
+    expect(decoded?.teams[0]).toBe(name);
+    expect(decoded?.substitutes).toEqual([name]);
+    // The same through a version 1 link.
+    const v1 = decodeLineup(raw([1, 5, name, '', '', '', name, ...Array(9).fill('')]));
+    expect(v1?.teams[0]).toBe(name);
+    expect(v1?.players[0][0]).toBe(name);
   });
 
   it('turns non-string items into open spots', () => {
@@ -201,13 +222,13 @@ describe('lineup links', () => {
 
     it('read the names beyond the two teams as the bench, cleaned, without empty ones', () => {
       const lineup = decodeLineup(
-        v2(5, [...'ABCDEFGHIJ'.split(''), ' Karim ', '', 'x'.repeat(30), 'Sa\u202Em', 7, null])
+        v2(5, [...'ABCDEFGHIJ'.split(''), ' Karim ', '', 'x'.repeat(NAME_MAX + 10), 'Sa\u202Em', 7, null])
       );
       expect(lineup?.players).toEqual([
         ['A', 'B', 'C', 'D', 'E'],
         ['F', 'G', 'H', 'I', 'J'],
       ]);
-      expect(lineup?.substitutes).toEqual(['Karim', 'x'.repeat(20), 'Sam']);
+      expect(lineup?.substitutes).toEqual(['Karim', 'x'.repeat(NAME_MAX), 'Sam']);
     });
 
     it(`take up to ${SUBSTITUTES_MAX} names on the bench, and no more`, () => {
@@ -216,20 +237,20 @@ describe('lineup links', () => {
     });
 
     it('trim and shorten what a hand-made link puts in, as version 1 does', () => {
-      const long = 'x'.repeat(30);
+      const long = 'x'.repeat(NAME_MAX + 10);
       const lineup = decodeLineup(
         v2(5, [` ${long}`, ...Array(9).fill('')], [`  ${long}`, 3, long + long, 'A\nB', 'blue', 'red', 'paper', 'list'])
       );
-      expect(lineup?.teams).toEqual(['x'.repeat(20), '']);
+      expect(lineup?.teams).toEqual(['x'.repeat(NAME_MAX), '']);
       expect(lineup?.place).toHaveLength(40);
       expect(lineup?.time).toBe('AB');
-      expect(lineup?.players[0][0]).toBe('x'.repeat(20));
+      expect(lineup?.players[0][0]).toBe('x'.repeat(NAME_MAX));
     });
   });
 
   it('does not end a clipped name in a space', () => {
-    const name = 'x'.repeat(19) + ' tail';
+    const name = 'x'.repeat(NAME_MAX - 1) + ' tail';
     const lineup = decodeLineup(raw([1, 5, '', '', '', '', name, ...Array(9).fill('')]));
-    expect(lineup?.players[0][0]).toBe('x'.repeat(19));
+    expect(lineup?.players[0][0]).toBe('x'.repeat(NAME_MAX - 1));
   });
 });

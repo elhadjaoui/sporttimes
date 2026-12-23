@@ -261,6 +261,29 @@
   display: flex;
 }
 
+/* The bench: one line under the lists (above the footer on the pitch),
+   its label then the names, cut with an ellipsis where it runs out. Its
+   box grows by 0.4em above and below, as the other cut texts' do, so
+   accents and Arabic dots aren't clipped; --gap is the space above it. */
+.bench {
+  --gap: calc(14 * var(--u));
+  margin-block: calc(var(--gap) - 0.4em) -0.4em;
+  padding-block: 0.4em;
+  font-size: calc(7.5 * var(--u));
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.benchLabel {
+  margin-inline-end: calc(6 * var(--u));
+  letter-spacing: 0.16em;
+  opacity: 0.6;
+}
+
 /* The Post is 4:5: the headline goes on one line and the type tightens. */
 .post {
   aspect-ratio: 4 / 5;
@@ -288,6 +311,9 @@
 }
 .post .bot {
   padding-top: calc(8 * var(--u));
+}
+.post .bench {
+  --gap: calc(10 * var(--u));
 }
 
 /* ---- Formation ---- */
@@ -383,7 +409,9 @@
   text-overflow: ellipsis;
 }
 .tag[data-ar] {
-  line-height: 1.75;
+  /* Cairo from the top of أ to the dots of ي: 1.5em (lib/lineupImage.tsx
+     TAG_ARABIC_LINE_HEIGHT). */
+  line-height: 1.6;
   padding-block: 0;
 }
 .tag.edged,
@@ -414,6 +442,9 @@
 }
 .formation .bot {
   margin-top: calc(12 * var(--u));
+}
+.formation .bench {
+  --gap: calc(10 * var(--u));
 }
 
 /* ---- Link preview (og), 1200×630; the mockup's is 480 wide ---- */
@@ -464,10 +495,16 @@
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
+.ogTeams {
+  min-width: 0;
+}
 .og .teams {
   gap: calc(12 * var(--u));
   margin-top: 0;
   align-content: start;
+}
+.og .bench {
+  --gap: calc(8 * var(--u));
 }
 .og .bar {
   height: calc(4 * var(--u));
@@ -495,6 +532,23 @@
    the graphic whatever page it sits on. */
 .g [data-ar] {
   letter-spacing: 0;
+}
+
+/* An Arabic name that runs past its room ends after its last whole word
+   that fits, then "…", as the PNG cuts it: a word cut short changes its
+   last letter's shape and can read as another word. So it wraps at its
+   spaces and only the first line shows; a first word too long for the
+   line breaks anywhere and is cut. (The pitch's tags keep the plain
+   ellipsis: their box would keep the width of the whole name.) */
+.pl li[data-ar],
+.tn[data-ar],
+.sideName[data-ar],
+.bench[data-words] {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 /* The unit from the graphic's real width, where container query units

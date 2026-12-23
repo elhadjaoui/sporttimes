@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { FORMATIONS, spots } from '@/lib/lineup';
 import {
+  benchNames,
   crestTextColor,
   describeGraphic,
   fitScale,
@@ -8,11 +9,13 @@ import {
   GRAPHIC_FITS as FITS,
   hasArabic,
   headline,
+  headlineLines,
   headlineScale,
   initials,
   kitNeedsEdge,
   KITS,
   LIST_CAPACITY,
+  listScales,
   nameScale,
   tagScale,
   visiblePlayers,
@@ -43,12 +46,26 @@ export type MatchdayGraphicProps = MatchdayGraphicData & { className?: string };
 // both lists (describeGraphic); the drawn text inside is hidden, since
 // "01", "02" and the brand lines would only be noise.
 export default function MatchdayGraphic(props: MatchdayGraphicProps) {
-  const { format, style, when, where, formatLabel, teams, labels, dir = 'ltr', className } = props;
+  const { format, style, when, where, formatLabel, teams, substitutes, labels, className } = props;
+  const dir = props.dir ?? 'ltr';
   const layout = format === 'og' ? 'list' : props.layout;
   const rtl = dir === 'rtl';
   const head = headline(when);
   const count = Math.max(teams[0].players.length, teams[1].players.length);
   const fits = FITS[format];
+  // The Story's and Post's lists, the headline above them and the bench
+  // share the height (listScales).
+  const scales =
+    format !== 'og' && layout === 'list'
+      ? listScales({
+          format,
+          lines: headlineLines(head, labels.matchday, format === 'post'),
+          count,
+          arabic: listsHaveArabic(teams),
+          bench: benchNames(substitutes).length > 0,
+          fits: fits.list,
+        })
+      : null;
 
   const body =
     format === 'og' ? (
@@ -72,11 +89,20 @@ export default function MatchdayGraphic(props: MatchdayGraphicProps) {
           style={style}
           className={s.when}
           fits={fits[layout]}
+          scale={scales?.headline}
         />
         {layout === 'list' ? (
           <>
             <WhereLine where={where} formatLabel={formatLabel} className={s.where} />
-            <Lists teams={teams} count={count} style={style} fits={fits.team} numbered />
+            <Lists
+              teams={teams}
+              count={count}
+              style={style}
+              fits={fits.team}
+              numbered
+              names={scales?.names}
+            />
+            <Bench names={substitutes} label={labels.substitutes} />
             <div className={s.bot}>
               <span className={s.dim} {...ar(labels.organisedOn)}>
                 {labels.organisedOn}
@@ -105,6 +131,7 @@ export default function MatchdayGraphic(props: MatchdayGraphicProps) {
               ))}
             </div>
             <Pitch teams={teams} style={style} rtl={rtl} />
+            <Bench names={substitutes} label={labels.substitutes} />
             <div className={s.bot}>
               <WhereLine
                 where={where}
@@ -127,7 +154,15 @@ export default function MatchdayGraphic(props: MatchdayGraphicProps) {
       lang={rtl ? 'ar' : undefined}
       role="img"
       aria-label={describeGraphic(
-        { when, where, formatLabel, teams, matchday: labels.matchday },
+        {
+          when,
+          where,
+          formatLabel,
+          teams,
+          matchday: labels.matchday,
+          substitutes,
+          substitutesLabel: labels.substitutes,
+        },
         dir,
       )}
     >
@@ -156,6 +191,7 @@ function Headline({
   style,
   className,
   fits,
+  scale = headlineScale(headlineLines(head, matchday, oneLine), count, fits),
 }: {
   head: ReturnType<typeof headline>;
   matchday: string;
@@ -164,16 +200,13 @@ function Headline({
   style: GraphicStyle;
   className: string;
   fits: number;
+  // The size, as a multiple of the full size, when the caller has worked
+  // it out (listScales).
+  scale?: number;
 }) {
   // Night writes the time in lime; Paper puts it on a lime highlighter
   // stroke; on Lime it stays black.
   const accent = style === 'night' ? s.acc : style === 'paper' ? s.hl : undefined;
-  const lines = !head
-    ? [matchday]
-    : oneLine
-      ? [[head.day, head.time].filter(Boolean).join(' ')]
-      : ([head.day, head.time].filter(Boolean) as string[]);
-  const scale = headlineScale(lines, count, fits);
 
   const timeSpan = (time: string) => (
     <span className={accent} dir="ltr">
@@ -247,6 +280,34 @@ function WhereLine({
   );
 }
 
+// The bench on one line: its label ("Subs"), then the names with " · "
+// between them, ending in an ellipsis where they run past the line.
+function Bench({ names, label }: { names?: string[]; label?: string }) {
+  const bench = benchNames(names);
+  if (!bench.length) return null;
+  return (
+    <div className={s.bench} {...(bench.some(hasArabic) ? { 'data-words': '' } : {})}>
+      {label?.trim() && (
+        <span className={s.benchLabel} {...ar(label)}>
+          {label.trim()}
+        </span>
+      )}
+      {bench.map((name, i) => (
+        <span key={i}>
+          {i > 0 && <span className={s.dim}>{'\u00A0·\u00A0'}</span>}
+          <bdi {...ar(name)}>{name}</bdi>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+// Whether any name in the two lists is Arabic: the lists then get Cairo's
+// taller leading and the pitch its smaller tags (nameScale, tagScale).
+function listsHaveArabic(teams: [MatchdayTeam, MatchdayTeam]) {
+  return teams.some((team) => team.players.some(hasArabic));
+}
+
 function Crest({ team, style }: { team: MatchdayTeam; style: GraphicStyle }) {
   const letters = initials(team.name);
   return (
@@ -270,14 +331,17 @@ function Lists({
   style,
   fits,
   numbered,
+  names,
 }: {
   teams: [MatchdayTeam, MatchdayTeam];
   count: number;
   style: GraphicStyle;
   fits: number;
   numbered: boolean;
+  // The type, when the caller has worked it out (listScales).
+  names?: { size: number; leading: number };
 }) {
-  const scale = nameScale(count);
+  const scale = names ?? nameScale(count, listsHaveArabic(teams));
   return (
     <div className={s.teams} style={vars({ '--ns': scale.size, '--lead': scale.leading })}>
       {teams.map((team, t) => {
@@ -335,7 +399,7 @@ function Pitch({
   // of the pitch apart, so each may take 82% of that.
   const lineSizes = FORMATIONS[format].flatMap((n) => Array<number>(n).fill(n));
   return (
-    <div className={s.pitch} style={vars({ '--ts': tagScale(format) })}>
+    <div className={s.pitch} style={vars({ '--ts': tagScale(format, listsHaveArabic(teams)) })}>
       {teams.map((team, t) => {
         // Beyond the pitch's 11 spots, a "+N" tag in the team's corner.
         const { extra } = visiblePlayers(team.players, spots(format, t as 0 | 1).length);
@@ -400,6 +464,7 @@ function OgBody({
   count,
   where,
   formatLabel,
+  substitutes,
 }: MatchdayGraphicProps & {
   head: ReturnType<typeof headline>;
   count: number;
@@ -424,7 +489,10 @@ function OgBody({
           <span dir="ltr">sporttimes.app</span>
         </div>
       </div>
-      <Lists teams={teams} count={count} style={style} fits={FITS.og.team} numbered={false} />
+      <div className={s.ogTeams}>
+        <Lists teams={teams} count={count} style={style} fits={FITS.og.team} numbered={false} />
+        <Bench names={substitutes} label={labels.substitutes} />
+      </div>
     </>
   );
 }

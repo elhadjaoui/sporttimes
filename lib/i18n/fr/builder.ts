@@ -17,6 +17,7 @@ const builder: Dictionary['builder'] = {
     matchday: 'Jour de match',
     organisedOn: 'Organisé sur SPORTTIMES',
     formatLabel: '{n} contre {n}',
+    substitutes: 'Remplaçants',
   },
   teamA: 'Équipe A',
   teamB: 'Équipe B',

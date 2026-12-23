@@ -7,6 +7,7 @@ import { fontMetrics, textWidth, type FontMetrics } from '@/lib/fontMetrics';
 import { getDictionary, type Locale } from '@/lib/i18n';
 import { FORMATIONS, spots, type Lineup } from '@/lib/lineup';
 import {
+  benchNames,
   crestTextColor,
   fitScale,
   formationFor,
@@ -14,11 +15,13 @@ import {
   GRAPHIC_SIZES,
   hasArabic,
   headline,
+  headlineLines,
   headlineScale,
   initials,
   kitNeedsEdge,
   KITS,
   LIST_CAPACITY,
+  listScales,
   nameScale,
   resolveTeamName,
   splitWhen,
@@ -261,16 +264,24 @@ function measure(ctx: Ctx, text: string, o: Pick<TextOptions, 'family' | 'size' 
   return width;
 }
 
-// Text cut by characters until it and its "…" fit `maxWidth`, as a
-// browser's text-overflow: ellipsis cuts it (a space before the "…" stays
-// in Latin text, as there). The renderer has an ellipsis of its own, but it
-// measures unkerned, so it cuts earlier than a browser, it clips accents
-// and Cairo's dots with its box, it can't cut a row of joined Arabic words,
-// and it is slow. Arabic is cut before it is joined.
+// Text cut until it and its "…" fit `maxWidth`. Latin is cut by
+// characters, as a browser's text-overflow: ellipsis cuts it (a space
+// before the "…" stays, as there). Arabic is cut after its last whole word
+// that fits, since a word cut short changes its last letter's shape and can
+// read as another word; by characters only when not even the first word
+// fits. The renderer has an ellipsis of its own, but it measures unkerned,
+// so it cuts earlier than a browser, it clips accents and Cairo's dots with
+// its box, it can't cut a row of joined Arabic words, and it is slow.
+// Arabic is cut before it is joined.
 function fitText(ctx: Ctx, text: string, o: TextOptions) {
   if (o.maxWidth === undefined || measure(ctx, text, o) <= o.maxWidth) return text;
   const chars = Array.from(text);
   if (hasArabic(text)) {
+    const words = text.split(' ').filter(Boolean);
+    for (let n = words.length - 1; n > 0; n--) {
+      const cut = words.slice(0, n).join(' ') + '…';
+      if (measure(ctx, cut, o) <= o.maxWidth) return cut;
+    }
     for (let n = chars.length - 1; n > 0; n--) {
       const cut = chars.slice(0, n).join('').trimEnd() + '…';
       if (measure(ctx, cut, o) <= o.maxWidth) return cut;
@@ -329,7 +340,9 @@ function text(ctx: Ctx, raw: string, o: TextOptions): ReactElement {
   // Runs of spaces collapse, as in the browser (no-break spaces stay).
   const value = raw.replace(/[ \t\r\n\f]+/g, ' ');
   const fitted = fitText(ctx, value, o);
-  // A cut text's box takes all its room, as a browser's ellipsis box does.
+  // A cut Latin text's box takes all its room, as a browser's ellipsis box
+  // does (its last letters fill it). Arabic, cut after a whole word, keeps
+  // the width of what is left, so a name tag doesn't end in a gap.
   const cut = fitted !== value;
   if (!hasArabic(fitted)) {
     // The renderer lays text out unkerned but draws it kerned, so a box of
@@ -366,7 +379,6 @@ function text(ctx: Ctx, raw: string, o: TextOptions): ReactElement {
         // Its words from the start side of the graphic.
         justifyContent: ctx.rtl ? 'flex-start' : 'flex-end',
         flexShrink: 0,
-        ...(cut && { width: o.maxWidth }),
         columnGap: wordGap(ctx, o.size),
         fontSize: o.size,
         letterSpacing: 0,
@@ -491,6 +503,9 @@ type HeadlineOptions = {
   size: number;
   width: number;
   lineHeight: number;
+  // The size, as a multiple of the full size, when the caller has worked
+  // it out (listScales); else headlineScale's.
+  scale?: number;
   style?: CSSProperties;
 };
 
@@ -498,14 +513,10 @@ type HeadlineOptions = {
 // the accent: lime on Night, on a highlighter on Paper, plain on Lime.
 function headlineBlock(ctx: Ctx, o: HeadlineOptions) {
   const { head } = o;
-  const lines = !head
-    ? [o.matchday]
-    : o.oneLine
-      ? [[head.day, head.time].filter(Boolean).join(' ')]
-      : ([head.day, head.time].filter(Boolean) as string[]);
+  const lines = headlineLines(head, o.matchday, o.oneLine);
   // The HTML graphic's estimate (so both shrink alike), and smaller still
   // if the line measured in the font would not fit.
-  let scale = headlineScale(lines, o.count, o.fits);
+  let scale = o.scale ?? headlineScale(lines, o.count, o.fits);
   for (const line of lines) {
     const width = measure(ctx, line, { family: 'display', size: o.size * scale, uppercase: true });
     if (width > o.width) scale = Math.max(0.3, (scale * o.width) / width);
@@ -713,11 +724,13 @@ function lists(
     playerSize: number;
     leadOffset: number;
     fits: number;
+    // The type, when the caller has worked it out (listScales).
+    names?: { size: number; leading: number };
     style?: CSSProperties;
   },
 ) {
   const count = Math.max(teams[0].players.length, teams[1].players.length);
-  const scale = nameScale(count);
+  const scale = o.names ?? nameScale(count, listsHaveArabic(teams));
   const sizes: ListSizes = {
     ...o,
     width: (o.width - o.gap) / 2,
@@ -728,6 +741,63 @@ function lists(
     <div style={{ display: 'flex', flexDirection: row(ctx), columnGap: o.gap, ...o.style }}>
       {teamColumn(ctx, teams[0], sizes, o.fits)}
       {teamColumn(ctx, teams[1], sizes, o.fits)}
+    </div>
+  );
+}
+
+// Whether any name in the two lists is Arabic: the lists then get Cairo's
+// taller leading and the pitch its smaller tags (nameScale, tagScale).
+function listsHaveArabic(teams: [MatchdayTeam, MatchdayTeam]) {
+  return teams.some((team) => team.players.some(hasArabic));
+}
+
+// The bench, on one line: its label ("Subs"), then the names with " · "
+// between them. Where they run past the line, the name there is cut with
+// an ellipsis (fitText) and the rest are left out, as the HTML graphic
+// cuts the line. Null when nobody is on the bench.
+function benchLine(
+  ctx: Ctx,
+  g: MatchdayGraphicData,
+  o: { size: number; width: number; style?: CSSProperties },
+) {
+  const names = benchNames(g.substitutes);
+  if (!names.length) return null;
+  const { u } = ctx;
+  const label = g.labels.substitutes?.trim() ?? '';
+  const base: TextOptions = { family: 'body', size: o.size, uppercase: true, lineHeight: 1.25 };
+  const labelOptions: TextOptions = { ...base, tracking: 0.16, style: { opacity: 0.6, flexShrink: 0 } };
+  const nameOptions: TextOptions = { ...base, tracking: 0.06 };
+  const sep = '\u00A0·\u00A0';
+  const sepOptions: TextOptions = { ...nameOptions, style: { opacity: 0.6, flexShrink: 0 } };
+  const labelGap = 6 * u;
+  let room = o.width - (label ? measure(ctx, label, labelOptions) + labelGap : 0);
+  const parts: ReactElement[] = [];
+  for (const [i, name] of names.entries()) {
+    const sepWidth = i > 0 ? measure(ctx, sep, sepOptions) : 0;
+    if (sepWidth >= room) break;
+    if (i > 0) parts.push(<div key={`s${i}`} style={{ display: 'flex' }}>{text(ctx, sep, sepOptions)}</div>);
+    room -= sepWidth;
+    const width = measure(ctx, name, nameOptions);
+    parts.push(
+      <div key={i} style={{ display: 'flex' }}>
+        {text(ctx, name, { ...nameOptions, maxWidth: Math.min(width, room) })}
+      </div>,
+    );
+    room -= width;
+    if (room <= 0) break;
+  }
+  return (
+    <div
+      style={{
+        display: 'flex',
+        flexDirection: row(ctx),
+        alignItems: 'center',
+        width: o.width,
+        ...o.style,
+      }}
+    >
+      {label && text(ctx, label, { ...labelOptions, style: { ...labelOptions.style, ...marginEnd(ctx, labelGap) } })}
+      {parts}
     </div>
   );
 }
@@ -762,6 +832,11 @@ function footer(ctx: Ctx, first: ReactNode, o: { size: number; style?: CSSProper
   );
 }
 
+// An Arabic tag's line, in em, with no padding above or below (the
+// module's .tag[data-ar]): Cairo's letters from the top of أ to the dots
+// of ي take 1.5em.
+const TAG_ARABIC_LINE_HEIGHT = 1.6;
+
 // Team A (the first) defends the bottom goal, team B the top one, as on
 // the app's pitch. spots() gives each spot's depth from team A's goal
 // line and its place across; Arabic mirrors across.
@@ -769,7 +844,7 @@ function pitch(ctx: Ctx, teams: [MatchdayTeam, MatchdayTeam], width: number) {
   const { u, palette } = ctx;
   const lw = Math.max(1, u);
   const format = formationFor(Math.max(teams[0].players.length, teams[1].players.length));
-  const ts = tagScale(format);
+  const ts = tagScale(format, listsHaveArabic(teams));
   const inner = width - 2 * lw;
   // How many share each spot's line: a line of four puts its tags a fifth
   // of the pitch apart, so each may take 82% of that.
@@ -802,14 +877,15 @@ function pitch(ctx: Ctx, teams: [MatchdayTeam, MatchdayTeam], width: number) {
           tracking: 0.02,
           uppercase: true,
           lineHeight: 1.05,
-          arabicLineHeight: 1.75,
+          arabicLineHeight: TAG_ARABIC_LINE_HEIGHT,
           maxWidth: maxWidth - 2 * padX,
         })}
       </div>
     );
   };
   // A tag's height, to centre it on its spot.
-  const tagHeight = (value: string) => (hasArabic(value) ? 1.75 * tagSize : 1.05 * tagSize + 2 * padY);
+  const tagHeight = (value: string) =>
+    hasArabic(value) ? TAG_ARABIC_LINE_HEIGHT * tagSize : 1.05 * tagSize + 2 * padY;
 
   return (
     <div
@@ -960,6 +1036,17 @@ function storyOrPost(ctx: Ctx, g: MatchdayGraphicData, layout: GraphicLayout, wi
   );
 
   const formation = layout === 'formation';
+  // The lists, the headline above them and the bench share the height.
+  const scales = formation
+    ? null
+    : listScales({
+        format: post ? 'post' : 'story',
+        lines: headlineLines(head, g.labels.matchday, post),
+        count,
+        arabic: listsHaveArabic(g.teams),
+        bench: benchNames(g.substitutes).length > 0,
+        fits: fits.list,
+      });
   const when = headlineBlock(ctx, {
     head,
     matchday: g.labels.matchday,
@@ -969,6 +1056,7 @@ function storyOrPost(ctx: Ctx, g: MatchdayGraphicData, layout: GraphicLayout, wi
     size: (formation ? (post ? 38 : 44) : post ? 50 : 70) * u,
     width,
     lineHeight: 0.84,
+    scale: scales?.headline,
     style: { marginTop: (formation ? (post ? 10 : 14) : post ? 12 : 16) * u },
   });
 
@@ -1001,8 +1089,10 @@ function storyOrPost(ctx: Ctx, g: MatchdayGraphicData, layout: GraphicLayout, wi
           leadOffset: 0,
           numbered: true,
           fits: fits.team,
+          names: scales?.names,
           style: { marginTop: (post ? 16 : 26) * u },
         })}
+        {benchLine(ctx, g, { size: 7.5 * u, width, style: { marginTop: (post ? 10 : 14) * u } })}
         {footer(ctx, organised, {
           size: 7.5 * u,
           style: { marginTop: 'auto', ...(post && { paddingTop: 8 * u }) },
@@ -1053,6 +1143,7 @@ function storyOrPost(ctx: Ctx, g: MatchdayGraphicData, layout: GraphicLayout, wi
       {when}
       {sides}
       {pitch(ctx, g.teams, width)}
+      {benchLine(ctx, g, { size: 7.5 * u, width, style: { marginTop: 10 * u } })}
       {footer(
         ctx,
         <div style={{ display: 'flex', opacity: 0.6, minWidth: 0 }}>
@@ -1123,21 +1214,24 @@ function og(ctx: Ctx, g: MatchdayGraphicData, width: number) {
           style: { ...label.style, marginTop: 'auto' },
         })}
       </div>
-      {lists(ctx, g.teams, {
-        width: listsWidth,
-        gap: 12 * u,
-        bar: 4 * u,
-        nameTop: 8 * u,
-        nameBottom: 8 * u,
-        nameSize: 14 * u,
-        nameGap: 5 * u,
-        crest: [14 * u, 16 * u, 5 * u],
-        playerSize: 13 * u,
-        leadOffset: -0.2,
-        numbered: false,
-        fits: GRAPHIC_FITS.og.team,
-        style: { width: listsWidth, flexShrink: 0, alignItems: 'flex-start' },
-      })}
+      <div style={{ display: 'flex', flexDirection: 'column', width: listsWidth, flexShrink: 0 }}>
+        {lists(ctx, g.teams, {
+          width: listsWidth,
+          gap: 12 * u,
+          bar: 4 * u,
+          nameTop: 8 * u,
+          nameBottom: 8 * u,
+          nameSize: 14 * u,
+          nameGap: 5 * u,
+          crest: [14 * u, 16 * u, 5 * u],
+          playerSize: 13 * u,
+          leadOffset: -0.2,
+          numbered: false,
+          fits: GRAPHIC_FITS.og.team,
+          style: { width: listsWidth, alignItems: 'flex-start' },
+        })}
+        {benchLine(ctx, g, { size: 7.5 * u, width: listsWidth, style: { marginTop: 8 * u } })}
+      </div>
     </div>
   );
 }
@@ -1150,15 +1244,14 @@ function graphicTexts(g: MatchdayGraphicData) {
     g.when?.time ?? '',
     g.labels.matchday,
     g.labels.organisedOn,
+    g.labels.substitutes ?? '',
     ...g.teams.flatMap((team) => [team.name, ...team.players]),
+    ...(g.substitutes ?? []),
   ];
 }
 
-// A share graphic as a PNG, in the format's size: the image people post
-// to a Story or a feed, and the link preview of a shared builder link.
-// Takes the HTML graphic's props, so the builder can hand both the same
-// object.
-export async function lineupImage(graphic: MatchdayGraphicData) {
+// The graphic as the renderer's element tree, and the fonts it is set in.
+async function prepare(graphic: MatchdayGraphicData) {
   const { width, height } = GRAPHIC_SIZES[graphic.format];
   const u = graphic.format === 'og' ? width / 480 : width / 270;
   const { fonts, metrics } = await loadFonts(graphicTexts(graphic).some(hasArabic));
@@ -1167,35 +1260,129 @@ export async function lineupImage(graphic: MatchdayGraphicData) {
   const [padTop, padSide, padBottom] = PADDING[graphic.format].map((value) => value * u);
   const contentWidth = width - 2 * padSide;
   const layout = graphic.format === 'og' ? 'list' : graphic.layout;
-
-  return new ImageResponse(
-    (
-      <div
-        style={{
-          width: '100%',
-          height: '100%',
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'stretch',
-          padding: `${padTop}px ${padSide}px ${padBottom}px`,
-          background: palette.bg,
-          color: palette.fg,
-          fontFamily: 'Inter',
-          fontWeight: 700,
-        }}
-      >
-        {graphic.format === 'og'
-          ? og(ctx, graphic, contentWidth)
-          : storyOrPost(ctx, graphic, layout, contentWidth)}
-      </div>
-    ),
-    { width, height, fonts },
+  const element = (
+    <div
+      style={{
+        width: '100%',
+        height: '100%',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'stretch',
+        padding: `${padTop}px ${padSide}px ${padBottom}px`,
+        background: palette.bg,
+        color: palette.fg,
+        fontFamily: 'Inter',
+        fontWeight: 700,
+      }}
+    >
+      {graphic.format === 'og'
+        ? og(ctx, graphic, contentWidth)
+        : storyOrPost(ctx, graphic, layout, contentWidth)}
+    </div>
   );
+  return { element, fonts, metrics, width, height };
+}
+
+// A share graphic as a PNG, in the format's size: the image people post
+// to a Story or a feed, and the link preview of a shared builder link.
+// Takes the HTML graphic's props, so the builder can hand both the same
+// object.
+export async function lineupImage(graphic: MatchdayGraphicData) {
+  const { element, fonts, width, height } = await prepare(graphic);
+  return new ImageResponse(element, { width, height, fonts });
+}
+
+// ---- What the bundled fonts can't draw ----
+
+// Each text the renderer is handed, with the font family and case it is
+// drawn in (inherited from the nearest box that sets them, as there).
+function eachText(
+  node: ReactNode,
+  visit: (value: string, family: string, uppercase: boolean) => void,
+  family = 'Inter',
+  uppercase = false,
+) {
+  if (typeof node === 'string' || typeof node === 'number') {
+    visit(String(node), family, uppercase);
+  } else if (Array.isArray(node)) {
+    for (const child of node) eachText(child, visit, family, uppercase);
+  } else if (node && typeof node === 'object' && 'props' in node) {
+    const props = node.props as { style?: CSSProperties; children?: ReactNode };
+    const style = props.style ?? {};
+    eachText(
+      props.children,
+      visit,
+      typeof style.fontFamily === 'string' ? style.fontFamily : family,
+      style.textTransform ? style.textTransform === 'uppercase' : uppercase,
+    );
+  }
+}
+
+// The texts a graphic is drawn with, as the renderer gets them: cut to
+// their room, Arabic joined and in drawing order.
+export async function drawnTexts(graphic: MatchdayGraphicData): Promise<string[]> {
+  const texts: string[] = [];
+  eachText((await prepare(graphic)).element, (value) => texts.push(value));
+  return texts;
+}
+
+const EMOJI_PART = /[\p{Extended_Pictographic}\p{Regional_Indicator}\u20E3\uFE0F]/u;
+
+// What the renderer would fetch to draw a graphic: `text` when a
+// character is in none of the bundled fonts (Chinese, Korean, Devanagari,
+// ڭ…), for which it fetches a font from Google Fonts, and `emoji` when
+// there is an emoji, which it fetches as an image (twemoji). Either fetch
+// can fail or hang; a failed font fetch draws boxes where the letters
+// should be instead of failing. The route (app/lineup-image/route.tsx)
+// times such renders out and doesn't cache them for long.
+//
+// As the renderer decides it: a character (grapheme) is drawn from the
+// first font that has its first code point, the text's own family first,
+// then the others in the order they were loaded, and that font must have
+// all its code points; text set in capitals is checked in capitals.
+export async function fetchedGlyphs(graphic: MatchdayGraphicData) {
+  const { element, metrics } = await prepare(graphic);
+  const loaded: [string, FontMetrics][] = [
+    ['Anton', metrics.anton],
+    ['Inter', metrics.inter],
+    ...(metrics.cairo ? [['Cairo', metrics.cairo] as [string, FontMetrics]] : []),
+  ];
+  const found = { text: false, emoji: false };
+  eachText(element, (value, family, uppercase) => {
+    const order = [
+      ...loaded.filter(([name]) => name === family),
+      ...loaded.filter(([name]) => name !== family),
+    ].map(([, m]) => m);
+    for (const { segment } of graphemes.segment(uppercase ? value.toUpperCase() : value)) {
+      if (segment === '\t' || segment === '\n') continue;
+      const codes = Array.from(segment, (c) => c.codePointAt(0)!);
+      const font = order.find((m) => m.has(codes[0]));
+      if (font && codes.every((code) => font.has(code))) continue;
+      if (EMOJI_PART.test(segment)) found.emoji = true;
+      else found.text = true;
+    }
+  });
+  return found;
+}
+
+// A function that takes out of a text each character (grapheme) that no
+// bundled font draws whole, in its own case and in capitals, emoji
+// included: what is left draws without fetching anything. For the
+// route's fallback.
+export async function withoutFetchedGlyphs(): Promise<(text: string) => string> {
+  const { metrics } = await loadFonts(true);
+  const fonts = [metrics.anton, metrics.inter, metrics.cairo!];
+  const drawn = (value: string) =>
+    fonts.some((m) => Array.from(value).every((c) => /\s/u.test(c) || m.has(c.codePointAt(0)!)));
+  return (value) =>
+    Array.from(graphemes.segment(value), ({ segment }) => segment)
+      .filter((segment) => drawn(segment) && drawn(segment.toUpperCase()))
+      .join('');
 }
 
 // A builder lineup (lib/lineupCodec.ts) as the graphic's data, in the
 // page's language: the place, the one "when" text split into its day and
-// time, the format's label, and the lineup's kits, style and layout (a
+// time, the format's label, the bench, and the lineup's kits, style and layout (a
 // version 1 link decodes to lime and white, Night, the list). A `style` or
 // `layout` given here (the image URL's ?s= and ?y=) wins over the
 // lineup's. Team names left empty take their kit's name ("Team Lime").
@@ -1221,7 +1408,8 @@ export function lineupGraphic(
       { name: resolveTeamName(lineup.teams[0], kits[0], locale), kit: kits[0], players: lineup.players[0] },
       { name: resolveTeamName(lineup.teams[1], kits[1], locale), kit: kits[1], players: lineup.players[1] },
     ],
-    labels: { matchday: t.matchday, organisedOn: t.organisedOn },
+    substitutes: lineup.substitutes,
+    labels: { matchday: t.matchday, organisedOn: t.organisedOn, substitutes: t.substitutes },
     dir: locale === 'ar' ? 'rtl' : 'ltr',
   };
 }

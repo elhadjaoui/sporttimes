@@ -212,8 +212,12 @@ export type MatchdayGraphicData = {
   // More players than the list or pitch holds (11) end in a "+N" marker;
   // the label still names everyone.
   teams: [MatchdayTeam, MatchdayTeam];
-  // organisedOn is the whole footer line: "Organised on SPORTTIMES".
-  labels: { matchday: string; organisedOn: string };
+  // Names beyond the two teams, listed on one line under them ("Subs
+  // Karim · Zak"), cut with an ellipsis when they run past it.
+  substitutes?: string[];
+  // organisedOn is the whole footer line: "Organised on SPORTTIMES";
+  // substitutes the bench line's label ("Subs").
+  labels: { matchday: string; organisedOn: string; substitutes?: string };
   dir?: 'ltr' | 'rtl';
 };
 
@@ -263,15 +267,104 @@ export function headline(when?: When): Headline | null {
 // The list's type, as multiples of the 5-a-side size and its line height.
 // Six and seven names take about the room five do; 8 to 11 take a little
 // more, which headlineScale gives back by shrinking the headline.
-export function nameScale(playerCount: number): {
+//
+// Arabic names (`arabic`: any name in either list) are set in Cairo,
+// whose letters reach higher and lower than Anton's capitals: from the top
+// of أ to the dots of ي is 1.5em. So an Arabic list's lines are at least
+// ARABIC_LEADING apart, that and a gap: 0.35 more than 11-a-side's Latin
+// 1.32, less where the Latin leading is already looser (5 a side keeps its
+// 1.75). Where the longer lines don't fit, listScales shrinks the headline
+// and then the names.
+export const ARABIC_LEADING = 1.67;
+
+export function nameScale(
+  playerCount: number,
+  arabic = false,
+): {
   size: number;
   leading: number;
 } {
-  if (playerCount <= 5) return { size: 1, leading: 1.75 };
-  if (playerCount === 6) return { size: 0.92, leading: 1.6 };
-  if (playerCount === 7) return { size: 0.86, leading: 1.48 };
-  if (playerCount <= 9) return { size: 0.78, leading: 1.42 };
-  return { size: 0.7, leading: 1.32 };
+  const latin =
+    playerCount <= 5
+      ? { size: 1, leading: 1.75 }
+      : playerCount === 6
+        ? { size: 0.92, leading: 1.6 }
+        : playerCount === 7
+          ? { size: 0.86, leading: 1.48 }
+          : playerCount <= 9
+            ? { size: 0.78, leading: 1.42 }
+            : { size: 0.7, leading: 1.32 };
+  return arabic ? { size: latin.size, leading: Math.max(latin.leading, ARABIC_LEADING) } : latin;
+}
+
+// The headline's lines: the day and the time on two lines, or on one (the
+// Post, the pitch); MATCHDAY alone when there is neither.
+export function headlineLines(head: Headline | null, matchday: string, oneLine: boolean): string[] {
+  if (!head) return [matchday];
+  const parts = [head.day, head.time].filter(Boolean) as string[];
+  return oneLine ? [parts.join(' ')] : parts;
+}
+
+// The Story's and Post's list layout, in u (1/270 of the graphic's width,
+// the CSS module's unit; the PNG renderer draws the same sizes):
+// - content: the height inside the padding;
+// - fixed: everything that doesn't scale: the top row (8 × 1.2), the
+//   headline's margin, the place line (margin + 9 × 1.25), the lists'
+//   margin, each team's head (kit bar, margins, the 23u crest), and the
+//   footer (padding, 7.5 × 1.2, the rule);
+// - headline: the headline's full size; player: the list's full size;
+// - bench: the space above the bench line, which is 7.5 × 1.25 tall.
+// The headline's lines are 0.84 tall, an Arabic day 1.25 (Cairo).
+export const LIST_LAYOUT = {
+  story: {
+    content: 480 - 22 - 18,
+    fixed: 9.6 + 16 + (8 + 11.25) + 26 + (5 + 10 + 23 + 12) + (10 + 9 + 1.5),
+    headline: 70,
+    player: 19,
+    bench: 14,
+  },
+  post: {
+    content: 337.5 - 20 - 16,
+    fixed: 9.6 + 12 + (7 + 11.25) + 16 + (4 + 8 + 23 + 9) + (8 + 9 + 1.5),
+    headline: 50,
+    player: 15,
+    bench: 10,
+  },
+} as const;
+export const BENCH_LINE = 7.5 * 1.25;
+// Room kept free above the footer's rule, in u: a gap like the one below
+// it, and room for the renderers' small differences.
+const LIST_SLACK = 8;
+
+// The headline's and the names' scales for a Story or Post list, so that
+// the headline, the rows (11 at most: the list's capacity) and the bench
+// fit the height. What fits keeps headlineScale and nameScale. What
+// doesn't shrinks the headline first, to 0.6 of that (never below 0.4),
+// then the names' size; the leading stays, so Arabic rows never touch.
+export function listScales(o: {
+  format: 'story' | 'post';
+  lines: readonly string[];
+  count: number;
+  arabic: boolean;
+  bench: boolean;
+  fits: number;
+}): { headline: number; names: { size: number; leading: number } } {
+  const layout = LIST_LAYOUT[o.format];
+  const names = nameScale(o.count, o.arabic);
+  const preferred = headlineScale(o.lines, o.count, o.fits);
+  const lineHeights = o.lines.reduce((sum, line) => sum + (hasArabic(line) ? 1.25 : 0.84), 0);
+  const rows = Math.min(o.count, LIST_CAPACITY);
+  const room =
+    layout.content - layout.fixed - (o.bench ? layout.bench + BENCH_LINE : 0) - LIST_SLACK;
+  const headlineHeight = (scale: number) => layout.headline * scale * lineHeights;
+  const rowsHeight = (size: number) => rows * layout.player * size * names.leading;
+  const over = headlineHeight(preferred) + rowsHeight(names.size) - room;
+  if (over <= 0) return { headline: preferred, names };
+  const floor = Math.min(preferred, Math.max(0.4, preferred * 0.6));
+  const headline = Math.max(floor, preferred - over / (layout.headline * lineHeights));
+  const size = Math.min(names.size, (room - headlineHeight(headline)) / (rows * layout.player * names.leading));
+  const down = (value: number) => Math.floor(value * 1000) / 1000;
+  return { headline: down(headline), names: { size: down(size), leading: names.leading } };
 }
 
 // Roughly how wide a line of Anton (or Cairo Black) is, in Anton capitals
@@ -291,7 +384,7 @@ function lineWidth(line: string): number {
 // How much to shrink display text so its longest line fits: `fits` is how
 // many Anton capitals the space holds at full size. Never below `min`;
 // past that the text ends in an ellipsis.
-export function fitScale(lines: string[], fits: number, min = 0.4): number {
+export function fitScale(lines: readonly string[], fits: number, min = 0.4): number {
   const longest = Math.max(0, ...lines.map(lineWidth));
   const fit = longest > fits ? fits / longest : 1;
   return Math.max(min, Math.round(fit * 1000) / 1000);
@@ -301,14 +394,18 @@ export function fitScale(lines: string[], fits: number, min = 0.4): number {
 // capitals the longest line holds at full size (6.6 for the Story's
 // two-line headline). Long words shrink to fit, and longer lists take
 // some of the headline's height. Never below 0.4.
-export function headlineScale(lines: string[], playerCount: number, fits = 6.6): number {
+export function headlineScale(lines: readonly string[], playerCount: number, fits = 6.6): number {
   const room = playerCount <= 7 ? 1 : playerCount <= 9 ? 0.85 : 0.75;
   return Math.max(0.4, Math.round(fitScale(lines, fits, 0) * room * 1000) / 1000);
 }
 
 // The pitch's name tags, as multiples of the 5-a-side size: 7 and 11 a
-// side put three or four tags on a line.
-export function tagScale(format: Format): number {
+// side put three or four tags on a line. An Arabic tag (Cairo) is taller
+// and its words wider, so on the full 11-a-side pitch it is set smaller:
+// the Post's lines of tags stay apart, and short names (سامي, ياسين) fit
+// a line of four whole.
+export function tagScale(format: Format, arabic = false): number {
+  if (arabic && format === 11) return 0.68;
   return { 5: 1, 6: 1, 7: 0.92, 11: 0.8 }[format];
 }
 
@@ -318,9 +415,14 @@ export function formationFor(count: number): Format {
   return FORMATS.find((format) => format >= count) ?? 11;
 }
 
+// The names on the bench as the graphic lists them: trimmed, none empty.
+export function benchNames(substitutes: readonly string[] | undefined): string[] {
+  return (substitutes ?? []).map((name) => name.trim()).filter(Boolean);
+}
+
 // What a screen reader hears for the graphic: "Thursday 19:00, East Field,
-// 5-a-side. Thursday FC: Yassine, Amin. Bad Knees: Ali, Omar." Open spots
-// are left out.
+// 5-a-side. Thursday FC: Yassine, Amin. Bad Knees: Ali, Omar. Subs: Karim."
+// Open spots are left out, and the bench when nobody is on it.
 export function describeGraphic(
   graphic: {
     when?: When;
@@ -328,6 +430,8 @@ export function describeGraphic(
     formatLabel: string;
     teams: readonly { name: string; players: readonly string[] }[];
     matchday: string;
+    substitutes?: readonly string[];
+    substitutesLabel?: string;
   },
   dir: 'ltr' | 'rtl' = 'ltr',
 ): string {
@@ -341,5 +445,8 @@ export function describeGraphic(
     const names = team.players.map((name) => name.trim()).filter(Boolean);
     return names.length ? `${team.name}: ${names.join(comma)}.` : `${team.name}.`;
   });
-  return [`${first}.`, ...teams].join(' ');
+  const bench = benchNames(graphic.substitutes);
+  const label = graphic.substitutesLabel?.trim();
+  const benchText = bench.length ? [`${label ? `${label}: ` : ''}${bench.join(comma)}.`] : [];
+  return [`${first}.`, ...teams, ...benchText].join(' ');
 }

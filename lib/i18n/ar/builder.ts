@@ -15,8 +15,9 @@ const builder: Dictionary['builder'] = {
   vs: 'ضد',
   graphic: {
     matchday: 'يوم المباراة',
-    organisedOn: 'نُظّمت على SPORTTIMES',
+    organisedOn: 'نظمت على SPORTTIMES',
     formatLabel: '{n} ضد {n}',
+    substitutes: 'احتياط',
   },
   teamA: 'الفريق أ',
   teamB: 'الفريق ب',
