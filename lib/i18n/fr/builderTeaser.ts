@@ -4,7 +4,7 @@ const builderTeaser: Dictionary['builderTeaser'] = {
   progressLabel: 'Créateur de compo',
   label: 'Créateur de compo · sans l’app',
   headline: 'Colle les prénoms. Poste la compo.',
-  body: 'Copie la liste du groupe et colle-la. On choisit le format, on équilibre les équipes et on te fait un visuel de match qui donne envie d’être posté.',
+  body: 'Copie la liste du groupe et colle-la. On choisit le format, on équilibre les équipes et on te fait un visuel de match prêt à poster.',
   steps: ['Colle', 'Mélange', 'Partage'],
   button: 'Faire ma compo',
   graphic: {
