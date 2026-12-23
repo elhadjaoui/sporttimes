@@ -13,6 +13,11 @@ const builder: Dictionary['builder'] = {
   formatOption: '{n} ضد {n}',
   posterTitle: { before: 'التشكيلة ', accent: 'الأساسية' },
   vs: 'ضد',
+  graphic: {
+    matchday: 'يوم المباراة',
+    organisedOn: 'نُظّمت على SPORTTIMES',
+    formatLabel: '{n} ضد {n}',
+  },
   teamA: 'الفريق أ',
   teamB: 'الفريق ب',
   teamName: 'اسم الفريق',

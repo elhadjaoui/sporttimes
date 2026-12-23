@@ -13,6 +13,11 @@ const builder: Dictionary['builder'] = {
   formatOption: 'À {n}',
   posterTitle: { before: 'Compo ', accent: 'de départ' },
   vs: 'vs',
+  graphic: {
+    matchday: 'Jour de match',
+    organisedOn: 'Organisé sur SPORTTIMES',
+    formatLabel: '{n} contre {n}',
+  },
   teamA: 'Équipe A',
   teamB: 'Équipe B',
   teamName: 'Nom de l’équipe',

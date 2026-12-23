@@ -29,6 +29,16 @@ export const STYLE_BACKGROUNDS: Record<GraphicStyle, string> = {
 export const GRAPHIC_LAYOUTS = ['list', 'formation'] as const;
 export type GraphicLayout = (typeof GRAPHIC_LAYOUTS)[number];
 
+// How many Anton capitals (0.47em) each text holds at full size: the
+// graphic's content widths, less about 4%. Longer text shrinks to fit
+// (fitScale), team names down to 0.6 and then an ellipsis. Shared by the
+// HTML graphic and the PNG renderer so both shrink the same text alike.
+export const GRAPHIC_FITS = {
+  story: { list: 6.6, formation: 10.5, team: 10.4, side: 14 },
+  post: { list: 9.4, formation: 12.4, team: 11.3, side: 14 },
+  og: { list: 6.4, formation: 6.4, team: 13.2, side: 13.2 },
+} as const;
+
 // The six kits, in the order of the builder's swatches.
 export const KITS = {
   lime: '#D4FF3A',
@@ -181,6 +191,66 @@ export function initials(teamName: string): string {
 
 export type When = { day?: string; time?: string };
 export type Headline = { day: string | null; time: string | null };
+
+export type MatchdayTeam = { name: string; kit: KitId; players: string[] };
+
+// What a share graphic shows: the props of the HTML graphic
+// (components/lineup/MatchdayGraphic.tsx) and the input of the PNG
+// renderer (lib/lineupImage.tsx), so the builder can hand one object to
+// both.
+export type MatchdayGraphicData = {
+  format: GraphicFormat;
+  style: GraphicStyle;
+  // The link preview (og) always shows the lists.
+  layout: GraphicLayout;
+  when?: When;
+  where?: string;
+  // "5-a-side", from the dictionary.
+  formatLabel: string;
+  // Names already resolved: the caller's resolveTeamName(name, kit, locale)
+  // (trimmed, the kit's default when empty). '' in players is an open spot.
+  // More players than the list or pitch holds (11) end in a "+N" marker;
+  // the label still names everyone.
+  teams: [MatchdayTeam, MatchdayTeam];
+  // organisedOn is the whole footer line: "Organised on SPORTTIMES".
+  labels: { matchday: string; organisedOn: string };
+  dir?: 'ltr' | 'rtl';
+};
+
+// A clock time as people type it: 19:00, 19.00, 19h30, 20 h, 8pm, 8:30 pm.
+const CLOCK =
+  '[0-9\\u0660-\\u0669]{1,2}(?:\\s?[:.h]\\s?[0-9\\u0660-\\u0669]{2}(?:\\s?[ap]\\.?m\\.?)?|\\s?h|\\s?[ap]\\.?m\\.?)';
+const CLOCK_LAST = new RegExp(`(?:^|\\s)(${CLOCK})$`, 'iu');
+const CLOCK_FIRST = new RegExp(`^(${CLOCK})(?=\\s|$)`, 'iu');
+// What links a day to its time: "Thursday at 19:00", "Jeudi à 20 h",
+// "Sun · 18:30", "الخميس على 19:00". No lookbehind: this module runs in
+// the browser too, and Safari before 16.4 throws on one when it loads.
+const JOINER_MARKS = /^[\s·•,;\-–—@|]+|[\s·•,;\-–—@|]+$/gu;
+const JOINER_WORDS = /^(?:at|à|vers|في|على)(?:\s+|$)|\s+(?:at|à|vers|في|على)$/giu;
+
+function withoutJoiners(text: string): string {
+  let before;
+  do {
+    before = text;
+    text = text.replace(JOINER_MARKS, '').replace(JOINER_WORDS, '');
+  } while (text !== before);
+  return text;
+}
+
+// The lineup's one "when" text ("Thursday 20:00", "Jeudi 20 h") as the
+// graphic's day and time: a clock time at either end is the time, the
+// rest the day. Without a clock time it is all day.
+export function splitWhen(text: string | undefined): When {
+  const value = text?.trim() ?? '';
+  if (!value) return {};
+  const match = value.match(CLOCK_LAST) ?? value.match(CLOCK_FIRST);
+  if (!match || match.index === undefined) return { day: value };
+  const time = match[1].trim();
+  const day = withoutJoiners(
+    value.slice(0, match.index) + ' ' + value.slice(match.index + match[0].length),
+  );
+  return day ? { day, time } : { time };
+}
 
 // The big headline: day and time, the day alone, the time alone, or null
 // when there is neither, which the graphic shows as its MATCHDAY word.

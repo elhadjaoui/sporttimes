@@ -5,6 +5,7 @@ import {
   describeGraphic,
   fitScale,
   formationFor,
+  GRAPHIC_FITS as FITS,
   hasArabic,
   headline,
   headlineScale,
@@ -15,44 +16,17 @@ import {
   nameScale,
   tagScale,
   visiblePlayers,
-  type GraphicFormat,
-  type GraphicLayout,
   type GraphicStyle,
-  type KitId,
-  type When,
+  type MatchdayGraphicData,
+  type MatchdayTeam,
 } from '@/lib/matchday';
 import s from './MatchdayGraphic.module.css';
 
-export type MatchdayTeam = { name: string; kit: KitId; players: string[] };
+export type { MatchdayTeam };
 
-export type MatchdayGraphicProps = {
-  format: GraphicFormat;
-  style: GraphicStyle;
-  // The link preview (og) always shows the lists.
-  layout: GraphicLayout;
-  when?: When;
-  where?: string;
-  // "5-a-side", from the dictionary.
-  formatLabel: string;
-  // Names already resolved: the caller's resolveTeamName(name, kit, locale)
-  // (trimmed, the kit's default when empty). '' in players is an open spot.
-  // More players than the list or pitch holds (11) end in a "+N" marker;
-  // the label still names everyone.
-  teams: [MatchdayTeam, MatchdayTeam];
-  // organisedOn is the whole footer line: "Organised on SPORTTIMES".
-  labels: { matchday: string; organisedOn: string };
-  dir?: 'ltr' | 'rtl';
-  className?: string;
-};
-
-// How many Anton capitals (0.47em) each text holds at full size: the
-// module's content widths at --u, less about 4%. Longer text shrinks to
-// fit (fitScale), team names down to 0.6 and then an ellipsis.
-const FITS = {
-  story: { list: 6.6, formation: 10.5, team: 10.4, side: 14 },
-  post: { list: 9.4, formation: 12.4, team: 11.3, side: 14 },
-  og: { list: 6.4, formation: 6.4, team: 13.2, side: 13.2 },
-} as const;
+// The graphic's data (lib/matchday.ts, shared with the PNG renderer in
+// lib/lineupImage.tsx), plus a class for the caller's tilt and shadow.
+export type MatchdayGraphicProps = MatchdayGraphicData & { className?: string };
 
 // The share graphic as HTML: a club-style matchday post with the time as
 // the headline, two kit-coloured teams with crests, and the players as a

@@ -14,6 +14,7 @@ import {
   KITS,
   nameScale,
   resolveTeamName,
+  splitWhen,
   tagScale,
   visiblePlayers,
 } from '@/lib/matchday';
@@ -272,6 +273,48 @@ describe('headline', () => {
       day: 'Thu',
       time: '19:00',
     });
+  });
+});
+
+describe('splitWhen', () => {
+  it('takes a clock time at the end as the time', () => {
+    expect(splitWhen('Thursday 20:00')).toEqual({ day: 'Thursday', time: '20:00' });
+    expect(splitWhen('الخميس 19:00')).toEqual({ day: 'الخميس', time: '19:00' });
+  });
+
+  it('reads the clock times people type', () => {
+    expect(splitWhen('Jeudi 20 h')).toEqual({ day: 'Jeudi', time: '20 h' });
+    expect(splitWhen('Jeudi 20h30')).toEqual({ day: 'Jeudi', time: '20h30' });
+    expect(splitWhen('Sun 8pm')).toEqual({ day: 'Sun', time: '8pm' });
+    expect(splitWhen('Sun 8:30 p.m.')).toEqual({ day: 'Sun', time: '8:30 p.m.' });
+    expect(splitWhen('Fri 19.30')).toEqual({ day: 'Fri', time: '19.30' });
+  });
+
+  it('takes a clock time at the start too', () => {
+    expect(splitWhen('20h30 jeudi')).toEqual({ day: 'jeudi', time: '20h30' });
+  });
+
+  it('drops the word or mark between the day and the time', () => {
+    expect(splitWhen('Thursday at 19:00')).toEqual({ day: 'Thursday', time: '19:00' });
+    expect(splitWhen('Jeudi à 20 h')).toEqual({ day: 'Jeudi', time: '20 h' });
+    expect(splitWhen('Sun · 18:30')).toEqual({ day: 'Sun', time: '18:30' });
+    expect(splitWhen('الخميس على 19:00')).toEqual({ day: 'الخميس', time: '19:00' });
+  });
+
+  it('gives the time alone, or the day alone', () => {
+    expect(splitWhen('19:00')).toEqual({ time: '19:00' });
+    expect(splitWhen('Sunday morning')).toEqual({ day: 'Sunday morning' });
+  });
+
+  it('does not take a year or a date for a time', () => {
+    expect(splitWhen('Sunday 2026')).toEqual({ day: 'Sunday 2026' });
+    expect(splitWhen('Sat 19.12.2026')).toEqual({ day: 'Sat 19.12.2026' });
+  });
+
+  it('gives nothing for nothing', () => {
+    expect(splitWhen('')).toEqual({});
+    expect(splitWhen('   ')).toEqual({});
+    expect(splitWhen(undefined)).toEqual({});
   });
 });
 

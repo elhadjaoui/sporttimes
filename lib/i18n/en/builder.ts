@@ -18,6 +18,14 @@ const builder = {
   // homepage teaser's poster) and the word between the two teams.
   posterTitle: { before: 'Starting ', accent: 'lineup' },
   vs: 'vs',
+  // The share graphic's own words (lib/lineupImage.tsx, the PNG people
+  // post): the top label, the footer line and the format, where {n} is
+  // the number of players per team.
+  graphic: {
+    matchday: 'Matchday',
+    organisedOn: 'Organised on SPORTTIMES',
+    formatLabel: '{n}-a-side',
+  },
   // The teams' names when left empty.
   teamA: 'Team A',
   teamB: 'Team B',
