@@ -50,12 +50,9 @@ export default function AppStoreButton({
     if (reactions && button) burst(button);
   };
   const twoLines = !compact && !arrow && lines;
-  // "Gratuit sur l’" + "App Store" joins without a space.
-  const spoken = twoLines
-    ? `${lines[0]}${/[’']$/.test(lines[0]) ? '' : ' '}${lines[1]}`
-    : arrow
-      ? label
-      : undefined;
+  // The two visible lines are the button's name (no aria-label), so what
+  // voice control and screen readers hear is exactly what is shown.
+  const spoken = arrow ? label : undefined;
   // The click is recorded on a layout-neutral wrapper, so the anchor stays a
   // plain link; the wrapper also sets off the reactions.
   return (
@@ -89,9 +86,8 @@ export default function AppStoreButton({
           <>
             <AppleLogo />
             {twoLines ? (
-              <span className="two" aria-hidden="true">
-                <small>{lines[0]}</small>
-                <b>{lines[1]}</b>
+              <span className="two">
+                <small>{lines[0]}</small> <b>{lines[1]}</b>
               </span>
             ) : (
               <span>{text ?? label}</span>

@@ -5,9 +5,9 @@ import { APP_NAME_DISPLAY } from '@/lib/constants';
 export default function NavLogo() {
   return (
     <span className="nav-lockup" dir="ltr">
-      <span className="nav-badge" aria-hidden="true">
-        ST
-      </span>
+      {/* Drawn from the attribute, so the link's visible text is just the
+          wordmark and its name ("SPORTTIMES — home") starts with it. */}
+      <span className="nav-badge" aria-hidden="true" data-badge="ST" />
       <span className="nav-word">{APP_NAME_DISPLAY}</span>
     </span>
   );
