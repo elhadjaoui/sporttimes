@@ -37,7 +37,7 @@ export default function MagneticButton({
       href={href ?? '#'}
       onClick={handleClick}
       className={clsx(
-        'inline-flex items-center gap-2.5 rounded-[10px] px-[22px] py-[15px] font-body text-[15px] font-bold transition-[filter,border-color] duration-200',
+        'inline-flex items-center gap-2.5 rounded-[10px] px-[22px] py-[15px] font-body text-[15px] font-bold transition-[filter,border-color] duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime',
         styles,
         className
       )}
