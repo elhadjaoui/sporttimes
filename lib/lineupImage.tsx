@@ -4,8 +4,9 @@ import type { CSSProperties, ReactElement, ReactNode } from 'react';
 import { ImageResponse } from 'next/og';
 import { drawnArabicWords } from '@/lib/arabicShaping';
 import { fontMetrics, textWidth, type FontMetrics } from '@/lib/fontMetrics';
-import { getDictionary, type Locale } from '@/lib/i18n';
+import { getDictionary } from '@/lib/i18n';
 import { FORMATIONS, spots, type Lineup } from '@/lib/lineup';
+import { lineupGraphicData, type LineupGraphicOptions } from '@/lib/lineupGraphic';
 import {
   benchNames,
   crestTextColor,
@@ -23,8 +24,6 @@ import {
   LIST_CAPACITY,
   listScales,
   nameScale,
-  resolveTeamName,
-  splitWhen,
   tagScale,
   visiblePlayers,
   type GraphicFormat,
@@ -1380,36 +1379,10 @@ export async function withoutFetchedGlyphs(): Promise<(text: string) => string> 
       .join('');
 }
 
-// A builder lineup (lib/lineupCodec.ts) as the graphic's data, in the
-// page's language: the place, the one "when" text split into its day and
-// time, the format's label, the bench, and the lineup's kits, style and layout (a
-// version 1 link decodes to lime and white, Night, the list). A `style` or
-// `layout` given here (the image URL's ?s= and ?y=) wins over the
-// lineup's. Team names left empty take their kit's name ("Team Lime").
-export function lineupGraphic(
-  lineup: Lineup,
-  {
-    locale,
-    format,
-    style = lineup.style,
-    layout = lineup.layout,
-  }: { locale: Locale; format: GraphicFormat; style?: GraphicStyle; layout?: GraphicLayout },
-): MatchdayGraphicData {
-  const t = getDictionary(locale).builder.graphic;
-  const kits = lineup.kits;
-  return {
-    format,
-    style,
-    layout,
-    when: splitWhen(lineup.time),
-    where: lineup.place,
-    formatLabel: t.formatLabel.replace(/\{n\}/g, String(lineup.format)),
-    teams: [
-      { name: resolveTeamName(lineup.teams[0], kits[0], locale), kit: kits[0], players: lineup.players[0] },
-      { name: resolveTeamName(lineup.teams[1], kits[1], locale), kit: kits[1], players: lineup.players[1] },
-    ],
-    substitutes: lineup.substitutes,
-    labels: { matchday: t.matchday, organisedOn: t.organisedOn, substitutes: t.substitutes },
-    dir: locale === 'ar' ? 'rtl' : 'ltr',
-  };
+// A builder lineup as the graphic's data, in the page's language, with
+// the dictionary's words (lib/lineupGraphic.ts, shared with the builder's
+// live preview). The options' style and layout (the image URL's ?s= and
+// ?y=) win over the lineup's.
+export function lineupGraphic(lineup: Lineup, options: LineupGraphicOptions): MatchdayGraphicData {
+  return lineupGraphicData(lineup, options, getDictionary(options.locale).builder.graphic);
 }
