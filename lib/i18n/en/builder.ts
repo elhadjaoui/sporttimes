@@ -108,17 +108,21 @@ const builder = {
     // The image arrived after the phone stopped waiting for the tap.
     tapAgain: 'Your image is ready. Tap Share again.',
     failed: 'Couldn’t make the image. Try again?',
-    // Labels the text shown when the clipboard is blocked.
+    // Read out when the clipboard is blocked; the text then shows,
+    // selected, under the label `copyHere`.
+    copyBlocked: 'Couldn’t copy here. The text is selected below: copy it from there.',
     copyHere: 'Copy it from here:',
-    // When the link (?l=) can't hold everything.
+    // When the link (?l=) can't hold everything. The image is drawn from
+    // the link, so it leaves the same out; the graphic on screen and the
+    // WhatsApp text keep everything.
     linkSubs: {
-      one: '{n} sub didn’t fit in the link.',
-      two: '{n} subs didn’t fit in the link.',
-      few: '{n} subs didn’t fit in the link.',
-      many: '{n} subs didn’t fit in the link.',
-      other: '{n} subs didn’t fit in the link.',
+      one: '{n} sub won’t show in the image and link you share.',
+      two: '{n} subs won’t show in the image and link you share.',
+      few: '{n} subs won’t show in the image and link you share.',
+      many: '{n} subs won’t show in the image and link you share.',
+      other: '{n} subs won’t show in the image and link you share.',
     },
-    linkShort: 'Long names were shortened to fit in the link.',
+    linkShort: 'Long names are shortened in the image and link you share.',
     // Sent with the link by the phone's share sheet.
     shareText: 'The lineup 👇',
   },

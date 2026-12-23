@@ -13,8 +13,11 @@ import { BUILDER_PATH } from '@/lib/site';
 
 // ?l= is the lineup (lib/lineupCodec.ts). ?e= marks the visitor's own
 // lineup, which the builder writes into the address as it changes so a
-// reload or Back keeps it: e=1 reopens it to check and share, e=pitch on
-// the pitch. A link without e= is one someone sent: it opens read-only.
+// reload keeps it: e=1 reopens it to check and share, e=pitch on the
+// pitch. A link without e= is one someone sent: it opens read-only. So
+// does an e= the browser tab didn't write (copied from someone's address
+// bar): the server can't tell, so the builder switches to the shared view
+// once it loads (components/builder/builderHistory.ts).
 export type BuilderSearchParams = { l?: string | string[]; e?: string | string[] };
 
 const sharedLineup = (searchParams: BuilderSearchParams) =>

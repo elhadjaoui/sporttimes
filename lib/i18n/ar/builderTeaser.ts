@@ -33,7 +33,7 @@ const builderTeaser: Dictionary['builderTeaser'] = {
     when: { day: 'الأحد', time: '18:30' },
     formatLabel: '5 ضد 5',
     matchday: 'يوم المباراة',
-    organisedOn: 'نظمت على SPORTTIMES',
+    organisedOn: 'تم التنظيم على SPORTTIMES',
   },
 };
 

@@ -17,14 +17,24 @@ export function demoStep(phase: DemoPhase): number {
   return phase === 'end' ? 2 : Math.min(phase, 2);
 }
 
-// One run, in ms from its start (the approved mockup's timings, the names
-// a little later so the graphic has come in before they land).
-const AT = { teams: 1600, firstName: 2050, perName: 170, sheet: 5200, posted: 6700, again: 9400 };
+// One run, in ms from its start (the approved mockup's timings). The
+// first name leaves once the graphic's entrance (0.7 s from `teams`,
+// BuilderDemo.module.css .gfx) is over, so it lands on a still target.
+const AT = { teams: 1600, firstName: 2300, perName: 170, sheet: 5200, posted: 6700, again: 9400 };
 // A name's flight; its row appears just before it lands.
 const FLIGHT = { move: 650, fade: 200, land: 600 };
-// The order the names leave the list: the first to team A, the next to
-// team B, and so on, as a fair split mixes the list up.
-const ORDER = [0, 5, 2, 7, 4, 1, 6, 3, 8, 9] as const;
+// The order the names leave the list (indices into the dictionary's ten
+// names): the first to team A, the next to team B, and so on, as a fair
+// split mixes the list up. lib/i18n/builderTeaser.test.ts checks it takes
+// every name once.
+export const ORDER = [0, 5, 2, 7, 4, 1, 6, 3, 8, 9] as const;
+
+// The two teams the graphic shows: the names in flight order, dealt in
+// turn, so name k of ORDER lands on row k/2 of team k%2.
+export function demoTeams(names: readonly string[]): [string[], string[]] {
+  const side = (team: 0 | 1) => ORDER.filter((_, k) => k % 2 === team).map((i) => names[i]);
+  return [side(0), side(1)];
+}
 
 // A line of the pasted list with its name wrapped, so the name's own box
 // is where it takes off from.
@@ -68,9 +78,10 @@ const GLYPHS = {
 // is a pill that moves, by transform only, from its line in the list to
 // its row in the graphic, both read with getBoundingClientRect.
 //
-// The graphic's rows are revealed by marking its <li>s (data-on) as the
-// names land: MatchdayGraphic draws each team's players as an <ol> of
-// <li>, in order.
+// The graphic's rows are revealed by marking them (data-on) as the names
+// land. MatchdayGraphic tags them for this: each team's list is
+// [data-roster], each row with a player [data-player] (in order), and the
+// name inside it [data-player-name].
 //
 // Decorative: aria-hidden, the caller gives screen readers a sentence.
 export default function BuilderDemo({
@@ -97,8 +108,7 @@ export default function BuilderDemo({
   // The graphic doesn't change while the demo plays, so it isn't rendered
   // again (its rows carry the reveal marks).
   const graphic = useMemo(() => {
-    const side = (team: 0 | 1) =>
-      ORDER.filter((_, k) => k % 2 === team).map((i) => d.names[i]);
+    const [a, b] = demoTeams(d.names);
     return (
       <MatchdayGraphic
         format="story"
@@ -107,8 +117,8 @@ export default function BuilderDemo({
         when={g.when}
         formatLabel={g.formatLabel}
         teams={[
-          { name: defaultTeamName('lime', locale), kit: 'lime', players: side(0) },
-          { name: defaultTeamName('white', locale), kit: 'white', players: side(1) },
+          { name: defaultTeamName('lime', locale), kit: 'lime', players: a },
+          { name: defaultTeamName('white', locale), kit: 'white', players: b },
         ]}
         labels={{ matchday: g.matchday, organisedOn: g.organisedOn }}
         dir={dir}
@@ -133,9 +143,11 @@ export default function BuilderDemo({
     const later = (ms: number, fn: () => void) => {
       timers.push(window.setTimeout(fn, ms));
     };
-    // Each team's rows in the graphic.
+    // Each team's player rows in the graphic.
     const rows = () =>
-      Array.from(gfx.querySelectorAll('ol'), (ol) => Array.from(ol.children) as HTMLElement[]);
+      Array.from(gfx.querySelectorAll('[data-roster]'), (roster) =>
+        Array.from(roster.querySelectorAll<HTMLElement>(':scope > [data-player]'))
+      );
 
     // Name `k` of the flight order leaves line `i` for its team's next row.
     const fly = (i: number, k: number) => {
@@ -143,7 +155,7 @@ export default function BuilderDemo({
       const from = line?.querySelector<HTMLElement>('[data-name]') ?? line;
       const row = rows()[k % 2]?.[Math.floor(k / 2)];
       if (!line || !from || !row) return;
-      const to = row.querySelector('bdi') ?? row;
+      const to = row.querySelector('[data-player-name]') ?? row;
 
       // Boxes in the window's own pixels (it may sit in a scaled parent).
       const box = win.getBoundingClientRect();

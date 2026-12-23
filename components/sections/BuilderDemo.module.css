@@ -189,15 +189,16 @@
 .graphic {
   --g-width: calc(230 * var(--du));
 }
-/* While the demo plays, each row waits for its name to land. */
-.demo:not([data-phase='end']) .gfx ol > li {
+/* While the demo plays, each player row waits for its name to land
+   (MatchdayGraphic's data-roster / data-player hooks). */
+.demo:not([data-phase='end']) .gfx [data-roster] > [data-player] {
   opacity: 0;
   transform: translateX(calc(-0.5em * var(--dir)));
   transition:
     opacity 0.35s,
     transform 0.35s;
 }
-.demo:not([data-phase='end']) .gfx ol > li[data-on] {
+.demo:not([data-phase='end']) .gfx [data-roster] > [data-player][data-on] {
   opacity: 1;
   transform: none;
 }

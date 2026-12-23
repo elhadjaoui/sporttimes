@@ -42,8 +42,9 @@ import {
 // no clip-path (the crest is an SVG shield), no `direction` (Arabic is
 // laid out mirrored by hand). The renderer measures and places text its
 // own way, so text boxes are sized and moved here to land where the
-// browser puts them (text(), lineBox()); /graphic-preview in dev shows
-// the HTML to compare with.
+// browser puts them (text(), lineBox()); to compare, the lineup builder's
+// check step draws the HTML graphic (components/lineup/MatchdayGraphic.tsx)
+// beside a Share that fetches this PNG.
 
 // The fonts, all TTF (the renderer can't read WOFF2): Anton for the
 // display text, Inter for the small text (a static 700 instance of

@@ -41,7 +41,8 @@ const bold = (text: string) => `*${text.replace(/\*/g, '')}*`;
 // The first line is the day and time and the place, or the format
 // ("5-a-side") when the lineup has neither. Open spots are left out, and
 // so is the bench line when nobody is on it. Arabic lists take the Arabic
-// comma.
+// comma; French puts a no-break space before each colon
+// ("*Équipe Lime* : …").
 export function whatsappText(
   lineup: Lineup,
   {
@@ -58,6 +59,7 @@ export function whatsappText(
   }
 ): string {
   const comma = locale === 'ar' ? '، ' : ', ';
+  const colon = locale === 'fr' ? '\u00A0:' : ':';
   const head =
     [lineup.time.trim(), lineup.place.trim()].filter(Boolean).join(' · ') ||
     formatLabel.replace(/\{n\}/g, String(lineup.format));
@@ -70,8 +72,13 @@ export function whatsappText(
     const kit = lineup.kits[team];
     const name = resolveTeamName(lineup.teams[team], kit, locale);
     const players = names(lineup.players[team]);
-    return `${KIT_EMOJI[kit]} ${bold(name)}:${players ? ` ${players}` : ''}`;
+    return `${KIT_EMOJI[kit]} ${bold(name)}${colon}${players ? ` ${players}` : ''}`;
   });
   const bench = names(lineup.substitutes);
-  return [`⚽ ${bold(head)}`, ...teams, ...(bench ? [`${bold(substitutes)}: ${bench}`] : []), link].join('\n');
+  return [
+    `⚽ ${bold(head)}`,
+    ...teams,
+    ...(bench ? [`${bold(substitutes)}${colon} ${bench}`] : []),
+    link,
+  ].join('\n');
 }

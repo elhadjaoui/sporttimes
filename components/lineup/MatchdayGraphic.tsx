@@ -362,11 +362,19 @@ function Lists({
                 {team.name}
               </span>
             </div>
-            <ol className={s.pl}>
+            {/* data-roster, data-player and data-player-name are hooks for
+                the homepage demo (BuilderDemo), which reveals the rows as
+                names land on them: each team's list, each row with a
+                player (not open spots, not "+N"), and the name itself. */}
+            <ol className={s.pl} data-roster="">
               {shown.map((name, i) => (
-                <li key={i} {...ar(name)}>
+                <li key={i} {...ar(name)} {...(name.trim() ? { 'data-player': '' } : {})}>
                   {numbered && <span className={s.no}>{String(i + 1).padStart(2, '0')}</span>}
-                  {name.trim() ? <bdi>{name.trim()}</bdi> : <span className={s.open}>—</span>}
+                  {name.trim() ? (
+                    <bdi data-player-name="">{name.trim()}</bdi>
+                  ) : (
+                    <span className={s.open}>—</span>
+                  )}
                 </li>
               ))}
               {extra > 0 && (

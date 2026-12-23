@@ -844,19 +844,20 @@
   height: 19px;
   flex: none;
 }
-/* Share's words and icon: the share sheet on touch screens, a download
-   with a mouse (as share() decides, on the same query). */
-.onMouse {
+/* Share's words and icon: a download with only a mouse, the share sheet
+   on any touch screen, an iPad with a trackpad included (as share()
+   decides, on the same query: useShareImage's touchScreen). */
+.onTouch {
   display: none;
 }
-@media (pointer: fine) {
-  .onTouch {
+@media (any-pointer: coarse) {
+  .onMouse {
     display: none;
   }
-  .onMouse {
+  .onTouch {
     display: inline;
   }
-  svg.onMouse {
+  svg.onTouch {
     display: block;
   }
 }

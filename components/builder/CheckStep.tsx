@@ -17,25 +17,12 @@ import {
 } from '@/lib/matchday';
 import AppCard from './AppCard';
 import Icon from './icons';
+import { touchScreen, useShareImage } from './useShareImage';
 import s from './Builder.module.css';
 
 // How long a status line ("Link copied.") and a button's "Copied" stay.
 const STATUS_MS = 5000;
 const COPIED_MS = 2500;
-
-// Computers download the image; phones and tablets get their share sheet.
-const finePointer = () => window.matchMedia('(pointer: fine)').matches;
-
-function download(blob: Blob, name: string) {
-  const href = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = href;
-  link.download = name;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(href), 1000);
-}
 
 const errorName = (error: unknown) => (error instanceof Error ? error.name : '');
 
@@ -81,17 +68,36 @@ export default function CheckStep({
   const id = useId();
   const [swapping, setSwapping] = useState(false);
   const [picked, setPicked] = useState<Slot | null>(null);
-  const [status, setStatus] = useState('');
+  // What happened, read out by the status line. Each message is a new
+  // node (its `n`), so the same words twice ("New teams.") are read twice.
+  const [status, setStatusState] = useState({ text: '', n: 0 });
+  const setStatus = useCallback(
+    (text: string) => setStatusState((current) => ({ text, n: current.n + 1 })),
+    []
+  );
   const [copied, setCopied] = useState<'whatsapp' | 'link' | null>(null);
-  // The text to copy by hand when the clipboard is blocked.
-  const [fallback, setFallback] = useState<string | null>(null);
-  const busy = useRef(false);
+  // The text to copy by hand when the clipboard is blocked; a new `n`
+  // each time, so a second blocked copy selects it again.
+  const [fallback, setFallback] = useState<{ text: string; n: number } | null>(null);
+  const fallbackRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
-    if (!status) return;
-    const timer = window.setTimeout(() => setStatus(''), STATUS_MS);
+    if (!status.text) return;
+    const n = status.n;
+    const timer = window.setTimeout(
+      () => setStatusState((current) => (current.n === n ? { text: '', n } : current)),
+      STATUS_MS
+    );
     return () => window.clearTimeout(timer);
   }, [status]);
+
+  // The text to copy by hand takes the focus, selected.
+  useEffect(() => {
+    const box = fallbackRef.current;
+    if (!fallback || !box) return;
+    box.focus();
+    box.select();
+  }, [fallback]);
 
   useEffect(() => {
     if (!copied) return;
@@ -102,37 +108,10 @@ export default function CheckStep({
   // A link or text made for an earlier lineup no longer describes this one.
   useEffect(() => setFallback(null), [encoded.value]);
 
-  // ---- The image: fetched from the PNG route when sharing, and ahead of
-  // that when the pointer or focus reaches Share. Kept per address, the
-  // last few only: an edited lineup is a new image.
-  const images = useRef(new Map<string, Promise<Blob>>());
-  const ready = useRef(new Set<string>());
-  const image = useCallback((path: string) => {
-    const cache = images.current;
-    let blob = cache.get(path);
-    if (!blob) {
-      blob = fetch(path).then((response) => {
-        if (!response.ok) throw new Error(`lineup image: ${response.status}`);
-        return response.blob();
-      });
-      cache.set(path, blob);
-      blob.then(
-        () => ready.current.add(path),
-        () => cache.delete(path)
-      );
-      for (const old of cache.keys()) {
-        if (cache.size <= 4) break;
-        cache.delete(old);
-        ready.current.delete(old);
-      }
-    }
-    return blob;
-  }, []);
-
+  // ---- The image of the selected tab (none on the Link tab), fetched
+  // ahead on touch screens (useShareImage).
   const imagePath = format === 'og' ? null : lineupImagePath(encoded.value, format, locale);
-  const prefetch = () => {
-    if (imagePath) image(imagePath).catch(() => {});
-  };
+  const image = useShareImage(imagePath);
 
   const link = () => lineupLink(encoded.value, locale, window.location.origin);
 
@@ -149,8 +128,10 @@ export default function CheckStep({
       setCopied(which);
       done(which, which === 'whatsapp' ? t.check.copied : t.check.linkCopied);
     } catch {
-      // Clipboard blocked (an old browser, an iframe): shown to copy by hand.
-      setFallback(text);
+      // Clipboard blocked (an old browser, an iframe): said, and shown
+      // selected to copy by hand.
+      setFallback((current) => ({ text, n: (current?.n ?? 0) + 1 }));
+      setStatus(t.check.copyBlocked);
     }
   };
 
@@ -166,12 +147,12 @@ export default function CheckStep({
     );
   const copyLink = () => copy(link(), 'link');
 
-  // Share: the image through the phone's share sheet, or downloaded on a
-  // computer and wherever files can't be shared. On the Link tab, the link.
+  // Share: the image through the share sheet on touch screens, or
+  // downloaded with a mouse and wherever files can't be shared. On the
+  // Link tab, the link.
   const share = async () => {
-    if (busy.current) return;
     if (!imagePath) {
-      if (!finePointer() && typeof navigator.share === 'function') {
+      if (touchScreen() && typeof navigator.share === 'function') {
         try {
           await navigator.share({ text: t.check.shareText, url: link() });
           done('link', '');
@@ -183,41 +164,17 @@ export default function CheckStep({
       }
       return;
     }
-    busy.current = true;
-    try {
-      if (!ready.current.has(imagePath)) setStatus(t.check.preparing);
-      let blob: Blob;
-      try {
-        blob = await image(imagePath);
-      } catch {
-        setStatus(t.check.failed);
-        return;
-      }
-      const name = `sporttimes-lineup-${format}.png`;
-      const file = new File([blob], name, { type: 'image/png' });
-      if (!finePointer() && navigator.canShare?.({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file] });
-          done('image', '');
-        } catch (error) {
-          const reason = errorName(error);
-          // Closed the share sheet: nothing happened.
-          if (reason === 'AbortError') setStatus('');
-          // The image took longer than the browser waits after a tap: it
-          // is ready now, so the next tap shares at once.
-          else if (reason === 'NotAllowedError') setStatus(t.check.tapAgain);
-          else {
-            download(blob, name);
-            done('download', t.check.downloaded);
-          }
-        }
-        return;
-      }
-      download(blob, name);
-      done('download', t.check.downloaded);
-    } finally {
-      busy.current = false;
-    }
+    const outcome = await image.share(`sporttimes-lineup-${format}.png`, () =>
+      setStatus(t.check.preparing)
+    );
+    if (outcome === 'shared') done('image', '');
+    else if (outcome === 'downloaded') done('download', t.check.downloaded);
+    // The image took longer than the browser waits after a tap: it is
+    // ready now, so the next tap shares at once.
+    else if (outcome === 'tap-again') setStatus(t.check.tapAgain);
+    else if (outcome === 'failed') setStatus(t.check.failed);
+    // Closed the share sheet: nothing happened.
+    else if (outcome === 'closed') setStatus('');
   };
 
   // ---- Swap: tap one name, then another.
@@ -408,9 +365,9 @@ export default function CheckStep({
           type="button"
           className={`btn btn-lime ${s.share}`}
           onClick={share}
-          onPointerEnter={prefetch}
-          onPointerDown={prefetch}
-          onFocus={prefetch}
+          onPointerEnter={image.prefetch}
+          onPointerDown={image.prefetch}
+          onFocus={image.prefetch}
         >
           {imagePath ? (
             <>
@@ -441,15 +398,16 @@ export default function CheckStep({
 
       <div className={s.more}>
         <p role="status" className={s.status}>
-          {status}
+          {status.text && <span key={status.n}>{status.text}</span>}
         </p>
         {fallback && (
           <label className={s.fallback}>
             <span>{t.check.copyHere}</span>
             <textarea
+              ref={fallbackRef}
               readOnly
-              value={fallback}
-              rows={Math.min(8, fallback.split('\n').length + 1)}
+              value={fallback.text}
+              rows={Math.min(8, fallback.text.split('\n').length + 1)}
               onFocus={(e) => e.currentTarget.select()}
             />
           </label>

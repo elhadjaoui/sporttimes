@@ -71,18 +71,27 @@ describe('whatsappText', () => {
     );
   });
 
-  it('writes French and Arabic, with the Arabic comma', () => {
-    const fr = whatsappText(lineup({ time: 'Dimanche 18:30', place: '' }), {
+  it('writes French with a no-break space before each colon, and Arabic with the Arabic comma', () => {
+    const fr = whatsappText(lineup({ time: 'Dimanche 18:30', place: '', substitutes: ['Karim'] }), {
       locale: 'fr',
       formatLabel: '{n} contre {n}',
       substitutes: 'Remplaçants',
       link: LINK,
     });
-    expect(fr.split('\n').slice(0, 3)).toEqual([
+    expect(fr.split('\n').slice(0, 4)).toEqual([
       '⚽ *Dimanche 18:30*',
-      '🟢 *Équipe Lime*: Yassine, Salma, Omar, Leo, Nabil',
-      '⚪ *Équipe Blanche*: Amin, Akram, Ali, Sam, Max',
+      '🟢 *Équipe Lime*\u00A0: Yassine, Salma, Omar, Leo, Nabil',
+      '⚪ *Équipe Blanche*\u00A0: Amin, Akram, Ali, Sam, Max',
+      '*Remplaçants*\u00A0: Karim',
     ]);
+    // An empty team keeps its colon, still after a no-break space.
+    const empty = whatsappText(lineup({ players: [['Yassine'], []] }), {
+      locale: 'fr',
+      formatLabel: '{n} contre {n}',
+      substitutes: 'Remplaçants',
+      link: LINK,
+    });
+    expect(empty.split('\n')[2]).toBe('⚪ *Équipe Blanche*\u00A0:');
     const ar = whatsappText(
       lineup({ time: 'الأحد 18:30', place: '', players: [['ياسين', 'أمين'], ['علي']] }),
       { locale: 'ar', formatLabel: '{n} ضد {n}', substitutes: 'احتياط', link: LINK }
