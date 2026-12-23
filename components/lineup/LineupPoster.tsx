@@ -4,8 +4,10 @@ import type { ReactNode } from 'react';
 // The matchday poster: night-pitch photo, a big title, the two teams, the
 // pitch, a footer line and the site. Used by the homepage teaser and the
 // builder page. Pass a LineupPitch with className="pitch-bare" as children
-// so the photo shows through it; the pitch fills the space left over.
-// Sizes are in cqw (% of the poster's width), so it scales as a whole.
+// so the photo shows through it. The pitch keeps its own proportions
+// (a whole pitch is tall), so the poster's height follows its content,
+// about 2:3. Sizes are in cqw (% of the poster's width), so it scales as
+// a whole.
 export default function LineupPoster({
   title,
   teams,
@@ -49,7 +51,6 @@ export default function LineupPoster({
         .poster {
           position: relative;
           width: 100%;
-          aspect-ratio: 4 / 5;
           overflow: hidden;
           border-radius: 6px;
           background: #0c0c0c;
@@ -64,8 +65,7 @@ export default function LineupPoster({
             radial-gradient(90% 60% at 50% 55%, rgba(5, 5, 5, 0) 0%, rgba(5, 5, 5, 0.5) 100%);
         }
         .poster-body {
-          position: absolute;
-          inset: 0;
+          position: relative;
           padding: 6.5cqw;
           display: flex;
           flex-direction: column;
@@ -94,9 +94,8 @@ export default function LineupPoster({
           color: var(--lime, #d4ff3a);
         }
         .poster-pitch {
-          flex: 1;
-          min-height: 0;
-          margin: 3cqw 0;
+          width: 76%;
+          margin: 4cqw auto;
         }
         .poster-foot {
           display: flex;

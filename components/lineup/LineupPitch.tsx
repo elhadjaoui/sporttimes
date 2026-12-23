@@ -80,8 +80,6 @@ export default function LineupPitch({
         .pitch-bare {
           background: none;
           border-radius: 0;
-          aspect-ratio: auto;
-          height: 100%;
         }
         .pitch-lines {
           position: absolute;
