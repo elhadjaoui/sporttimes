@@ -350,6 +350,10 @@ export default function LineupBuilder({
 
       <style jsx>{`
         .lb {
+          /* Above the fixed ambient layer (AmbientLayer, z-index 0), like
+             the other pages' content. */
+          position: relative;
+          z-index: 5;
           min-height: 100vh;
           padding: clamp(7rem, 14vh, 9rem) 0 clamp(4rem, 8vh, 6rem);
         }
@@ -364,6 +368,7 @@ export default function LineupBuilder({
         @media (min-width: 900px) {
           .lb-grid {
             grid-template-columns: minmax(0, 1fr) 400px;
+            grid-template-rows: auto 1fr;
             grid-template-areas: 'head board' 'side board';
             column-gap: 64px;
             align-items: start;
