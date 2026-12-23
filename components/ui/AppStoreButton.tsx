@@ -6,8 +6,9 @@ import { trackAppStoreClick, type CtaLocation } from '@/lib/analytics';
 import { appStoreUrl } from '@/lib/appStore';
 
 // The App Store button, tagged with where it sits on the site.
-//   lines    the two visible lines ("Free on the" / "App Store"); the button's
-//            accessible name is always `label`
+//   lines    the two visible lines ("Free on the" / "App Store"); they are
+//            the button's accessible name too, so what people see is what
+//            voice control and screen readers hear
 //   compact  one line ("Get the app") for the header; pass the text as `text`
 //            (falls back to `label`)
 //   describedBy  id of an element that describes the button (the header's
@@ -30,6 +31,10 @@ export default function AppStoreButton({
   describedBy?: string;
 }) {
   const twoLines = !compact && lines;
+  // "Gratuit sur l’" + "App Store" joins without a space.
+  const spoken = twoLines
+    ? `${lines[0]}${/[’']$/.test(lines[0]) ? '' : ' '}${lines[1]}`
+    : undefined;
   // The click is recorded on a layout-neutral wrapper, so the anchor stays a
   // plain link.
   return (
@@ -37,7 +42,7 @@ export default function AppStoreButton({
       <Button
         href={appStoreUrl(location)}
         variant="app"
-        ariaLabel={label}
+        ariaLabel={spoken}
         ariaDescribedBy={describedBy}
         className={clsx('justify-center', compact && 'btn-compact', className)}
       >

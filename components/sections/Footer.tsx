@@ -85,6 +85,7 @@ function SocialIcon({ name }: { name: Network }) {
     strokeWidth: 1.6,
     strokeLinecap: 'round' as const,
     strokeLinejoin: 'round' as const,
+    'aria-hidden': true,
   };
   switch (name) {
     case 'Instagram':

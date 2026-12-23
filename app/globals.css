@@ -184,6 +184,8 @@ html[dir='rtl'] .btn:hover i { transform: scaleX(-1) translateX(5px); }
 /* A lime outline vanishes on lime and paper: ink there. */
 .btn-dark:focus-visible,
 .btn-light-ghost:focus-visible,
+.sec-paper .btn-app:focus-visible,
+.sec-white .btn-app:focus-visible,
 .sec-paper .tlink:focus-visible,
 .sec-white .tlink:focus-visible,
 .sec-lime .tlink:focus-visible,
