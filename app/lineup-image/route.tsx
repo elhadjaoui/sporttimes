@@ -17,11 +17,14 @@ function drawable(lineup: Lineup): Lineup {
   };
 }
 
+// The words drawn on the poster besides the lineup's own.
+type Words = Parameters<typeof lineupImage>[1];
+
 // ImageResponse renders while its body streams, after the status and
 // headers are sent. So the image is rendered to the end here, and a
 // failure still gets an answer.
-async function png(lineup: Lineup, teams: [string, string], cache: string) {
-  const image = await lineupImage(lineup, { teams });
+async function png(lineup: Lineup, words: Words, cache: string) {
+  const image = await lineupImage(lineup, words);
   const buffer = await image.arrayBuffer();
   return new Response(buffer, {
     headers: { 'Content-Type': 'image/png', 'Cache-Control': cache },
@@ -29,30 +32,31 @@ async function png(lineup: Lineup, teams: [string, string], cache: string) {
 }
 
 // The builder's lineup as a PNG. ?l= is the lineup (lib/lineupCodec.ts),
-// ?hl= the page's language, for the default team names. A missing or
-// broken ?l= draws an empty 5v5.
+// ?hl= the page's language, for the poster's title and the default team
+// names. A missing or broken ?l= draws an empty 5v5.
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const hl = params.get('hl');
   const locale: Locale = LOCALES.includes(hl as Locale) ? (hl as Locale) : 'en';
   const t = getDictionary(locale).builder;
   const lineup = decodeLineup(params.get('l')) ?? emptyLineup();
-  const names = (l: Lineup): [string, string] => [
-    l.teams[0] || t.teamA,
-    l.teams[1] || t.teamB,
-  ];
+  const words = (l: Lineup): Words => ({
+    teams: [l.teams[0] || t.teamA, l.teams[1] || t.teamB],
+    title: t.posterTitle,
+    vs: t.vs,
+  });
   try {
     // The image is fully decided by its URL.
-    return await png(lineup, names(lineup), 'public, max-age=31536000, immutable');
+    return await png(lineup, words(lineup), 'public, max-age=31536000, immutable');
   } catch (error) {
     console.error('lineup-image: full lineup failed, drawing it without unsupported characters', error);
     try {
       const plain = drawable(lineup);
-      return await png(plain, names(plain), 'public, max-age=300');
+      return await png(plain, words(plain), 'public, max-age=300');
     } catch (error) {
       console.error('lineup-image: plain lineup failed, drawing an empty one', error);
       const empty = emptyLineup();
-      return await png(empty, names(empty), 'public, max-age=300');
+      return await png(empty, words(empty), 'public, max-age=300');
     }
   }
 }

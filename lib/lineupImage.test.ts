@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { getDictionary, type Locale } from '@/lib/i18n';
 import { emptyLineup, type Format, type Lineup } from '@/lib/lineup';
 import { encodeLineup } from '@/lib/lineupCodec';
 import { lineupImage } from '@/lib/lineupImage';
@@ -13,10 +14,28 @@ function lineupWith(format: Format, a: string, b: string, extra: Partial<Lineup>
   };
 }
 
-async function renders(lineup: Lineup, teams: [string, string] = ['Team A', 'Team B']) {
-  const res = await lineupImage(lineup, { teams });
+// The poster's title and vs, in the builder page's language.
+function posterWords(locale: Locale) {
+  const t = getDictionary(locale).builder;
+  return { title: t.posterTitle, vs: t.vs };
+}
+
+async function renders(
+  lineup: Lineup,
+  teams: [string, string] = ['Team A', 'Team B'],
+  locale: Locale = 'en'
+) {
+  const res = await lineupImage(lineup, { teams, ...posterWords(locale) });
   const buffer = await res.arrayBuffer();
   expect(buffer.byteLength).toBeGreaterThan(1000);
+  return new Uint8Array(buffer);
+}
+
+// A PNG's width and height, from its header.
+function pngSize(png: Uint8Array) {
+  expect([...png.subarray(0, 8)]).toEqual([137, 80, 78, 71, 13, 10, 26, 10]);
+  const header = new DataView(png.buffer, png.byteOffset + 16, 8);
+  return { width: header.getUint32(0), height: header.getUint32(4) };
 }
 
 describe('lineupImage', () => {
@@ -41,10 +60,32 @@ describe('lineupImage', () => {
   });
 });
 
+describe('the matchday poster', () => {
+  it('draws an English lineup as a 1200 × 630 PNG', async () => {
+    const lineup = lineupWith(5, 'Sam', 'Leo', { place: 'Pitch 2', time: 'Thursday 19:00' });
+    const png = await renders(lineup, ['Thursday FC', 'Bad Knees United'], 'en');
+    expect(pngSize(png)).toEqual({ width: 1200, height: 630 });
+  });
+
+  it('draws an Arabic lineup, title and all, as a 1200 × 630 PNG', async () => {
+    const lineup = lineupWith(5, 'يوسف', 'عبد الرحمن', { place: 'الملعب 2', time: 'الخميس 19:00' });
+    const png = await renders(lineup, ['نادي الخميس', 'الركب المتعبة'], 'ar');
+    expect(pngSize(png)).toEqual({ width: 1200, height: 630 });
+  });
+});
+
 describe('lineup-image route', () => {
   it('does not fall back for Arabic names', async () => {
     const lineup = lineupWith(5, 'يوسف', 'عبد الرحمن');
     const url = `http://localhost/lineup-image?l=${encodeLineup(lineup)}`;
+    const res = await GET(new Request(url));
+    expect(res.status).toBe(200);
+    expect(res.headers.get('Cache-Control')).toContain('max-age=31536000');
+  });
+
+  it('does not fall back for the Arabic poster', async () => {
+    const lineup = lineupWith(5, 'يوسف', 'Leo', { teams: ['نادي الخميس', ''] });
+    const url = `http://localhost/lineup-image?l=${encodeLineup(lineup)}&hl=ar`;
     const res = await GET(new Request(url));
     expect(res.status).toBe(200);
     expect(res.headers.get('Cache-Control')).toContain('max-age=31536000');
