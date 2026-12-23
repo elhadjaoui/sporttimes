@@ -36,7 +36,7 @@ export default function Download({
           {t.intro}
         </p>
         <div data-reveal-child>
-          <CtaGroup t={cta} location="closing" builderPath={builderPath} onLime />
+          <CtaGroup t={cta} location="closing" builderPath={builderPath} />
         </div>
       </div>
       <style jsx>{`

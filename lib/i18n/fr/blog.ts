@@ -6,7 +6,7 @@ const blog: Dictionary['blog'] = {
   index: {
     title: 'Guides foot pour joueurs et organisateurs — SPORTTIMES',
     description:
-      'Des guides pour les joueurs et les organisateurs : organiser un match de foot, remplir une compo, faire des équipes équilibrées et jouer chaque semaine.',
+      'Des guides pour les joueurs et les organisateurs : organiser un match de foot, remplir une compo, faire des équipes équilibrées et jouer chaque semaine.',
     heading: 'Des guides pour joueurs et organisateurs.',
     lede: 'Organiser un match, remplir la compo et faire jouer ton groupe chaque semaine.',
   },
@@ -31,7 +31,6 @@ const blog: Dictionary['blog'] = {
   },
   breadcrumbHome: 'Accueil',
   shareKicker: 'sporttimes.app/fr/blog',
-  shareAlt: 'Un guide SPORTTIMES',
   feedTitle: 'Blog SPORTTIMES',
 };
 

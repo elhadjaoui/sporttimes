@@ -31,7 +31,6 @@ const blog: Dictionary['blog'] = {
   },
   breadcrumbHome: 'الرئيسية',
   shareKicker: 'sporttimes.app/ar/blog',
-  shareAlt: 'دليل من SPORTTIMES',
   feedTitle: 'مدونة SPORTTIMES',
 };
 

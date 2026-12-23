@@ -87,7 +87,9 @@ export default function AppStoreButton({
             <AppleLogo />
             {twoLines ? (
               <span className="two">
-                <small>{lines[0]}</small> <b>{lines[1]}</b>
+                <small>{lines[0]}</small>
+                {/[\u2019']$/.test(lines[0]) ? null : ' '}
+                <b>{lines[1]}</b>
               </span>
             ) : (
               <span>{text ?? label}</span>

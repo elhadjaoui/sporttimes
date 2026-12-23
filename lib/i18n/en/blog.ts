@@ -35,7 +35,6 @@ const blog = {
   breadcrumbHome: 'Home',
   // Lime second line of an article's share image.
   shareKicker: 'sporttimes.app/blog',
-  shareAlt: 'A SPORTTIMES guide',
   feedTitle: 'SPORTTIMES blog',
 } as const;
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 // Each screen holds this long before the next one comes in.
 const HOLD_MS = 3000;
@@ -28,6 +28,7 @@ export default function ScreenCycle({
   delay?: number;
 }) {
   const [active, setActive] = useState(0);
+  const root = useRef<HTMLDivElement>(null);
   // The other shots mount after the first paint, so they don't compete
   // with the first image, and only when they will be shown: reduced motion
   // holds one screen and never downloads the rest.
@@ -39,21 +40,50 @@ export default function ScreenCycle({
       return;
     }
     setCycling(true);
+    // The screens turn only while the phone is on screen and the tab is
+    // visible; a hold is never cut short, it just waits.
     let timer: number | undefined;
-    const start = window.setTimeout(() => {
-      timer = window.setInterval(
-        () => setActive((i) => (i + 1) % shots.length),
-        HOLD_MS,
-      );
-    }, delay);
-    return () => {
+    let start: number | undefined;
+    let onScreen = true;
+    const tick = () => setActive((i) => (i + 1) % shots.length);
+    const stop = () => {
       window.clearTimeout(start);
       window.clearInterval(timer);
+      start = timer = undefined;
+    };
+    const play = (wait: number) => {
+      stop();
+      start = window.setTimeout(() => {
+        timer = window.setInterval(tick, HOLD_MS);
+      }, wait);
+    };
+    const sync = (wait = 0) => {
+      if (onScreen && !document.hidden) {
+        if (start === undefined && timer === undefined) play(wait);
+      } else {
+        stop();
+      }
+    };
+    const el = root.current;
+    const observer = el
+      ? new IntersectionObserver(([entry]) => {
+          onScreen = entry.isIntersecting;
+          sync(HOLD_MS);
+        })
+      : null;
+    if (el && observer) observer.observe(el);
+    const onVisibility = () => sync(HOLD_MS);
+    document.addEventListener("visibilitychange", onVisibility);
+    play(delay);
+    return () => {
+      stop();
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", onVisibility);
     };
   }, [shots.length, still, delay]);
 
   return (
-    <div className="screen-cycle">
+    <div ref={root} className="screen-cycle">
       {shots.map(
         (src, i) =>
           (cycling || i === 0 || i === active) && (

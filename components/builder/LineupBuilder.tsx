@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import MatchdayGraphic from '@/components/lineup/MatchdayGraphic';
-import { getLenis } from '@/hooks/useLenis';
+import { getLenis } from '@/lib/lenisInstance';
 import type { Dictionary, Locale } from '@/lib/i18n';
 import { dealTeams, emptyLineup, inTurn, namesText, type Lineup } from '@/lib/lineup';
 import { decodeLineup, encodeLineupFitted } from '@/lib/lineupCodec';

@@ -10,22 +10,18 @@ export const APP_STORE_QR_SRC = '/app-store-qr.svg';
 
 // Desktop visitors can't install from their computer: the QR code takes
 // the App Store link to their phone. Clicking it opens the store page.
-// `bare` shows the code alone, without the line beside it (the lime
-// closing, where it sits in the row of buttons).
 export default function AppStoreQr({
   t,
   location,
-  bare = false,
 }: {
   t: Dictionary['cta'];
   location: CtaLocation;
-  bare?: boolean;
 }) {
   return (
     <a
       href={appStoreUrl(location)}
       onClick={() => trackAppStoreClick(location)}
-      className="qr-link inline-flex items-center gap-4"
+      className="qr-link inline-flex items-center"
     >
       <span
         style={{
@@ -39,24 +35,11 @@ export default function AppStoreQr({
         <img
           src={APP_STORE_QR_SRC}
           alt={t.qrAlt}
-          width={bare ? 72 : 84}
-          height={bare ? 72 : 84}
+          width={72}
+          height={72}
           style={{ display: 'block' }}
         />
       </span>
-      {!bare && (
-        <span
-          className="font-body"
-          style={{
-            fontSize: 13,
-            lineHeight: 1.5,
-            color: 'rgba(245,245,240,0.66)',
-            maxWidth: '22ch',
-          }}
-        >
-          {t.qrLabel}
-        </span>
-      )}
     </a>
   );
 }

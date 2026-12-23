@@ -5,15 +5,10 @@ import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { getLenis, setLenis } from '@/lib/lenisInstance';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
-}
-
-let lenisInstance: Lenis | null = null;
-
-export function getLenis(): Lenis | null {
-  return lenisInstance;
 }
 
 const HASH_SETTLE_MS = 150;
@@ -70,7 +65,7 @@ export function useLenis() {
       smoothWheel: true,
       touchMultiplier: 1.4,
     });
-    lenisInstance = lenis;
+    setLenis(lenis);
 
     lenis.on('scroll', ScrollTrigger.update);
 
@@ -83,7 +78,7 @@ export function useLenis() {
     return () => {
       gsap.ticker.remove(raf);
       lenis.destroy();
-      lenisInstance = null;
+      setLenis(null);
     };
   }, []);
 

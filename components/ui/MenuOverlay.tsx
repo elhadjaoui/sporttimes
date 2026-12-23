@@ -5,7 +5,7 @@ import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import AppStoreButton from '@/components/ui/AppStoreButton';
 import { CloseIcon } from '@/components/ui/LanguageMenu';
 import NavLogo from '@/components/ui/NavLogo';
-import { getLenis } from '@/hooks/useLenis';
+import { getLenis } from '@/lib/lenisInstance';
 import { useModal } from '@/hooks/useModal';
 import { CHAPTERS } from '@/lib/constants';
 import type { Dictionary } from '@/lib/i18n';

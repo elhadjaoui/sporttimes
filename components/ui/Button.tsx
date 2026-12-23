@@ -3,16 +3,14 @@
 import type { MouseEvent, ReactNode } from 'react';
 import clsx from 'clsx';
 
-// lime        plain lime button (actions inside the lineup builder, 404)
+// lime        plain lime button (404)
 // app         the App Store button: lime, Apple logo, sheen sweep
 // dark        black, on lime sections
-// ghost       thin light outline, on dark sections
-// light-ghost thin ink outline, on paper / white sections
 // link        text link with a sliding arrow
-export type ButtonVariant = 'lime' | 'app' | 'dark' | 'ghost' | 'light-ghost' | 'link';
+export type ButtonVariant = 'lime' | 'app' | 'dark' | 'link';
 
-// The styles live in app/globals.css (.btn, .btn-app, ...), so the
-// builder's real <button>s can wear them too.
+// The styles live in app/globals.css (.btn, .btn-app, ...); the builder's
+// real <button>s wear .btn-lime and .btn-ghost directly.
 export function buttonClassName(variant: ButtonVariant = 'lime', className?: string) {
   return clsx(variant === 'link' ? 'tlink' : `btn btn-${variant}`, className);
 }
