@@ -6,9 +6,9 @@ import {
   blogLanguages,
   getArticles,
 } from '@/lib/blog';
-import { HOME_PATH, LOCALES, type Locale } from '@/lib/i18n';
+import { HOME_PATH, LOCALES, languageAlternates, type Locale } from '@/lib/i18n';
 import { HOME_LANGUAGES } from '@/lib/metadata';
-import { PRIVACY_UPDATED, SITE_URL, TERMS_UPDATED } from '@/lib/site';
+import { BUILDER_PATH, PRIVACY_UPDATED, SITE_URL, TERMS_UPDATED } from '@/lib/site';
 
 const url = (path: string) => `${SITE_URL}${path === '/' ? '' : path}`;
 
@@ -48,6 +48,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...LOCALES.map((locale) => ({
       url: url(HOME_PATH[locale]),
       alternates: alternates(HOME_LANGUAGES),
+    })),
+    ...LOCALES.map((locale) => ({
+      url: url(BUILDER_PATH[locale]),
+      alternates: alternates(languageAlternates(BUILDER_PATH)),
     })),
     ...LOCALES.flatMap((locale) => blogEntries(locale)),
     { url: url('/privacy'), lastModified: PRIVACY_UPDATED },

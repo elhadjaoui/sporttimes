@@ -1,0 +1,56 @@
+import type { Metadata } from 'next';
+import LineupBuilder from '@/components/builder/LineupBuilder';
+import Footer from '@/components/sections/Footer';
+import { blogHome } from '@/lib/blog';
+import { getDictionary, languageAlternates, type Locale } from '@/lib/i18n';
+import { decodeLineup, encodeLineup } from '@/lib/lineupCodec';
+import { pageMetadata } from '@/lib/metadata';
+import { BUILDER_PATH } from '@/lib/site';
+
+// What the builder's route files call (app/(en)/lineup-builder,
+// app/fr/createur-de-compo, app/ar/lineup-builder), so every language
+// builds the same page.
+
+export type BuilderSearchParams = { l?: string | string[] };
+
+const sharedLineup = (searchParams: BuilderSearchParams) =>
+  decodeLineup(typeof searchParams.l === 'string' ? searchParams.l : undefined);
+
+// A shared lineup previews as itself and stays out of search results: it
+// is someone's match, not a page. The plain builder is indexed and shares
+// the homepage's image in its language.
+export function builderMetadata(
+  locale: Locale,
+  searchParams: BuilderSearchParams
+): Metadata {
+  const t = getDictionary(locale).builder;
+  const shared = sharedLineup(searchParams);
+  const metadata = pageMetadata({
+    path: BUILDER_PATH[locale],
+    title: `${t.title} — SPORTTIMES`,
+    description: t.description,
+    image: shared
+      ? `/lineup-image?l=${encodeLineup(shared)}&hl=${locale}`
+      : locale === 'en'
+        ? undefined
+        : `/${locale}/opengraph-image`,
+    languages: languageAlternates(BUILDER_PATH),
+  });
+  return shared ? { ...metadata, robots: { index: false, follow: true } } : metadata;
+}
+
+export function BuilderRoute({
+  locale,
+  searchParams,
+}: {
+  locale: Locale;
+  searchParams: BuilderSearchParams;
+}) {
+  const dict = getDictionary(locale);
+  return (
+    <>
+      <LineupBuilder locale={locale} t={dict.builder} shared={sharedLineup(searchParams)} />
+      <Footer t={dict.footer} blogPath={blogHome(locale)} builderPath={BUILDER_PATH[locale]} />
+    </>
+  );
+}
