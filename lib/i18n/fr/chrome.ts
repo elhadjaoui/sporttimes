@@ -28,7 +28,7 @@ const chrome: Dictionary['chrome'] = {
     },
     'how-it-works': {
       name: 'LE PRINCIPE',
-      tagline: 'Trois étapes. Un lien.',
+      tagline: 'Quatre étapes. Un lien.',
     },
     builder: {
       name: 'CRÉATEUR DE COMPO',

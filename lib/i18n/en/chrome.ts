@@ -32,7 +32,7 @@ const chrome = {
     },
     'how-it-works': {
       name: 'HOW IT WORKS',
-      tagline: 'Three steps. One link.',
+      tagline: 'Four steps. One link.',
     },
     builder: {
       name: 'LINEUP BUILDER',

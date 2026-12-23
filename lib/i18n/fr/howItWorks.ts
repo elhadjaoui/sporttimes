@@ -3,26 +3,45 @@ import type { Dictionary } from '@/lib/i18n';
 const howItWorks: Dictionary['howItWorks'] = {
   progressLabel: 'Le principe',
   label: 'Le principe',
-  headline: { before: 'Trois étapes. ', accent: 'Un lien.' },
-  note: 'Fini de compter les pouces levés. L’app garde la compo, le groupe garde les vannes.',
-  stepsLabel: 'Le principe, en trois étapes',
+  headline: { before: 'Quatre étapes. ', accent: 'Un lien.' },
+  stepsLabel: 'Le principe, en quatre étapes',
   steps: [
     {
-      title: 'Crée ta communauté.',
-      body: 'Invite tout le monde avec un lien.',
-      phone: 'L’app SPORTTIMES juste après la création d’une communauté, avec le bouton Invite Members',
+      verb: 'Crée',
+      tail: 'ta communauté',
+      screen:
+        'L’app SPORTTIMES juste après la création d’une communauté, avec le bouton Invite Members. À côté : le lien d’invitation de la communauté et 23 membres qui la rejoignent.',
     },
     {
-      title: 'Publie le match.',
-      body: 'La compo se remplit toute seule.',
-      phone: 'Un match dans l’app SPORTTIMES : lieu, heure, communauté, format et la compo sur le terrain',
+      verb: 'Crée',
+      tail: 'un match',
+      screen:
+        'Un match dans l’app SPORTTIMES : lieu, heure, communauté, format et la compo sur le terrain. À côté : Terrain Est, jeudi à 19 h, 5 contre 5.',
     },
     {
-      title: 'Partage-la dans le groupe.',
-      body: 'Tout le monde sait qui vient.',
-      phone: 'L’écran de partage de la compo, avec le bouton Share',
+      verb: 'Publie',
+      tail: 'le match',
+      screen:
+        'Le match dans l’app SPORTTIMES, compo complète, 10 sur 10. À côté, les joueurs qui confirment un par un : Amin, Salma, Nabil.',
+    },
+    {
+      verb: 'Partage',
+      tail: 'la compo',
+      screen:
+        'L’écran de partage de la compo, avec le bouton Share. À côté : la compo postée dans un groupe WhatsApp, avec des réactions.',
     },
   ],
+  popups: {
+    link: 'sporttimes.app/c/the-campus',
+    avatars: ['YA', 'SA', 'NA'],
+    joined: { count: '+23', label: 'membres' },
+    place: '📍 Terrain Est',
+    time: 'Jeudi · 19 h',
+    format: '5 contre 5',
+    confirmed: ['Amin est partant', 'Salma est partante', 'Nabil est partant'],
+    sticker: { number: '10/10', caption: 'Compo complète. Personne à relancer.' },
+    chat: { day: 'Jeu', time: '19:00', message: 'La compo de jeudi ⚽' },
+  },
 };
 
 export default howItWorks;

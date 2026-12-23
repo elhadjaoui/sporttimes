@@ -28,7 +28,7 @@ const chrome: Dictionary['chrome'] = {
     },
     'how-it-works': {
       name: 'كيف يعمل',
-      tagline: 'ثلاث خطوات. رابط واحد.',
+      tagline: 'أربع خطوات. رابط واحد.',
     },
     builder: {
       name: 'صانع التشكيلة',
