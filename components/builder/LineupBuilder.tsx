@@ -1,557 +1,283 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import LineupPitch from '@/components/lineup/LineupPitch';
-import LineupPoster from '@/components/lineup/LineupPoster';
-import AppStoreButton from '@/components/ui/AppStoreButton';
-import { buttonClassName } from '@/components/ui/Button';
-import { trackLineupShare } from '@/lib/analytics';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
+import MatchdayGraphic from '@/components/lineup/MatchdayGraphic';
+import { getLenis } from '@/hooks/useLenis';
 import type { Dictionary, Locale } from '@/lib/i18n';
-import { fill } from '@/lib/i18n/fill';
-import {
-  emptyLineup,
-  filledCount,
-  FORMATS,
-  initial,
-  NAME_MAX,
-  withFormat,
-  type Lineup,
-} from '@/lib/lineup';
-import { decodeLineup, DETAIL_MAX, encodeLineup } from '@/lib/lineupCodec';
+import { dealTeams, emptyLineup, inTurn, namesText, type Lineup } from '@/lib/lineup';
+import { encodeLineupFitted } from '@/lib/lineupCodec';
+import { lineupGraphicData } from '@/lib/lineupGraphic';
+import { GRAPHIC_FORMATS, type GraphicFormat } from '@/lib/matchday';
+import { parseNames } from '@/lib/pasteNames';
 import { BUILDER_PATH } from '@/lib/site';
+import AppCard from './AppCard';
+import CheckStep from './CheckStep';
+import DetailsSheet from './DetailsSheet';
+import PasteStep from './PasteStep';
+import PitchStep from './PitchStep';
+import s from './Builder.module.css';
 
-// The visitor's own lineup survives a reload, in this browser only.
-// Storage can be blocked; the builder works without it.
-const DRAFT_KEY = 'sporttimes-lineup-draft';
+// Where the page opens: a lineup from a link (?l=) as it was sent
+// ('shared'), or the visitor's own lineup after a reload or Back (?l= with
+// e=1, or e=pitch for the pitch), or nothing: the paste box.
+export type BuilderStart = { lineup: Lineup | null; mode: 'shared' | 'check' | 'pitch' };
 
-function readDraft(): Lineup | null {
-  try {
-    return decodeLineup(localStorage.getItem(DRAFT_KEY));
-  } catch {
-    return null;
-  }
-}
+type Step = 'paste' | 'pitch' | 'check' | 'shared';
 
-function saveDraft(lineup: Lineup) {
-  try {
-    localStorage.setItem(DRAFT_KEY, encodeLineup(lineup));
-  } catch {
-    // Storage blocked: the draft is lost on reload, nothing else breaks.
-  }
-}
+// How long the address waits for the lineup to settle before it is
+// written there.
+const URL_DEBOUNCE_MS = 400;
 
-type SpotRef = { team: 0 | 1; index: number };
-
-// The lineup builder: pick a format, tap a spot, type a name, share the
-// link or the image. A shared link (`shared`) opens read-only, as it was
-// sent, with a way to make your own and a way to the app.
+// The lineup builder: paste the names from the group chat, make two random
+// teams, check the matchday graphic and share it; the details (team names,
+// kits, when, where) are optional. Or tap names onto an empty pitch.
+//
+// The graphic on screen is the share graphic itself (MatchdayGraphic, the
+// same design as the PNGs); no image is fetched until something is shared.
+// The lineup lives in the address (?l=…&e=1, replaced as it changes), so a
+// reload or Back keeps it; the link people receive has no e= and opens
+// read-only, as it was sent.
 export default function LineupBuilder({
   locale,
   t,
-  shared,
+  cta,
+  start,
 }: {
   locale: Locale;
   t: Dictionary['builder'];
-  shared: Lineup | null;
+  cta: Dictionary['cta'];
+  start: BuilderStart;
 }) {
-  const [lineup, setLineup] = useState<Lineup>(() => shared ?? emptyLineup());
-  const [viewing, setViewing] = useState(shared !== null);
-  const [editing, setEditing] = useState<SpotRef | null>(null);
-  const [draftLoaded, setDraftLoaded] = useState(false);
-  const [status, setStatus] = useState('');
-  const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
+  const path = BUILDER_PATH[locale];
+  const [step, setStep] = useState<Step>(() => (start.lineup ? start.mode : 'paste'));
+  const [lineup, setLineupState] = useState<Lineup>(() => start.lineup ?? emptyLineup());
+  const [text, setText] = useState(() =>
+    start.lineup && start.mode !== 'shared' ? namesText(start.lineup) : ''
+  );
+  // Where "Edit names" goes back to.
+  const [origin, setOrigin] = useState<'paste' | 'pitch'>(start.mode === 'pitch' ? 'pitch' : 'paste');
+  const [format, setFormat] = useState<GraphicFormat>('story');
+  const [detailsOpen, setDetailsOpen] = useState(false);
+  const [shared, setShared] = useState(false);
 
-  // A link made for an earlier lineup no longer describes this one.
-  useEffect(() => setFallbackUrl(null), [lineup]);
+  const setLineup = useCallback((update: (current: Lineup) => Lineup) => setLineupState(update), []);
+  const pasted = useMemo(() => parseNames(text), [text]);
+  const encoded = useMemo(() => encodeLineupFitted(lineup), [lineup]);
 
+  // The address follows the visitor's own lineup.
   useEffect(() => {
-    if (!shared) {
-      const draft = readDraft();
-      if (draft) setLineup(draft);
-    }
-    setDraftLoaded(true);
-  }, [shared]);
-
-  useEffect(() => {
-    if (draftLoaded && !viewing) saveDraft(lineup);
-  }, [draftLoaded, viewing, lineup]);
-
-  useEffect(() => {
-    if (!status) return;
-    const timer = window.setTimeout(() => setStatus(''), 2500);
-    return () => window.clearTimeout(timer);
-  }, [status]);
-
-  // Escape discards the edit; the input unmounting can still fire a blur
-  // in some browsers, which must not save.
-  const cancelEdit = useRef(false);
-  // The spot to hand focus back to once a keyboard edit closes.
-  const refocus = useRef<SpotRef | null>(null);
-
-  useEffect(() => {
-    if (editing || !refocus.current) return;
-    const { team, index } = refocus.current;
-    refocus.current = null;
-    document.querySelector<HTMLElement>(`[data-spot="${team}-${index}"]`)?.focus();
-  }, [editing]);
-
-  const teamName = (team: 0 | 1) => lineup.teams[team] || (team === 0 ? t.teamA : t.teamB);
-  const linkPath = () => `${BUILDER_PATH[locale]}?l=${encodeLineup(lineup)}`;
-
-  const setPlayer = ({ team, index }: SpotRef, name: string) =>
-    setLineup((current) => {
-      const players: [string[], string[]] = [[...current.players[0]], [...current.players[1]]];
-      players[team][index] = Array.from(name.trim()).slice(0, NAME_MAX).join('');
-      return { ...current, players };
-    });
-
-  const setTeam = (team: 0 | 1, name: string) =>
-    setLineup((current) => {
-      const teams: [string, string] = [current.teams[0], current.teams[1]];
-      teams[team] = name;
-      return { ...current, teams };
-    });
-
-  // Phones get their share sheet, so WhatsApp is one tap away; computers
-  // get the link on the clipboard, or shown to copy by hand.
-  const share = async () => {
-    const url = new URL(linkPath(), window.location.origin).toString();
-    trackLineupShare('link');
-    if (navigator.share && window.matchMedia('(pointer: coarse)').matches) {
-      try {
-        await navigator.share({ text: t.shareText, url });
-      } catch {
-        // The visitor closed the share sheet.
+    if (step !== 'check' && step !== 'pitch') return;
+    const timer = window.setTimeout(() => {
+      const url = `${path}?l=${encoded.value}&e=${step === 'pitch' ? 'pitch' : '1'}`;
+      if (window.location.pathname + window.location.search !== url) {
+        window.history.replaceState(null, '', url);
       }
-      return;
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setStatus(t.copied);
-    } catch {
-      setFallbackUrl(url);
-    }
+    }, URL_DEBOUNCE_MS);
+    return () => window.clearTimeout(timer);
+  }, [encoded.value, step, path]);
+
+  // A new step starts at the top, its heading focused, so screen readers
+  // and keyboards land where the page changed.
+  const heading = useRef<HTMLHeadingElement>(null);
+  const shownStep = useRef(step);
+  useEffect(() => {
+    if (shownStep.current === step) return;
+    shownStep.current = step;
+    const lenis = getLenis();
+    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+    else window.scrollTo(0, 0);
+    heading.current?.focus({ preventScroll: true });
+  }, [step]);
+
+  const makeTeams = () => {
+    setLineupState((current) => ({
+      ...current,
+      format: pasted.format,
+      players: dealTeams(pasted.players, pasted.format),
+      substitutes: pasted.substitutes,
+    }));
+    setOrigin('paste');
+    setStep('check');
   };
 
-  const download = async () => {
-    try {
-      const response = await fetch(`/lineup-image?l=${encodeLineup(lineup)}&hl=${locale}`);
-      if (!response.ok) throw new Error('image request failed');
-      const href = URL.createObjectURL(await response.blob());
-      const link = document.createElement('a');
-      link.href = href;
-      link.download = 'sporttimes-lineup.png';
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.setTimeout(() => URL.revokeObjectURL(href), 1000);
-      trackLineupShare('image');
-    } catch {
-      setStatus(t.downloadFailed);
-    }
+  const emptyPitch = () => {
+    setLineupState((current) => ({ ...emptyLineup(current.format), ...details(current) }));
+    setOrigin('pitch');
+    setStep('pitch');
   };
 
-  // Turns a shared lineup into the visitor's own copy, and drops ?l= so a
-  // reload keeps their edits.
+  const backToPaste = () => {
+    if (!text.trim()) setText(namesText(lineup));
+    setStep('paste');
+  };
+
+  // A shared lineup, started again from nothing.
   const makeOwn = () => {
-    setViewing(false);
-    window.history.replaceState(null, '', BUILDER_PATH[locale]);
+    window.history.replaceState(null, '', path);
+    setLineupState(emptyLineup());
+    setText('');
+    setOrigin('paste');
+    setStep('paste');
   };
 
+  const editShared = () => {
+    setText(namesText(lineup));
+    setOrigin('paste');
+    setStep('check');
+  };
 
-  // Inside LineupPitch, so styled by its global pitch-tap and pitch-input
-  // classes: this component's scoped styles don't reach JSX it hands over.
-  const renderSpot = (team: 0 | 1, index: number, name: string) =>
-    editing?.team === team && editing.index === index ? (
-      <input
-        autoFocus
-        className="pitch-input"
-        defaultValue={name}
-        maxLength={NAME_MAX}
-        aria-label={t.playerName}
-        onBlur={(e) => {
-          if (cancelEdit.current) cancelEdit.current = false;
-          else setPlayer({ team, index }, e.currentTarget.value);
-          setEditing(null);
-        }}
-        onKeyDown={(e) => {
-          if (e.key === 'Enter') {
-            refocus.current = { team, index };
-            e.currentTarget.blur();
-          }
-          if (e.key === 'Escape') {
-            cancelEdit.current = true;
-            refocus.current = { team, index };
-            setEditing(null);
-          }
-        }}
-      />
-    ) : (
-      <button
-        type="button"
-        className="pitch-tap"
-        data-spot={`${team}-${index}`}
-        onClick={() => {
-          cancelEdit.current = false;
-          refocus.current = null;
-          setEditing({ team, index });
-        }}
-        aria-label={name ? fill(t.editSpot, { name }) : t.openSpot}
-      >
-        {name ? (
-          <>
-            <span className="pitch-avatar" aria-hidden>
-              {initial(name)}
-            </span>
-            <span className="pitch-name">{name}</span>
-          </>
-        ) : (
-          <span className="pitch-open" aria-hidden>
-            +
-          </span>
-        )}
-      </button>
-    );
-
-  const headline = viewing ? t.sharedHeadline : t.headline;
-  // The poster's last line is the match's place and time. While editing,
-  // an empty one shows what goes there; a shared lineup without them
-  // leaves it empty.
-  const details = [lineup.place, lineup.time].filter(Boolean).join(' · ');
-  const footer = details || (viewing ? '' : `${t.place} · ${t.time}`);
+  // What the graphic shows: while pasting, the names read so far, dealt in
+  // turn (wide screens show it beside the box); otherwise the lineup.
+  const shown: Lineup =
+    step === 'paste'
+      ? {
+          ...lineup,
+          format: pasted.format,
+          players: inTurn(pasted.players, pasted.format),
+          substitutes: pasted.substitutes,
+        }
+      : lineup;
+  const graphicFormat: GraphicFormat = step === 'check' ? format : 'story';
+  const graphic = lineupGraphicData(shown, { locale, format: graphicFormat }, t.graphic);
+  // The graphic, with Story · Post · Link above it while checking. In the
+  // page's order right after the heading where it comes first on a phone
+  // (checking, a shared lineup), so Tab meets the tabs before the actions;
+  // after the box or the pitch otherwise. Wide screens place it in its
+  // own column either way.
+  const panel = (
+    <div className={s.gfx}>
+      {step === 'check' && <FormatTabs t={t} format={format} onFormat={setFormat} />}
+      <div className={s.shot} data-format={graphicFormat}>
+        <div className={s.shotIn}>
+          <MatchdayGraphic {...graphic} className={s.graphic} />
+        </div>
+      </div>
+    </div>
+  );
 
   return (
-    <main className="lb" data-palette="hero">
-      <div className="lb-grid">
-        <div className="lb-head">
-          <div className="mono-eyebrow">{t.label}</div>
-          <h1 className="headline-display lb-title">
-            {headline.before}
-            <em>{headline.accent}</em>
-          </h1>
-          <p className="lb-intro">{viewing ? t.sharedIntro : t.intro}</p>
-        </div>
-
-        {/* The board is the matchday poster the visitor will share. */}
-        <div className="lb-board">
-          <LineupPoster
-            title={t.posterTitle}
-            titleAs="h2"
-            teams={{ a: teamName(0), b: teamName(1), vs: t.vs }}
-            footer={footer}
-          >
-            <LineupPitch
-              className="pitch-bare"
-              lineup={lineup}
-              openLabel={t.openSpot}
-              renderSpot={viewing ? undefined : renderSpot}
+    <>
+      <main className={s.page}>
+        <div className={s.grid} data-step={step} data-format={graphicFormat}>
+          {step === 'paste' && (
+            <PasteStep
+              t={t}
+              locale={locale}
+              text={text}
+              onText={setText}
+              pasted={pasted}
+              onMakeTeams={makeTeams}
+              onEmptyPitch={emptyPitch}
+              headingRef={heading}
             />
-          </LineupPoster>
-          <div className="lb-count">
-            {fill(t.filled, { count: filledCount(lineup), total: lineup.format * 2 })}
-          </div>
-        </div>
-
-        <div className="lb-side">
-          {!viewing && (
+          )}
+          {step === 'pitch' && (
+            <PitchStep
+              t={t}
+              lineup={lineup}
+              setLineup={setLineup}
+              onDone={() => setStep('check')}
+              onPaste={backToPaste}
+              headingRef={heading}
+            />
+          )}
+          {step === 'check' && (
+            <CheckStep
+              t={t}
+              cta={cta}
+              locale={locale}
+              lineup={lineup}
+              setLineup={setLineup}
+              format={format}
+              encoded={encoded}
+              backLabel={origin === 'pitch' ? t.check.editPitch : t.check.editNames}
+              onBack={origin === 'pitch' ? () => setStep('pitch') : backToPaste}
+              onDetails={() => setDetailsOpen(true)}
+              detailsOpen={detailsOpen}
+              shared={shared}
+              onShared={() => setShared(true)}
+              headingRef={heading}
+              panel={panel}
+            />
+          )}
+          {step === 'shared' && (
             <>
-              <fieldset className="lb-field">
-                <legend className="lb-label">{t.format}</legend>
-                <div className="lb-formats">
-                  {FORMATS.map((n) => (
-                    <button
-                      key={n}
-                      type="button"
-                      className="lb-format"
-                      aria-pressed={lineup.format === n}
-                      onClick={() => setLineup((current) => withFormat(current, n))}
-                    >
-                      {fill(t.formatOption, { n })}
-                    </button>
-                  ))}
-                </div>
-              </fieldset>
-              <div className="lb-row">
-                {([0, 1] as const).map((team) => (
-                  <label key={team} className="lb-field">
-                    <span className="lb-label">
-                      <span className={`lb-dot lb-dot-${team}`} aria-hidden />
-                      {t.teamName}
-                    </span>
-                    <input
-                      className="lb-text"
-                      value={lineup.teams[team]}
-                      placeholder={team === 0 ? t.teamA : t.teamB}
-                      maxLength={NAME_MAX}
-                      onChange={(e) => setTeam(team, e.target.value)}
-                    />
-                  </label>
-                ))}
+              <div className={s.head}>
+                <p className="mono-eyebrow">{t.label}</p>
+                <h1 ref={heading} tabIndex={-1} className={`headline-display ${s.title}`}>
+                  {t.shared.headline.before}
+                  <em>{t.shared.headline.accent}</em>
+                </h1>
+                <p className={s.intro}>{t.shared.intro}</p>
               </div>
-              <div className="lb-row">
-                <label className="lb-field">
-                  <span className="lb-label">{t.place}</span>
-                  <input
-                    className="lb-text"
-                    value={lineup.place}
-                    placeholder={t.placePlaceholder}
-                    maxLength={DETAIL_MAX}
-                    onChange={(e) => {
-                      const place = e.target.value;
-                      setLineup((current) => ({ ...current, place }));
-                    }}
-                  />
-                </label>
-                <label className="lb-field">
-                  <span className="lb-label">{t.time}</span>
-                  <input
-                    className="lb-text"
-                    value={lineup.time}
-                    placeholder={t.timePlaceholder}
-                    maxLength={DETAIL_MAX}
-                    onChange={(e) => {
-                      const time = e.target.value;
-                      setLineup((current) => ({ ...current, time }));
-                    }}
-                  />
-                </label>
+              {panel}
+              <div className={`${s.actions} ${s.sharedActions}`}>
+                <button type="button" className={`btn btn-lime ${s.share}`} onClick={makeOwn}>
+                  {t.shared.makeOwn}
+                  <i aria-hidden="true">→</i>
+                </button>
+                <button type="button" className={s.textBtn} onClick={editShared}>
+                  {t.shared.editThis}
+                </button>
+              </div>
+              <div className={s.more}>
+                <AppCard t={t} cta={cta} location="builder" />
               </div>
             </>
           )}
 
-          <div className="lb-actions">
-            {viewing ? (
-              <button type="button" className={buttonClassName('lime')} onClick={makeOwn}>
-                {t.makeOwn}
-              </button>
-            ) : (
-              <button type="button" className={buttonClassName('lime')} onClick={share}>
-                {t.share}
-              </button>
-            )}
-            <button type="button" className={buttonClassName('ghost')} onClick={download}>
-              {t.download}
-            </button>
-            {!viewing && (
-              <button
-                type="button"
-                className={buttonClassName('ghost')}
-                onClick={() => setLineup(emptyLineup(lineup.format))}
-              >
-                {t.clear}
-              </button>
-            )}
-          </div>
-          <p className="lb-status" role="status">
-            {status}
-          </p>
-          {fallbackUrl && (
-            <label className="lb-field">
-              <span className="lb-label">{t.copyLink}</span>
-              <input
-                className="lb-text"
-                readOnly
-                value={fallbackUrl}
-                onFocus={(e) => e.currentTarget.select()}
-              />
-            </label>
-          )}
-          <div className="lb-app">
-            <AppStoreButton location="builder" label={t.runInApp} compact />
-          </div>
+          {(step === 'paste' || step === 'pitch') && panel}
         </div>
-      </div>
+      </main>
 
-      <style jsx>{`
-        .lb {
-          /* Above the fixed grain overlay, like the other pages' content. */
-          position: relative;
-          z-index: 5;
-          min-height: 100vh;
-          padding: clamp(7rem, 14vh, 9rem) 0 clamp(4rem, 8vh, 6rem);
-        }
-        /* Phones: the head, the poster, then the controls. Wide screens:
-           head and controls on the start side, the poster on the end side. */
-        .lb-grid {
-          max-width: 1160px;
-          margin: 0 auto;
-          padding: 0 clamp(20px, 4vw, 64px);
-          display: grid;
-          grid-template-columns: minmax(0, 1fr);
-          grid-template-areas: 'head' 'board' 'side';
-          gap: 36px;
-        }
-        @media (min-width: 980px) {
-          .lb-grid {
-            grid-template-columns: minmax(0, 1fr) 420px;
-            grid-template-rows: auto 1fr;
-            grid-template-areas: 'head board' 'side board';
-            column-gap: clamp(48px, 6vw, 96px);
-            row-gap: 40px;
-            align-items: start;
-          }
-        }
-        .lb-head {
-          grid-area: head;
-          display: flex;
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 16px;
-        }
-        .lb-title {
-          margin: 0;
-          font-size: clamp(3rem, 13vw, 4.75rem);
-          color: var(--ink);
-        }
-        @media (min-width: 980px) {
-          .lb-title {
-            font-size: clamp(4rem, 6.2vw, 5.5rem);
-          }
-        }
-        .lb-intro {
-          margin: 0;
-          max-width: 44ch;
-          font-family: var(--font-body), Inter, sans-serif;
-          font-size: 18px;
-          line-height: 1.5;
-          color: rgba(245, 245, 240, 0.66);
-        }
-        .lb-board {
-          grid-area: board;
-          width: min(100%, 420px);
-          display: flex;
-          flex-direction: column;
-          gap: 14px;
-        }
-        /* The names on the poster's pitch stay readable on a phone. */
-        .lb-board :global(.pitch-name) {
-          font-size: max(10px, calc(var(--s) * 0.3));
-        }
-        .lb-side {
-          grid-area: side;
-          max-width: 560px;
-          display: flex;
-          flex-direction: column;
-          gap: 22px;
-        }
-        .lb-field {
-          min-width: 0;
-          display: flex;
-          flex-direction: column;
-          margin: 0;
-          padding: 0;
-          border: 0;
-        }
-        .lb-label,
-        .lb-count {
-          font-family: var(--font-body), Inter, sans-serif;
-          font-weight: 600;
-          font-size: 12px;
-          letter-spacing: 0.14em;
-          text-transform: uppercase;
-          color: rgba(245, 245, 240, 0.66);
-        }
-        .lb-label {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          margin-bottom: 10px;
-          padding: 0;
-        }
-        .lb-formats {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 8px;
-        }
-        .lb-format {
-          min-width: 64px;
-          min-height: 44px;
-          padding: 10px 16px;
-          border-radius: 10px;
-          border: 1px solid rgba(245, 245, 240, 0.28);
-          background: transparent;
-          color: var(--ink);
-          font-family: var(--font-body), Inter, sans-serif;
-          font-weight: 700;
-          font-size: 15px;
-          cursor: pointer;
-          transition:
-            border-color 0.2s,
-            background-color 0.2s;
-        }
-        .lb-format:hover {
-          border-color: rgba(245, 245, 240, 0.5);
-        }
-        .lb-format[aria-pressed='true'] {
-          background: var(--lime);
-          border-color: var(--lime);
-          color: #050505;
-        }
-        .lb-format:focus-visible {
-          outline: 2px solid var(--lime);
-          outline-offset: 2px;
-        }
-        .lb-row {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 12px;
-        }
-        .lb-row .lb-field {
-          flex: 1 1 160px;
-        }
-        /* 16px so iOS doesn't zoom. */
-        .lb-text {
-          width: 100%;
-          min-height: 44px;
-          padding: 13px 18px;
-          border-radius: 10px;
-          border: 1px solid rgba(245, 245, 240, 0.12);
-          background: rgba(245, 245, 240, 0.04);
-          color: var(--ink);
-          font-family: var(--font-body), Inter, sans-serif;
-          font-size: 16px;
-          outline: none;
-          transition:
-            border-color 0.2s,
-            box-shadow 0.2s;
-        }
-        .lb-text::placeholder {
-          color: rgba(245, 245, 240, 0.45);
-        }
-        .lb-text:focus {
-          border-color: var(--lime);
-          box-shadow: 0 0 0 1px var(--lime);
-        }
-        .lb-dot {
-          display: inline-block;
-          width: 10px;
-          height: 10px;
-          border-radius: 50%;
-        }
-        .lb-dot-0 {
-          background: var(--lime);
-        }
-        .lb-dot-1 {
-          background: #f5f5f0;
-        }
-        .lb-actions {
-          display: flex;
-          flex-wrap: wrap;
-          gap: 10px;
-          margin-top: 6px;
-        }
-        .lb-status {
-          min-height: 1.5em;
-          margin: -10px 0 0;
-          font-family: var(--font-body), Inter, sans-serif;
-          font-size: 14px;
-          color: var(--lime);
-        }
-        .lb-app {
-          padding-top: 22px;
-          border-top: 1px solid rgba(245, 245, 240, 0.12);
-        }
-      `}</style>
-    </main>
+      {/* Outside <main>, whose stacking keeps it under the header. */}
+      <DetailsSheet
+        open={detailsOpen}
+        t={t}
+        locale={locale}
+        lineup={lineup}
+        setLineup={setLineup}
+        onClose={() => setDetailsOpen(false)}
+      />
+    </>
+  );
+}
+
+// The details a lineup keeps when its players start again.
+function details(lineup: Lineup): Partial<Lineup> {
+  const { teams, kits, place, time, style, layout } = lineup;
+  return { teams, kits, place, time, style, layout };
+}
+
+// Story · Post · Link above the graphic: which image it is, and which one
+// Share sends (the Link tab shares the link, whose preview it shows).
+function FormatTabs({
+  t,
+  format,
+  onFormat,
+}: {
+  t: Dictionary['builder'];
+  format: GraphicFormat;
+  onFormat: (format: GraphicFormat) => void;
+}) {
+  const id = useId();
+  return (
+    <fieldset className={`${s.pick} ${s.tabs}`}>
+      <legend className="sr-only">{t.check.view}</legend>
+      <div className={s.seg}>
+        {GRAPHIC_FORMATS.map((option) => (
+          <label key={option} data-on={format === option ? '' : undefined}>
+            <input
+              type="radio"
+              name={`${id}-format`}
+              value={option}
+              checked={format === option}
+              onChange={() => onFormat(option)}
+            />
+            {t.check.formats[option]}
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }

@@ -1,0 +1,1282 @@
+/* The lineup builder (LineupBuilder.tsx and its steps), from the approved
+   mockup (direction-v3c.html, "The lineup builder: paste, check, share"):
+   the paste box and the details sheet are paper, checking and sharing is
+   dark. Phones follow the mockup's screens; wide screens put the steps on
+   the start side and the graphic, sticky, on the end side.
+
+   The grid's areas: head, main (paste box, pitch), gfx (the graphic),
+   tools (Shuffle, Swap, Details, style, layout), swap (the names to swap),
+   actions (Share, Copy) and more (what happened, notes, the app card).
+   Rows have no gap: each area brings its own top margin, so an empty
+   area takes no room. */
+
+.page {
+  /* Above the fixed grain overlay, like the other pages' content. */
+  position: relative;
+  z-index: 5;
+  min-height: 100vh;
+  padding: 84px 0 56px;
+  color: var(--ink-light);
+}
+@media (min-width: 1024px) {
+  .page {
+    padding: 128px 0 96px;
+  }
+}
+
+.grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 14px;
+  align-items: start;
+}
+@media (min-width: 768px) {
+  .grid {
+    padding: 0 clamp(24px, 4vw, 64px);
+  }
+}
+
+.grid[data-step='paste'],
+.grid[data-step='pitch'] {
+  grid-template-areas: 'head' 'main' 'gfx';
+}
+.grid[data-step='shared'] {
+  grid-template-areas: 'head' 'gfx' 'actions' 'more';
+}
+/* Phones, checking: the tools in a column beside the Story or the Post,
+   as a story editor has them, so Share is on the first screen. The link
+   preview is wide: tools under it. */
+.grid[data-step='check'] {
+  grid-template-columns: minmax(0, 1fr) 132px;
+  grid-template-areas: 'head head' 'gfx tools' 'swap swap' 'actions actions' 'more more';
+}
+.grid[data-step='check'][data-format='og'] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'head' 'gfx' 'tools' 'swap' 'actions' 'more';
+}
+@media (min-width: 1024px) {
+  .grid[data-step][data-format] {
+    grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto 1fr;
+    grid-template-areas: 'head gfx' 'main gfx' 'tools gfx' 'swap gfx' 'actions gfx' 'more gfx';
+    column-gap: clamp(48px, 7vw, 120px);
+  }
+}
+
+.head {
+  grid-area: head;
+  min-width: 0;
+}
+.main {
+  grid-area: main;
+  min-width: 0;
+  margin-top: 22px;
+}
+.gfx {
+  grid-area: gfx;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.tools {
+  grid-area: tools;
+  min-width: 0;
+}
+.swap {
+  grid-area: swap;
+  min-width: 0;
+}
+.actions {
+  grid-area: actions;
+  min-width: 0;
+}
+.more {
+  grid-area: more;
+  min-width: 0;
+}
+
+/* ---- Heads ---- */
+
+.title {
+  margin: 12px 0 0;
+  font-size: clamp(2.75rem, 12vw, 4.75rem);
+  color: var(--ink-light);
+}
+/* Focus lands here when a step opens; it isn't a control. */
+.title:focus {
+  outline: none;
+}
+.intro {
+  margin: 14px 0 0;
+  max-width: 42ch;
+  font: 400 17px/1.5 var(--font-body), Inter, system-ui, sans-serif;
+  color: rgba(245, 245, 240, 0.68);
+}
+@media (min-width: 1024px) {
+  .title {
+    font-size: clamp(3.5rem, 5.4vw, 5rem);
+  }
+}
+
+/* Checking on a phone: a back link and a one-line title, so the graphic
+   and Share fit the first screen. */
+.headCheck .title {
+  margin-top: 6px;
+  font-size: 30px;
+}
+.wideOnly {
+  display: none;
+}
+@media (min-width: 1024px) {
+  .headCheck .title {
+    margin-top: 14px;
+    font-size: clamp(3.5rem, 5.4vw, 5rem);
+  }
+  .wideOnly {
+    display: block;
+  }
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  margin: -10px 0 -8px;
+  margin-inline-start: -6px;
+  padding: 0 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: rgba(245, 245, 240, 0.72);
+  font: 600 14px var(--font-body), Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+.back svg {
+  width: 18px;
+  height: 18px;
+}
+:global(html[dir='rtl']) .back svg {
+  transform: scaleX(-1);
+}
+.back:hover {
+  color: var(--ink-light);
+}
+
+/* ---- Focus: lime on dark, ink on paper ---- */
+
+.back:focus-visible,
+.tool:focus-visible,
+.name:focus-visible,
+.textBtn:focus-visible,
+.formatBtn:focus-visible,
+.altDark:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+/* ---- Step 1: the paste box (paper) ---- */
+
+.card {
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--paper-bg);
+  color: var(--night);
+}
+@media (min-width: 768px) {
+  .card {
+    padding: 28px;
+    border-radius: 24px;
+  }
+}
+.cardLabel {
+  display: block;
+  margin-bottom: 12px;
+  font: 500 15px/1.45 var(--font-body), Inter, system-ui, sans-serif;
+  color: rgba(11, 11, 11, 0.72);
+}
+.boxWrap {
+  position: relative;
+}
+/* 16px so iOS doesn't zoom in. */
+.box {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 236px;
+  margin: 0;
+  padding: 12px 14px 56px;
+  border: 1.5px solid var(--night);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--night);
+  font: 500 16px/1.6 var(--font-body), Inter, system-ui, sans-serif;
+  resize: vertical;
+  outline: none;
+}
+@media (min-width: 1024px) {
+  .box {
+    min-height: 300px;
+  }
+}
+.box::placeholder {
+  color: rgba(11, 11, 11, 0.38);
+}
+.box:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 2px;
+}
+.box[aria-invalid='true'] {
+  border-color: #b42318;
+}
+/* "Try an example" while the box is empty, "Clear" once it isn't. */
+.boxAction {
+  position: absolute;
+  inset-inline-end: 10px;
+  bottom: 10px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1.5px solid var(--night);
+  border-radius: 999px;
+  background: var(--paper-bg);
+  color: var(--night);
+  font: 700 13px var(--font-body), Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+/* A 44px target around the 36px chip. */
+.boxAction::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+.boxAction:hover {
+  background: var(--lime);
+}
+.boxAction:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 2px;
+}
+
+/* "✓ 10 players · 5-a-side, two teams of 5" */
+.found {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-height: 28px;
+  margin: 14px 0;
+  font: 700 13px/1.3 var(--font-body), Inter, system-ui, sans-serif;
+}
+.pill {
+  white-space: nowrap;
+  padding: 4px 10px;
+  border: 1.5px solid var(--night);
+  border-radius: 999px;
+  background: var(--lime);
+}
+.foundText {
+  font-weight: 600;
+  color: rgba(11, 11, 11, 0.78);
+}
+.foundWarn {
+  font-weight: 700;
+  color: #b42318;
+}
+.error {
+  margin: -6px 0 14px;
+  font: 600 14px/1.4 var(--font-body), Inter, system-ui, sans-serif;
+  color: #b42318;
+}
+
+/* The big buttons: black with lime text on paper (the mockup's .big.k),
+   lime on dark. */
+.make {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--night);
+  color: var(--lime);
+  font: 700 16px var(--font-body), Inter, system-ui, sans-serif;
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.make:active {
+  transform: scale(0.98);
+}
+.make:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 3px;
+}
+.make i {
+  font-style: normal;
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.make:hover i {
+  transform: translateX(4px);
+}
+:global(html[dir='rtl']) .make i {
+  transform: scaleX(-1);
+}
+:global(html[dir='rtl']) .make:hover i {
+  transform: scaleX(-1) translateX(4px);
+}
+.makeLime {
+  background: var(--lime);
+  color: var(--night);
+}
+.makeLime:focus-visible {
+  outline-color: var(--lime);
+}
+
+.alt {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin: 6px auto 0;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: rgba(11, 11, 11, 0.62);
+  font: 600 14px var(--font-body), Inter, system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.alt:hover {
+  color: var(--night);
+}
+.alt:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 2px;
+}
+.altDark {
+  color: rgba(245, 245, 240, 0.66);
+}
+.altDark:hover {
+  color: var(--ink-light);
+}
+
+/* ---- The empty pitch ---- */
+
+.formats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.formatBtn {
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(245, 245, 240, 0.28);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-light);
+  font: 700 15px var(--font-body), Inter, system-ui, sans-serif;
+  cursor: pointer;
+}
+.formatBtn:hover {
+  border-color: rgba(245, 245, 240, 0.5);
+}
+.formatBtn[aria-pressed='true'] {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--night);
+}
+.pitchWrap {
+  width: min(100%, 400px);
+  margin: 18px 0 0;
+}
+/* Wide screens: the whole pitch in view, under the format buttons. */
+@media (min-width: 1024px) {
+  .pitchWrap {
+    width: min(100%, 360px, calc((100vh - 400px) * 68 / 105));
+    width: min(100%, 360px, calc((100svh - 400px) * 68 / 105));
+    min-width: 260px;
+  }
+}
+.count {
+  margin: 12px 0 16px;
+  font: 600 12px var(--font-body), Inter, system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 240, 0.66);
+}
+
+/* ---- The graphic ---- */
+
+/* The graphic's width (--shot-w, on .gfx so the tabs above it match):
+   the whole column, or less where its height would push Share off a
+   phone's first screen (or a laptop's). svh where the browser has it.
+   It also gives MatchdayGraphic its unit where container query units are
+   missing. */
+.gfx {
+  --shot-w: 100%;
+}
+.shot {
+  width: var(--shot-w);
+  container-type: inline-size;
+}
+.grid[data-step='check'][data-format='story'] .gfx {
+  --shot-w: min(100%, max(168px, calc((100vh - 300px) * 9 / 16)));
+  --shot-w: min(100%, max(168px, calc((100svh - 300px) * 9 / 16)));
+}
+.grid[data-step='check'][data-format='post'] .gfx {
+  --shot-w: min(100%, max(200px, calc((100vh - 300px) * 4 / 5)));
+  --shot-w: min(100%, max(200px, calc((100svh - 300px) * 4 / 5)));
+}
+.grid[data-step='shared'] .gfx {
+  --shot-w: min(100%, 420px);
+  margin-top: 22px;
+}
+@media (min-width: 1024px) {
+  .gfx {
+    position: sticky;
+    top: 104px;
+  }
+  .grid[data-step][data-format='story'] .gfx {
+    --shot-w: min(100%, 420px, calc((100vh - 230px) * 9 / 16));
+    --shot-w: min(100%, 420px, calc((100svh - 230px) * 9 / 16));
+  }
+  .grid[data-step][data-format='post'] .gfx {
+    --shot-w: min(100%, 520px, calc((100vh - 230px) * 4 / 5));
+    --shot-w: min(100%, 520px, calc((100svh - 230px) * 4 / 5));
+  }
+  .grid[data-step][data-format='og'] .gfx {
+    --shot-w: min(100%, 640px);
+  }
+  .grid[data-step='shared'] .gfx {
+    margin-top: 0;
+  }
+}
+/* While pasting and on the pitch, phones keep to the box: the graphic
+   comes with the teams. */
+@media (max-width: 1023.98px) {
+  .grid[data-step='paste'] .gfx,
+  .grid[data-step='pitch'] .gfx {
+    display: none;
+  }
+}
+/* The graphic's own corners (10 of its 270 units, 480 for the link
+   preview), so the shadow and the ring follow them. */
+.shotIn {
+  border-radius: calc(100cqw * 10 / 270);
+  box-shadow:
+    0 0 0 1px rgba(245, 245, 240, 0.1),
+    0 30px 70px rgba(0, 0, 0, 0.5);
+}
+.shot[data-format='og'] .shotIn {
+  border-radius: calc(100cqw * 10 / 480);
+}
+.graphic {
+  --g-width: var(--shot-w);
+}
+
+/* ---- Segmented controls: Story · Post · Link, List · Pitch ---- */
+
+.pick {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.pickLabel {
+  margin: 0 0 8px;
+  padding: 0;
+  font: 600 11px var(--font-body), Inter, system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 240, 0.6);
+}
+.tabs {
+  width: min(var(--shot-w), 420px);
+}
+.seg {
+  display: flex;
+  padding: 3px;
+  border-radius: 11px;
+  background: #1b1b1b;
+}
+.seg label {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 0 8px;
+  border-radius: 8px;
+  color: rgba(245, 245, 240, 0.62);
+  font: 700 13px var(--font-body), Inter, system-ui, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.seg label:hover {
+  color: var(--ink-light);
+}
+.seg label[data-on] {
+  background: var(--ink-light);
+  color: var(--night);
+}
+.seg label:has(input:focus-visible) {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+.seg input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.seg svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+@media (max-width: 1023.98px) {
+  .seg label {
+    min-height: 44px;
+  }
+}
+
+/* ---- Step 2: the tools ---- */
+
+.toolRow {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(245, 245, 240, 0.22);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-light);
+  font: 700 13px var(--font-body), Inter, system-ui, sans-serif;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    color 0.2s;
+}
+.tool:hover {
+  border-color: rgba(245, 245, 240, 0.5);
+  background: rgba(245, 245, 240, 0.05);
+}
+.tool[aria-pressed='true'] {
+  border-color: var(--lime);
+  color: var(--lime);
+}
+.tool svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.looks {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 16px;
+}
+
+/* Three style swatches: Night, Paper, Lime. Each is a 44px target around
+   a 30px square; the chosen one is ringed in lime and ticked. */
+.swatches {
+  display: flex;
+  margin-inline: -7px;
+}
+.swatch {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.swatch input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.swatch > span[aria-hidden] {
+  width: 30px;
+  height: 30px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  border: 1.5px solid rgba(245, 245, 240, 0.3);
+  font: 800 15px/1 var(--font-body), Inter, system-ui, sans-serif;
+}
+.swatch[data-style='night'] > span[aria-hidden] {
+  background: #0b0b0b;
+  color: var(--lime);
+}
+.swatch[data-style='paper'] > span[aria-hidden] {
+  background: #f3f1ea;
+  color: var(--night);
+}
+.swatch[data-style='lime'] > span[aria-hidden] {
+  background: #d4ff3a;
+  color: var(--night);
+}
+.swatch input:checked + span {
+  border: 2px solid var(--lime);
+}
+.swatch input:checked + span::after {
+  content: '✓';
+}
+.swatch input:focus-visible + span {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+/* The phone's side column has no room for the layout's words: the icons
+   say it, and the words stay for screen readers. */
+@media (max-width: 1023.98px) {
+  .grid:not([data-format='og']) .segText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .grid[data-format='og'] .tools {
+    margin-top: 14px;
+  }
+  .grid[data-format='og'] .toolRow {
+    flex-direction: row;
+  }
+  .grid[data-format='og'] .tool {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+  .grid[data-format='og'] .looks {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+}
+@media (min-width: 1024px) {
+  .tools {
+    margin-top: 28px;
+  }
+  .toolRow {
+    flex-direction: row;
+  }
+  .tool {
+    flex: 1 1 0;
+    justify-content: center;
+    min-height: 46px;
+  }
+  .looks {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 20px;
+  }
+  .looks .pick:last-child {
+    width: 200px;
+  }
+}
+
+/* ---- Swap: the names as buttons ---- */
+
+.swap {
+  margin-top: 16px;
+  padding: 14px;
+  border: 1px solid rgba(245, 245, 240, 0.12);
+  border-radius: 16px;
+  background: #121212;
+}
+.swapHint {
+  margin: 0 0 12px;
+  font: 600 13px/1.4 var(--font-body), Inter, system-ui, sans-serif;
+  color: rgba(245, 245, 240, 0.72);
+}
+.swapTeams {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+}
+.swapHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0 0 8px;
+  font: 700 11px var(--font-body), Inter, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(245, 245, 240, 0.72);
+}
+.swapHead span:last-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dot {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(245, 245, 240, 0.35);
+}
+.swapList,
+.benchList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.benchList {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.swapBench {
+  margin-top: 14px;
+}
+.name {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid rgba(245, 245, 240, 0.14);
+  border-radius: 10px;
+  background: rgba(245, 245, 240, 0.03);
+  color: var(--ink-light);
+  font: 600 15px var(--font-body), Inter, system-ui, sans-serif;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    border-color 0.15s;
+}
+.benchList .name {
+  width: auto;
+}
+.name:hover {
+  border-color: rgba(245, 245, 240, 0.4);
+}
+.name b {
+  flex: none;
+  font: 400 14px/1 var(--font-display), Impact, sans-serif;
+  opacity: 0.45;
+}
+.name span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.name[data-open] {
+  border-style: dashed;
+  color: rgba(245, 245, 240, 0.45);
+}
+.name[aria-pressed='true'] {
+  border-color: var(--lime);
+  background: var(--lime);
+  color: var(--night);
+}
+
+/* ---- Actions ---- */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+@media (min-width: 1024px) {
+  .actions {
+    margin-top: 28px;
+  }
+}
+.share,
+.wide {
+  width: 100%;
+  justify-content: center;
+}
+.share {
+  min-height: 54px;
+  font-size: 16px;
+}
+.share svg,
+.wide svg,
+.textBtn svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+/* Share's words and icon: the share sheet on touch screens, a download
+   with a mouse (as share() decides, on the same query). */
+.onMouse {
+  display: none;
+}
+@media (pointer: fine) {
+  .onTouch {
+    display: none;
+  }
+  .onMouse {
+    display: inline;
+  }
+  svg.onMouse {
+    display: block;
+  }
+}
+.textBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: rgba(245, 245, 240, 0.78);
+  font: 700 14px var(--font-body), Inter, system-ui, sans-serif;
+  text-decoration: underline;
+  text-decoration-color: rgba(245, 245, 240, 0.35);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.textBtn:hover {
+  color: var(--ink-light);
+  text-decoration-color: var(--lime);
+}
+.sharedActions {
+  margin-top: 22px;
+}
+.sharedActions .share i {
+  font-style: normal;
+}
+@media (min-width: 1024px) {
+  .sharedActions {
+    margin-top: 32px;
+    align-items: flex-start;
+  }
+  .sharedActions .textBtn {
+    align-self: flex-start;
+    margin-inline-start: -12px;
+  }
+}
+
+/* ---- What happened, notes, the app card ---- */
+
+.more {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 10px;
+}
+.status {
+  min-height: 1.4em;
+  margin: 0;
+  font: 600 14px/1.4 var(--font-body), Inter, system-ui, sans-serif;
+  color: var(--lime);
+  text-align: center;
+}
+@media (min-width: 1024px) {
+  .status {
+    text-align: start;
+  }
+}
+.status:empty {
+  margin-bottom: -12px;
+}
+.note {
+  margin: 0;
+  font: 500 13px/1.45 var(--font-body), Inter, system-ui, sans-serif;
+  color: rgba(245, 245, 240, 0.58);
+}
+.fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font: 600 13px var(--font-body), Inter, system-ui, sans-serif;
+  color: rgba(245, 245, 240, 0.72);
+}
+.fallback textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid rgba(245, 245, 240, 0.2);
+  border-radius: 10px;
+  background: rgba(245, 245, 240, 0.04);
+  color: var(--ink-light);
+  font: 500 16px/1.5 var(--font-body), Inter, system-ui, sans-serif;
+  resize: none;
+}
+.fallback textarea:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.appCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-top: 6px;
+  padding: 20px;
+  border: 1px solid rgba(212, 255, 58, 0.4);
+  border-radius: 16px;
+  background: rgba(245, 245, 240, 0.04);
+  animation: card-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.appText {
+  margin: 0;
+  font: 500 15px/1.5 var(--font-body), Inter, system-ui, sans-serif;
+  color: rgba(245, 245, 240, 0.74);
+}
+.appText b {
+  display: block;
+  margin-bottom: 6px;
+  font-family: var(--font-display), Impact, sans-serif;
+  font-weight: var(--display-weight, 400);
+  font-size: 26px;
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ink-light);
+}
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---- Step 3: the details sheet (paper) ---- */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(5, 5, 5, 0.6);
+  animation: fade 0.2s ease both;
+}
+.sheet {
+  position: fixed;
+  z-index: 96;
+  inset-inline: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  max-height: 88vh;
+  max-height: 88svh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 18px max(18px, env(safe-area-inset-bottom));
+  border-radius: 22px 22px 0 0;
+  background: var(--paper-bg);
+  color: var(--night);
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.45);
+  animation: sheet-up 0.32s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.sheet:focus {
+  outline: none;
+}
+.grip {
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 8px;
+  border-radius: 2px;
+  background: rgba(11, 11, 11, 0.2);
+}
+@media (min-width: 1024px) {
+  .backdrop {
+    background: rgba(5, 5, 5, 0.3);
+  }
+  /* A panel on the start side: the graphic on the end side stays in view. */
+  .sheet {
+    inset-inline-end: auto;
+    inset-inline-start: 0;
+    top: 0;
+    width: 460px;
+    max-height: none;
+    padding: 32px 36px;
+    border-radius: 0;
+    border-start-end-radius: 24px;
+    border-end-end-radius: 24px;
+    box-shadow: 24px 0 60px rgba(0, 0, 0, 0.45);
+    animation-name: panel-in;
+  }
+  .grip {
+    display: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes panel-in {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@media (min-width: 1024px) {
+  :global(html[dir='rtl']) .sheet {
+    animation-name: panel-in-rtl;
+  }
+}
+@keyframes panel-in-rtl {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+.sheetHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.sheetTitle {
+  margin: 0;
+  font-size: 34px;
+  color: var(--night);
+}
+.close {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid rgba(11, 11, 11, 0.2);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--night);
+  cursor: pointer;
+}
+.close svg {
+  width: 20px;
+  height: 20px;
+}
+.close:hover {
+  border-color: var(--night);
+}
+.close:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 2px;
+}
+.sheetIntro {
+  margin: 6px 0 18px;
+  font: 500 14px/1.45 var(--font-body), Inter, system-ui, sans-serif;
+  color: rgba(11, 11, 11, 0.62);
+}
+
+.fld {
+  display: block;
+  min-width: 0;
+  margin: 0 0 18px;
+  padding: 0;
+  border: 0;
+}
+.fldLabel {
+  display: block;
+  margin: 0 0 8px;
+  padding: 0;
+  font: 600 11px var(--font-body), Inter, system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(11, 11, 11, 0.62);
+}
+.in {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1.5px solid rgba(11, 11, 11, 0.2);
+  border-radius: 10px;
+  background: var(--white);
+}
+.in:focus-within {
+  border-color: var(--night);
+  outline: 2px solid var(--night);
+  outline-offset: 2px;
+}
+.in input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 12px 0;
+  border: 0;
+  background: transparent;
+  color: var(--night);
+  font: 600 16px var(--font-body), Inter, system-ui, sans-serif;
+  outline: none;
+}
+.in input::placeholder {
+  color: rgba(11, 11, 11, 0.45);
+}
+.kitMark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  box-sizing: border-box;
+  border-radius: 4px;
+  border: 1.5px solid var(--night);
+}
+.teamRow + .teamRow {
+  margin-top: 10px;
+}
+.kits {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 2px -8px 0;
+}
+.kit {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.kit input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.kit > span[aria-hidden] {
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  border: 1.5px solid var(--night);
+  font: 800 15px/1 var(--font-body), Inter, system-ui, sans-serif;
+}
+.kit input:checked + span {
+  box-shadow: 0 0 0 2px var(--paper-bg), 0 0 0 3.5px var(--night);
+}
+.kit input:checked + span::after {
+  content: '✓';
+}
+.kit input:focus-visible + span {
+  outline: 2px solid var(--night);
+  outline-offset: 5px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.timeChips {
+  margin-top: 10px;
+}
+.chip {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1.5px solid rgba(11, 11, 11, 0.2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--night);
+  font: 700 13px var(--font-body), Inter, system-ui, sans-serif;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+.chip:hover {
+  border-color: var(--night);
+}
+.chip[aria-pressed='true'] {
+  border-color: var(--night);
+  background: var(--night);
+  color: var(--lime);
+}
+.chip:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 2px;
+}
+@media (min-width: 1024px) {
+  .chip {
+    min-height: 38px;
+  }
+}
+.native {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--night);
+  border-radius: 10px;
+  background: var(--white);
+  color: var(--night);
+  font: 600 16px var(--font-body), Inter, system-ui, sans-serif;
+}
+.native:focus-visible {
+  outline: 2px solid var(--night);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appCard,
+  .backdrop,
+  .sheet {
+    animation: none;
+  }
+  .make,
+  .make i,
+  .seg label,
+  .tool,
+  .name,
+  .chip {
+    transition: none;
+  }
+}

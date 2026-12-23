@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import LineupBuilder from '@/components/builder/LineupBuilder';
+import LineupBuilder, { type BuilderStart } from '@/components/builder/LineupBuilder';
 import Footer from '@/components/sections/Footer';
 import { blogHome } from '@/lib/blog';
 import { getDictionary, HOME_PATH, languageAlternates, type Locale } from '@/lib/i18n';
@@ -11,13 +11,24 @@ import { BUILDER_PATH } from '@/lib/site';
 // app/fr/createur-de-compo, app/ar/lineup-builder), so every language
 // builds the same page.
 
-export type BuilderSearchParams = { l?: string | string[] };
+// ?l= is the lineup (lib/lineupCodec.ts). ?e= marks the visitor's own
+// lineup, which the builder writes into the address as it changes so a
+// reload or Back keeps it: e=1 reopens it to check and share, e=pitch on
+// the pitch. A link without e= is one someone sent: it opens read-only.
+export type BuilderSearchParams = { l?: string | string[]; e?: string | string[] };
 
 const sharedLineup = (searchParams: BuilderSearchParams) =>
   decodeLineup(typeof searchParams.l === 'string' ? searchParams.l : undefined);
 
-// A shared lineup previews as itself and stays out of search results: it
-// is someone's match, not a page. The plain builder is indexed and shares
+function builderStart(searchParams: BuilderSearchParams): BuilderStart {
+  const lineup = sharedLineup(searchParams);
+  const e = searchParams.e;
+  return { lineup, mode: e === 'pitch' ? 'pitch' : e === '1' ? 'check' : 'shared' };
+}
+
+// A shared lineup (and the visitor's own, in the address while they work
+// on it) previews as itself and stays out of search results: it is
+// someone's match, not a page. The plain builder is indexed and shares
 // the homepage's image in its language.
 export function builderMetadata(
   locale: Locale,
@@ -61,7 +72,12 @@ export function BuilderRoute({
   const dict = getDictionary(locale);
   return (
     <>
-      <LineupBuilder locale={locale} t={dict.builder} shared={sharedLineup(searchParams)} />
+      <LineupBuilder
+        locale={locale}
+        t={dict.builder}
+        cta={dict.cta}
+        start={builderStart(searchParams)}
+      />
       <Footer
         t={dict.footer}
         homePath={HOME_PATH[locale]}

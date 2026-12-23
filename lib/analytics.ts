@@ -21,7 +21,8 @@ export type CtaLocation =
   | 'invite'
   | 'builder'
   | 'qr'
-  | 'sticky_bar';
+  | 'sticky_bar'
+  | 'builder_after_share';
 
 function send(name: string, props: Record<string, string>) {
   const all = {
@@ -50,7 +51,11 @@ export function trackFaqOpen(number: number) {
   send('faq_open', { number: String(number) });
 }
 
-// How a builder lineup left the page: its link, or the PNG.
-export function trackLineupShare(method: 'link' | 'image') {
+// How a builder lineup left the page: the image through the phone's share
+// sheet, the image downloaded, the text for WhatsApp, or the link (copied
+// or shared).
+export type LineupShareMethod = 'image' | 'download' | 'whatsapp' | 'link';
+
+export function trackLineupShare(method: LineupShareMethod) {
   send('lineup_share', { method });
 }
