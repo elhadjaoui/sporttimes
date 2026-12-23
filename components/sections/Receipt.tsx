@@ -40,7 +40,7 @@ export default function Receipt({
           --paper: #f4f1e8;
           position: relative;
           width: 100%;
-          max-width: 300px;
+          max-width: 320px;
           margin: 0;
           padding: 22px 20px 26px;
           box-sizing: border-box;
@@ -95,10 +95,14 @@ export default function Receipt({
           margin: 0;
           min-width: 0;
         }
+        .receipt-row dt {
+          flex: 1 1 0;
+        }
         .receipt-row dd {
-          flex: 0 1 45%;
+          flex: 0 0 auto;
+          max-width: 48%;
           text-align: end;
-          overflow-wrap: anywhere;
+          overflow-wrap: break-word;
         }
         .receipt-total {
           display: flex;
