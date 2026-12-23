@@ -3,11 +3,11 @@ import Link from 'next/link';
 import { type Article, articlePath, BLOG_PATH, getArticle } from '@/lib/blog';
 import { getDictionary, type Locale } from '@/lib/i18n';
 
+const COVER_FALLBACK = '/images/blog/header-night-pitch.webp';
+
 // The guides an organiser needs first, by slug in each language: the same
 // three guides everywhere. Arabic articles have Arabic slugs (the `slug:`
 // line of their front matter), not their file names.
-const COVER_FALLBACK = '/images/blog/header-night-pitch.webp';
-
 const FEATURED: Record<Locale, readonly string[]> = {
   en: ['organise-football-match', 'football-no-shows', 'how-to-pick-fair-teams'],
   fr: ['organiser-match-de-foot', 'joueurs-absents-desistements-foot', 'faire-des-equipes-equilibrees'],

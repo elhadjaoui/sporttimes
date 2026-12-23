@@ -39,8 +39,16 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
       className="film"
     >
       <div className="film-inner" data-reveal>
-        <div className="film-frame" data-reveal-child>
+        <div
+          className={playing ? 'film-frame is-playing' : 'film-frame'}
+          data-reveal-child
+        >
           {playing ? (
+            <>
+            <h2 className="sr-only">
+              {t.headline.before}
+              {t.headline.accent}
+            </h2>
             <video
               ref={video}
               src={SRC}
@@ -51,6 +59,7 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
               aria-label={t.videoLabel}
               onPlay={onPlay}
             />
+            </>
           ) : (
             <>
               <Image
@@ -112,12 +121,19 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
           overflow: hidden;
           background: #0a0a0a;
         }
+        /* Once playing, the frame takes the film's own shape and the film
+           is never cropped. */
+        .film-frame.is-playing {
+          aspect-ratio: 16 / 9;
+          min-height: 0;
+          background: #000;
+        }
         .film-frame video {
           position: absolute;
           inset: 0;
           width: 100%;
           height: 100%;
-          object-fit: cover;
+          object-fit: contain;
           display: block;
         }
         .film-frame :global(.film-photo) {
@@ -208,6 +224,13 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
           .film-shade {
             background: linear-gradient(
               90deg,
+              rgba(5, 5, 5, 0.92) 30%,
+              rgba(5, 5, 5, 0.3)
+            );
+          }
+          :global([dir='rtl']) .film-shade {
+            background: linear-gradient(
+              270deg,
               rgba(5, 5, 5, 0.92) 30%,
               rgba(5, 5, 5, 0.3)
             );
