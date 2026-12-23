@@ -7,7 +7,7 @@ const builderTeaser = {
   body: 'Copy the list from the group chat and paste it. We pick the format, split fair teams and make a matchday graphic worth posting.',
   // The three numbered steps.
   steps: ['Paste', 'Shuffle', 'Share'],
-  button: 'Make a lineup →',
+  button: 'Make a lineup',
   // The sample graphic (MatchdayGraphic). The players come from
   // screens.names: the first five for team A, the next five for team B.
   graphic: {

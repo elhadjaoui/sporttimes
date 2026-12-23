@@ -293,7 +293,7 @@ html[dir='rtl'] .tlink:hover i { transform: scaleX(-1) translateX(4px); }
 /* Once the page moves: the dark backdrop, so the links never sit on a
    section's text. */
 .site-header .nav-bar[data-scrolled='true'] {
-  background: rgba(5, 5, 5, 0.82);
+  background: rgba(5, 5, 5, 0.94);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom-color: rgba(245, 245, 240, 0.06);

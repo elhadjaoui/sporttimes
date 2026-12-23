@@ -6,7 +6,7 @@ const builderTeaser: Dictionary['builderTeaser'] = {
   headline: 'Colle les prénoms. Poste la compo.',
   body: 'Copie la liste du groupe et colle-la. On choisit le format, on équilibre les équipes et on te fait un visuel de match qui donne envie d’être posté.',
   steps: ['Colle', 'Mélange', 'Partage'],
-  button: 'Faire ma compo →',
+  button: 'Faire ma compo',
   graphic: {
     teams: { a: 'FC du Jeudi', b: 'Genoux Fragiles' },
     when: { day: 'Jeudi', time: '19:00' },
