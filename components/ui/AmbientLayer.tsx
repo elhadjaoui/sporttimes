@@ -29,11 +29,6 @@ type Palette = {
   vignettePx: number;
 
   grainOp: number;
-
-  // Atmosphere flags (0 or 1, tweened as opacity)
-  broadcastSweep: number;
-  sunbeam: number;
-  ledStreaks: number;
 };
 
 const PALETTES: Record<string, Palette> = {
@@ -49,9 +44,6 @@ const PALETTES: Record<string, Palette> = {
     vignette: 'rgba(0, 0, 0, 0.55)',
     vignettePx: 180,
     grainOp: 0.04,
-    broadcastSweep: 0,
-    sunbeam: 0,
-    ledStreaks: 0,
   },
   problem: {
     // Deep charcoal-green per the redesign brief. Drops the red/anxious
@@ -69,9 +61,6 @@ const PALETTES: Record<string, Palette> = {
     vignette: 'rgba(0, 6, 4, 0.5)',
     vignettePx: 160,
     grainOp: 0.035,
-    broadcastSweep: 0,
-    sunbeam: 0,
-    ledStreaks: 0,
   },
 };
 
@@ -101,9 +90,6 @@ function applyPaletteImmediate(p: Palette) {
   s.setProperty('--amb-vignette', p.vignette);
   s.setProperty('--amb-vignette-px', `${p.vignettePx}px`);
   s.setProperty('--amb-grain', String(p.grainOp));
-  s.setProperty('--amb-sweep', String(p.broadcastSweep));
-  s.setProperty('--amb-sunbeam', String(p.sunbeam));
-  s.setProperty('--amb-led', String(p.ledStreaks));
 }
 
 // ===================================================================
@@ -186,9 +172,6 @@ export default function AmbientLayer() {
       '--amb-vignette': p.vignette,
       '--amb-vignette-px': `${p.vignettePx}px`,
       '--amb-grain': p.grainOp,
-      '--amb-sweep': p.broadcastSweep,
-      '--amb-sunbeam': p.sunbeam,
-      '--amb-led': p.ledStreaks,
     } as gsap.TweenVars);
   }, [active]);
 
@@ -412,88 +395,6 @@ export default function AmbientLayer() {
         }}
       />
 
-      {/* Basketball — diagonal sunbeam shaft (driven by --amb-sunbeam) */}
-      <div
-        className="absolute"
-        style={{
-          top: '-30%',
-          left: '-20%',
-          width: '70%',
-          height: '230%',
-          background:
-            'linear-gradient(to right, transparent 0%, rgba(255, 200, 130, 0.13) 40%, rgba(255, 200, 130, 0.13) 60%, transparent 100%)',
-          transform: 'rotate(28deg)',
-          transformOrigin: 'top left',
-          mixBlendMode: 'screen',
-          opacity: 'var(--amb-sunbeam, 0)',
-          filter: 'blur(18px)',
-        }}
-      />
-
-      {/* How-It-Works — broadcast light sweeps across the top */}
-      <div
-        className="absolute inset-0"
-        style={{
-          opacity: 'var(--amb-sweep, 0)',
-          mixBlendMode: 'screen',
-        }}
-      >
-        <div
-          style={{
-            position: 'absolute',
-            top: '6%',
-            left: 0,
-            right: 0,
-            height: 70,
-            background:
-              'linear-gradient(to right, transparent 0%, rgba(212, 255, 58, 0.14) 40%, rgba(212, 255, 58, 0.14) 60%, transparent 100%)',
-            filter: 'blur(24px)',
-            animation: 'ambBcast1 18s linear infinite',
-          }}
-        />
-        <div
-          style={{
-            position: 'absolute',
-            top: '82%',
-            left: 0,
-            right: 0,
-            height: 60,
-            background:
-              'linear-gradient(to right, transparent 0%, rgba(180, 230, 150, 0.12) 40%, rgba(180, 230, 150, 0.12) 60%, transparent 100%)',
-            filter: 'blur(22px)',
-            animation: 'ambBcast2 24s linear infinite',
-          }}
-        />
-      </div>
-
-      {/* Handball — horizontal LED streak arrays */}
-      <div
-        className="absolute inset-0"
-        style={{
-          opacity: 'var(--amb-led, 0)',
-          mixBlendMode: 'screen',
-        }}
-      >
-        {[0.18, 0.35, 0.66, 0.84].map((y, i) => (
-          <div
-            key={i}
-            style={{
-              position: 'absolute',
-              top: `${y * 100}%`,
-              left: 0,
-              right: 0,
-              height: 1,
-              background:
-                'linear-gradient(to right, transparent 5%, rgba(0, 229, 255, 0.5) 35%, rgba(255, 255, 255, 0.5) 50%, rgba(0, 229, 255, 0.5) 65%, transparent 95%)',
-              filter: 'blur(1px)',
-              animation: `ambLedPulse ${4 + i * 0.7}s ease-in-out ${
-                -i * 0.5
-              }s infinite`,
-            }}
-          />
-        ))}
-      </div>
-
       {/* Cursor-follow blob */}
       <div
         ref={cursorBlobRef}
@@ -528,22 +429,6 @@ export default function AmbientLayer() {
             'inset 0 0 var(--amb-vignette-px, 180px) 20px var(--amb-vignette, rgba(0,0,0,0.55))',
         }}
       />
-
-      {/* Keyframes */}
-      <style jsx global>{`
-        @keyframes ambBcast1 {
-          0%   { transform: translateX(-60%); }
-          100% { transform: translateX(100%); }
-        }
-        @keyframes ambBcast2 {
-          0%   { transform: translateX(100%); }
-          100% { transform: translateX(-60%); }
-        }
-        @keyframes ambLedPulse {
-          0%, 100% { opacity: 0.4; transform: scaleY(1); }
-          50%      { opacity: 1;   transform: scaleY(1.6); }
-        }
-      `}</style>
     </div>
   );
 }
