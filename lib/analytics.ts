@@ -10,6 +10,7 @@ import { detectDevice } from '@/lib/device';
 // Where a button sits. It is also the App Store campaign tag
 // (lib/appStore.ts), so keep the values short.
 export type CtaLocation =
+  | 'nav'
   | 'hero'
   | 'builder_teaser'
   | 'closing'

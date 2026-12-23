@@ -103,11 +103,14 @@ export default function MenuOverlay({
                 height={32}
                 className="h-7 w-7 md:h-8 md:w-8 rounded-md object-contain"
               />
-              <span className="font-display text-lg uppercase leading-none">
+              <span
+                className="font-display text-lg uppercase leading-none tracking-[0.04em]"
+                style={{ fontWeight: 400 }}
+              >
                 {APP_NAME_DISPLAY}
               </span>
               <span className="hidden md:inline-block w-8 h-px bg-lime/50" />
-              <span className="hidden md:inline-block font-mono text-[10px] tracking-[0.25em] uppercase text-ink/50">
+              <span className="hidden md:inline-block font-body text-[11px] font-semibold tracking-[0.14em] uppercase text-ink/50">
                 {fill(t.navigation, { count: chapterCount })}
               </span>
             </div>
@@ -115,7 +118,7 @@ export default function MenuOverlay({
               type="button"
               onClick={onClose}
 
-              className="group flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] uppercase text-ink/80 hover:text-lime transition-colors"
+              className="group flex items-center gap-3 font-body text-xs font-semibold tracking-[0.14em] uppercase text-ink/80 hover:text-lime transition-colors"
             >
               <span>{t.close}</span>
               <span className="block h-px w-8 bg-current" />
@@ -140,16 +143,17 @@ export default function MenuOverlay({
                 };
                 const content = (
                   <>
-                    <span className="font-mono text-[11px] md:text-xs text-lime min-w-[3ch] transition-all duration-500 group-hover:-translate-x-1 rtl:group-hover:translate-x-1">
+                    <span className="font-body font-semibold text-[11px] md:text-xs tracking-[0.14em] text-lime min-w-[3ch] transition-all duration-500 group-hover:-translate-x-1 rtl:group-hover:translate-x-1">
                       {item.num}
                     </span>
                     <span
+                      style={{ fontWeight: 'var(--display-weight)' }}
                       className="font-display uppercase leading-none text-[clamp(2rem,6.5vw,5rem)] transition-all duration-500 group-hover:translate-x-3 rtl:group-hover:-translate-x-3 group-hover:text-lime"
                     >
                       {item.name}
                     </span>
                     <span
-                      className="ms-auto font-mono text-xs text-ink/30 transition-all duration-500 group-hover:text-lime group-hover:translate-x-2 rtl:group-hover:-translate-x-2 rtl:-scale-x-100"
+                      className="ms-auto font-body text-xs text-ink/30 transition-all duration-500 group-hover:text-lime group-hover:translate-x-2 rtl:group-hover:-translate-x-2 rtl:-scale-x-100"
                       aria-hidden
                     >
                       →
@@ -185,7 +189,7 @@ export default function MenuOverlay({
             {/* Right column — live tagline + meta info */}
             <aside className="hidden md:flex md:col-span-4 flex-col justify-between min-h-[360px] pt-2">
               <div>
-                <div className="font-mono text-[10px] tracking-[0.25em] uppercase text-ink/55 mb-3">
+                <div className="font-body text-[11px] font-semibold tracking-[0.14em] uppercase text-ink/55 mb-3">
                   {t.nowShowing}
                 </div>
                 <motion.p
@@ -193,6 +197,7 @@ export default function MenuOverlay({
                   initial={{ opacity: 0, y: 6 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, ease: 'easeOut' }}
+                  style={{ fontWeight: 400 }}
                   className="font-display text-2xl leading-tight text-ink/85"
                 >
                   {activeTagline}
@@ -201,7 +206,7 @@ export default function MenuOverlay({
 
               <div className="space-y-3">
                 <div className="h-px w-full bg-ink/10" />
-                <div className="flex items-baseline justify-between font-mono text-[10px] tracking-[0.2em] uppercase text-ink/55">
+                <div className="flex items-baseline justify-between font-body text-[11px] font-semibold tracking-[0.14em] uppercase text-ink/55">
                   <span>{t.madeIn}</span>
                   <span className="text-lime/70">{t.launchStatus}</span>
                 </div>
@@ -210,7 +215,7 @@ export default function MenuOverlay({
           </nav>
 
           {/* Footer hint */}
-          <div className="absolute z-10 bottom-6 left-6 md:left-10 right-6 md:right-10 flex items-center justify-between font-mono text-[10px] tracking-[0.25em] uppercase text-ink/55">
+          <div className="absolute z-10 bottom-6 left-6 md:left-10 right-6 md:right-10 flex items-center justify-between font-body text-[11px] font-semibold tracking-[0.14em] uppercase text-ink/55">
             <span>{fill(t.chapterRange, { count: chapterCount })}</span>
             <span className="hidden md:inline">
               {t.pressEsc.before}

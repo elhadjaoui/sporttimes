@@ -3,6 +3,8 @@ import type { Dictionary } from '@/lib/i18n';
 
 const chrome: Dictionary['chrome'] = {
   homeLabel: `${APP_NAME_DISPLAY} — الرئيسية`,
+  // The links in the desktop nav bar.
+  links: { how: 'كيف يعمل', builder: 'صانع التشكيلة', getApp: 'حمّل التطبيق' },
   menu: 'القائمة',
   close: 'إغلاق',
   // {count} is 5 or 6, so the plural فصول is right.

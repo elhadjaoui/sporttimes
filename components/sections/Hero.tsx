@@ -1,11 +1,10 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import Image from 'next/image';
 import ScreenCycle from '@/components/phones/ScreenCycle';
 import CtaGroup from '@/components/ui/CtaGroup';
 import PhoneMockup from '@/components/ui/PhoneMockup';
 import type { Dictionary } from '@/lib/i18n';
-import { splitHeadline } from '@/lib/splitHeadline';
 
 // The app's own screens, in the order of the subheadline: the match is
 // published, the lineup fills, the lineup goes to the group chat. Replace
@@ -18,19 +17,9 @@ const SHOTS = [
 // Reduced motion holds the lineup.
 const STILL = 1;
 
-// Interpolate between ink (F5F5F0) and lime (D4FF3A) based on proximity (0..1)
-function interpolateColor(t: number): string {
-  const ink = [0xf5, 0xf5, 0xf0];
-  const lime = [0xd4, 0xff, 0x3a];
-  const r = Math.round(ink[0] * (1 - t) + lime[0] * t);
-  const g = Math.round(ink[1] * (1 - t) + lime[1] * t);
-  const b = Math.round(ink[2] * (1 - t) + lime[2] * t);
-  return `rgb(${r}, ${g}, ${b})`;
-}
-
 // The first screen: the promise beside the product. The text is readable
-// at first paint; nothing hides it for an entrance. The phone floats over
-// a lime glow and cycles through the app's real screens. It sits right of
+// at first paint; nothing hides it for an entrance. The phone floats and
+// cycles through the app's real screens. It sits right of
 // the text on desktop and under the buttons on a phone.
 export default function Hero({
   t,
@@ -41,70 +30,8 @@ export default function Hero({
   cta: Dictionary['cta'];
   builderPath: string;
 }) {
-  const rootRef = useRef<HTMLElement>(null);
-
-  // Proximity-based hover on headline letters. The nearer the cursor, the
-  // more lime the letter, and the more it lifts.
-  useEffect(() => {
-    if (!rootRef.current) return;
-    const lines = Array.from(
-      rootRef.current.querySelectorAll<HTMLElement>('.line-hover')
-    );
-    if (lines.length === 0) return;
-
-    const RADIUS = 110; // px — field of influence around cursor
-    const cleanups: Array<() => void> = [];
-
-    lines.forEach((line) => {
-      const letters = Array.from(
-        line.querySelectorAll<HTMLElement>('.letter')
-      );
-      // Arabic lines hold words, not letters: a word lights up from
-      // anywhere over it. Single letters measure from their centre.
-      const isWord = letters.map((l) => (l.textContent ?? '').length > 1);
-
-      const onMove = (e: MouseEvent) => {
-        const cx = e.clientX;
-        const cy = e.clientY;
-        letters.forEach((letter, k) => {
-          const r = letter.getBoundingClientRect();
-          const lx = isWord[k]
-            ? Math.min(Math.max(cx, r.left), r.right)
-            : r.left + r.width / 2;
-          const ly = r.top + r.height / 2;
-          const dist = Math.hypot(cx - lx, cy - ly);
-          const t = Math.max(0, 1 - dist / RADIUS);
-          // Smooth the response a bit (easeOutQuad)
-          const p = 1 - (1 - t) * (1 - t);
-          letter.style.color = interpolateColor(p);
-          letter.style.transform = `translateY(${(-8 * p).toFixed(2)}px)`;
-          letter.style.transition = 'none';
-        });
-      };
-
-      const onLeave = () => {
-        letters.forEach((letter) => {
-          letter.style.transition =
-            'color 0.35s ease-out, transform 0.35s ease-out';
-          letter.style.color = '';
-          letter.style.transform = '';
-        });
-      };
-
-      line.addEventListener('mousemove', onMove);
-      line.addEventListener('mouseleave', onLeave);
-      cleanups.push(() => {
-        line.removeEventListener('mousemove', onMove);
-        line.removeEventListener('mouseleave', onLeave);
-      });
-    });
-
-    return () => cleanups.forEach((c) => c());
-  }, []);
-
   return (
     <section
-      ref={rootRef}
       id="top"
       data-progress-section
       data-progress-label={t.progressLabel}
@@ -113,33 +40,36 @@ export default function Hero({
       style={{
         minHeight: '100svh',
         paddingTop: 'clamp(6.5rem, 14vh, 9rem)',
-        paddingBottom: 'clamp(3rem, 8vh, 5rem)',
+        paddingBottom: 'clamp(3.5rem, 8vh, 5rem)',
       }}
     >
-      <div className="grid-12 items-center gap-y-12">
-        <div className="col-span-12 xl:col-span-7">
-          <div className="mono-eyebrow mb-5 md:mb-7 group inline-flex items-center gap-3 cursor-default">
-            <span className="block h-px w-6 bg-lime/60 transition-all duration-500 group-hover:w-12 group-hover:bg-lime" />
-            <span className="transition-colors duration-500 group-hover:text-lime">
-              {t.eyebrow}
-            </span>
-          </div>
+      {/* The night pitch: decorative, and never the LCP element (the first
+          phone screen is), so a low quality and no priority. */}
+      <div className="hero-photo" aria-hidden>
+        <Image
+          src="/images/blog/header-night-pitch.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          quality={50}
+          className="object-cover"
+          style={{ objectPosition: 'center 72%' }}
+        />
+      </div>
+      <div className="hero-shade" aria-hidden />
 
-          <h1 className="headline-display uppercase text-ink text-[clamp(1.5rem,9.2vw,4.5rem)] xl:text-[clamp(2.25rem,5vw,4.5rem)] mb-5 xl:mb-6">
-            {t.headline.map((line, i) => (
-              <span key={i} className="mask-line line-hover cursor-default">
-                <span className="line-inner whitespace-nowrap">
-                  {splitHeadline(line).map((char, j) => (
-                    <span key={j} className="letter">
-                      {char === ' ' ? '\u00A0' : char}
-                    </span>
-                  ))}
-                </span>{' '}
-              </span>
-            ))}
+      <div className="grid-12 items-center gap-y-14 relative z-10">
+        <div className="col-span-12 xl:col-span-7">
+          <div className="mono-eyebrow mb-4 md:mb-5">{t.eyebrow}</div>
+
+          <h1 className="headline-display text-ink text-[clamp(2.5rem,14vw,6.5rem)] xl:text-[clamp(5rem,8.4vw,7.5rem)] mb-5 md:mb-6">
+            <span className="block whitespace-nowrap">{t.headline[0]}</span>
+            <span className="block whitespace-nowrap">
+              <em>{t.headline[1]}</em>
+            </span>
           </h1>
 
-          <p className="font-body font-semibold text-ink text-lg md:text-xl leading-snug max-w-[46ch] mb-9">
+          <p className="font-body text-[17px] md:text-[19px] leading-normal text-ink/66 max-w-[440px] mb-8">
             {t.subheadline}
           </p>
 
@@ -148,41 +78,111 @@ export default function Hero({
 
         <div className="col-span-12 xl:col-start-8 xl:col-span-5 flex justify-center">
           <div className="hero-stage">
-            <div className="hero-glow" aria-hidden />
             <div
               role="img"
               aria-label={t.phoneLabel}
-              className="hero-phone w-[min(78vw,300px)] xl:w-[340px] 2xl:w-[390px]"
+              className="hero-tilt w-[min(64vw,250px)] xl:w-[270px] 2xl:w-[300px]"
             >
-              <PhoneMockup>
-                <ScreenCycle shots={SHOTS} still={STILL} priority />
-              </PhoneMockup>
+              <div className="hero-phone">
+                <PhoneMockup>
+                  <ScreenCycle shots={SHOTS} still={STILL} priority />
+                </PhoneMockup>
+              </div>
+            </div>
+            <div className="hero-sticker" aria-hidden>
+              <div className="font-display" style={{ fontWeight: 400 }}>
+                {t.sticker.number}
+              </div>
+              <small>{t.sticker.caption}</small>
             </div>
           </div>
         </div>
       </div>
 
       <style jsx>{`
+        .hero-photo {
+          position: absolute;
+          inset: 0;
+          opacity: 0.6;
+        }
+        .hero-shade {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(
+              180deg,
+              rgba(5, 5, 5, 0.5) 0%,
+              #050505 92%
+            ),
+            linear-gradient(0deg, #050505 2%, transparent 45%);
+        }
+        @media (min-width: 1280px) {
+          .hero-shade {
+            background: linear-gradient(
+                90deg,
+                #050505 28%,
+                rgba(5, 5, 5, 0.15) 68%,
+                #050505 100%
+              ),
+              linear-gradient(0deg, #050505 2%, transparent 45%);
+          }
+          :global(html[dir='rtl']) .hero-shade {
+            background: linear-gradient(
+                270deg,
+                #050505 28%,
+                rgba(5, 5, 5, 0.15) 68%,
+                #050505 100%
+              ),
+              linear-gradient(0deg, #050505 2%, transparent 45%);
+          }
+        }
         .hero-stage {
           position: relative;
           display: flex;
           justify-content: center;
         }
-        .hero-glow {
-          position: absolute;
-          inset: -18% -40%;
-          background: radial-gradient(
-            closest-side,
-            rgba(212, 255, 58, 0.3),
-            rgba(212, 255, 58, 0) 72%
-          );
-          filter: blur(30px);
-          pointer-events: none;
-          animation: hero-glow 7s ease-in-out infinite;
+        .hero-tilt {
+          transform: rotate(4deg);
         }
         .hero-phone {
-          position: relative;
           animation: hero-float 6s ease-in-out infinite;
+        }
+        .hero-sticker {
+          position: absolute;
+          inset-inline-start: 4%;
+          bottom: -42px;
+          z-index: 2;
+          transform: rotate(-7deg);
+          background: #d4ff3a;
+          color: #050505;
+          padding: 10px 14px 9px;
+          border-radius: 6px;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+          max-width: 190px;
+        }
+        .hero-sticker :global(.font-display) {
+          font-size: 34px;
+          line-height: 0.9;
+        }
+        .hero-sticker small {
+          display: block;
+          font: 700 11px/1.3 var(--font-body), Inter, system-ui, sans-serif;
+          margin-top: 4px;
+        }
+        :global(html[dir='rtl']) .hero-sticker {
+          transform: rotate(7deg);
+        }
+        @media (min-width: 1280px) {
+          .hero-sticker {
+            inset-inline-start: -72%;
+            bottom: 12%;
+            padding: 14px 18px 12px;
+          }
+          .hero-sticker :global(.font-display) {
+            font-size: 40px;
+          }
+          .hero-sticker small {
+            font-size: 12px;
+          }
         }
         @keyframes hero-float {
           0%,
@@ -193,15 +193,9 @@ export default function Hero({
             transform: translateY(-12px);
           }
         }
-        @keyframes hero-glow {
-          0%,
-          100% {
-            opacity: 0.7;
-            transform: scale(1);
-          }
-          50% {
-            opacity: 1;
-            transform: scale(1.06);
+        @media (prefers-reduced-motion: reduce) {
+          .hero-phone {
+            animation: none;
           }
         }
       `}</style>

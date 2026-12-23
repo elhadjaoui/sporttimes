@@ -8,6 +8,8 @@ const hero: Dictionary['hero'] = {
   // messages.
   headline: ['كفى رسائل.', 'يلّا نلعب.'],
   subheadline: 'انشر المباراة. تابع التشكيلة وهي تكتمل. شاركها في مجموعة الواتساب.',
+  // The lime sticker on the phone.
+  sticker: { number: '10/10', caption: 'التشكيلة كاملة. بلا رسائل.' },
   phoneLabel: 'تطبيق SPORTTIMES: مباراة منشورة، وتشكيلتها، ثم التشكيلة جاهزة للمشاركة',
 };
 

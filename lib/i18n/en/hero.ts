@@ -7,6 +7,8 @@ const hero = {
   headline: ['Stop chasing.', 'Start playing.'],
   subheadline: 'Publish the match. Watch the lineup fill. Share it in the group chat.',
   // Read out for the phone beside the text, which cycles through these screens.
+  // The lime sticker on the phone.
+  sticker: { number: '10/10', caption: 'Lineup full. Nobody chased.' },
   phoneLabel: 'The SPORTTIMES app: a match published, its lineup, and the lineup ready to share',
 } as const;
 

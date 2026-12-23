@@ -11,6 +11,7 @@ import SiteAnalytics from '@/components/ui/SiteAnalytics';
 import StyledJsxRegistry from '@/components/ui/StyledJsxRegistry';
 import { blogHome } from '@/lib/blog';
 import { GA_ID } from '@/lib/consent';
+import { BUILDER_PATH } from '@/lib/site';
 import {
   getDictionary,
   HOME_PATH,
@@ -46,6 +47,7 @@ export default function RootShell({
             <Nav
               t={getDictionary(locale).chrome}
               homePath={HOME_PATH[locale]}
+              builderPath={BUILDER_PATH[locale]}
               blogPath={blogHome(locale)}
               otherHomes={LOCALES.filter((other) => other !== locale).map(
                 (other) => ({

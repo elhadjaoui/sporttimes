@@ -3,6 +3,8 @@ import { APP_NAME_DISPLAY } from '@/lib/constants';
 // The nav bar and the full-screen menu, shown on every page.
 const chrome = {
   homeLabel: `${APP_NAME_DISPLAY} — home`,
+  // The links in the desktop nav bar.
+  links: { how: 'How it works', builder: 'Lineup builder', getApp: 'Get the app' },
   menu: 'Menu',
   close: 'Close',
   navigation: 'Navigation · {count} chapters',

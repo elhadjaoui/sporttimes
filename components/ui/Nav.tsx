@@ -5,6 +5,9 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
+import MagneticButton from '@/components/ui/MagneticButton';
+import { trackAppStoreClick } from '@/lib/analytics';
+import { appStoreUrl } from '@/lib/appStore';
 import { APP_NAME_DISPLAY } from '@/lib/constants';
 import type { Dictionary } from '@/lib/i18n';
 
@@ -12,15 +15,19 @@ import type { Dictionary } from '@/lib/i18n';
 // load once the page has settled, or as soon as someone reaches for Menu.
 const MenuOverlay = dynamic(() => import('./MenuOverlay'), { ssr: false });
 const MENU_PRELOAD_MS = 1500;
+const NAV_LINK =
+  'tap-target font-body text-xs font-semibold tracking-[0.14em] uppercase text-ink/70 hover:text-lime transition-colors';
 
 export default function Nav({
   t,
   homePath,
+  builderPath,
   blogPath,
   otherHomes,
 }: {
   t: Dictionary['chrome'];
   homePath: string;
+  builderPath: string;
   // Set once the blog has articles in this language.
   blogPath?: string;
   // The homepages in the other languages, for the language switch, each
@@ -70,12 +77,28 @@ export default function Nav({
               height={32}
               className="h-7 w-7 md:h-8 md:w-8 rounded-md object-contain"
             />
-            <span className="font-display text-base md:text-lg uppercase">
+            <span
+              className="font-display text-xl md:text-[22px] uppercase tracking-[0.04em]"
+              style={{ fontWeight: 400 }}
+            >
               {APP_NAME_DISPLAY}
             </span>
           </Link>
 
-          <div className="flex items-center gap-6 md:gap-8">
+          <div className="flex items-center gap-6 lg:gap-[26px]">
+            {/* Page links: desktop only; the Menu holds them on a phone */}
+            <a href={`${homePath}#how-it-works`} className={`${NAV_LINK} hidden lg:inline-block`}>
+              {t.links.how}
+            </a>
+            <a href={builderPath} className={`${NAV_LINK} hidden lg:inline-block`}>
+              {t.links.builder}
+            </a>
+            {blogPath && (
+              <a href={blogPath} className={`${NAV_LINK} hidden lg:inline-block`}>
+                {t.blog.name}
+              </a>
+            )}
+
             {/* Language switch — a full page load, since each language has its own layout */}
             {onHome &&
               otherHomes.map((other) => (
@@ -86,14 +109,27 @@ export default function Nav({
                   lang={other.lang}
                   dir={other.dir}
                   aria-label={other.label}
-                  className="tap-target group font-mono text-[11px] tracking-[0.2em] uppercase text-ink/80 hover:text-lime transition-colors"
+                  className={`${NAV_LINK} group`}
                 >
                   {other.short}
-                  <span className="absolute left-0 -bottom-1 h-px w-full bg-lime origin-left rtl:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+                  <span className="absolute start-0 -bottom-1 h-px w-full bg-lime origin-left rtl:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
                 </a>
               ))}
 
-            {/* Menu */}
+            {/* Get the app: desktop only */}
+            <span
+              className="hidden lg:inline-flex"
+              onClick={() => trackAppStoreClick('nav')}
+            >
+              <MagneticButton
+                href={appStoreUrl('nav')}
+                className="!px-4 !py-2.5 !text-[13px]"
+              >
+                {t.links.getApp}
+              </MagneticButton>
+            </span>
+
+            {/* Menu: phones and tablets */}
             <button
               type="button"
               onPointerEnter={loadMenu}
@@ -102,10 +138,10 @@ export default function Nav({
                 loadMenu();
                 setMenuOpen(true);
               }}
-              className="tap-target group font-mono text-[11px] tracking-[0.2em] uppercase text-ink/80 hover:text-lime transition-colors"
+              className={`${NAV_LINK} group lg:hidden`}
             >
               {t.menu}
-              <span className="absolute left-0 -bottom-1 h-px w-full bg-lime origin-left rtl:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+              <span className="absolute start-0 -bottom-1 h-px w-full bg-lime origin-left rtl:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
             </button>
           </div>
         </div>

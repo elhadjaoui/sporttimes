@@ -38,13 +38,12 @@ export default function AppStoreQr({
         />
       </span>
       <span
-        className="font-mono uppercase"
+        className="font-body"
         style={{
-          fontSize: 11,
-          lineHeight: 1.6,
-          letterSpacing: '0.18em',
-          color: 'rgba(245,245,240,0.65)',
-          maxWidth: '18ch',
+          fontSize: 13,
+          lineHeight: 1.5,
+          color: 'rgba(245,245,240,0.66)',
+          maxWidth: '22ch',
         }}
       >
         {t.qrLabel}
