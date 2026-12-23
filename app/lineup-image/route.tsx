@@ -1,7 +1,32 @@
 import { getDictionary, LOCALES, type Locale } from '@/lib/i18n';
-import { emptyLineup } from '@/lib/lineup';
+import { emptyLineup, type Lineup } from '@/lib/lineup';
 import { decodeLineup } from '@/lib/lineupCodec';
 import { lineupImage } from '@/lib/lineupImage';
+
+// What the bundled fonts can draw: Latin-1 and the basic Arabic block.
+const UNDRAWABLE = /[^\u0000-ÿ؀-ۿ]/g;
+
+function drawable(lineup: Lineup): Lineup {
+  const strip = (text: string) => text.replace(UNDRAWABLE, '').trim();
+  return {
+    ...lineup,
+    teams: [strip(lineup.teams[0]), strip(lineup.teams[1])],
+    players: [lineup.players[0].map(strip), lineup.players[1].map(strip)],
+    place: strip(lineup.place),
+    time: strip(lineup.time),
+  };
+}
+
+// ImageResponse renders while its body streams, after the status and
+// headers are sent. So the image is rendered to the end here, and a
+// failure still gets an answer.
+async function png(lineup: Lineup, teams: [string, string], cache: string) {
+  const image = await lineupImage(lineup, { teams });
+  const buffer = await image.arrayBuffer();
+  return new Response(buffer, {
+    headers: { 'Content-Type': 'image/png', 'Cache-Control': cache },
+  });
+}
 
 // The builder's lineup as a PNG. ?l= is the lineup (lib/lineupCodec.ts),
 // ?hl= the page's language, for the default team names. A missing or
@@ -12,7 +37,20 @@ export async function GET(request: Request) {
   const locale: Locale = LOCALES.includes(hl as Locale) ? (hl as Locale) : 'en';
   const t = getDictionary(locale).builder;
   const lineup = decodeLineup(params.get('l')) ?? emptyLineup();
-  return lineupImage(lineup, {
-    teams: [lineup.teams[0] || t.teamA, lineup.teams[1] || t.teamB],
-  });
+  const names = (l: Lineup): [string, string] => [
+    l.teams[0] || t.teamA,
+    l.teams[1] || t.teamB,
+  ];
+  try {
+    // The image is fully decided by its URL.
+    return await png(lineup, names(lineup), 'public, max-age=31536000, immutable');
+  } catch {
+    try {
+      const plain = drawable(lineup);
+      return await png(plain, names(plain), 'public, max-age=300');
+    } catch {
+      const empty = emptyLineup();
+      return await png(empty, names(empty), 'public, max-age=300');
+    }
+  }
 }

@@ -168,8 +168,26 @@ export async function lineupImage(
                   {name ? glyphs(initial(name)) : '+'}
                 </div>
                 {name ? (
-                  <div style={{ display: 'flex', marginTop: 4, fontSize: size * 0.3 }}>
-                    {glyphs(name)}
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'center',
+                      width: size * 2,
+                      marginTop: 4,
+                    }}
+                  >
+                    <div
+                      style={{
+                        display: 'block',
+                        maxWidth: size * 2,
+                        overflow: 'hidden',
+                        whiteSpace: 'nowrap',
+                        textOverflow: 'ellipsis',
+                        fontSize: size * 0.3,
+                      }}
+                    >
+                      {glyphs(name)}
+                    </div>
                   </div>
                 ) : null}
               </div>
@@ -193,8 +211,6 @@ export async function lineupImage(
     {
       ...LINEUP_IMAGE_SIZE,
       ...(fonts && { fonts }),
-      // The image is fully decided by its URL.
-      headers: { 'Cache-Control': 'public, max-age=31536000, immutable' },
     }
   );
 }
