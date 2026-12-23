@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useCurrentYear } from '@/hooks/useCurrentYear';
+import { trackBuilderClick } from '@/lib/analytics';
 import { GA_ID, openConsent } from '@/lib/consent';
 import type { Dictionary } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
@@ -197,7 +198,12 @@ export default function Footer({
         <div className="col-span-12 xl:col-span-5 xl:col-start-7 flex flex-col xl:items-end gap-5">
           <div className="flex gap-5 flex-wrap footer-meta">
             {links.map((l) => (
-              <a key={l.href} href={l.href} className="footer-link tap-target">
+              <a
+                key={l.href}
+                href={l.href}
+                className="footer-link tap-target"
+                onClick={l.href === builderPath ? () => trackBuilderClick('footer') : undefined}
+              >
                 {l.label}
               </a>
             ))}

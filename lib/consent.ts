@@ -3,6 +3,18 @@
 // nothing loads and the banner never shows.
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
+// An address without the builder's ?l=: it holds player names, which
+// analytics must not receive.
+export function withoutLineup(href: string): string {
+  try {
+    const url = new URL(href);
+    url.searchParams.delete('l');
+    return url.toString();
+  } catch {
+    return href;
+  }
+}
+
 export type Consent = 'granted' | 'denied';
 
 const STORAGE_KEY = 'sporttimes-consent';
@@ -69,7 +81,10 @@ export function startAnalytics() {
     ad_personalization: 'denied',
   });
   window.gtag('js', new Date());
-  window.gtag('config', GA_ID, { cookie_expires: COOKIE_EXPIRES_S });
+  window.gtag('config', GA_ID, {
+    cookie_expires: COOKIE_EXPIRES_S,
+    page_location: withoutLineup(location.href),
+  });
   const script = document.createElement('script');
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;

@@ -1,23 +1,23 @@
-import { Analytics } from "@vercel/analytics/next";
-import { body, display, mono } from "@/app/fonts";
-import "@/app/globals.css";
-import ConsentBanner from "@/components/ui/ConsentBanner";
-import GrainOverlay from "@/components/ui/GrainOverlay";
-import LenisProvider from "@/components/ui/LenisProvider";
-import Nav from "@/components/ui/Nav";
-import ProgressScrubber from "@/components/ui/ProgressScrubber";
-import AmbientLayer from "@/components/ui/AmbientLayer";
-import RevealObserver from "@/components/ui/RevealObserver";
-import StyledJsxRegistry from "@/components/ui/StyledJsxRegistry";
-import { blogHome } from "@/lib/blog";
-import { GA_ID } from "@/lib/consent";
+import { body, display, mono } from '@/app/fonts';
+import '@/app/globals.css';
+import ConsentBanner from '@/components/ui/ConsentBanner';
+import GrainOverlay from '@/components/ui/GrainOverlay';
+import LenisProvider from '@/components/ui/LenisProvider';
+import Nav from '@/components/ui/Nav';
+import ProgressScrubber from '@/components/ui/ProgressScrubber';
+import AmbientLayer from '@/components/ui/AmbientLayer';
+import RevealObserver from '@/components/ui/RevealObserver';
+import SiteAnalytics from '@/components/ui/SiteAnalytics';
+import StyledJsxRegistry from '@/components/ui/StyledJsxRegistry';
+import { blogHome } from '@/lib/blog';
+import { GA_ID } from '@/lib/consent';
 import {
   getDictionary,
   HOME_PATH,
   LANGUAGES,
   LOCALES,
   type Locale,
-} from "@/lib/i18n";
+} from '@/lib/i18n';
 
 // The <html> and <body> every page shares. A nested layout can't change
 // <html lang>, so each layout renders this itself with its own language.
@@ -36,7 +36,7 @@ export default function RootShell({
     <html
       lang={locale}
       dir={LANGUAGES[locale].dir}
-      className={`${display.variable} ${body.variable} ${mono.variable}${fonts ? ` ${fonts.className}` : ""}`}
+      className={`${display.variable} ${body.variable} ${mono.variable}${fonts ? ` ${fonts.className}` : ''}`}
       style={fonts?.style}
     >
       <body className="bg-bg text-ink antialiased">
@@ -62,7 +62,7 @@ export default function RootShell({
           </LenisProvider>
           <GrainOverlay />
           <RevealObserver />
-          <Analytics />
+          <SiteAnalytics />
           {GA_ID && <ConsentBanner t={getDictionary(locale).consent} />}
         </StyledJsxRegistry>
       </body>
