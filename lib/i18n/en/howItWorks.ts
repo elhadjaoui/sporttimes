@@ -2,8 +2,9 @@
 // in order. `phone` is read out for that step's phone.
 const howItWorks = {
   progressLabel: 'How it works',
-  eyebrow: 'How it works',
-  headline: 'Create. Publish. Share.',
+  label: 'How it works',
+  headline: { before: 'Three steps. ', accent: 'One link.' },
+  note: 'No more counting thumbs-up. The app keeps the lineup; the group chat keeps the banter.',
   // The steps row's name for screen readers: it scrolls on narrow screens.
   stepsLabel: 'How it works, three steps',
   steps: [

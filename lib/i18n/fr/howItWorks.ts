@@ -2,8 +2,9 @@ import type { Dictionary } from '@/lib/i18n';
 
 const howItWorks: Dictionary['howItWorks'] = {
   progressLabel: 'Le principe',
-  eyebrow: 'Le principe',
-  headline: 'Crée. Publie. Partage.',
+  label: 'Le principe',
+  headline: { before: 'Trois étapes. ', accent: 'Un lien.' },
+  note: 'Fini de compter les pouces levés. L’app garde la compo, le groupe garde les vannes.',
   stepsLabel: 'Le principe, en trois étapes',
   steps: [
     {

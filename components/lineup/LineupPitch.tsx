@@ -76,6 +76,13 @@ export default function LineupPitch({
           background: radial-gradient(120% 80% at 50% 50%, #131313 0%, #070707 100%);
           overflow: hidden;
         }
+        /* On a poster: no background, no corners, as tall as its parent. */
+        .pitch-bare {
+          background: none;
+          border-radius: 0;
+          aspect-ratio: auto;
+          height: 100%;
+        }
         .pitch-lines {
           position: absolute;
           inset: 0;

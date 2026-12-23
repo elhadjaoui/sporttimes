@@ -2,8 +2,9 @@ import type { Dictionary } from '@/lib/i18n';
 
 const howItWorks: Dictionary['howItWorks'] = {
   progressLabel: 'كيف يعمل',
-  eyebrow: 'كيف يعمل',
-  headline: 'أنشئ. انشر. شارك.',
+  label: 'كيف يعمل',
+  headline: { before: 'ثلاث خطوات. ', accent: 'رابط واحد.' },
+  note: 'لا مزيد من عدّ الإعجابات. التطبيق يحفظ التشكيلة، والمجموعة تحتفظ بالمزاح.',
   stepsLabel: 'كيف يعمل، في ثلاث خطوات',
   steps: [
     {
