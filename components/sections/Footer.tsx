@@ -282,10 +282,15 @@ export default function Footer({
           text-transform: uppercase;
           color: rgba(245, 245, 240, 0.6);
         }
+        /* As wide as the footer's content box (100cqw, inside the padding):
+           "SPORTTIMES" in Anton is 4.53 em wide with its side bearings, so
+           4.6 leaves about 1.5% to spare at every width. No tracking (the
+           footer's 0.14em would otherwise be inherited, ~17px). */
         .foot-word {
           font-family: var(--font-display), Anton, sans-serif;
           font-weight: 400;
-          font-size: calc(100cqw / 4.5);
+          font-size: calc(100cqw / 4.6);
+          letter-spacing: 0;
           line-height: 0.8;
           color: #141414;
           white-space: nowrap;

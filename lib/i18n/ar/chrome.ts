@@ -11,6 +11,7 @@ const chrome: Dictionary['chrome'] = {
     blog: 'المدونة',
     getApp: 'حمّل التطبيق',
   },
+  navLabels: { main: 'الروابط الرئيسية', chapters: 'الفصول' },
   language: 'اللغة',
   qr: { title: 'امسح الرمز للتحميل', body: 'وجّه كاميرا iPhone نحو هذا الرمز' },
   menu: 'القائمة',

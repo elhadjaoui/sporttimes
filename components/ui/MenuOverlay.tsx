@@ -107,7 +107,10 @@ export default function MenuOverlay({
             </div>
 
             {/* Chapter list — large stacked items with hover-revealed taglines */}
-            <nav className="relative flex-1 mt-8 md:mt-14 px-6 md:px-12 grid grid-cols-12 gap-4 md:gap-8 content-start">
+            <nav
+              aria-label={t.navLabels.chapters}
+              className="relative flex-1 mt-8 md:mt-14 px-6 md:px-12 grid grid-cols-12 gap-4 md:gap-8 content-start"
+            >
               <ul
                 className="col-span-12 md:col-span-8"
                 onMouseLeave={() => setHovered(null)}
@@ -197,7 +200,7 @@ export default function MenuOverlay({
             {/* The App Store button, since the sticky bar hides under the menu */}
             <div className="menu-foot">
               <AppStoreButton
-                location="nav"
+                location="menu"
                 label={cta.appStore}
                 lines={[cta.appStoreTop, cta.appStoreBottom]}
               />

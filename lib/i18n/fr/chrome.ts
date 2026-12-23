@@ -11,6 +11,7 @@ const chrome: Dictionary['chrome'] = {
     blog: 'Blog',
     getApp: 'Télécharger l’app',
   },
+  navLabels: { main: 'Principale', chapters: 'Chapitres' },
   language: 'Langue',
   qr: { title: 'Scanne pour télécharger', body: 'Vise ici avec l’appareil photo de ton iPhone' },
   menu: 'Menu',

@@ -20,9 +20,11 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
   const tracked = useRef(false);
   const video = useRef<HTMLVideoElement>(null);
 
-  // The play button is gone once the video mounts: keep focus on the video.
+  // The play button is gone once the video mounts: focus moves to the
+  // video (its tabIndex keeps it focusable in every browser), without
+  // scrolling the page to show all of it.
   useEffect(() => {
-    if (playing) video.current?.focus();
+    if (playing) video.current?.focus({ preventScroll: true });
   }, [playing]);
 
   const onPlay = () => {
@@ -53,6 +55,7 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
               controls
               autoPlay
               playsInline
+              tabIndex={0}
               aria-label={t.videoLabel}
               onPlay={onPlay}
             />
@@ -131,6 +134,16 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
           height: 100%;
           object-fit: contain;
           display: block;
+        }
+        /* The ring goes round the frame: the frame clips the video's own. */
+        @supports selector(:has(*)) {
+          .film-frame video:focus {
+            outline: none;
+          }
+          .film-frame:has(video:focus-visible) {
+            outline: 2px solid var(--lime);
+            outline-offset: 3px;
+          }
         }
         .film-frame :global(.film-poster) {
           object-fit: cover;

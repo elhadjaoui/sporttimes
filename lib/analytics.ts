@@ -11,6 +11,7 @@ import { detectDevice } from '@/lib/device';
 // (lib/appStore.ts), so keep the values short.
 export type CtaLocation =
   | 'nav'
+  | 'menu'
   | 'hero'
   | 'builder_teaser'
   | 'story'

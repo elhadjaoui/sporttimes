@@ -78,16 +78,27 @@ function GetApp({ t, cta }: { t: Dictionary['chrome']; cta: Dictionary['cta'] })
       }}
       onBlur={() => hide(0)}
     >
+      {/* Described by the card only while it shows: a hidden element
+          named in aria-describedby is still read out. */}
       <AppStoreButton
         location="nav"
         label={t.links.getApp}
         compact
-        describedBy={cardId}
+        describedBy={open ? cardId : undefined}
         reactions={false}
       />
       <div id={cardId} className="nav-qr" data-open={open}>
+        {/* Fetched with the page (a lazy image inside a hidden card can come
+            in only once the card opens), at low priority. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={APP_STORE_QR_SRC} alt="" width={132} height={132} loading="lazy" />
+        <img
+          src={APP_STORE_QR_SRC}
+          alt=""
+          width={132}
+          height={132}
+          loading="eager"
+          fetchPriority="low"
+        />
         <b>{t.qr.title}</b>
         <small>{t.qr.body}</small>
       </div>
@@ -126,6 +137,19 @@ export default function Nav({
     window.addEventListener('scroll', update, { passive: true });
     return () => window.removeEventListener('scroll', update);
   }, []);
+
+  // The language sheet is for phones and tablets: once the window is wide
+  // enough for the dropdown (its button is hidden), close it.
+  useEffect(() => {
+    if (!sheetOpen) return;
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => {
+      if (wide.matches) setSheetOpen(false);
+    };
+    onChange();
+    wide.addEventListener?.('change', onChange);
+    return () => wide.removeEventListener?.('change', onChange);
+  }, [sheetOpen]);
 
   useEffect(() => {
     let timer: number | undefined;
@@ -171,7 +195,7 @@ export default function Nav({
           </a>
 
           {/* Computers: the page links in a pill */}
-          <nav className="nav-pill">
+          <nav className="nav-pill" aria-label={t.navLabels.main}>
             {links.map((link) => (
               <a
                 key={link.href}

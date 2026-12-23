@@ -5,6 +5,7 @@ const howItWorks: Dictionary['howItWorks'] = {
   label: 'Le principe',
   headline: { before: 'Quatre étapes. ', accent: 'Un lien.' },
   stepsLabel: 'Le principe, en quatre étapes',
+  pause: 'Mettre les étapes en pause',
   steps: [
     {
       verb: 'Crée',

@@ -48,10 +48,11 @@ function isKeyboardFocus(el: Element) {
 // you. It plays by itself, one step per 3.6 s run of the lime bar under
 // the active step (the bar's animationend advances it, so the bar and the
 // step can't drift apart); a click or Enter jumps to a step. The bar
-// pauses while the phone is off-screen and while the pointer or keyboard
-// focus is on the steps. Below 1024px the steps are four compact tabs
-// (number + verb) above the phone. The phone and popups are decorative;
-// each step carries an sr-only description of them.
+// pauses while the phone is off-screen, while the pointer or keyboard
+// focus is on the steps, and while the pause button under the steps is
+// pressed (it starts pressed under reduced motion). Below 1024px the steps
+// are four compact tabs (number + verb) above the phone. The phone and
+// popups are decorative; each step carries an sr-only description of them.
 export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const [step, setStep] = useState(0);
@@ -61,15 +62,43 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
   const [inView, setInView] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  // The visitor's reduced-motion setting, followed as it changes (null
+  // until it is read, on the client).
+  const [reduced, setReduced] = useState<boolean | null>(null);
+  // The pause button: null until it is pressed, then the visitor's choice.
+  // Until then the steps hold still under reduced motion and play
+  // otherwise; pressing play under reduced motion starts them.
+  const [userPaused, setUserPaused] = useState<boolean | null>(null);
+  const held = userPaused ?? reduced === true;
+  // Whether anything moves: off under reduced motion unless play was
+  // pressed; a pause holds the bar where it is instead.
+  const motion = reduced === null ? null : !reduced || !held;
+
+  useEffect(() => {
+    const query = window.matchMedia('(prefers-reduced-motion: reduce)');
+    setReduced(query.matches);
+    // A change of the setting is the newer wish: the button follows it.
+    const onChange = () => {
+      setReduced(query.matches);
+      setUserPaused(null);
+    };
+    query.addEventListener?.('change', onChange);
+    return () => query.removeEventListener?.('change', onChange);
+  }, []);
 
   useEffect(() => {
     const stage = stageRef.current;
+    if (motion === null) return;
+    if (!motion) {
+      setPhase('static');
+      return;
+    }
     if (!stage || typeof IntersectionObserver === 'undefined') return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    // Already on screen (a #how-it-works link): keep the popups shown.
+    // Already on screen (a #how-it-works link, or play pressed): keep the
+    // popups shown.
     const r = stage.getBoundingClientRect();
     const onScreen = r.top < window.innerHeight * 0.85 && r.bottom > window.innerHeight * 0.15;
-    setPhase(onScreen ? 'playing' : 'armed');
+    setPhase((p) => (p === 'playing' || onScreen ? 'playing' : 'armed'));
     // Counts as seen once the phone reaches the middle 70% of the viewport.
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -80,7 +109,7 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
     );
     io.observe(stage);
     return () => io.disconnect();
-  }, []);
+  }, [motion]);
 
   const go = (i: number) => {
     setStep(i);
@@ -91,7 +120,7 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
     setStep((s) => (s + 1) % SHOTS.length);
   };
 
-  const paused = phase !== 'playing' || !inView || hovered || focused;
+  const paused = phase !== 'playing' || !inView || hovered || focused || held;
   // Popups: shown for the active step, except before the phone is seen.
   const pop = (s: number) => (phase !== 'armed' && s === step ? ' show' : '');
   const delay = (d: number) => ({ '--d': d }) as CSSProperties;
@@ -156,13 +185,33 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
               </li>
             ))}
           </ol>
+          {/* Stops the steps playing by themselves (WCAG 2.2.2). Outside the
+              list, so pointing at it or focusing it doesn't hold them. */}
+          <button
+            type="button"
+            className="hiw-toggle tap-target"
+            aria-pressed={held}
+            aria-label={t.pause}
+            onClick={() => setUserPaused(!held)}
+          >
+            {held ? (
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" />
+              </svg>
+            )}
+          </button>
         </div>
 
         <div className="hiw-stage" ref={stageRef} aria-hidden>
           <div className="hiw-device">
             <PhoneMockup>
               {/* Every screen stays mounted, so the next one is loaded
-                  before its step comes round; only the first is eager. */}
+                  before its step comes round. All lazy: the section is
+                  far below the first screen. */}
               {SHOTS.map((src, i) => (
                 <span key={src} className={i === step ? 'scr on' : 'scr'}>
                   <Image
@@ -170,7 +219,7 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
                     alt=""
                     fill
                     sizes="250px"
-                    loading={i === 0 ? 'eager' : 'lazy'}
+                    loading="lazy"
                     style={{ objectFit: 'contain', objectPosition: 'top' }}
                   />
                 </span>
@@ -359,17 +408,62 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
         .hiw[data-phase='static'] .hiw-step[aria-current='step'] .hiw-bar {
           transform: none;
         }
+        /* Play pressed under reduced motion: the steps still change every
+           3.6 s (the site-wide rule in globals.css would end the bar, and
+           so the step, at once); everything else swaps without moving. */
+        @media (prefers-reduced-motion: reduce) {
+          .hiw-bar.run {
+            animation-duration: 3.6s !important;
+          }
+        }
         @keyframes hiwFill {
           to {
             transform: scaleX(1);
           }
         }
 
+        /* The pause button: a small ring under the steps (at the end on
+           phones), the play triangle while they hold still. */
+        .hiw-toggle {
+          display: grid;
+          place-items: center;
+          width: 34px;
+          height: 34px;
+          margin: 12px 0 0;
+          margin-inline-start: auto;
+          padding: 0;
+          border: 1px solid rgba(245, 245, 240, 0.22);
+          border-radius: 50%;
+          background: none;
+          color: rgba(245, 245, 240, 0.75);
+          cursor: pointer;
+          transition:
+            color 0.2s,
+            border-color 0.2s;
+          -webkit-tap-highlight-color: transparent;
+        }
+        .hiw-toggle svg {
+          width: 14px;
+          height: 14px;
+        }
+        .hiw-toggle:hover {
+          color: var(--ink-light);
+          border-color: rgba(245, 245, 240, 0.5);
+        }
+        .hiw-toggle[aria-pressed='true'] {
+          color: var(--lime);
+          border-color: rgba(212, 255, 58, 0.5);
+        }
+        .hiw-toggle:focus-visible {
+          outline: 2px solid var(--lime);
+          outline-offset: 3px;
+        }
+
         /* ----- The phone ----- */
         .hiw-stage {
           position: relative;
           height: 556px;
-          margin-top: 26px;
+          margin-top: 4px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -542,7 +636,10 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
         .wa-mini i:nth-of-type(even) {
           width: 60%;
         }
+        /* --dir mirrors the drift on the Arabic page, where the bubble
+           sits on the other side. */
         .react {
+          --dir: 1;
           position: absolute;
           z-index: 3;
           top: 54%;
@@ -550,6 +647,9 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
           line-height: 1;
           opacity: 0;
           pointer-events: none;
+        }
+        :global(html[dir='rtl']) .react {
+          --dir: -1;
         }
         .react.fly {
           animation: hiwFly 1.6s ease-out calc(900ms + var(--k, 0) * 180ms) both;
@@ -565,7 +665,7 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
           }
           100% {
             opacity: 0;
-            transform: translate(var(--dx), -150px) scale(1);
+            transform: translate(calc(var(--dx) * var(--dir)), -150px) scale(1);
           }
         }
 
@@ -716,6 +816,9 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
           }
           .hiw-step:not([aria-current='step']):hover {
             color: rgba(245, 245, 240, 0.8);
+          }
+          .hiw-toggle {
+            margin: 22px 0 0;
           }
           .hiw-num {
             flex: none;

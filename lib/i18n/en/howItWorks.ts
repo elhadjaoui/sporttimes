@@ -8,6 +8,9 @@ const howItWorks = {
   headline: { before: 'Four steps. ', accent: 'One link.' },
   // The list of steps, for screen readers.
   stepsLabel: 'How it works, four steps',
+  // The round button beside the steps that stops them playing by
+  // themselves (a toggle: pressed while they hold still).
+  pause: 'Pause the steps',
   // `verb` shows in capitals; on phones only the verb shows (the tail is
   // still read out). `screen` is read out after each step: what the phone
   // and its popups show for it.

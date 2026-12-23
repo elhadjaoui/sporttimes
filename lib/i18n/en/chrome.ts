@@ -11,6 +11,9 @@ const chrome = {
     blog: 'Blog',
     getApp: 'Get the app',
   },
+  // The names of the two link lists (nav landmarks): the header's pill
+  // on a computer, and the chapters in the phone menu.
+  navLabels: { main: 'Main', chapters: 'Chapters' },
   // The globe button and the language sheet's title on a phone.
   language: 'Language',
   // The card that opens under "Get the app" on a computer.

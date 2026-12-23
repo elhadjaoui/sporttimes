@@ -6,10 +6,26 @@ import { getLenis } from '@/hooks/useLenis';
 const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+// The control the visitor last pressed or focused: the one that opened the
+// dialog, for focus to go back to. Safari and Firefox on a Mac don't focus
+// a button that is clicked, so after a mouse click document.activeElement
+// is the body. Recorded from the start (capture phase), since the language
+// sheet mounts already open, after the press that opened it.
+let opener: HTMLElement | null = null;
+if (typeof document !== 'undefined') {
+  const record = (e: Event) => {
+    const el = e.target instanceof Element ? e.target.closest<HTMLElement>(FOCUSABLE) : null;
+    if (el) opener = el;
+  };
+  document.addEventListener('pointerdown', record, true);
+  document.addEventListener('focusin', record, true);
+}
+
 // While `open`, the element behind `ref` behaves as a modal dialog: focus
 // moves into it and Tab cycles inside it, Escape calls `onClose`, and the
-// page behind it stops scrolling. When it closes, focus goes back to where
-// it was. Used by the phone menu and the language sheet (Nav.tsx).
+// page behind it stops scrolling. When it closes, focus goes back to the
+// control that opened it. Used by the phone menu and the language sheet
+// (Nav.tsx).
 export function useModal(
   ref: RefObject<HTMLElement>,
   open: boolean,
@@ -24,8 +40,13 @@ export function useModal(
     const node = ref.current;
     if (!open || !node) return;
 
+    const active = document.activeElement;
     const previous =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      opener?.isConnected && !node.contains(opener)
+        ? opener
+        : active instanceof HTMLElement && active !== document.body
+          ? active
+          : null;
     const focusables = () =>
       Array.from(node.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
         (el) => el.getClientRects().length > 0

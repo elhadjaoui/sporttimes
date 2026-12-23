@@ -228,6 +228,10 @@ export default function Hero({
           text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
           text-wrap: balance;
         }
+        /* Arabic dots and tails need more room between the lines. */
+        .hero-sub:lang(ar) {
+          line-height: 1.5;
+        }
         .hero-ctas {
           display: flex;
           flex-direction: column;
@@ -476,7 +480,7 @@ export default function Hero({
           .hero-chip {
             animation: hero-chip-in 0.7s 1.7s cubic-bezier(0.2, 1.4, 0.4, 1) both,
               hero-bob 5s 1.7s ease-in-out infinite,
-              hero-rise linear both;
+              hero-chip-rise linear both;
             animation-timeline: auto, auto, --hero;
             animation-range: normal, normal, exit 0% exit 100%;
           }
@@ -498,7 +502,9 @@ export default function Hero({
             transform: translateY(-10px) rotate(-1deg);
           }
         }
-        @keyframes hero-rise {
+        /* Its own name: keyframes are global, and a second "hero-rise"
+           replaced the middle phone's entrance. */
+        @keyframes hero-chip-rise {
           to {
             translate: 0 var(--rise);
           }
