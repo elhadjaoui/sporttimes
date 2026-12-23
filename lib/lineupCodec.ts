@@ -18,20 +18,26 @@ function toBase64Url(text: string): string {
 function fromBase64Url(value: string): string {
   const base64 = value.replace(/-/g, '+').replace(/_/g, '/');
   const binary = atob(base64 + '='.repeat((4 - (base64.length % 4)) % 4));
-  return new TextDecoder().decode(Uint8Array.from(binary, (c) => c.charCodeAt(0)));
+  return new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(binary, (c) => c.charCodeAt(0)));
 }
 
 // Characters a name must not carry: C0 and C1 controls (line breaks and
 // tabs too), the bidi overrides and isolates that can flip the text around
-// it, and surrogates with no partner.
-const UNWANTED =
-  /[\u0000-\u001F\u007F-\u009F\u202A-\u202E\u2066-\u2069]|[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g;
+// it, and the line and paragraph separators. Lone surrogates go first.
+// No lookbehind: this runs in the browser, and Safari before 16.4 throws
+// on one when the module loads.
+const SURROGATES = /[\uD800-\uDBFF][\uDC00-\uDFFF]|[\uD800-\uDFFF]/g;
+const UNWANTED = /[\u0000-\u001F\u007F-\u009F\u2028\u2029\u202A-\u202E\u2066-\u2069]/g;
 
 // A string from the link without its unwanted characters, trimmed and cut
 // to `max` characters; anything else becomes ''.
 function clean(value: unknown, max: number): string {
   if (typeof value !== 'string') return '';
-  return Array.from(value.replace(UNWANTED, '').trim())
+  const text = value
+    .replace(SURROGATES, (pair) => (pair.length === 2 ? pair : ''))
+    .replace(UNWANTED, '')
+    .trim();
+  return Array.from(text)
     .slice(0, max)
     .join('')
     .trim();

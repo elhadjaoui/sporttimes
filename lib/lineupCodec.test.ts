@@ -76,6 +76,25 @@ describe('lineup links', () => {
     expect(lineup?.players[0][0]).toBe('ab');
   });
 
+  it('keeps a valid surrogate pair', () => {
+    const lineup = decodeLineup(raw([1, 5, '', '', '', '', 'Noah 🧤', ...Array(9).fill('')]));
+    expect(lineup?.players[0][0]).toBe('Noah 🧤');
+  });
+
+  it('removes line and paragraph separators', () => {
+    const lineup = decodeLineup(raw([1, 5, '', '', '', '', 'a\u2028b\u2029c', ...Array(9).fill('')]));
+    expect(lineup?.players[0][0]).toBe('abc');
+  });
+
+  it('returns null for an invalid UTF-8 byte inside a JSON string', () => {
+    const bytes = Buffer.concat([
+      Buffer.from('[1,5,"A'),
+      Buffer.from([0xff]),
+      Buffer.from(`B","","","",${Array(10).fill('""').join(',')}]`),
+    ]);
+    expect(decodeLineup(bytes.toString('base64url'))).toBeNull();
+  });
+
   it('returns null for bytes that are not UTF-8', () => {
     expect(decodeLineup(Buffer.from([0xff, 0xfe]).toString('base64url'))).toBeNull();
   });
