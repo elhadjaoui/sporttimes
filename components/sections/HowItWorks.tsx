@@ -43,11 +43,12 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
         </div>
       </div>
 
+      {/* Focusable so the phone layout's sideways scroll works by
+          keyboard; it stays a list (a region role would drop that). */}
       <ol
         className="hiw-steps"
         data-reveal
         tabIndex={0}
-        role="region"
         aria-label={t.stepsLabel}
       >
         {t.steps.map((step, i) => (
