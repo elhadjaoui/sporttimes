@@ -49,7 +49,6 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
             style={{
               fontSize: 'clamp(2rem, 4.6vw, 3.4rem)',
               lineHeight: 1,
-              letterSpacing: '-0.03em',
             }}
           >
             <span style={{ whiteSpace: 'nowrap' }}>{t.headline.first}</span>

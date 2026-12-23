@@ -66,7 +66,6 @@ export default function ArticleView({ article }: { article: Article }) {
             style={{
               fontSize: 'clamp(2rem, 4.4vw, 3.5rem)',
               lineHeight: 0.98,
-              letterSpacing: '-0.03em',
             }}
           >
             {article.heading}
@@ -119,7 +118,6 @@ export default function ArticleView({ article }: { article: Article }) {
               style={{
                 fontSize: 'clamp(1.5rem, 3vw, 2.25rem)',
                 lineHeight: 0.98,
-                letterSpacing: '-0.03em',
               }}
             >
               {t.cta.heading}

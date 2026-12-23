@@ -3,9 +3,8 @@ import type { CSSProperties, ReactNode } from 'react';
 // A phone around an app screenshot: bezel, dynamic island, status bar
 // and home indicator. The screenshots have no status bar of their own,
 // so the screen content (children) starts below this one. Give children
-// position: absolute or fill (next/image) with object-fit: cover; the
-// screenshots are wider than the screen, so they fit its height and lose
-// a little off each side.
+// position: absolute or fill (next/image) with object-fit: contain
+// and object-position: top: the whole screenshot shows, never cropped.
 //
 // Sized by width (the height follows the 9:19.5 ratio), or pass a style
 // that fills a sized parent. Inner sizes are in cqw (% of the screen's

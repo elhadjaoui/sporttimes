@@ -395,7 +395,6 @@ export default function LineupBuilder({
           margin: 16px 0 14px;
           font-size: clamp(2.25rem, 6vw, 4rem);
           line-height: 0.95;
-          letter-spacing: -0.03em;
           text-transform: uppercase;
           color: var(--ink);
         }
@@ -493,7 +492,7 @@ export default function LineupBuilder({
           align-items: center;
           gap: 8px;
           font-family: var(--font-display), Inter, sans-serif;
-          font-weight: 900;
+          font-weight: var(--display-weight);
           font-size: 16px;
           text-transform: uppercase;
           color: var(--ink);

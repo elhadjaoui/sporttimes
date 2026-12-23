@@ -3,15 +3,26 @@ import localFont from 'next/font/local';
 // Self-hosted copies of the Google Fonts files (latin subset, variable
 // weight). Fetching them from Google at build time failed now and then,
 // when Google answered with font URLs Next.js 14 can't parse.
-// The display face only offers 800-900, so text using it without its
-// own weight (like the nav wordmark) renders at 800.
+// The display face is Anton, which only has weight 400: never ask it
+// for bold (the browser would fake it). Arabic pages ask Cairo for 900
+// through --display-weight (globals.css).
 export const display = localFont({
-  src: './fonts/inter-latin.woff2',
-  weight: '800 900',
+  src: [
+    {
+      path: './fonts/anton-latin-ext.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: './fonts/anton-latin.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+  ],
   variable: '--font-display',
   display: 'swap',
   adjustFontFallback: false,
-  fallback: ['Inter Fallback'],
+  fallback: ['Impact', 'Arial Narrow', 'Inter Fallback'],
 });
 
 export const body = localFont({

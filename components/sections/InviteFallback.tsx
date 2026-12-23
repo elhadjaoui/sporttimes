@@ -101,7 +101,6 @@ export default function InviteFallback({ kind }: InviteFallbackProps) {
           text-transform: uppercase;
           font-size: clamp(2rem, 6vw, 3.75rem);
           line-height: 1;
-          letter-spacing: -0.03em;
           margin: 0 0 20px;
           color: #f5f5f0;
         }

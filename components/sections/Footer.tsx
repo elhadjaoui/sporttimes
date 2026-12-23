@@ -158,9 +158,8 @@ export default function Footer({
           <div
             style={{
               fontFamily: 'var(--font-display), Inter, sans-serif',
-              fontWeight: 900,
+              fontWeight: 'var(--display-weight)',
               fontSize: 22,
-              letterSpacing: '-0.02em',
               color: '#F5F5F0',
               textTransform: 'uppercase',
             }}

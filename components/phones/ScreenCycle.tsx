@@ -60,7 +60,8 @@ export default function ScreenCycle({
           background: #000;
         }
         .screen-cycle-shot {
-          object-fit: cover;
+          object-fit: contain;
+          object-position: top;
           opacity: 0;
           transform: translateY(6%) scale(0.98);
           transition: opacity 500ms ease, transform 700ms cubic-bezier(0.22, 1, 0.36, 1);

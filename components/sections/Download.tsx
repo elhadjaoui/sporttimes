@@ -62,7 +62,6 @@ export default function Download({
             style={{
               fontSize: 'clamp(2.5rem, 7vw, 5.5rem)',
               lineHeight: 0.95,
-              letterSpacing: '-0.04em',
               margin: 0,
             }}
           >

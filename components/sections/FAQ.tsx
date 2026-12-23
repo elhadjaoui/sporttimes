@@ -26,7 +26,6 @@ export default function FAQ({ t }: { t: Dictionary['faq'] }) {
               fontSize: 'clamp(2rem, 4.6vw, 3.4rem)',
               color: 'var(--ink)',
               lineHeight: 1.02,
-              letterSpacing: '-0.03em',
               marginBottom: 32,
               maxWidth: '12ch',
             }}
@@ -84,10 +83,9 @@ export default function FAQ({ t }: { t: Dictionary['faq'] }) {
           gap: 16px;
           padding: 20px 0;
           font-family: var(--font-display), Inter, sans-serif;
-          font-weight: 900;
+          font-weight: var(--display-weight);
           font-size: 19px;
           line-height: 1.2;
-          letter-spacing: -0.015em;
           color: var(--ink);
         }
         .faq-q::-webkit-details-marker {

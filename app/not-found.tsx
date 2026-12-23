@@ -29,7 +29,6 @@ export default function NotFound() {
               style={{
                 fontSize: 'clamp(2.25rem, 5vw, 4rem)',
                 lineHeight: 0.98,
-                letterSpacing: '-0.03em',
               }}
             >
               Wrong pitch.

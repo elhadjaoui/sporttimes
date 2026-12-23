@@ -35,7 +35,6 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
               fontSize: 'clamp(2rem, 4.6vw, 3.4rem)',
               color: 'var(--ink)',
               lineHeight: 1.02,
-              letterSpacing: '-0.03em',
             }}
           >
             {t.headline}
@@ -55,7 +54,7 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
           <li key={step.title} className="hiw-step" data-reveal-child>
             <div className="hiw-phone" role="img" aria-label={step.phone}>
               <PhoneMockup>
-                <Image src={SHOTS[i]} alt="" fill sizes="280px" style={{ objectFit: 'cover' }} />
+                <Image src={SHOTS[i]} alt="" fill sizes="280px" style={{ objectFit: 'contain', objectPosition: 'top' }} />
               </PhoneMockup>
             </div>
             <div className="hiw-num">{String(i + 1).padStart(2, '0')}</div>
@@ -101,10 +100,9 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
         }
         .hiw-title {
           font-family: var(--font-display), Inter, sans-serif;
-          font-weight: 900;
+          font-weight: var(--display-weight);
           font-size: 22px;
           line-height: 1.15;
-          letter-spacing: -0.02em;
           color: var(--ink);
           margin: 0 0 6px;
         }

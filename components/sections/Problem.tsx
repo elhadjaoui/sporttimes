@@ -202,10 +202,9 @@ export default function Problem({ t }: { t: Dictionary['problem'] }) {
         }
         .problem-headline {
           font-family: var(--font-display), Inter, sans-serif;
-          font-weight: 900;
+          font-weight: var(--display-weight);
           font-size: clamp(2rem, 4.4vw, 3.6rem);
           line-height: 1.05;
-          letter-spacing: -0.03em;
           color: var(--ink, #f5f5f0);
           margin: 0;
           max-width: 16ch;

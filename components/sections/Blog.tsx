@@ -40,7 +40,6 @@ export default function Blog({ locale }: { locale: Locale }) {
               fontSize: 'clamp(2rem, 4.6vw, 3.4rem)',
               color: 'var(--ink)',
               lineHeight: 1.02,
-              letterSpacing: '-0.03em',
             }}
           >
             {t.heading}

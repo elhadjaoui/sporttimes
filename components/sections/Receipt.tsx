@@ -197,10 +197,9 @@ export default function Receipt({
           border-radius: 6px;
           transform: rotate(-3deg);
           font-family: var(--font-display), Inter, sans-serif;
-          font-weight: 900;
+          font-weight: var(--display-weight);
           font-size: 21px;
           line-height: 1.05;
-          letter-spacing: -0.01em;
           text-transform: uppercase;
           text-align: end;
         }

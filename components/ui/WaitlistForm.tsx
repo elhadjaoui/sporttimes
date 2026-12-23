@@ -174,15 +174,14 @@ export default function WaitlistForm({
     background: 'var(--lime)',
     color: '#0B0D10',
     border: 'none',
-    borderRadius: 100,
+    borderRadius: 10,
     fontFamily: 'var(--font-body), Inter, system-ui, sans-serif',
     fontWeight: 700,
-    fontSize: 14,
-    padding: '12px 22px',
+    fontSize: 15,
+    padding: '15px 22px',
     minHeight: 44,
     cursor: state === 'loading' ? 'wait' : 'pointer',
     whiteSpace: 'nowrap',
-    letterSpacing: '0.01em',
   };
 
   if (state === 'success') {

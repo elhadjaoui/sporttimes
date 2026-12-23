@@ -50,7 +50,6 @@ export default function ArticleCard({
           style={{
             fontSize: 20,
             lineHeight: 1.15,
-            letterSpacing: '-0.015em',
             marginBottom: 10,
           }}
         >

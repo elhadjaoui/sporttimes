@@ -41,7 +41,6 @@ export default function PrivacyPage() {
             style={{
               fontSize: 'clamp(2.25rem, 5vw, 4rem)',
               lineHeight: 0.98,
-              letterSpacing: '-0.03em',
             }}
           >
             Privacy policy.
@@ -183,7 +182,6 @@ function Section({
         className="headline-display uppercase text-ink"
         style={{
           fontSize: 'clamp(1.1rem, 1.6vw, 1.35rem)',
-          letterSpacing: '-0.015em',
           marginBottom: '0.65rem',
         }}
       >

@@ -70,7 +70,7 @@ export default function Nav({
               height={32}
               className="h-7 w-7 md:h-8 md:w-8 rounded-md object-contain"
             />
-            <span className="font-display text-base md:text-lg tracking-tightest uppercase">
+            <span className="font-display text-base md:text-lg uppercase">
               {APP_NAME_DISPLAY}
             </span>
           </Link>

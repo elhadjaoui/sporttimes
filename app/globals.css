@@ -24,6 +24,8 @@
 
 /* ===== Dark palette (existing — page default) ===== */
 :root {
+  /* Anton only has weight 400; Cairo (Arabic display) wants Black. */
+  --display-weight: 400;
   --bg: #050505;
   --ink: #F5F5F0;
   --muted: rgba(245, 245, 240, 0.6);
@@ -89,9 +91,14 @@ html.lenis body {
 /* Display headline base — Inter 900, modern geometric sans */
 .headline-display {
   font-family: var(--font-display), 'Inter', system-ui, sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.04em;
+  font-weight: var(--display-weight);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
   line-height: 0.92;
+}
+.headline-display em {
+  font-style: normal;
+  color: var(--lime);
 }
 
 /* Headline letters — proximity hover is driven by JS (see Hero.tsx).
@@ -121,17 +128,15 @@ html.lenis body {
 /* Mono eyebrow base — brackets dropped per chrome refactor.
    Bracketed text in JSX should have its [ ] characters stripped too. */
 .mono-eyebrow {
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-size: 11px;
+  letter-spacing: 0.18em;
+  font-size: 12px;
   color: var(--lime);
 }
 [data-palette="paper"] .mono-eyebrow { color: var(--paper-dim); }
 
-@media (min-width: 768px) {
-  .mono-eyebrow { font-size: 12px; }
-}
 
 /* Mask reveal helper — used for line-by-line GSAP reveals */
 .mask-line {
@@ -278,19 +283,17 @@ html.lenis body {
 .article-body h2,
 .article-body h3 {
   font-family: var(--font-display), 'Inter', system-ui, sans-serif;
-  font-weight: 900;
+  font-weight: var(--display-weight);
   text-transform: uppercase;
   color: var(--ink);
   line-height: 1.02;
 }
 .article-body h2 {
   font-size: clamp(1.3rem, 2.2vw, 1.7rem);
-  letter-spacing: -0.02em;
   margin-top: 3rem;
 }
 .article-body h3 {
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  letter-spacing: -0.015em;
   margin-top: 2.25rem;
 }
 .article-body h2 + *,
@@ -360,6 +363,9 @@ html.lenis body {
    else on the site. */
 :lang(ar) {
   letter-spacing: normal !important;
+}
+:root:lang(ar) {
+  --display-weight: 900;
 }
 :is(
     .headline-display,

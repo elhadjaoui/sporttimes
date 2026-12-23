@@ -144,8 +144,7 @@ export default function MenuOverlay({
                       {item.num}
                     </span>
                     <span
-                      className="font-display uppercase leading-none tracking-tight text-[clamp(2rem,6.5vw,5rem)] transition-all duration-500 group-hover:translate-x-3 rtl:group-hover:-translate-x-3 group-hover:text-lime"
-                      style={{ letterSpacing: '-0.025em' }}
+                      className="font-display uppercase leading-none text-[clamp(2rem,6.5vw,5rem)] transition-all duration-500 group-hover:translate-x-3 rtl:group-hover:-translate-x-3 group-hover:text-lime"
                     >
                       {item.name}
                     </span>
