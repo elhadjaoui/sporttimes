@@ -16,7 +16,7 @@ import type { Dictionary } from '@/lib/i18n';
 const MenuOverlay = dynamic(() => import('./MenuOverlay'), { ssr: false });
 const MENU_PRELOAD_MS = 1500;
 const NAV_LINK =
-  'tap-target font-body text-xs font-semibold tracking-[0.14em] uppercase text-ink/70 hover:text-lime transition-colors';
+  'tap-target font-body text-xs font-semibold tracking-[0.14em] uppercase text-ink/70 hover:text-lime transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-lime';
 
 export default function Nav({
   t,
@@ -134,6 +134,8 @@ export default function Nav({
               type="button"
               onPointerEnter={loadMenu}
               onFocus={loadMenu}
+              aria-expanded={menuOpen}
+              aria-haspopup="dialog"
               onClick={() => {
                 loadMenu();
                 setMenuOpen(true);

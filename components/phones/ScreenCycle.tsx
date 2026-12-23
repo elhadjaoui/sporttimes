@@ -46,7 +46,7 @@ export default function ScreenCycle({
           src={src}
           alt=""
           fill
-          sizes="(min-width: 1536px) 390px, (min-width: 1280px) 340px, min(78vw, 300px)"
+          sizes="(min-width: 1536px) 300px, (min-width: 1280px) 270px, min(64vw, 250px)"
           priority={priority && i === 0}
           className={i === active ? 'screen-cycle-shot is-active' : 'screen-cycle-shot'}
         />

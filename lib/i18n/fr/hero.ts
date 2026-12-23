@@ -6,7 +6,7 @@ const hero: Dictionary['hero'] = {
   headline: ['Zéro relance.', 'Place au jeu.'],
   subheadline: 'Publie le match. Regarde la compo se remplir. Partage-la dans le groupe.',
   // The lime sticker on the phone.
-  sticker: { number: '10/10', caption: 'Compo complète. Personne relancé.' },
+  sticker: { number: '10/10', caption: 'Compo complète. Personne à relancer.' },
   phoneLabel: 'L’app SPORTTIMES : un match publié, sa compo, et la compo prête à partager',
 };
 

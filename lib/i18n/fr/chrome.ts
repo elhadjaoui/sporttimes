@@ -4,7 +4,7 @@ import type { Dictionary } from '@/lib/i18n';
 const chrome: Dictionary['chrome'] = {
   homeLabel: `${APP_NAME_DISPLAY} — accueil`,
   // The links in the desktop nav bar.
-  links: { how: 'Le principe', builder: 'Créateur de compo', getApp: 'Télécharger' },
+  links: { how: 'Le principe', builder: 'Créateur de compo', getApp: 'Télécharger l’app' },
   menu: 'Menu',
   close: 'Fermer',
   navigation: 'Navigation · {count} chapitres',
