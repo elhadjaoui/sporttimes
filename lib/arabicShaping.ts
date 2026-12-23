@@ -73,8 +73,13 @@ const MIRRORED = '()[]{}«»‹›';
 // it turns around and joins again, by its own rules: a lone letter
 // before ؟ or ء came out joined, narrower than measured. So a word is
 // cut between any two of them, and each cut is its own text node.
+// Each of them also gets a node of its own: once a node mixes one of
+// these base letters (a final ن, say) with presentation forms, the
+// renderer drops the dots of the composite letters, here and in every
+// text drawn after it.
 const RENDERER_ARABIC = '\\u0600-\\u065F\\u066A-\\u06D2\\u06D6-\\u06ED\\u06FA-\\u06FF';
 const CUT = new RegExp(`(?<=[${RENDERER_ARABIC}])(?=[${RENDERER_ARABIC}])`, 'u');
+const BASE_LETTER = new RegExp(`([${RENDERER_ARABIC}])`, 'u');
 
 /**
  * A line of Arabic as the share-image renderer should draw it: its
@@ -89,7 +94,11 @@ export function drawnArabicWords(text: string): string[][] {
     .replace(HARAKAT, '')
     .split(/\s+/)
     .filter(Boolean)
-    .map((word) => drawnWord(word).split(CUT));
+    .map((word) =>
+      drawnWord(word)
+        .split(CUT)
+        .flatMap((node) => node.split(BASE_LETTER).filter(Boolean))
+    );
 }
 
 // One word, joined and written in the order it is drawn, left to right.

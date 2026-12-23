@@ -85,7 +85,7 @@ export async function lineupImage(
           style={{
             position: 'absolute',
             left: PITCH.left,
-            top: 76,
+            top: 70,
             width: PITCH.width,
             display: 'flex',
             justifyContent: 'space-between',
