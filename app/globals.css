@@ -276,6 +276,66 @@ html[dir='rtl'] .tlink:hover i { transform: scaleX(-1) translateX(4px); }
 }
 .sec-lime .headline-display em { color: var(--night); }
 
+/* ===== Sheets (the homepage, components/HomePage.tsx: <main class="sheets">)
+   Every section after the hero is a sheet: rounded top corners, laid over
+   the bottom of the one before it by its radius, with a soft shadow cast
+   up onto it (motion-v6.html, "3 · Transitions"). Same z-index for all,
+   so each later sheet stacks above the earlier ones; the hero is isolated
+   under them. Every section keeps that much room at its bottom, so
+   nothing it shows goes under the next sheet. */
+.sheets {
+  --sheet-r: 24px;
+}
+@media (min-width: 1024px) {
+  .sheets { --sheet-r: 36px; }
+}
+.sheets > section {
+  padding-bottom: var(--sheet-r);
+}
+.sheets > section:first-of-type {
+  isolation: isolate;
+}
+.sheets > section:not(:first-of-type),
+.sheets > footer {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--sheet-r));
+  border-radius: var(--sheet-r) var(--sheet-r) 0 0;
+  /* A dark sheet over a light one. */
+  box-shadow: 0 -30px 60px rgba(11, 11, 11, 0.25);
+}
+/* A light sheet over a dark one; over another light one (our story on the
+   lime teaser) a dark shadow would muddy the lime: a fainter one. */
+.sheets > section:is(.sec-paper, .sec-white, .sec-lime) {
+  box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.35);
+}
+.sheets > section:is(.sec-paper, .sec-white, .sec-lime) + section:is(.sec-paper, .sec-white, .sec-lime) {
+  box-shadow: 0 -24px 50px rgba(11, 11, 11, 0.14);
+}
+/* As a sheet comes up into view it settles in, tied to the scroll (no
+   script; static where scroll-driven animations aren't supported, and
+   under reduced motion): over the first 40% of its entry it eases down to
+   96% and 24px low while its edge is still at the bottom of the screen,
+   then rises into place. It starts and ends at rest, so a sheet out of
+   view is never moved: links to #story and the rest land on its top. The
+   scale grows from the top edge. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sheets > section:not(:first-of-type),
+    .sheets > footer {
+      transform-origin: 50% 0;
+      animation: sheet-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@keyframes sheet-settle {
+  0%,
+  100% { transform: none; }
+  12% { transform: translateY(24px) scale(0.96); animation-timing-function: ease-out; }
+}
+
 /* ===== Header =====
    components/ui/Nav.tsx (and its parts: LanguageMenu, StickyAppBar, the
    phone MenuOverlay). Values from the approved mockups

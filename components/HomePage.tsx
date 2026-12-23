@@ -28,7 +28,9 @@ function SectionFallback({ minH }: { minH: string }) {
 
 // The homepage in one language: every section gets its own part of the
 // dictionary. Order follows the matchday editorial spec
-// (docs/superpowers/specs/2026-12-23-matchday-editorial-design.md).
+// (docs/superpowers/specs/2026-12-23-matchday-editorial-design.md). Every
+// section after the hero, the footer too, is a sheet laid over the one
+// before it (.sheets in app/globals.css).
 export default function HomePage({
   locale,
   dict,
@@ -42,7 +44,7 @@ export default function HomePage({
 }) {
   const builderPath = BUILDER_PATH[locale];
   return (
-    <main className="relative">
+    <main className="relative sheets">
       {structuredData && (
         <script
           type="application/ld+json"

@@ -10,7 +10,9 @@ import type { Dictionary } from '@/lib/i18n';
 //  Copy on the left, the white group-chat receipt and the lime community
 //  receipt overlapping on the right (stacked on a phone). Each receipt
 //  prints in once, when it scrolls into view. The server render and
-//  reduced motion show both, printed.
+//  reduced motion show both, printed. From 1024px the group-chat receipt pokes up across
+//  the section's top edge into the bottom of the hero (the section is the
+//  first sheet laid over it, see .sheets in app/globals.css).
 // ===================================================================
 
 type Print = 'static' | 'armed' | 'printed';
@@ -34,7 +36,9 @@ export default function Problem({ t }: { t: Dictionary['problem'] }) {
           io.unobserve(e.target);
         }
       },
-      { threshold: 0.2 }
+      // A little above the bottom edge: the group-chat receipt already
+      // peeks into the first screen, and prints once the page moves.
+      { threshold: 0.2, rootMargin: '0px 0px -12% 0px' }
     );
     if (chatRef.current) io.observe(chatRef.current);
     if (appRef.current) io.observe(appRef.current);
@@ -76,14 +80,17 @@ export default function Problem({ t }: { t: Dictionary['problem'] }) {
         </div>
       </div>
       <style jsx>{`
+        /* The tilted receipts never widen the page; the one poking out of
+           the top stays whole. */
         .problem {
           position: relative;
-          overflow: hidden;
+          overflow-x: clip;
         }
         .problem-inner {
+          --pad-top: clamp(5rem, 10vh, 8rem);
           max-width: 1240px;
           margin: 0 auto;
-          padding: clamp(5rem, 10vh, 8rem) clamp(20px, 4vw, 64px);
+          padding: var(--pad-top) clamp(20px, 4vw, 64px);
           display: grid;
           grid-template-columns: minmax(0, 1fr);
           gap: 56px;
@@ -162,8 +169,38 @@ export default function Problem({ t }: { t: Dictionary['problem'] }) {
           .problem-slot {
             width: min(300px, 62%);
           }
+          /* The receipts hang from the top: the group chat on the outer
+             side, its top above the section's edge (20px, then 64px from
+             1280px, where it clears the hero's phones); the community one
+             below it, on the inner side. Arabic mirrors the tilts too. */
+          .problem-receipts {
+            --poke: 20px;
+            align-self: start;
+            margin-top: calc(-1 * var(--pad-top) - var(--poke));
+          }
+          .problem-slot-chat {
+            align-self: flex-end;
+          }
           .problem-slot-app {
+            align-self: flex-start;
             margin-top: -4px;
+          }
+          :global(html[dir='rtl']) .problem-slot-chat {
+            transform: rotate(4deg);
+          }
+          :global(html[dir='rtl']) .problem-slot-app {
+            transform: rotate(-3deg);
+          }
+          :global(html[dir='rtl']) .problem-slot-chat[data-print='armed'] {
+            transform: translateY(-36px) rotate(4deg);
+          }
+          :global(html[dir='rtl']) .problem-slot-app[data-print='armed'] {
+            transform: translateY(-36px) rotate(-3deg);
+          }
+        }
+        @media (min-width: 1280px) {
+          .problem-receipts {
+            --poke: 64px;
           }
         }
       `}</style>

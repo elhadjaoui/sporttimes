@@ -53,7 +53,9 @@ function SideScreen({ src }: { src: string }) {
 // pushes in and keeps drifting, the text rises in, the phones rise and fan
 // out, then float while the middle screen cycles. Reduced motion: the
 // final state, still. The phones sit in the flow under the buttons, so
-// they never cover them whatever the text's length.
+// they never cover them whatever the text's length. The bottom of the
+// photo fades to the page's black, where the first sheet (the problem
+// section) slides over it.
 export default function Hero({
   t,
   cta,
@@ -172,7 +174,11 @@ export default function Hero({
               rgba(11, 11, 11, 0.55),
               rgba(11, 11, 11, 0.2) 75%
             ),
-            linear-gradient(0deg, #0b0b0b 4%, transparent 30%);
+            linear-gradient(
+              0deg,
+              #0b0b0b calc(var(--sheet-r, 0px) + 2%),
+              transparent calc(var(--sheet-r, 0px) + 22%)
+            );
         }
 
         .hero-copy {
