@@ -1,6 +1,6 @@
 // The FAQ (components/sections/FAQ.tsx), in display order. Answers quote
 // the app's own labels (+, Create Community, Public, Private) as the app
-// shows them. The Android answer is split around its waitlist link.
+// shows them.
 const faq = {
   progressLabel: 'FAQ',
   label: 'FAQ',
@@ -23,11 +23,7 @@ const faq = {
     },
     {
       question: 'What about Android?',
-      answer: {
-        before: 'SPORTTIMES is on iPhone today, and Android is on its way.',
-        link: 'Join the waitlist',
-        after: "and we'll email you when it's out.",
-      },
+      answer: 'SPORTTIMES is on iPhone today. Android is coming.',
     },
     {
       question: 'Which sports?',

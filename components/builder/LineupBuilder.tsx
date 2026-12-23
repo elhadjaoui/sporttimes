@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import LineupPitch from '@/components/lineup/LineupPitch';
 import LineupPoster from '@/components/lineup/LineupPoster';
 import AppStoreButton from '@/components/ui/AppStoreButton';
-import { buttonClassName } from '@/components/ui/MagneticButton';
+import { buttonClassName } from '@/components/ui/Button';
 import { trackLineupShare } from '@/lib/analytics';
 import type { Dictionary, Locale } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
@@ -321,11 +321,11 @@ export default function LineupBuilder({
 
           <div className="lb-actions">
             {viewing ? (
-              <button type="button" className={buttonClassName('primary')} onClick={makeOwn}>
+              <button type="button" className={buttonClassName('lime')} onClick={makeOwn}>
                 {t.makeOwn}
               </button>
             ) : (
-              <button type="button" className={buttonClassName('primary')} onClick={share}>
+              <button type="button" className={buttonClassName('lime')} onClick={share}>
                 {t.share}
               </button>
             )}
@@ -357,7 +357,7 @@ export default function LineupBuilder({
             </label>
           )}
           <div className="lb-app">
-            <AppStoreButton location="builder" label={t.runInApp} variant="ghost" />
+            <AppStoreButton location="builder" label={t.runInApp} compact />
           </div>
         </div>
       </div>
@@ -499,7 +499,7 @@ export default function LineupBuilder({
         .lb-row .lb-field {
           flex: 1 1 160px;
         }
-        /* The same field as the waitlist's, at 16px so iOS doesn't zoom. */
+        /* 16px so iOS doesn't zoom. */
         .lb-text {
           width: 100%;
           min-height: 44px;

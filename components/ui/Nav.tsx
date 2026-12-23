@@ -5,7 +5,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import MagneticButton from "@/components/ui/MagneticButton";
+import AppStoreButton from "@/components/ui/AppStoreButton";
 import { trackAppStoreClick } from "@/lib/analytics";
 import { appStoreUrl } from "@/lib/appStore";
 import { APP_NAME_DISPLAY } from "@/lib/constants";
@@ -141,16 +141,12 @@ export default function Nav({
               ))}
 
             {/* Get the app: desktop only */}
-            <span
-              className="hidden lg:inline-flex"
-              onClick={() => trackAppStoreClick("nav")}
-            >
-              <MagneticButton
-                href={appStoreUrl("nav")}
-                className="!px-4 !py-2.5 !text-[13px]"
-              >
-                {t.links.getApp}
-              </MagneticButton>
+            <span className="hidden lg:inline-flex">
+              <AppStoreButton
+                location="nav"
+                label={t.links.getApp}
+                compact
+              />
             </span>
 
             {/* Menu: phones and tablets */}

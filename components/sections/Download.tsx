@@ -2,14 +2,13 @@
 
 import Image from 'next/image';
 import CtaGroup from '@/components/ui/CtaGroup';
-import WaitlistForm from '@/components/ui/WaitlistForm';
 import type { Dictionary } from '@/lib/i18n';
 
 const PHOTO = '/images/blog/header-night-pitch.webp';
 
 // The closing call over the floodlit pitch: the App Store (with a QR code on
-// desktop) or, on Android, the lineup builder; then the Android waitlist.
-// id="download" stays: old links and every waitlist link land here.
+// desktop), then the lineup builder.
+// id="download" stays: old links land here.
 export default function Download({
   t,
   cta,
@@ -41,18 +40,7 @@ export default function Download({
           {t.intro}
         </p>
         <div className="close-cta" data-reveal-child>
-          <CtaGroup
-            t={cta}
-            location="closing"
-            builderPath={builderPath}
-            waitlistHref="#waitlist-download"
-            showFree={false}
-          />
-        </div>
-        <div className="close-wait" data-reveal-child>
-          <p className="close-android">{t.android}</p>
-          <WaitlistForm source="download" t={t.waitlist} />
-          <p className="close-note">{t.emailNote}</p>
+          <CtaGroup t={cta} location="closing" builderPath={builderPath} />
         </div>
       </div>
       <style jsx>{`
@@ -107,27 +95,6 @@ export default function Download({
         }
         .close-cta :global(.flex) {
           justify-content: center;
-        }
-        .close-wait {
-          margin-top: 36px;
-          width: 100%;
-          max-width: 460px;
-          text-align: start;
-        }
-        .close-android {
-          margin: 0 0 12px;
-          font-family: var(--font-body), Inter, sans-serif;
-          font-size: 15px;
-          line-height: 1.5;
-          text-align: center;
-          color: rgba(245, 245, 240, 0.72);
-        }
-        .close-note {
-          margin: 10px 0 0;
-          font-family: var(--font-body), Inter, sans-serif;
-          font-size: 12px;
-          text-align: center;
-          color: rgba(245, 245, 240, 0.5);
         }
       `}</style>
     </section>

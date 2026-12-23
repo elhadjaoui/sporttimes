@@ -50,13 +50,6 @@ export default function InviteFallback({ kind }: InviteFallbackProps) {
 
         <div className="invite-cta">
           <AppStoreButton location="invite" label="Download on the App Store" />
-          <p className="invite-android">
-            iPhone only for now. On Android?{' '}
-            <Link href="/#download" className="invite-android-link">
-              Join the waitlist
-            </Link>
-            .
-          </p>
         </div>
 
         <button
@@ -118,18 +111,6 @@ export default function InviteFallback({ kind }: InviteFallbackProps) {
           align-items: flex-start;
           gap: 16px;
           margin-bottom: 28px;
-        }
-        .invite-android {
-          font-family: var(--font-body), Inter, sans-serif;
-          font-size: 14px;
-          line-height: 1.5;
-          color: rgba(245, 245, 240, 0.65);
-          margin: 0;
-        }
-        .invite-cta :global(.invite-android-link) {
-          color: var(--lime, #d4ff3a);
-          text-decoration: underline;
-          text-underline-offset: 2px;
         }
         .invite-open-link {
           background: transparent;

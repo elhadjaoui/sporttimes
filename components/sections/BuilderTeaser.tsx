@@ -38,7 +38,7 @@ export default function BuilderTeaser({
               location="builder_teaser"
               href={builderPath}
               label={t.button}
-              variant="primary"
+              variant="ghost"
             />
           </div>
         </div>

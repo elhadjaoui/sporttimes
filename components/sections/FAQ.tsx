@@ -37,17 +37,7 @@ export default function FAQ({ t }: { t: Dictionary['faq'] }) {
                 <span className="faq-icon" aria-hidden />
               </summary>
               <p className="faq-a">
-                {typeof answer === 'string' ? (
-                  answer
-                ) : (
-                  <>
-                    {answer.before}{' '}
-                    <a href="#download" className="text-lime underline underline-offset-2">
-                      {answer.link}
-                    </a>{' '}
-                    {answer.after}
-                  </>
-                )}
+                {answer}
               </p>
             </details>
           ))}

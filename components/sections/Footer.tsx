@@ -21,6 +21,8 @@ const SOCIALS = [
   { name: 'YouTube', href: YOUTUBE_URL },
 ] as const;
 
+type Network = (typeof SOCIALS)[number]['name'];
+
 // Copyable email — click to copy, shows a brief "copied" confirmation.
 function CopyableEmail({
   email,
@@ -59,15 +61,65 @@ function CopyableEmail({
         padding: 0,
         cursor: 'pointer',
         font: 'inherit',
-        letterSpacing: 'inherit',
-        textTransform: 'inherit',
-        color: copied ? 'var(--lime, #d4ff3a)' : 'rgba(245,245,240,0.5)',
+        textTransform: 'none',
+        letterSpacing: '0.02em',
+        fontWeight: 500,
+        fontSize: 13,
+        color: copied ? 'var(--lime, #d4ff3a)' : 'rgba(245,245,240,0.6)',
         transition: 'color 220ms ease',
       }}
     >
       {email}
     </button>
   );
+}
+
+// Minimal line-icon social glyphs.
+function SocialIcon({ name }: { name: Network }) {
+  const common = {
+    width: 20,
+    height: 20,
+    viewBox: '0 0 24 24',
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.6,
+    strokeLinecap: 'round' as const,
+    strokeLinejoin: 'round' as const,
+  };
+  switch (name) {
+    case 'Instagram':
+      return (
+        <svg {...common}>
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case 'TikTok':
+      return (
+        <svg {...common}>
+          <path d="M 14 4 v 10.5 a 3.5 3.5 0 1 1 -3.5 -3.5" />
+          <path d="M 14 4 c 0 2.2 1.8 4 4 4" />
+        </svg>
+      );
+    case 'LinkedIn':
+      return (
+        <svg {...common}>
+          <rect x="3" y="3" width="18" height="18" rx="3" />
+          <path d="M8 10.5V16" />
+          <circle cx="8" cy="7.6" r="0.9" fill="currentColor" stroke="none" />
+          <path d="M12 16v-5.5" />
+          <path d="M12 12.8a2.3 2.3 0 0 1 4.6 0V16" />
+        </svg>
+      );
+    case 'YouTube':
+      return (
+        <svg {...common}>
+          <rect x="2.5" y="5" width="19" height="14" rx="3.5" />
+          <path d="M 10 9 L 15 12 L 10 15 Z" fill="currentColor" />
+        </svg>
+      );
+  }
 }
 
 // The footer: wordmark and socials, then the copyright, the site's other
@@ -112,7 +164,7 @@ export default function Footer({
             </button>
           )}
         </div>
-        <div className="foot-row">
+        <div className="foot-row foot-icons">
           {SOCIALS.map((s) => (
             <a
               key={s.name}
@@ -122,7 +174,7 @@ export default function Footer({
               aria-label={t.social[s.name]}
               className="footer-link tap-target"
             >
-              {s.name}
+              <SocialIcon name={s.name} />
             </a>
           ))}
         </div>
@@ -175,6 +227,15 @@ export default function Footer({
         }
         .foot-sub {
           margin-top: 10px;
+        }
+        .foot-icons {
+          align-items: center;
+          gap: 4px 16px;
+        }
+        .foot-icons :global(a) {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
         }
         .footer-link {
           color: rgba(245, 245, 240, 0.5);

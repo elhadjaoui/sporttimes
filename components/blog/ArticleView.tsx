@@ -10,7 +10,7 @@ import {
   getTranslations,
   relatedArticles,
 } from '@/lib/blog';
-import { getDictionary, HOME_PATH, LANGUAGES } from '@/lib/i18n';
+import { getDictionary, LANGUAGES } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
 import { articleStructuredData } from '@/lib/metadata';
 
@@ -135,13 +135,6 @@ export default function ArticleView({ article }: { article: Article }) {
             </p>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
               <AppStoreButton location="blog" label={t.cta.appStore} />
-              <a
-                href={`${HOME_PATH[article.locale]}#download`}
-                className="font-mono text-[12px] tracking-[0.18em] uppercase"
-                style={{ color: 'var(--lime)', textDecoration: 'underline' }}
-              >
-                {t.cta.waitlist}
-              </a>
             </div>
           </aside>
         </div>

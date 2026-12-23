@@ -39,10 +39,6 @@ export function trackBuilderClick(location: CtaLocation) {
   send('builder_click', { location });
 }
 
-export function trackWaitlistSignup(source: string) {
-  send('waitlist_signup', { source });
-}
-
 export function trackFilmPlay() {
   send('film_play', {});
 }

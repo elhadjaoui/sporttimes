@@ -25,9 +25,8 @@ const blog: Dictionary['blog'] = {
   cta: {
     eyebrow: 'جرّبه',
     heading: 'نظّم مباراتك القادمة في التطبيق.',
-    body: 'SPORTTIMES متوفر على App Store. تستعمل Android؟ انضمّ إلى قائمة الانتظار وسنراسلك عند الإطلاق.',
+    body: 'SPORTTIMES متوفر على App Store. مجاني لك ولكل لاعبيك.',
     appStore: 'حمّل التطبيق من App Store',
-    waitlist: 'قائمة انتظار Android',
   },
   breadcrumbHome: 'الرئيسية',
   shareKicker: 'sporttimes.app/ar/blog',

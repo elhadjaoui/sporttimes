@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import AppStoreButton from '@/components/ui/AppStoreButton';
-import MagneticButton from '@/components/ui/MagneticButton';
+import Button from '@/components/ui/Button';
 import RootShell from '@/components/ui/RootShell';
 
 export const metadata: Metadata = {
@@ -45,10 +45,10 @@ export default function NotFound() {
               This page doesn&apos;t exist, or the link is out of date.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <MagneticButton href="/" variant="primary">
+              <Button href="/" variant="lime">
                 Back to home
-              </MagneticButton>
-              <AppStoreButton location="not_found" label="Download on the App Store" variant="ghost" />
+              </Button>
+              <AppStoreButton location="not_found" label="Download on the App Store" lines={['Free on the', 'App Store']} />
             </div>
           </div>
         </div>

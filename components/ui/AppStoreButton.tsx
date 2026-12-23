@@ -1,26 +1,51 @@
 'use client';
 
-import MagneticButton from '@/components/ui/MagneticButton';
+import clsx from 'clsx';
+import Button, { AppleLogo } from '@/components/ui/Button';
 import { trackAppStoreClick, type CtaLocation } from '@/lib/analytics';
 import { appStoreUrl } from '@/lib/appStore';
 
 // The App Store button, tagged with where it sits on the site.
+//   lines    the two visible lines ("Free on the" / "App Store"); the button's
+//            accessible name is always `label`
+//   compact  one line ("Get the app") for the header; pass the text as `text`
+//            (falls back to `label`)
 export default function AppStoreButton({
   location,
   label,
-  variant = 'primary',
+  lines,
+  compact = false,
+  text,
+  className,
 }: {
   location: CtaLocation;
   label: string;
-  variant?: 'primary' | 'ghost';
+  lines?: readonly [string, string];
+  compact?: boolean;
+  text?: string;
+  className?: string;
 }) {
-  // MagneticButton's onClick cancels the navigation, so the click is
-  // recorded on a layout-neutral wrapper instead.
+  const twoLines = !compact && lines;
+  // The click is recorded on a layout-neutral wrapper, so the anchor stays a
+  // plain link.
   return (
     <span style={{ display: 'contents' }} onClick={() => trackAppStoreClick(location)}>
-      <MagneticButton href={appStoreUrl(location)} variant={variant} className="justify-center">
-        {label}
-      </MagneticButton>
+      <Button
+        href={appStoreUrl(location)}
+        variant="app"
+        ariaLabel={label}
+        className={clsx('justify-center', compact && 'btn-compact', className)}
+      >
+        <AppleLogo />
+        {twoLines ? (
+          <span className="two" aria-hidden="true">
+            <small>{lines[0]}</small>
+            <b>{lines[1]}</b>
+          </span>
+        ) : (
+          <span>{text ?? label}</span>
+        )}
+      </Button>
     </span>
   );
 }

@@ -1,25 +1,27 @@
 'use client';
 
-import MagneticButton from '@/components/ui/MagneticButton';
+import Button, { type ButtonVariant } from '@/components/ui/Button';
 import { trackBuilderClick, type CtaLocation } from '@/lib/analytics';
 
-// A button to the lineup builder in the page's language.
+// A link to the lineup builder in the page's language. A text link by
+// default; the filled variants are for lime (dark) and dark (ghost) sections.
 export default function BuilderButton({
   location,
   href,
   label,
-  variant = 'ghost',
+  variant = 'link',
 }: {
   location: CtaLocation;
   href: string;
   label: string;
-  variant?: 'primary' | 'ghost';
+  variant?: Exclude<ButtonVariant, 'app' | 'lime'>;
 }) {
   return (
     <span style={{ display: 'contents' }} onClick={() => trackBuilderClick(location)}>
-      <MagneticButton href={href} variant={variant} className="justify-center">
+      <Button href={href} variant={variant} className="justify-center">
         {label}
-      </MagneticButton>
+        {variant !== 'link' && <i aria-hidden="true">→</i>}
+      </Button>
     </span>
   );
 }

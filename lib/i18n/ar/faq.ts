@@ -24,11 +24,7 @@ const faq: Dictionary['faq'] = {
     },
     {
       question: 'وماذا عن Android؟',
-      answer: {
-        before: 'SPORTTIMES متوفر على iPhone اليوم، وAndroid في الطريق.',
-        link: 'انضمّ إلى قائمة الانتظار',
-        after: 'وسنراسلك حين يصبح جاهزًا.',
-      },
+      answer: 'SPORTTIMES متوفر على iPhone اليوم. وAndroid في الطريق.',
     },
     {
       question: 'ما الرياضات المتاحة؟',

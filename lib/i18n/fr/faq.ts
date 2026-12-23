@@ -24,11 +24,7 @@ const faq: Dictionary['faq'] = {
     },
     {
       question: 'Et sur Android ?',
-      answer: {
-        before: 'SPORTTIMES est sur iPhone aujourd’hui, et Android arrive.',
-        link: 'Rejoins la liste d’attente',
-        after: 'et on t’envoie un e-mail dès que c’est prêt.',
-      },
+      answer: 'SPORTTIMES est sur iPhone aujourd’hui. Android arrive.',
     },
     {
       question: 'Quels sports ?',
