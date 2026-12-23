@@ -136,16 +136,18 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
           object-fit: cover;
           object-position: center;
         }
-        /* Only the bottom darkens, under the label and the button. */
+        /* Phones: the label and the button sit in the poster's empty top
+           band, clear of its title; from 640px they move to the bottom,
+           over a shade. */
         .film-shade {
           position: absolute;
           inset: 0;
-          background: linear-gradient(0deg, rgba(11, 11, 11, 0.7), transparent 40%);
+          background: linear-gradient(180deg, rgba(11, 11, 11, 0.6), transparent 30%);
         }
         .film-bar {
           position: absolute;
-          inset-inline: 16px;
-          bottom: 14px;
+          inset-inline: 14px;
+          top: 10px;
           z-index: 2;
           display: flex;
           justify-content: space-between;
@@ -171,8 +173,8 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
         }
         .film-disc {
           flex: none;
-          width: 48px;
-          height: 48px;
+          width: 42px;
+          height: 42px;
           border-radius: 50%;
           display: grid;
           place-items: center;
@@ -214,8 +216,12 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
           .film-watch {
             display: inline;
           }
+          .film-shade {
+            background: linear-gradient(0deg, rgba(11, 11, 11, 0.7), transparent 40%);
+          }
           .film-bar {
             inset-inline: 32px;
+            top: auto;
             bottom: 26px;
           }
           .film-disc {
