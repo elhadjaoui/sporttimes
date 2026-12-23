@@ -11,13 +11,7 @@ import StyledJsxRegistry from '@/components/ui/StyledJsxRegistry';
 import { blogHome } from '@/lib/blog';
 import { GA_ID } from '@/lib/consent';
 import { BUILDER_PATH } from '@/lib/site';
-import {
-  getDictionary,
-  HOME_PATH,
-  LANGUAGES,
-  LOCALES,
-  type Locale,
-} from '@/lib/i18n';
+import { getDictionary, HOME_PATH, LANGUAGES, type Locale } from '@/lib/i18n';
 
 // The <html> and <body> every page shares. A nested layout can't change
 // <html lang>, so each layout renders this itself with its own language.
@@ -44,18 +38,11 @@ export default function RootShell({
           <LenisProvider>
             <Nav
               t={getDictionary(locale).chrome}
+              cta={getDictionary(locale).cta}
+              locale={locale}
               homePath={HOME_PATH[locale]}
               builderPath={BUILDER_PATH[locale]}
               blogPath={blogHome(locale)}
-              otherHomes={LOCALES.filter((other) => other !== locale).map(
-                (other) => ({
-                  href: HOME_PATH[other],
-                  lang: other,
-                  short: LANGUAGES[other].short,
-                  label: LANGUAGES[other].label,
-                  dir: LANGUAGES[other].dir,
-                }),
-              )}
             />
             <ProgressScrubber />
             {children}

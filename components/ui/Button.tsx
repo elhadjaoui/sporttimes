@@ -33,6 +33,7 @@ export default function Button({
   onClick,
   className,
   ariaLabel,
+  ariaDescribedBy,
 }: {
   children: ReactNode;
   variant?: ButtonVariant;
@@ -40,6 +41,7 @@ export default function Button({
   onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
   className?: string;
   ariaLabel?: string;
+  ariaDescribedBy?: string;
 }) {
   const handleClick = (e: MouseEvent<HTMLAnchorElement>) => {
     if (onClick) {
@@ -53,6 +55,7 @@ export default function Button({
       href={href ?? '#'}
       onClick={handleClick}
       aria-label={ariaLabel}
+      aria-describedby={ariaDescribedBy}
       className={buttonClassName(variant, className)}
     >
       {variant === 'link' ? (

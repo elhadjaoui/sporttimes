@@ -4,15 +4,23 @@ import { APP_NAME_DISPLAY } from '@/lib/constants';
 const chrome = {
   homeLabel: `${APP_NAME_DISPLAY} — home`,
   // The links in the desktop nav bar.
-  links: { how: 'How it works', builder: 'Lineup builder', getApp: 'Get the app' },
+  links: {
+    how: 'How it works',
+    builder: 'Lineup builder',
+    story: 'Our story',
+    blog: 'Blog',
+    getApp: 'Get the app',
+  },
+  // The globe button and the language sheet's title on a phone.
+  language: 'Language',
+  // The card that opens under "Get the app" on a computer.
+  qr: { title: 'Scan to download', body: 'Point your iPhone camera here' },
   menu: 'Menu',
   close: 'Close',
-  navigation: 'Navigation · {count} chapters',
   defaultTagline: 'Pick a chapter to jump to.',
   nowShowing: 'Now showing',
   madeIn: 'Made for organizers',
   launchStatus: 'On the App Store · Android coming',
-  chapterRange: 'Chapters · 01 — {count}',
   pressEsc: { before: 'Press ', key: 'Esc', after: ' to close' },
   // The menu item after the chapters, shown once the blog has articles.
   blog: { name: 'BLOG', tagline: 'Guides for players and organisers.' },

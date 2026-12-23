@@ -10,6 +10,8 @@ import { appStoreUrl } from '@/lib/appStore';
 //            accessible name is always `label`
 //   compact  one line ("Get the app") for the header; pass the text as `text`
 //            (falls back to `label`)
+//   describedBy  id of an element that describes the button (the header's
+//            QR card)
 export default function AppStoreButton({
   location,
   label,
@@ -17,6 +19,7 @@ export default function AppStoreButton({
   compact = false,
   text,
   className,
+  describedBy,
 }: {
   location: CtaLocation;
   label: string;
@@ -24,6 +27,7 @@ export default function AppStoreButton({
   compact?: boolean;
   text?: string;
   className?: string;
+  describedBy?: string;
 }) {
   const twoLines = !compact && lines;
   // The click is recorded on a layout-neutral wrapper, so the anchor stays a
@@ -34,6 +38,7 @@ export default function AppStoreButton({
         href={appStoreUrl(location)}
         variant="app"
         ariaLabel={label}
+        ariaDescribedBy={describedBy}
         className={clsx('justify-center', compact && 'btn-compact', className)}
       >
         <AppleLogo />

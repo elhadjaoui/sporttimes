@@ -4,15 +4,21 @@ import type { Dictionary } from '@/lib/i18n';
 const chrome: Dictionary['chrome'] = {
   homeLabel: `${APP_NAME_DISPLAY} — accueil`,
   // The links in the desktop nav bar.
-  links: { how: 'Le principe', builder: 'Créateur de compo', getApp: 'Télécharger l’app' },
+  links: {
+    how: 'Le principe',
+    builder: 'Créateur de compo',
+    story: 'Notre histoire',
+    blog: 'Blog',
+    getApp: 'Télécharger l’app',
+  },
+  language: 'Langue',
+  qr: { title: 'Scanne pour télécharger', body: 'Vise ici avec l’appareil photo de ton iPhone' },
   menu: 'Menu',
   close: 'Fermer',
-  navigation: 'Navigation · {count} chapitres',
   defaultTagline: 'Choisis un chapitre.',
   nowShowing: 'À l’affiche',
   madeIn: 'Pour qui organise',
   launchStatus: 'Sur l’App Store · Android arrive',
-  chapterRange: 'Chapitres · 01 — {count}',
   pressEsc: { before: 'Appuie sur ', key: 'Échap', after: ' pour fermer' },
   blog: { name: 'BLOG', tagline: 'Des guides pour joueurs et organisateurs.' },
   chapters: {

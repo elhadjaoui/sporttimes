@@ -7,14 +7,14 @@ export type Locale = (typeof LOCALES)[number];
 // How each language names itself. A link to a language is written in
 // that language whatever page it sits on, so these stay out of the
 // dictionaries.
-//   short  the nav's language switch
-//   label  the same link, for screen readers
+//   name   the language menu's entry (components/ui/Nav.tsx)
+//   code   the menu button and the entry's small tag
 //   read   the link to an article's version in this language
 //   dir    reading direction of the language's pages
 //   intl   locale for dates
 export type Language = {
-  short: string;
-  label: string;
+  name: string;
+  code: string;
   read: string;
   dir: 'ltr' | 'rtl';
   intl: string;
@@ -22,28 +22,31 @@ export type Language = {
 
 export const LANGUAGES: Record<Locale, Language> = {
   en: {
-    short: 'EN',
-    label: 'English version',
+    name: 'English',
+    code: 'EN',
     read: 'Read in English',
     dir: 'ltr',
     intl: 'en-GB',
   },
   fr: {
-    short: 'FR',
-    label: 'Version française',
+    name: 'Français',
+    code: 'FR',
     read: 'Lire en français',
     dir: 'ltr',
     intl: 'fr-FR',
   },
   ar: {
-    short: 'عربي',
-    label: 'النسخة العربية',
+    name: 'العربية',
+    code: 'AR',
     read: 'اقرأ بالعربية',
     dir: 'rtl',
     // Western digits, as Morocco writes them.
     intl: 'ar-u-nu-latn',
   },
 };
+
+// Each language's homepage.
+export const HOME_PATH: Record<Locale, string> = { en: '/', fr: '/fr', ar: '/ar' };
 
 // A page's language versions for <link rel="alternate" hreflang>: in the
 // order of LOCALES, with English as the default for every other language.

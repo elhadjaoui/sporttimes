@@ -19,7 +19,8 @@ export type CtaLocation =
   | 'not_found'
   | 'invite'
   | 'builder'
-  | 'qr';
+  | 'qr'
+  | 'sticky_bar';
 
 function send(name: string, props: Record<string, string>) {
   const all = {
