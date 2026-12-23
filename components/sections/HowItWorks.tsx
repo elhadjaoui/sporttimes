@@ -317,17 +317,15 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
         .hiw-verb:lang(ar) {
           line-height: 1.25;
         }
-        /* Phones show the verb only; the tail is still read out. */
+        /* Phones: the tail sits small under the verb, so the two
+           "Create" tabs read apart (your community / a match). */
         .hiw-tail {
-          position: absolute;
-          width: 1px;
-          height: 1px;
-          margin: -1px;
-          padding: 0;
-          overflow: hidden;
-          clip: rect(0, 0, 0, 0);
+          display: block;
+          margin-top: 4px;
+          font: 500 11px/1.2 var(--font-body), Inter, system-ui, sans-serif;
           white-space: nowrap;
-          border: 0;
+          overflow: hidden;
+          text-overflow: ellipsis;
         }
         .hiw-step[aria-current='step'] {
           color: var(--ink-light);
@@ -735,12 +733,9 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
             color: rgba(245, 245, 240, 0.8);
           }
           .hiw-tail {
-            position: static;
-            width: auto;
-            height: auto;
+            display: inline;
             margin: 0;
             overflow: visible;
-            clip: auto;
             font: 500 18px/1.2 var(--font-body), Inter, system-ui, sans-serif;
           }
           .hiw-stage {
