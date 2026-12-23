@@ -178,7 +178,8 @@ export async function lineupImage(
                   >
                     <div
                       style={{
-                        display: 'block',
+                        // Arabic is a tree of flex boxes, so its label stays flex.
+                        ...(ARABIC.test(name) ? { display: 'flex', justifyContent: 'flex-end' } : { display: 'block' }),
                         maxWidth: size * 2,
                         overflow: 'hidden',
                         whiteSpace: 'nowrap',

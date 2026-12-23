@@ -44,11 +44,13 @@ export async function GET(request: Request) {
   try {
     // The image is fully decided by its URL.
     return await png(lineup, names(lineup), 'public, max-age=31536000, immutable');
-  } catch {
+  } catch (error) {
+    console.error('lineup-image: full lineup failed, drawing it without unsupported characters', error);
     try {
       const plain = drawable(lineup);
       return await png(plain, names(plain), 'public, max-age=300');
-    } catch {
+    } catch (error) {
+      console.error('lineup-image: plain lineup failed, drawing an empty one', error);
       const empty = emptyLineup();
       return await png(empty, names(empty), 'public, max-age=300');
     }

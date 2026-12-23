@@ -7,6 +7,8 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('.', import.meta.url)) },
   },
+  // .tsx modules (the lineup image) use the automatic JSX runtime, as Next does.
+  esbuild: { jsx: 'automatic' },
   test: {
     include: ['**/*.test.ts'],
     exclude: ['node_modules/**', '.next/**'],
