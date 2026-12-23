@@ -116,15 +116,13 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
         .film-frame {
           position: relative;
           width: 100%;
-          aspect-ratio: 4 / 3;
+          /* The poster's title is drawn into it, and the film is 16:9 too:
+             the frame keeps that shape at every width, so nothing is cropped
+             and pressing play doesn't move the page. */
+          aspect-ratio: 16 / 9;
           border-radius: 6px;
           overflow: hidden;
           background: #000;
-        }
-        /* Once playing, the frame takes the film's own shape and the film
-           is never cropped. */
-        .film-frame.is-playing {
-          aspect-ratio: 16 / 9;
         }
         .film-frame video {
           position: absolute;
@@ -226,9 +224,6 @@ export default function Film({ t }: { t: Dictionary['film'] }) {
           }
         }
         @media (min-width: 880px) {
-          .film-frame {
-            aspect-ratio: 16 / 7;
-          }
           .film-bar {
             inset-inline: 40px;
             bottom: 30px;
