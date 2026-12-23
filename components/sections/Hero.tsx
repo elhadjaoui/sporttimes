@@ -187,10 +187,10 @@ export default function Hero({
         @keyframes hero-float {
           0%,
           100% {
-            transform: translateY(0) rotate(-2deg);
+            transform: translateY(0);
           }
           50% {
-            transform: translateY(-12px) rotate(-0.5deg);
+            transform: translateY(-12px);
           }
         }
         @keyframes hero-glow {

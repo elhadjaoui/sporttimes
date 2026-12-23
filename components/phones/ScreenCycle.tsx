@@ -20,6 +20,11 @@ export default function ScreenCycle({
   priority?: boolean;
 }) {
   const [active, setActive] = useState(0);
+  // The other shots mount after the first paint, so they don't compete
+  // with the first image.
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => setMounted(true), []);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -35,13 +40,13 @@ export default function ScreenCycle({
 
   return (
     <div className="screen-cycle">
-      {shots.map((src, i) => (
+      {(mounted ? shots : shots.slice(0, 1)).map((src, i) => (
         <Image
           key={src}
           src={src}
           alt=""
           fill
-          sizes="(min-width: 1536px) 390px, 340px"
+          sizes="(min-width: 1536px) 390px, (min-width: 1280px) 340px, min(78vw, 300px)"
           priority={priority && i === 0}
           className={i === active ? 'screen-cycle-shot is-active' : 'screen-cycle-shot'}
         />

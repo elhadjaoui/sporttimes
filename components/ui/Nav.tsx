@@ -68,7 +68,6 @@ export default function Nav({
               alt=""
               width={32}
               height={32}
-              priority
               className="h-7 w-7 md:h-8 md:w-8 rounded-md object-contain"
             />
             <span className="font-display text-base md:text-lg tracking-tightest uppercase">
