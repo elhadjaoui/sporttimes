@@ -32,7 +32,7 @@ const faq = {
     {
       question: 'Who is behind SPORTTIMES?',
       answer:
-        'The organiser of the sports club at 42. Most of what the app does came from what went wrong in that club.',
+        'Players who organise their own games. Most of what the app does came from what kept going wrong in our group chats, on our pitches and in our tournaments.',
     },
   ],
 } as const;

@@ -34,7 +34,7 @@ const faq: Dictionary['faq'] = {
     {
       question: 'Qui est derrière SPORTTIMES ?',
       answer:
-        'L’organisateur du club de sport de 42. Presque tout ce que fait l’app vient de ce qui a coincé dans ce club.',
+        'Des joueurs qui organisent leurs propres matchs. Presque tout ce que fait l’app vient de ce qui coinçait dans nos groupes, sur nos terrains et dans nos tournois.',
     },
   ],
 };
