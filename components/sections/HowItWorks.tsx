@@ -62,6 +62,10 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
   const [inView, setInView] = useState(false);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
+  // The screens mount once the phone is near: as plain lazy images the
+  // browser fetched all four during the first load (its lazy margin
+  // reaches this far down), competing with the hero's.
+  const [near, setNear] = useState(false);
   // The visitor's reduced-motion setting, followed as it changes (null
   // until it is read, on the client).
   const [reduced, setReduced] = useState<boolean | null>(null);
@@ -84,6 +88,24 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
     };
     query.addEventListener?.('change', onChange);
     return () => query.removeEventListener?.('change', onChange);
+  }, []);
+
+  useEffect(() => {
+    const stage = stageRef.current;
+    if (!stage || typeof IntersectionObserver === 'undefined') {
+      setNear(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        setNear(true);
+        io.disconnect();
+      },
+      { rootMargin: '600px 0px' }
+    );
+    io.observe(stage);
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
@@ -209,21 +231,21 @@ export default function HowItWorks({ t }: { t: Dictionary['howItWorks'] }) {
         <div className="hiw-stage" ref={stageRef} aria-hidden>
           <div className="hiw-device">
             <PhoneMockup>
-              {/* Every screen stays mounted, so the next one is loaded
-                  before its step comes round. All lazy: the section is
-                  far below the first screen. */}
-              {SHOTS.map((src, i) => (
-                <span key={src} className={i === step ? 'scr on' : 'scr'}>
-                  <Image
-                    src={src}
-                    alt=""
-                    fill
-                    sizes="250px"
-                    loading="lazy"
-                    style={{ objectFit: 'contain', objectPosition: 'top' }}
-                  />
-                </span>
-              ))}
+              {/* Once mounted, every screen stays mounted, so the next
+                  one is loaded before its step comes round. */}
+              {near &&
+                SHOTS.map((src, i) => (
+                  <span key={src} className={i === step ? 'scr on' : 'scr'}>
+                    <Image
+                      src={src}
+                      alt=""
+                      fill
+                      sizes="250px"
+                      loading="lazy"
+                      style={{ objectFit: 'contain', objectPosition: 'top' }}
+                    />
+                  </span>
+                ))}
             </PhoneMockup>
 
             {/* 1 · the invite link, and people joining */}
