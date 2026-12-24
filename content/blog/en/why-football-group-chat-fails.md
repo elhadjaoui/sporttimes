@@ -4,7 +4,7 @@ heading: Why your football group chat doesn't work
 description: Group chats are built for conversation, not coordination. Why WhatsApp fails at organising a weekly football match, and what a match actually needs.
 phrase: football group chat
 published: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-22
 ---
 
 ![47 messages, no lineup: a football group chat](/images/blog/47-messages-no-lineup.webp)
@@ -56,6 +56,6 @@ The fix is to stop asking the chat to do a job it was not built for. Keep the co
 
 That is what we built SPORTTIMES for. A match is a page with the time and place, and a pitch showing who has taken which position and how many spots are open. The organiser shares the lineup or the match link into the group chat, and the chat goes back to being a chat. Matches stay in the community's history, so week five does not start from zero.
 
-It is free, and football is live in the iOS beta: [sporttimes.app](https://www.sporttimes.app).
+It is free, and football is live on the App Store: [sporttimes.app](https://www.sporttimes.app).
 
 *Read next: [How to organise a football match without the group-chat chaos](/blog/organise-football-match).*

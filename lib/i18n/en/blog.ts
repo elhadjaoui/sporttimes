@@ -12,9 +12,11 @@ const blog = {
   // The newest articles on the homepage (components/sections/Blog.tsx).
   home: {
     progressLabel: 'Blog',
-    eyebrow: 'From the blog',
-    heading: 'Run better games.',
-    all: 'All articles →',
+    label: 'From the blog',
+    headline: { before: 'Run better ', accent: 'games.' },
+    all: 'All guides →',
+    // Above each card's title.
+    kicker: 'Guide',
   },
   backToHome: '← Back to home',
   backToBlog: '← Blog',
@@ -26,15 +28,13 @@ const blog = {
   cta: {
     eyebrow: 'Try it',
     heading: 'Organise your next match in the app.',
-    body: 'The iOS beta is open now. On Android? Join the waitlist and we’ll email you at launch.',
-    joinBeta: 'Join the iOS beta ↗',
-    waitlist: 'Join the Android waitlist',
+    body: 'SPORTTIMES is on the App Store. Free for you and your players.',
+    appStore: 'Download on the App Store',
   },
   // Breadcrumb trail in search results.
   breadcrumbHome: 'Home',
   // Lime second line of an article's share image.
   shareKicker: 'sporttimes.app/blog',
-  shareAlt: 'A SPORTTIMES guide',
   feedTitle: 'SPORTTIMES blog',
 } as const;
 

@@ -12,9 +12,10 @@ const blog: Dictionary['blog'] = {
   },
   home: {
     progressLabel: 'المدونة',
-    eyebrow: 'من المدونة',
-    heading: 'نظّم مباريات أفضل.',
-    all: 'كل المقالات ←',
+    label: 'من المدونة',
+    headline: { before: 'نظّم مباريات ', accent: 'أفضل.' },
+    all: 'كل الأدلّة ←',
+    kicker: 'دليل',
   },
   backToHome: '→ العودة إلى الرئيسية',
   backToBlog: '→ المدونة',
@@ -25,13 +26,11 @@ const blog: Dictionary['blog'] = {
   cta: {
     eyebrow: 'جرّبه',
     heading: 'نظّم مباراتك القادمة في التطبيق.',
-    body: 'النسخة التجريبية على iOS مفتوحة الآن. تستعمل Android؟ انضمّ إلى قائمة الانتظار وسنراسلك عند الإطلاق.',
-    joinBeta: 'انضمّ إلى النسخة التجريبية على iOS ↖',
-    waitlist: 'قائمة انتظار Android',
+    body: 'SPORTTIMES متوفر على App Store. مجاني لك ولكل لاعبيك.',
+    appStore: 'حمّل التطبيق من App Store',
   },
   breadcrumbHome: 'الرئيسية',
   shareKicker: 'sporttimes.app/ar/blog',
-  shareAlt: 'دليل من SPORTTIMES',
   feedTitle: 'مدونة SPORTTIMES',
 };
 

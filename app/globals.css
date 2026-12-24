@@ -24,10 +24,17 @@
 
 /* ===== Dark palette (existing — page default) ===== */
 :root {
+  /* Anton only has weight 400; Cairo (Arabic display) wants Black. */
+  --display-weight: 400;
   --bg: #050505;
   --ink: #F5F5F0;
   --muted: rgba(245, 245, 240, 0.6);
   --lime: #D4FF3A;
+  /* Light-section tokens (see .sec-paper / .sec-white / .sec-lime below) */
+  --night: #0B0B0B;
+  --paper-bg: #F3F1EA;
+  --white: #FFFFFF;
+  --ink-light: #F5F5F0;
 }
 
 /* ===== Paper palette (new — light sections) =====
@@ -47,7 +54,7 @@
 :root {
   --card-radius: 16px;
   /* Soft shadow — only paint on paper backgrounds, never on dark.
-     Applied via .shadow-soft (utility) or var(--shadow-soft) (inline). */
+     Applied via var(--shadow-soft). */
   --shadow-soft: 0 20px 40px rgba(11, 13, 16, 0.06);
 }
 
@@ -89,65 +96,669 @@ html.lenis body {
 /* Display headline base — Inter 900, modern geometric sans */
 .headline-display {
   font-family: var(--font-display), 'Inter', system-ui, sans-serif;
-  font-weight: 900;
-  letter-spacing: -0.04em;
+  font-weight: var(--display-weight);
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
   line-height: 0.92;
 }
+.headline-display em {
+  font-style: normal;
+  color: var(--lime);
+}
 
-/* Headline letters — proximity hover is driven by JS (see Hero.tsx).
-   Only the initial display and transitions-on-leave live here. */
-.line-hover .letter {
+/* ===== Buttons =====
+   .btn + .btn-{lime,app,dark,ghost}, and .tlink (text link with
+   a sliding arrow). Components: components/ui/Button.tsx. */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 22px;
+  border-radius: 12px;
+  font: 700 15px/1.2 var(--font-body), Inter, system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s, background 0.25s, border-color 0.25s;
+}
+.btn:active { transform: scale(0.97); }
+.btn:focus-visible,
+.tlink:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+.btn i {
+  font-style: normal;
   display: inline-block;
-  will-change: color, transform;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+html[dir='rtl'] .btn i,
+html[dir='rtl'] .tlink i { transform: scaleX(-1); }
+.btn:hover i { transform: translateX(5px); }
+html[dir='rtl'] .btn:hover i { transform: scaleX(-1) translateX(5px); }
+
+.btn-lime { background: var(--lime); color: var(--night); }
+.btn-lime:hover { filter: brightness(0.95); }
+
+.btn-app {
+  background: var(--lime);
+  color: var(--night);
+  box-shadow: 0 0 0 0 rgba(212, 255, 58, 0), 0 10px 30px -10px rgba(212, 255, 58, 0.55);
+}
+.btn-app:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 4px rgba(212, 255, 58, 0.18), 0 18px 40px -12px rgba(212, 255, 58, 0.7);
+}
+.btn-app:active { transform: scale(0.97); }
+.btn-app::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.65) 45%, transparent 60%);
+  transform: translateX(-120%);
+  animation: sheen 4.5s ease-in-out infinite;
+}
+.btn-app:hover::after { animation-duration: 1.1s; }
+@keyframes sheen {
+  0%, 55% { transform: translateX(-120%); }
+  80%, 100% { transform: translateX(120%); }
+}
+.btn-logo { width: 18px; height: 18px; flex: none; fill: var(--night); }
+.btn-app .two { display: flex; flex-direction: column; line-height: 1.05; text-align: start; }
+.btn-app .two small { font: 600 10px var(--font-body), Inter, sans-serif; letter-spacing: 0.04em; opacity: 0.7; }
+.btn-app .two b { font: 800 16px var(--font-body), Inter, sans-serif; }
+.btn-compact { padding: 11px 16px; font-size: 14px; border-radius: 11px; }
+
+.btn-ghost { color: var(--ink-light); border: 1px solid rgba(245, 245, 240, 0.25); }
+.btn-ghost:hover { border-color: var(--ink-light); background: rgba(245, 245, 240, 0.06); }
+
+.btn-dark { background: var(--night); color: var(--ink-light); }
+.btn-dark:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(11, 11, 11, 0.6); }
+
+/* The App Store button on lime: black, light text and logo, a fainter
+   sheen, an ink shadow instead of the lime glow. */
+.btn-app.btn-app-dark {
+  background: var(--night);
+  color: var(--ink-light);
+  box-shadow: 0 12px 30px -14px rgba(11, 11, 11, 0.55);
+}
+.btn-app.btn-app-dark:hover {
+  box-shadow: 0 0 0 4px rgba(11, 11, 11, 0.12), 0 18px 40px -14px rgba(11, 11, 11, 0.7);
+}
+.btn-app-dark::after {
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.2) 45%, transparent 60%);
+}
+.btn-app-dark .btn-logo { fill: var(--ink-light); }
+
+/* A lime outline vanishes on lime and paper: ink there. */
+.btn-dark:focus-visible,
+.sec-paper .btn-app:focus-visible,
+.sec-white .btn-app:focus-visible,
+.sec-paper .tlink:focus-visible,
+.sec-white .tlink:focus-visible,
+.sec-lime .tlink:focus-visible,
+.sec-lime .btn:focus-visible { outline-color: var(--night); }
+
+.tlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink-light);
+  font: 700 15px/1.2 var(--font-body), Inter, system-ui, sans-serif;
+  text-decoration: none;
+  border-bottom: 1.5px solid rgba(245, 245, 240, 0.35);
+  padding-bottom: 3px;
+  transition: border-color 0.2s;
+}
+.tlink:hover { border-color: var(--lime); }
+.tlink i {
+  font-style: normal;
+  color: var(--lime);
+  display: inline-block;
+  transition: transform 0.25s;
+}
+.tlink:hover i { transform: translateX(4px); }
+html[dir='rtl'] .tlink:hover i { transform: scaleX(-1) translateX(4px); }
+.sec-paper .tlink,
+.sec-white .tlink,
+.sec-lime .tlink { color: var(--night); border-bottom-color: rgba(11, 11, 11, 0.35); }
+.sec-paper .tlink:hover,
+.sec-white .tlink:hover,
+.sec-lime .tlink:hover { border-bottom-color: var(--night); }
+.sec-paper .tlink i,
+.sec-white .tlink i,
+.sec-lime .tlink i { color: var(--night); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-app::after { animation: none; display: none; }
+  .btn-app:hover,
+  .btn-dark:hover { transform: none; }
 }
 
-/* Beat 3 CTA — continuous lime glow pulse */
-@keyframes ctaGlowPulse {
-  0%, 100% {
-    box-shadow:
-      0 0 0 rgba(212, 255, 58, 0),
-      0 0 14px rgba(212, 255, 58, 0.25);
-  }
-  50% {
-    box-shadow:
-      0 0 0 rgba(212, 255, 58, 0),
-      0 0 36px rgba(212, 255, 58, 0.55);
+/* ===== Light sections =====
+   Paper, white and lime sections: the label is ink (with a small lime
+   square on paper/white); the headline accent is black on a lime
+   highlighter stroke (plain ink on lime). Lime is never text on light. */
+.sec-paper { background: var(--paper-bg); color: var(--night); }
+.sec-white { background: var(--white); color: var(--night); }
+.sec-lime { background: var(--lime); color: var(--night); }
+.sec-paper .mono-eyebrow,
+.sec-white .mono-eyebrow,
+.sec-lime .mono-eyebrow {
+  color: var(--night);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.sec-paper .mono-eyebrow::before,
+.sec-white .mono-eyebrow::before {
+  content: '';
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--lime);
+  border: 1.5px solid var(--night);
+}
+.sec-paper .headline-display em,
+.sec-white .headline-display em {
+  color: var(--night);
+  background: linear-gradient(transparent 62%, var(--lime) 62%, var(--lime) 92%, transparent 92%);
+  padding: 0 0.04em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.sec-lime .headline-display em { color: var(--night); }
+
+/* ===== Sheets (the homepage, components/HomePage.tsx: <main class="sheets">)
+   Every section after the hero is a sheet: rounded top corners, laid over
+   the bottom of the one before it by its radius, with a soft shadow cast
+   up onto it (motion-v6.html, "3 · Transitions"). Same z-index for all,
+   so each later sheet stacks above the earlier ones; the hero is isolated
+   under them. Every section keeps that much room at its bottom, so
+   nothing it shows goes under the next sheet. */
+.sheets {
+  --sheet-r: 24px;
+}
+@media (min-width: 1024px) {
+  .sheets { --sheet-r: 36px; }
+}
+/* The footer follows <main> (so it is the page's contentinfo landmark) and
+   is the last sheet. */
+.sheets + footer {
+  --sheet-r: 24px;
+}
+@media (min-width: 1024px) {
+  .sheets + footer { --sheet-r: 36px; }
+}
+.sheets > section {
+  padding-bottom: var(--sheet-r);
+}
+.sheets > section:first-of-type {
+  isolation: isolate;
+}
+.sheets > section:not(:first-of-type),
+.sheets + footer {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(-1 * var(--sheet-r));
+  border-radius: var(--sheet-r) var(--sheet-r) 0 0;
+  /* A dark sheet over a light one. */
+  box-shadow: 0 -30px 60px rgba(11, 11, 11, 0.25);
+}
+/* A light sheet over a dark one; over another light one (our story on the
+   lime teaser) a dark shadow would muddy the lime: a fainter one. */
+.sheets > section:is(.sec-paper, .sec-white, .sec-lime) {
+  box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.35);
+}
+.sheets > section:is(.sec-paper, .sec-white, .sec-lime) + section:is(.sec-paper, .sec-white, .sec-lime) {
+  box-shadow: 0 -24px 50px rgba(11, 11, 11, 0.14);
+}
+/* As a sheet comes up into view it settles in, tied to the scroll (no
+   script; static where scroll-driven animations aren't supported, and
+   under reduced motion): over the first 40% of its entry it eases down to
+   96% and 24px low while its edge is still at the bottom of the screen,
+   then rises into place. It starts and ends at rest, so a sheet out of
+   view is never moved: links to #story and the rest land on its top. The
+   scale grows from the top edge. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sheets > section:not(:first-of-type),
+    .sheets + footer {
+      transform-origin: 50% 0;
+      animation: sheet-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
   }
 }
-.cta-glow {
-  animation: ctaGlowPulse 2s ease-in-out infinite;
+/* Over a light sheet (our story on the lime teaser, the footer under the
+   lime closing) a scaled-down sheet would show the page's black down its
+   sides: those only drop, without the scale. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sheets > :is(.sec-paper, .sec-white, .sec-lime) + section,
+    .sheets:has(> :last-child:is(.sec-paper, .sec-white, .sec-lime)) + footer {
+      animation-name: sheet-settle-flat;
+    }
+  }
+}
+@keyframes sheet-settle {
+  0%,
+  100% { transform: none; }
+  12% { transform: translateY(24px) scale(0.96); animation-timing-function: ease-out; }
+}
+@keyframes sheet-settle-flat {
+  0%,
+  100% { transform: none; }
+  12% { transform: translateY(24px); animation-timing-function: ease-out; }
+}
+
+/* ===== Reactions =====
+   Chat reactions that float out of the App Store buttons (lib/reactions.ts):
+   on a fixed layer over everything, so no section clips them, they never
+   take a click and never widen the page. */
+.reactions {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+.reaction {
+  position: absolute;
+  font-size: 24px;
+  line-height: 1;
+  translate: -50% -50%;
+  opacity: 0;
+  animation: reaction-fly 1.6s ease-out both;
+}
+@keyframes reaction-fly {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  15% { opacity: 1; transform: translate(0, -20px) scale(1.1); }
+  100% { opacity: 0; transform: translate(var(--dx, 0px), -150px) scale(1); }
+}
+
+/* ===== Header =====
+   components/ui/Nav.tsx (and its parts: LanguageMenu, StickyAppBar, the
+   phone MenuOverlay). Values from the approved mockups
+   (hero-story-v5.html, hero-b-animated-3.html). Below 1024px: badge,
+   wordmark, globe and menu buttons; from 1024px: the pill of links, the
+   language dropdown and "Get the app" with its QR card. */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 18px;
+  border-bottom: 1px solid transparent;
+  transition: padding 0.3s, background-color 0.3s, border-color 0.3s;
+}
+@media (min-width: 768px) {
+  .nav-bar { padding: 18px 28px; }
+}
+@media (min-width: 1024px) {
+  .nav-bar {
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    padding-inline: 20px;
+  }
+}
+@media (min-width: 1280px) {
+  .nav-bar { padding-inline: 28px; }
+}
+.nav-bar[data-scrolled='true'] { padding-block: 12px; }
+/* Once the page moves: the dark backdrop, so the links never sit on a
+   section's text. */
+.site-header .nav-bar[data-scrolled='true'] {
+  background: rgba(5, 5, 5, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: rgba(245, 245, 240, 0.06);
+}
+
+.nav-logo {
+  justify-self: start;
+  display: inline-flex;
+  color: var(--ink-light);
+  text-decoration: none;
+  border-radius: 8px;
+}
+.nav-lockup { display: inline-flex; align-items: center; gap: 8px; }
+.nav-mark {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+.nav-word {
+  font-family: var(--font-display), Impact, sans-serif;
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+@media (min-width: 1024px) {
+  .nav-lockup { gap: 10px; }
+  .nav-mark { width: 28px; height: 28px; }
+  .nav-word { font-size: 22px; }
+}
+
+.nav-pill {
+  display: none;
+  gap: 4px;
+  padding: 5px;
+  border-radius: 999px;
+  background: rgba(245, 245, 240, 0.06);
+  border: 1px solid rgba(245, 245, 240, 0.1);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.nav-pill a {
+  font: 600 14px/1.2 var(--font-body), Inter, system-ui, sans-serif;
+  color: rgba(245, 245, 240, 0.75);
+  padding: 9px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-pill a:hover,
+.nav-pill a[aria-current='page'] {
+  background: rgba(245, 245, 240, 0.1);
+  color: var(--ink-light);
+}
+@media (min-width: 1280px) {
+  .nav-pill a { padding-inline: 16px; }
+}
+
+.nav-end {
+  justify-self: end;
+  display: flex;
+  align-items: center;
+}
+.nav-desk { display: none; gap: 10px; }
+.nav-phone { gap: 8px; }
+@media (min-width: 1024px) {
+  .nav-pill,
+  .nav-desk { display: flex; }
+  .nav-phone { display: none; }
+}
+
+/* Globe + current language + chevron */
+.nav-lang-wrap { position: relative; }
+.nav-lang {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-light);
+  font: 600 14px/1 var(--font-body), Inter, system-ui, sans-serif;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.nav-lang:hover,
+.nav-lang[aria-expanded='true'] { background: rgba(245, 245, 240, 0.08); }
+.nav-lang svg,
+.nav-icon svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.nav-lang .chev {
+  width: 12px;
+  height: 12px;
+  transition: transform 0.2s;
+}
+.nav-lang[aria-expanded='true'] .chev { transform: rotate(180deg); }
+
+/* The language list: the dropdown and the phone sheet */
+.lang-menu {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 8px);
+  width: 210px;
+  padding: 6px;
+  border-radius: 14px;
+  background: #161616;
+  border: 1px solid rgba(245, 245, 240, 0.12);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+}
+.lang-menu[hidden] { display: none; }
+.lang-list { margin: 0; padding: 0; list-style: none; }
+.lang-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  font: 600 14px/1.3 var(--font-body), Inter, system-ui, sans-serif;
+  color: rgba(245, 245, 240, 0.85);
+  text-decoration: none;
+  transition: background 0.2s;
+}
+a.lang-item:hover { background: rgba(245, 245, 240, 0.07); }
+.lang-item small { font-size: 12px; font-weight: 500; color: rgba(245, 245, 240, 0.45); }
+.lang-item[aria-current='true'] { color: var(--ink-light); }
+.lang-item b { color: var(--lime); }
+
+/* Phones: the globe and menu buttons */
+.nav-icon {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 10px;
+  background: rgba(245, 245, 240, 0.08);
+  color: var(--ink-light);
+  cursor: pointer;
+}
+.nav-icon-line {
+  width: 35px;
+  height: 35px;
+  background: transparent;
+  border: 1px solid rgba(245, 245, 240, 0.18);
+}
+.nav-burger {
+  display: block;
+  width: 14px;
+  height: 1.5px;
+  background: currentColor;
+  box-shadow: 0 5px 0 currentColor, 0 -5px 0 currentColor;
+}
+
+.nav-logo:focus-visible,
+.nav-pill a:focus-visible,
+.nav-lang:focus-visible,
+.nav-icon:focus-visible,
+.lang-item:focus-visible,
+.menu-row:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 2px;
+}
+
+/* "Get the app" on a computer, and the QR card under it */
+.nav-app { position: relative; display: inline-flex; }
+.nav-qr {
+  position: absolute;
+  inset-inline-end: 0;
+  top: calc(100% + 14px);
+  width: 220px;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--ink-light);
+  color: var(--night);
+  text-align: center;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-4px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+}
+/* Keeps the pointer inside while it crosses the gap to the card. */
+.nav-qr::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 100%;
+  height: 14px;
+}
+.nav-qr[data-open='true'] {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.nav-qr img {
+  display: block;
+  width: 132px;
+  height: 132px;
+  margin: 0 auto 10px;
+  border: 8px solid #fff;
+  border-radius: 6px;
+  outline: 1px solid rgba(11, 11, 11, 0.1);
+}
+.nav-qr b { display: block; font: 800 14px/1.3 var(--font-body), Inter, system-ui, sans-serif; }
+.nav-qr small {
+  display: block;
+  margin-top: 2px;
+  font: 500 12px/1.4 var(--font-body), Inter, system-ui, sans-serif;
+  color: rgba(11, 11, 11, 0.6);
+}
+
+/* Phones: the language sheet */
+.lang-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(0, 0, 0, 0.6);
+  animation: sheet-fade 0.2s ease both;
+}
+.lang-sheet {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 91;
+  padding: 8px 12px max(16px, env(safe-area-inset-bottom));
+  border-radius: 20px 20px 0 0;
+  background: #161616;
+  border-top: 1px solid rgba(245, 245, 240, 0.12);
+  box-shadow: 0 -24px 50px rgba(0, 0, 0, 0.45);
+  animation: sheet-up 0.3s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.lang-sheet:focus { outline: none; }
+.lang-sheet-handle {
+  display: block;
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 6px;
+  border-radius: 2px;
+  background: rgba(245, 245, 240, 0.2);
+}
+.lang-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 0 8px;
+  padding-inline-start: 12px;
+}
+.lang-sheet-title {
+  margin: 0;
+  font: 600 15px/1.2 var(--font-body), Inter, system-ui, sans-serif;
+  color: rgba(245, 245, 240, 0.6);
+}
+.lang-sheet .lang-item { padding: 14px 12px; font-size: 16px; }
+@keyframes sheet-fade { from { opacity: 0; } }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+
+/* Phones: the menu */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--night);
+}
+.menu-overlay:focus { outline: none; }
+.menu-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 24px max(24px, env(safe-area-inset-bottom));
+}
+@media (min-width: 768px) {
+  .menu-foot { padding-inline: 48px; }
+}
+
+/* Phones: the App Store bar, once the hero has scrolled away. While it is
+   on the page the page ends above it. */
+.app-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 60;
+  padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+  background: rgba(5, 5, 5, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(245, 245, 240, 0.08);
+  transform: translateY(100%);
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s linear 0.35s;
+}
+.app-bar[data-shown='true'] {
+  transform: none;
+  visibility: visible;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.app-bar .btn { width: 100%; justify-content: center; }
+@media (max-width: 1023.98px) {
+  html.has-app-bar body { padding-bottom: var(--app-bar-h, 0px); }
+}
+@media (min-width: 1024px) {
+  .app-bar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-bar,
+  .nav-lang .chev,
+  .nav-qr,
+  .nav-qr[data-open='true'],
+  .app-bar,
+  .app-bar[data-shown='true'] { transition: none; }
+  .nav-qr { transform: none; }
+  .lang-sheet,
+  .lang-sheet-backdrop { animation: none; }
 }
 
 /* Mono eyebrow base — brackets dropped per chrome refactor.
    Bracketed text in JSX should have its [ ] characters stripped too. */
 .mono-eyebrow {
-  font-family: var(--font-mono), 'JetBrains Mono', monospace;
+  font-family: var(--font-body), Inter, system-ui, sans-serif;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-size: 11px;
+  letter-spacing: 0.18em;
+  font-size: 12px;
   color: var(--lime);
 }
 [data-palette="paper"] .mono-eyebrow { color: var(--paper-dim); }
 
-@media (min-width: 768px) {
-  .mono-eyebrow { font-size: 12px; }
-}
-
-/* Mask reveal helper — used for line-by-line GSAP reveals */
-.mask-line {
-  display: block;
-  overflow: hidden;
-  line-height: 0.9;
-  /* Room above the line, inside the mask, for capital accents (the É of
-     ZÉRO) and the letters' hover lift. The negative margin keeps the
-     line where it was. */
-  padding-top: 0.2em;
-  margin-top: -0.2em;
-}
-.mask-line > span {
-  display: block;
-  will-change: transform;
-}
 
 /* Extends a small control's hit area to 44px without moving anything. */
 .tap-target {
@@ -186,12 +797,6 @@ html.lenis body {
   }
 }
 
-/* Section wrapper */
-.section-pad {
-  padding-top: clamp(8rem, 14vh, 12rem);
-  padding-bottom: clamp(8rem, 14vh, 12rem);
-}
-
 /* ===== Standardized card + soft shadow utility ===== */
 .card {
   border-radius: var(--card-radius);
@@ -202,8 +807,6 @@ html.lenis body {
   border: 1px solid var(--paper-line);
   box-shadow: var(--shadow-soft);
 }
-
-.shadow-soft { box-shadow: var(--shadow-soft); }
 
 /* ===== One reusable scroll-reveal utility =====
    Apply data-reveal to any element. The page-level RevealObserver client
@@ -254,13 +857,6 @@ html.lenis body {
 
 /* ───── Responsive section tuning ───── */
 
-/* Problem section pin duration — desktop-only pin (≥1280px).
-   Anything below collapses to a 100vh frame showing beat 1 statically. */
-:root { --problem-height: 350vh; }
-@media (max-width: 1279px) {
-  :root { --problem-height: 100vh; }
-}
-
 /* ───── Blog article text ─────
    Markdown rendered by components/blog/ArticleView.tsx, in the same type
    and colours as the Privacy and Terms pages. */
@@ -278,19 +874,17 @@ html.lenis body {
 .article-body h2,
 .article-body h3 {
   font-family: var(--font-display), 'Inter', system-ui, sans-serif;
-  font-weight: 900;
+  font-weight: var(--display-weight);
   text-transform: uppercase;
   color: var(--ink);
   line-height: 1.02;
 }
 .article-body h2 {
   font-size: clamp(1.3rem, 2.2vw, 1.7rem);
-  letter-spacing: -0.02em;
   margin-top: 3rem;
 }
 .article-body h3 {
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-  letter-spacing: -0.015em;
   margin-top: 2.25rem;
 }
 .article-body h2 + *,
@@ -361,21 +955,17 @@ html.lenis body {
 :lang(ar) {
   letter-spacing: normal !important;
 }
+:root:lang(ar) {
+  --display-weight: 900;
+}
 :is(
     .headline-display,
-    .mask-line,
-    .footer-line,
-    .film-headline,
-    .htw-headline,
-    .sports-headline,
     .problem-headline,
-    #how-it-works h2,
-    #how-it-works h3,
-    #sports h2
+    #how-it-works h2
   ):lang(ar) {
   line-height: 1.3 !important;
 }
-:is(.film-lt-title, .htw-chip-title, .receipt-total-row strong):lang(ar) {
+.receipt-total strong:lang(ar) {
   line-height: 1.35 !important;
 }
 .article-body :is(h2, h3):lang(ar) {
@@ -385,12 +975,145 @@ html.lenis body {
 .article-body em:lang(ar) {
   font-style: normal;
 }
-/* Sports stacks its headlines in a box of fixed height; two Arabic lines
-   need more of it. */
-.sports-headlines:lang(ar) {
-  height: clamp(150px, 12.5vw, 200px) !important;
+
+/* Homepage guides (components/sections/Blog.tsx, a server component):
+   dark, the founder's posters as 4:5 covers (direction-v3c.html, "8 ·
+   Guides"). Three across from 880px; a sideways swipe of cards on a
+   phone (each card is a link, so the keyboard reaches every one). */
+.guides {
+  position: relative;
+  background: var(--night);
 }
-/* How it works' smallest labels are unreadable in Arabic below 10px. */
-:is(.htw-counter-eyebrow, .htw-chip-eyebrow):lang(ar) {
-  font-size: 10px !important;
+.guides-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(4.5rem, 9vh, 6rem) clamp(20px, 4vw, 56px) clamp(5rem, 10vh, 7rem);
+}
+.guides-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.guides-headline {
+  margin: 0;
+  font-size: clamp(2.8rem, 11vw, 4.5rem);
+  color: var(--ink-light);
+}
+.guides-row {
+  list-style: none;
+  margin: 36px calc(-1 * clamp(20px, 4vw, 56px)) 30px;
+  padding: 0 clamp(20px, 4vw, 56px) 6px;
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: clamp(20px, 4vw, 56px);
+  scrollbar-width: none;
+}
+.guides-row::-webkit-scrollbar {
+  display: none;
+}
+.guides-row > li {
+  flex: 0 0 74%;
+  scroll-snap-align: start;
+}
+.guide-card {
+  display: block;
+  color: var(--ink-light);
+  text-decoration: none;
+  border-radius: 8px;
+}
+.guide-card:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 4px;
+}
+.guide-cover {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #141414;
+}
+.guide-cover img {
+  object-fit: cover;
+  transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.guide-card:hover .guide-cover img {
+  transform: scale(1.03);
+}
+.guide-kicker {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--font-body), Inter, sans-serif;
+  font-weight: 600;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+}
+.guide-title {
+  margin: 6px 0 0;
+  font-family: var(--font-body), Inter, sans-serif;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.35;
+}
+.guide-card:hover .guide-title {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.guides-inner .guides-all {
+  font-family: var(--font-body), Inter, sans-serif;
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--lime);
+  text-decoration: none;
+}
+.guides-inner .guides-all:hover,
+.guides-inner .guides-all:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.guides-inner .guides-all:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+@media (min-width: 880px) {
+  .guides-row {
+    margin-inline: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    overflow: visible;
+  }
+}
+/* The tilt (components/ui/Tilt.tsx sets data-tilt and the angles): the
+   poster turns up to 4° towards the mouse and the card lifts. Mouse and
+   trackpad only; still under reduced motion. */
+.guide-tilt .guide-card,
+.guide-tilt .guide-cover {
+  transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .guide-tilt:hover .guide-card {
+    transform: translateY(-6px);
+  }
+  .guide-tilt[data-tilt] .guide-cover {
+    transform: perspective(800px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition-duration: 150ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .guide-cover img {
+    transition: none;
+  }
+  .guide-card:hover .guide-cover img {
+    transform: none;
+  }
 }

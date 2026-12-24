@@ -4,7 +4,7 @@ heading: How to start a weekly football group, and keep it alive past week four
 description: A practical guide to starting a weekly five-a-side with friends, colleagues or classmates: how many players, picking a slot, and what kills most groups.
 phrase: start a 5-a-side group
 published: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-22
 ---
 
 ![A community's upcoming matches in SPORTTIMES](/images/blog/app-community-matches.webp)
@@ -60,6 +60,6 @@ A [group chat](/blog/why-football-group-chat-fails) is fine for jokes. It is poo
 
 SPORTTIMES is built for that. You create a community, private if you prefer, and invite everyone with a link. Each week's match shows the lineup on a pitch, so players see who is in and how many spots are left, and past matches stay in the community's history. You can still share the lineup into your chat.
 
-It is free, and football is live in the iOS beta: [sporttimes.app](https://www.sporttimes.app).
+It is free, and football is live on the App Store: [sporttimes.app](https://www.sporttimes.app).
 
 *Read next: [How to deal with no-shows and last-minute dropouts](/blog/football-no-shows).*

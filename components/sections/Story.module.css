@@ -1,0 +1,340 @@
+/* Our story (Story.tsx). Values from the approved mockup
+   (.superpowers/brainstorm/.../hero-story-v5.html, "Our story"). The
+   section's paper, label and highlighter come from .sec-paper in
+   app/globals.css. */
+
+.story {
+  position: relative;
+  /* The tilted evidence never widens the page. */
+  overflow: hidden;
+}
+
+.inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(5rem, 10vh, 7rem) clamp(20px, 4vw, 56px);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.headline {
+  margin: 0;
+  max-width: 900px;
+  font-size: clamp(2.6rem, 10.5vw, 5.25rem);
+}
+
+.intro {
+  margin: 6px 0 0;
+  max-width: 640px;
+  font-family: var(--font-body), Inter, sans-serif;
+  font-size: clamp(17px, 1.6vw, 19px);
+  line-height: 1.55;
+  color: rgba(11, 11, 11, 0.72);
+}
+
+/* ---------- chapters: text, then the evidence (side by side on desktop) */
+
+.chapters {
+  display: block;
+}
+
+.chapter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 36px;
+  padding: 48px 0;
+  border-bottom: 1.5px solid rgba(11, 11, 11, 0.14);
+}
+
+.key {
+  font-family: var(--font-display), Impact, sans-serif;
+  font-weight: var(--display-weight);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 12px 0 14px;
+  font-size: clamp(2.1rem, 8.5vw, 2.875rem);
+  line-height: 0.95;
+}
+
+.body {
+  margin: 0;
+  max-width: 460px;
+  font-family: var(--font-body), Inter, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: rgba(11, 11, 11, 0.72);
+}
+
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  padding: 12px 0;
+}
+
+@media (min-width: 880px) {
+  .chapter {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 56px;
+    align-items: center;
+    padding: 56px 0;
+  }
+  /* As in the approved mockup: the evidence leads in chapters 1 and 3. */
+  .chapter:nth-child(odd) .text {
+    order: 2;
+  }
+  .art {
+    min-height: 300px;
+    padding: 0;
+  }
+}
+
+/* ---------- evidence 1: the group chat */
+
+.chat {
+  box-sizing: border-box;
+  width: min(330px, 92%);
+  padding: 16px;
+  border-radius: 18px;
+  background: #0b141a;
+  transform: rotate(-2deg);
+  box-shadow: 0 30px 60px rgba(11, 11, 11, 0.25);
+  font-family: var(--font-body), Inter, sans-serif;
+  text-align: start;
+}
+
+.chatHead {
+  margin-bottom: 10px;
+  font-weight: 700;
+  font-size: 13px;
+  color: #e9edef;
+}
+
+.chatHead small {
+  display: block;
+  font-weight: 500;
+  font-size: 11px;
+  color: rgba(233, 237, 239, 0.55);
+}
+
+.msg {
+  width: fit-content;
+  max-width: 78%;
+  margin-bottom: 6px;
+  padding: 7px 10px;
+  border-radius: 9px;
+  background: #1f2c33;
+  color: #e9edef;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.msg:last-child {
+  margin-bottom: 0;
+}
+
+.mine {
+  margin-inline-start: auto;
+  background: #144d37;
+}
+
+.from {
+  display: block;
+  font-weight: 700;
+  font-size: 11px;
+  color: var(--lime);
+}
+
+/* ---------- evidence 2: the spreadsheet */
+
+.xl {
+  box-sizing: border-box;
+  width: min(400px, 100%);
+  overflow: hidden;
+  border: 1px solid #c8c8c8;
+  border-radius: 6px;
+  background: #fff;
+  transform: rotate(1.5deg);
+  box-shadow: 0 30px 60px rgba(11, 11, 11, 0.2);
+  font: 500 12px/1.2 Arial, var(--font-body), sans-serif;
+  color: #222;
+}
+
+.xlBar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 10px;
+  background: #1d6f42;
+  color: #fff;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.xl table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.xl td {
+  height: 14px;
+  padding: 5px 7px;
+  border: 1px solid #e1e1e1;
+  white-space: nowrap;
+  text-align: start;
+}
+
+.xl .cols td {
+  background: #f3f3f3;
+  color: #666;
+  text-align: center;
+  font-weight: 600;
+}
+
+.xl .n {
+  width: 18px;
+  background: #f3f3f3;
+  color: #666;
+  text-align: center;
+}
+
+.xl .err {
+  color: #c00;
+  font-weight: 700;
+}
+
+.xl .yl {
+  background: #fff3b0;
+}
+
+.xl .struck {
+  color: #999;
+  text-decoration: line-through;
+}
+
+.xl .note {
+  color: #888;
+}
+
+/* ---------- evidence 3: the taped sign-up sheet */
+
+.sheet {
+  position: relative;
+  box-sizing: border-box;
+  width: min(330px, 88%);
+  padding: 22px 24px 26px;
+  background: #fffdf6;
+  transform: rotate(-3deg);
+  box-shadow: 0 30px 60px rgba(11, 11, 11, 0.22);
+  font: 400 16px/1.35 'Comic Sans MS', 'Bradley Hand', 'Segoe Print', cursive;
+  color: #2a2a2a;
+  text-align: start;
+}
+
+/* No handwriting face carries Arabic letters: the page's own. */
+.sheet:lang(ar) {
+  font-family: var(--font-body), sans-serif;
+}
+
+/* The tape. */
+.sheet::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 90px;
+  height: 24px;
+  margin-left: -45px;
+  background: rgba(212, 255, 58, 0.85);
+  transform: rotate(2deg);
+}
+
+.sheetTitle {
+  margin: 0 0 10px;
+  font: 700 17px/1.25 Arial, var(--font-body), sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.line {
+  min-height: 1.35em;
+  padding: 5px 0;
+  border-bottom: 1px solid #d9d4c4;
+}
+
+.crossed {
+  color: #888;
+  text-decoration: line-through;
+}
+
+.query {
+  color: #b33;
+}
+
+/* The coffee ring. */
+.ring {
+  position: absolute;
+  inset-inline-end: 26px;
+  bottom: 26px;
+  width: 70px;
+  height: 70px;
+  border: 5px solid rgba(139, 90, 43, 0.18);
+  border-radius: 50%;
+}
+
+/* ---------- the closing band (dark) */
+
+.fix {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+  margin-top: 56px;
+  padding: 32px 24px;
+  border-radius: 8px;
+  background: var(--night);
+  color: var(--ink-light);
+}
+
+.fixHeadline {
+  margin: 0;
+  font-size: clamp(2.4rem, 9vw, 3.75rem);
+}
+
+/* Lime text on the dark band, not the paper's highlighter. */
+.story .fix .fixHeadline em {
+  padding: 0;
+  background: none;
+  color: var(--lime);
+}
+
+.fixBody {
+  margin: 0 0 22px;
+  font-family: var(--font-body), Inter, sans-serif;
+  font-size: 17px;
+  line-height: 1.55;
+  color: rgba(245, 245, 240, 0.72);
+}
+
+/* The paper's ink focus ring would vanish on the band. */
+.story .fix :global(.btn:focus-visible) {
+  outline-color: var(--lime);
+}
+
+@media (min-width: 880px) {
+  .fix {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: 40px;
+    padding: 44px;
+  }
+}

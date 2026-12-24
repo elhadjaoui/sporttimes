@@ -1,18 +1,49 @@
+import Image from 'next/image';
 import Link from 'next/link';
-import ArticleCard from '@/components/blog/ArticleCard';
-import { BLOG_PATH, getArticles } from '@/lib/blog';
-import { Component as EtherealShadow } from '@/components/ui/etheral-shadow';
+import Tilt from '@/components/ui/Tilt';
+import { type Article, articlePath, BLOG_PATH, getArticle } from '@/lib/blog';
 import { getDictionary, type Locale } from '@/lib/i18n';
 
-const SHOWN = 3;
+// The founder's campaign posters (1080×1350), one per featured guide.
+const POSTER = {
+  organise: '/images/blog/organizer-of-the-year.webp',
+  noShows: '/images/blog/museum-of-excuses.webp',
+  teams: '/images/blog/47-messages-no-lineup.webp',
+} as const;
 
-// The newest articles on the homepage, as cards over the same drifting
-// glow as the closing section, so they don't read as part of the FAQ.
-// Renders nothing while the blog has no articles in this language.
+// The guides an organiser needs first, by slug in each language, each with
+// its cover poster: the same three guides everywhere. Arabic articles have
+// Arabic slugs (the `slug:` line of their front matter), not their file
+// names. The article's own cover stays on the article page.
+const FEATURED: Record<Locale, readonly { slug: string; poster: string }[]> = {
+  en: [
+    { slug: 'organise-football-match', poster: POSTER.organise },
+    { slug: 'football-no-shows', poster: POSTER.noShows },
+    { slug: 'how-to-pick-fair-teams', poster: POSTER.teams },
+  ],
+  fr: [
+    { slug: 'organiser-match-de-foot', poster: POSTER.organise },
+    { slug: 'joueurs-absents-desistements-foot', poster: POSTER.noShows },
+    { slug: 'faire-des-equipes-equilibrees', poster: POSTER.teams },
+  ],
+  ar: [
+    { slug: 'تنظيم-مباراة-كرة-قدم', poster: POSTER.organise },
+    { slug: 'غياب-اللاعبين-عن-المباراة', poster: POSTER.noShows },
+    { slug: 'تقسيم-فرق-متوازنة', poster: POSTER.teams },
+  ],
+};
+
+// Homepage section 8, dark: three guides with the posters as 4:5 covers,
+// then the rest of the blog. The covers are decoration: each card's title
+// is its link text. With a mouse a card turns a little towards it and
+// lifts (Tilt, the one client part). Renders nothing while none of them
+// is published in this language.
 export default function Blog({ locale }: { locale: Locale }) {
   const t = getDictionary(locale).blog.home;
-  const articles = getArticles(locale).slice(0, SHOWN);
-  if (articles.length === 0) return null;
+  const guides = FEATURED[locale]
+    .map(({ slug, poster }) => ({ article: getArticle(locale, slug), poster }))
+    .filter((g): g is { article: Article; poster: string } => !!g.article && !g.article.draft);
+  if (guides.length === 0) return null;
 
   return (
     <section
@@ -20,83 +51,39 @@ export default function Blog({ locale }: { locale: Locale }) {
       data-progress-section
       data-progress-label={t.progressLabel}
       data-palette="hero"
-      className="relative"
-      style={{
-        padding: 'clamp(6rem, 12vh, 9rem) 0',
-        overflow: 'hidden',
-        isolation: 'isolate',
-      }}
+      className="guides"
     >
-      {/* The closing section's glow; it mounts near the viewport and
-          pauses off screen. Faded at the top and bottom so it melts into
-          the sections around it instead of stopping at a hard line. */}
-      <div
-        aria-hidden
-        style={{
-          position: 'absolute',
-          inset: 0,
-          zIndex: 0,
-          pointerEvents: 'none',
-          opacity: 0.85,
-          maskImage:
-            'linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent)',
-          WebkitMaskImage:
-            'linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent)',
-        }}
-      >
-        <EtherealShadow
-          color="rgba(212, 255, 58, 0.55)"
-          animation={{ scale: 80, speed: 60 }}
-          noise={{ opacity: 0.6, scale: 1.2 }}
-          sizing="fill"
-        />
-      </div>
-      <div className="grid-12 relative" style={{ zIndex: 1 }} data-reveal>
-        <div
-          className="col-span-12 xl:col-start-2 xl:col-span-10 flex flex-wrap items-end justify-between gap-6"
-          style={{ marginBottom: 'clamp(2rem, 5vh, 3rem)' }}
-          data-reveal-child
-        >
-          <div>
-            <div className="mono-eyebrow" style={{ marginBottom: 20 }}>
-              {t.eyebrow}
-            </div>
-            <h2
-              className="headline-display"
-              style={{
-                fontSize: 'clamp(2rem, 4.6vw, 3.4rem)',
-                color: 'var(--ink)',
-                lineHeight: 1.02,
-                letterSpacing: '-0.03em',
-              }}
-            >
-              {t.heading}
-            </h2>
-          </div>
-          <Link
-            href={BLOG_PATH[locale]}
-            className="font-mono uppercase text-lime hover:text-ink transition-colors"
-            style={{
-              fontSize: 12,
-              letterSpacing: '0.18em',
-              textDecoration: 'underline',
-              textUnderlineOffset: 4,
-            }}
-          >
-            {t.all}
-          </Link>
+      <div className="guides-inner" data-reveal>
+        <div className="guides-head" data-reveal-child>
+          <div className="mono-eyebrow">{t.label}</div>
+          <h2 className="guides-headline headline-display">
+            {t.headline.before}
+            <em>{t.headline.accent}</em>
+          </h2>
         </div>
-
-        <ul
-          className="col-span-12 xl:col-start-2 xl:col-span-10 grid gap-5 md:grid-cols-3"
-          data-reveal-child
-        >
-          {articles.map((article) => (
+        <ul className="guides-row" data-reveal-child>
+          {guides.map(({ article, poster }) => (
             <li key={article.slug}>
-              <ArticleCard article={article} />
+              <Tilt className="guide-tilt">
+                <Link href={articlePath(locale, article.slug)} className="guide-card">
+                  <span className="guide-cover">
+                    <Image
+                      src={poster}
+                      alt=""
+                      fill
+                      sizes="(min-width: 880px) 380px, 74vw"
+                    />
+                  </span>
+                  <span className="guide-kicker">{t.kicker}</span>
+                  <h3 className="guide-title">{article.heading}</h3>
+                </Link>
+              </Tilt>
             </li>
           ))}
         </ul>
+        <Link href={BLOG_PATH[locale]} className="guides-all" data-reveal-child>
+          {t.all}
+        </Link>
       </div>
     </section>
   );

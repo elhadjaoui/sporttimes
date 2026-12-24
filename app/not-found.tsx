@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import BetaButton from '@/components/ui/BetaButton';
-import MagneticButton from '@/components/ui/MagneticButton';
+import AppStoreButton from '@/components/ui/AppStoreButton';
+import Button from '@/components/ui/Button';
 import RootShell from '@/components/ui/RootShell';
 
 export const metadata: Metadata = {
   title: 'Page not found — SPORTTIMES',
   description:
-    "This page doesn't exist. Head back to SPORTTIMES or join the iOS beta.",
+    "This page doesn't exist. Head back to SPORTTIMES or get the app on the App Store.",
 };
 
 export default function NotFound() {
@@ -29,7 +29,6 @@ export default function NotFound() {
               style={{
                 fontSize: 'clamp(2.25rem, 5vw, 4rem)',
                 lineHeight: 0.98,
-                letterSpacing: '-0.03em',
               }}
             >
               Wrong pitch.
@@ -46,10 +45,10 @@ export default function NotFound() {
               This page doesn&apos;t exist, or the link is out of date.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <MagneticButton href="/" variant="primary">
+              <Button href="/" variant="lime">
                 Back to home
-              </MagneticButton>
-              <BetaButton location="not_found" variant="ghost" />
+              </Button>
+              <AppStoreButton location="not_found" label="Download on the App Store" lines={['Free on the', 'App Store']} />
             </div>
           </div>
         </div>

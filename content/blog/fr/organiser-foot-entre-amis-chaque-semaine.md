@@ -4,7 +4,7 @@ heading: Organiser un foot entre amis chaque semaine, et tenir plus de quatre se
 description: Le guide pour lancer un five hebdomadaire entre amis, collègues ou étudiants : combien de joueurs, quel créneau choisir et ce qui tue la plupart des groupes.
 phrase: foot entre amis
 published: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-22
 translation: start-weekly-football-group
 ---
 
@@ -61,6 +61,6 @@ Un [groupe WhatsApp](/fr/blog/pourquoi-groupe-whatsapp-foot-ne-marche-pas), c’
 
 SPORTTIMES donne à ta communauté un endroit pour ça. Tu crées une communauté, privée si tu préfères, et tu invites tout le monde avec un lien. Le match de la semaine affiche la compo sur un terrain : chacun voit qui est là et combien de places il reste, et les matchs passés restent dans l’historique de la communauté. Tu peux toujours partager la compo dans ta conversation.
 
-C’est gratuit, et le football est disponible dans la bêta iOS : [sporttimes.app](https://www.sporttimes.app/fr).
+C’est gratuit, et le football est disponible sur l’App Store : [sporttimes.app](https://www.sporttimes.app/fr).
 
 *À lire ensuite : [Joueurs absents et désistements de dernière minute : que faire ?](/fr/blog/joueurs-absents-desistements-foot).*

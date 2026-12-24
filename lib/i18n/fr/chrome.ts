@@ -1,39 +1,50 @@
 import { APP_NAME_DISPLAY } from '@/lib/constants';
 import type { Dictionary } from '@/lib/i18n';
-import { LAUNCH_LABEL_FR } from '@/lib/site';
 
 const chrome: Dictionary['chrome'] = {
   homeLabel: `${APP_NAME_DISPLAY} — accueil`,
+  // The links in the desktop nav bar.
+  links: {
+    how: 'Le principe',
+    builder: 'Créateur de compo',
+    story: 'Notre histoire',
+    blog: 'Blog',
+    getApp: 'Télécharger l’app',
+  },
+  navLabels: { main: 'Principale', chapters: 'Chapitres' },
+  language: 'Langue',
+  qr: { title: 'Scanne pour télécharger', body: 'Vise ici avec l’appareil photo de ton iPhone' },
   menu: 'Menu',
   close: 'Fermer',
-  navigation: 'Navigation · {count} chapitres',
   defaultTagline: 'Choisis un chapitre.',
   nowShowing: 'À l’affiche',
   madeIn: 'Pour qui organise',
-  launchStatus: `Lancement public ${LAUNCH_LABEL_FR} · bêta iOS ouverte`,
-  chapterRange: 'Chapitres · 01 — {count}',
+  launchStatus: 'Sur l’App Store · Android arrive',
   pressEsc: { before: 'Appuie sur ', key: 'Échap', after: ' pour fermer' },
-  // The menu item after the chapters, shown once the blog has articles.
   blog: { name: 'BLOG', tagline: 'Des guides pour joueurs et organisateurs.' },
   chapters: {
     problem: {
       name: 'LE PROBLÈME',
-      tagline: 'Ce qu’un match coûte vraiment.',
+      tagline: 'Du groupe WhatsApp à la communauté.',
     },
     'how-it-works': {
       name: 'LE PRINCIPE',
-      tagline: 'Crée. Publie. Partage.',
+      tagline: 'Quatre étapes. Un lien.',
     },
-    sports: {
-      name: 'LES SPORTS',
-      tagline: 'Un seul moteur, tous les sports collectifs.',
+    builder: {
+      name: 'CRÉATEUR DE COMPO',
+      tagline: 'Ta compo, façon affiche.',
     },
-    'roadmap-features': {
-      name: 'À VENIR',
-      tagline: 'Bientôt sur le terrain.',
+    story: {
+      name: 'NOTRE HISTOIRE',
+      tagline: 'Pourquoi on a créé SPORTTIMES.',
+    },
+    faq: {
+      name: 'FAQ',
+      tagline: 'Questions avant le coup d’envoi.',
     },
     download: {
-      name: 'LA BÊTA',
+      name: 'L’APP',
       tagline: 'Ramène ta communauté.',
     },
   },

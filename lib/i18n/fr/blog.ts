@@ -6,15 +6,16 @@ const blog: Dictionary['blog'] = {
   index: {
     title: 'Guides foot pour joueurs et organisateurs — SPORTTIMES',
     description:
-      'Des guides pour les joueurs et les organisateurs : organiser un match de foot, remplir une compo, faire des équipes équilibrées et jouer chaque semaine.',
+      'Des guides pour les joueurs et les organisateurs : organiser un match de foot, remplir une compo, faire des équipes équilibrées et jouer chaque semaine.',
     heading: 'Des guides pour joueurs et organisateurs.',
     lede: 'Organiser un match, remplir la compo et faire jouer ton groupe chaque semaine.',
   },
   home: {
     progressLabel: 'Blog',
-    eyebrow: 'Sur le blog',
-    heading: 'Des matchs mieux organisés.',
-    all: 'Tous les articles →',
+    label: 'Sur le blog',
+    headline: { before: 'Des matchs mieux ', accent: 'organisés.' },
+    all: 'Tous les guides →',
+    kicker: 'Guide',
   },
   backToHome: '← Retour à l’accueil',
   backToBlog: '← Blog',
@@ -25,13 +26,11 @@ const blog: Dictionary['blog'] = {
   cta: {
     eyebrow: 'Essaie',
     heading: 'Organise ton prochain match dans l’appli.',
-    body: 'La bêta iOS est ouverte. Sur Android ? Inscris-toi sur la liste d’attente et on t’écrit au lancement.',
-    joinBeta: 'Rejoindre la bêta iOS ↗',
-    waitlist: 'Liste d’attente Android',
+    body: 'SPORTTIMES est sur l’App Store. Gratuit pour toi et tes joueurs.',
+    appStore: 'Télécharger sur l’App Store',
   },
   breadcrumbHome: 'Accueil',
   shareKicker: 'sporttimes.app/fr/blog',
-  shareAlt: 'Un guide SPORTTIMES',
   feedTitle: 'Blog SPORTTIMES',
 };
 

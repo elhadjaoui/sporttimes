@@ -4,7 +4,7 @@ heading: Pourquoi ton groupe WhatsApp de foot ne marche pas
 description: Une conversation est faite pour discuter, pas pour organiser. Pourquoi WhatsApp échoue à organiser ton foot chaque semaine, et ce dont un match a besoin.
 phrase: groupe whatsapp foot
 published: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-22
 translation: why-football-group-chat-fails
 ---
 
@@ -57,6 +57,6 @@ La solution, c’est d’arrêter de demander à la conversation un travail pour
 
 C’est pour cela que nous avons créé SPORTTIMES. Un match est une page avec l’heure et le lieu, et un terrain qui montre qui a pris quel poste et combien de places restent. L’organisateur partage la compo ou le lien du match dans la conversation, et la conversation redevient une conversation. Les matchs restent dans l’historique de la communauté : la cinquième semaine ne repart pas de zéro.
 
-C’est gratuit, et le football est disponible dans la bêta iOS : [sporttimes.app](https://www.sporttimes.app/fr).
+C’est gratuit, et le football est disponible sur l’App Store : [sporttimes.app](https://www.sporttimes.app/fr).
 
 *À lire ensuite : [Organiser un foot entre amis chaque semaine](/fr/blog/organiser-foot-entre-amis-chaque-semaine).*

@@ -1,40 +1,50 @@
 import { APP_NAME_DISPLAY } from '@/lib/constants';
 import type { Dictionary } from '@/lib/i18n';
-import { LAUNCH_LABEL_AR } from '@/lib/site';
 
 const chrome: Dictionary['chrome'] = {
   homeLabel: `${APP_NAME_DISPLAY} — الرئيسية`,
+  // The links in the desktop nav bar.
+  links: {
+    how: 'كيف يعمل',
+    builder: 'صانع التشكيلة',
+    story: 'قصتنا',
+    blog: 'المدونة',
+    getApp: 'حمّل التطبيق',
+  },
+  navLabels: { main: 'الروابط الرئيسية', chapters: 'الفصول' },
+  language: 'اللغة',
+  qr: { title: 'امسح الرمز للتحميل', body: 'وجّه كاميرا iPhone نحو هذا الرمز' },
   menu: 'القائمة',
   close: 'إغلاق',
-  // {count} is 5 or 6, so the plural فصول is right.
-  navigation: 'التنقّل · {count} فصول',
   defaultTagline: 'اختر فصلًا وانتقل إليه.',
   nowShowing: 'يُعرض الآن',
   madeIn: 'صُمّم للمنظّمين',
-  launchStatus: `الإطلاق الرسمي في ${LAUNCH_LABEL_AR} · النسخة التجريبية على iOS مفتوحة`,
-  chapterRange: 'الفصول · 01 — {count}',
+  launchStatus: 'على App Store · Android في الطريق',
   pressEsc: { before: 'اضغط ', key: 'Esc', after: ' للإغلاق' },
-  // The menu item after the chapters, shown once the blog has articles.
   blog: { name: 'المدونة', tagline: 'أدلّة للاعبين والمنظّمين.' },
   chapters: {
     problem: {
       name: 'المشكلة',
-      tagline: 'ما تكلّفه مباراة واحدة فعلًا.',
+      tagline: 'من مجموعة الواتساب إلى مجتمع.',
     },
     'how-it-works': {
       name: 'كيف يعمل',
-      tagline: 'أنشئ. انشر. شارك.',
+      tagline: 'أربع خطوات. رابط واحد.',
     },
-    sports: {
-      name: 'الرياضات',
-      tagline: 'محرّك واحد لكل رياضة جماعية.',
+    builder: {
+      name: 'صانع التشكيلة',
+      tagline: 'تشكيلتك، جاهزة كملصق.',
     },
-    'roadmap-features': {
-      name: 'القادم',
-      tagline: 'قريبًا على الملعب.',
+    story: {
+      name: 'قصتنا',
+      tagline: 'لماذا بنينا SPORTTIMES.',
+    },
+    faq: {
+      name: 'أسئلة شائعة',
+      tagline: 'أسئلة قبل ضربة البداية.',
     },
     download: {
-      name: 'النسخة التجريبية',
+      name: 'حمّل التطبيق',
       tagline: 'اجمع مجتمعك.',
     },
   },

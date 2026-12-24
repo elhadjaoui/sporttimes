@@ -1,41 +1,155 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
-import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { APP_NAME_DISPLAY } from '@/lib/constants';
+import AppStoreButton from '@/components/ui/AppStoreButton';
+import { APP_STORE_QR_SRC } from '@/components/ui/AppStoreQr';
+import {
+  GlobeIcon,
+  LanguageDropdown,
+  LanguageSheet,
+  type LanguageLink,
+} from '@/components/ui/LanguageMenu';
+import NavLogo from '@/components/ui/NavLogo';
+import StickyAppBar from '@/components/ui/StickyAppBar';
 import type { Dictionary } from '@/lib/i18n';
+import { LANGUAGES, LOCALES, type Locale } from '@/lib/i18n/languages';
+import { equivalentPath } from '@/lib/site';
 
 // The overlay and its animation library stay out of the first load: they
 // load once the page has settled, or as soon as someone reaches for Menu.
 const MenuOverlay = dynamic(() => import('./MenuOverlay'), { ssr: false });
 const MENU_PRELOAD_MS = 1500;
+// The QR card opens on hover only where there is a mouse and room for it.
+const HOVER_QUERY = '(pointer: fine) and (min-width: 1024px)';
+// Time to move the pointer from the button onto the card.
+const QR_CLOSE_MS = 160;
+
+function focusVisible(el: Element): boolean {
+  try {
+    return el.matches(':focus-visible');
+  } catch {
+    // Browsers without :focus-visible: treat every focus as the keyboard's.
+    return true;
+  }
+}
+
+// "Get the app" on a computer: a click goes to the App Store; hovering it,
+// or reaching it with the keyboard, opens a card with the QR code, for
+// visitors to install from their phone.
+function GetApp({ t, cta }: { t: Dictionary['chrome']; cta: Dictionary['cta'] }) {
+  const [open, setOpen] = useState(false);
+  const timer = useRef<number>();
+  const cardId = useId();
+
+  const show = () => {
+    if (!window.matchMedia(HOVER_QUERY).matches) return;
+    window.clearTimeout(timer.current);
+    setOpen(true);
+  };
+  const hide = (delay: number) => {
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setOpen(false), delay);
+  };
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  return (
+    <div
+      className="nav-app"
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') show();
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse') hide(QR_CLOSE_MS);
+      }}
+      onFocus={(e) => {
+        // Keyboard focus only: a click on the button focuses it too.
+        if (focusVisible(e.target)) show();
+      }}
+      onBlur={() => hide(0)}
+    >
+      {/* Described by the card only while it shows: a hidden element
+          named in aria-describedby is still read out. */}
+      <AppStoreButton
+        location="nav"
+        label={t.links.getApp}
+        compact
+        describedBy={open ? cardId : undefined}
+        reactions={false}
+      />
+      <div id={cardId} className="nav-qr" data-open={open}>
+        {/* Fetched with the page (a lazy image inside a hidden card can come
+            in only once the card opens), at low priority. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={APP_STORE_QR_SRC}
+          alt=""
+          width={132}
+          height={132}
+          loading="eager"
+          fetchPriority="low"
+        />
+        <b>{t.qr.title}</b>
+        <small>{t.qr.body}</small>
+      </div>
+    </div>
+  );
+}
 
 export default function Nav({
   t,
+  cta,
+  locale,
   homePath,
+  builderPath,
   blogPath,
-  otherHomes,
 }: {
   t: Dictionary['chrome'];
+  cta: Dictionary['cta'];
+  locale: Locale;
   homePath: string;
+  builderPath: string;
   // Set once the blog has articles in this language.
   blogPath?: string;
-  // The homepages in the other languages, for the language switch, each
-  // named in its own language.
-  otherHomes: {
-    href: string;
-    lang: string;
-    short: string;
-    label: string;
-    dir: 'ltr' | 'rtl';
-  }[];
 }) {
+  const pathname = usePathname() ?? homePath;
   const [menuOpen, setMenuOpen] = useState(false);
   const [menuLoaded, setMenuLoaded] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);
   const loadMenu = () => setMenuLoaded(true);
+
+  // Once the page moves, the bar gets a dark backdrop so the links never
+  // sit on top of a section's text.
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+
+  // The language sheet is for phones and tablets: once the window is wide
+  // enough for the dropdown (its button is hidden), close it.
+  useEffect(() => {
+    if (!sheetOpen) return;
+    const wide = window.matchMedia('(min-width: 1024px)');
+    const onChange = () => {
+      if (wide.matches) setSheetOpen(false);
+    };
+    onChange();
+    wide.addEventListener?.('change', onChange);
+    return () => wide.removeEventListener?.('change', onChange);
+  }, [sheetOpen]);
 
   useEffect(() => {
     let timer: number | undefined;
@@ -49,64 +163,82 @@ export default function Nav({
       window.clearTimeout(timer);
     };
   }, []);
-  // Only the homepage exists in every language, so the switch only shows
-  // there; elsewhere it would lead away from the page being read.
-  const onHome = usePathname() === homePath;
+
+  const onHome = pathname === homePath;
+  // The builder has its own share actions, so no App Store bar there.
+  const onBuilder = pathname === builderPath;
+  const inBlog =
+    !!blogPath && (pathname === blogPath || pathname.startsWith(`${blogPath}/`));
+
+  const languages: LanguageLink[] = LOCALES.map((other) => ({
+    locale: other,
+    name: LANGUAGES[other].name,
+    code: LANGUAGES[other].code,
+    dir: LANGUAGES[other].dir,
+    href: equivalentPath(pathname, other),
+    current: other === locale,
+  }));
+
+  const links = [
+    { href: `${homePath}#how-it-works`, label: t.links.how },
+    { href: builderPath, label: t.links.builder, current: onBuilder },
+    { href: `${homePath}#story`, label: t.links.story },
+    ...(blogPath ? [{ href: blogPath, label: t.links.blog, current: inBlog }] : []),
+  ];
 
   return (
     <>
-      <header className="fixed top-0 left-0 right-0 z-[70] pointer-events-none">
-        <div className="flex items-center justify-between px-6 md:px-10 pt-6 pointer-events-auto">
-          {/* Logo — always returns home */}
-          <Link
-            href={homePath}
-            aria-label={t.homeLabel}
-            className="tap-target group flex items-center gap-2 md:gap-3 leading-none hover:text-lime transition-colors"
-          >
-            <Image
-              src="/screens/logo.png"
-              alt=""
-              width={32}
-              height={32}
-              priority
-              className="h-7 w-7 md:h-8 md:w-8 rounded-md object-contain"
-            />
-            <span className="font-display text-base md:text-lg tracking-tightest uppercase">
-              {APP_NAME_DISPLAY}
-            </span>
-          </Link>
+      <header className="site-header fixed top-0 left-0 right-0 z-[70]">
+        <div className="nav-bar" data-scrolled={scrolled}>
+          <a href={homePath} aria-label={t.homeLabel} className="nav-logo">
+            <NavLogo />
+          </a>
 
-          <div className="flex items-center gap-6 md:gap-8">
-            {/* Language switch — a full page load, since each language has its own layout */}
-            {onHome &&
-              otherHomes.map((other) => (
-                <a
-                  key={other.lang}
-                  href={other.href}
-                  hrefLang={other.lang}
-                  lang={other.lang}
-                  dir={other.dir}
-                  aria-label={other.label}
-                  className="tap-target group font-mono text-[11px] tracking-[0.2em] uppercase text-ink/80 hover:text-lime transition-colors"
-                >
-                  {other.short}
-                  <span className="absolute left-0 -bottom-1 h-px w-full bg-lime origin-left rtl:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
-                </a>
-              ))}
+          {/* Computers: the page links in a pill */}
+          <nav className="nav-pill" aria-label={t.navLabels.main}>
+            {links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                aria-current={link.current ? 'page' : undefined}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
 
-            {/* Menu */}
+          {/* Computers: the language menu and "Get the app" */}
+          <div className="nav-end nav-desk">
+            <LanguageDropdown t={t} languages={languages} />
+            <GetApp t={t} cta={cta} />
+          </div>
+
+          {/* Phones and tablets: the language sheet and the menu */}
+          <div className="nav-end nav-phone">
             <button
               type="button"
+              className="nav-icon nav-icon-line tap-target"
+              aria-label={t.language}
+              aria-haspopup="dialog"
+              aria-expanded={sheetOpen}
+              onClick={() => setSheetOpen(true)}
+            >
+              <GlobeIcon />
+            </button>
+            <button
+              type="button"
+              className="nav-icon tap-target"
+              aria-label={t.menu}
+              aria-haspopup="dialog"
+              aria-expanded={menuOpen}
               onPointerEnter={loadMenu}
               onFocus={loadMenu}
               onClick={() => {
                 loadMenu();
                 setMenuOpen(true);
               }}
-              className="tap-target group font-mono text-[11px] tracking-[0.2em] uppercase text-ink/80 hover:text-lime transition-colors"
             >
-              {t.menu}
-              <span className="absolute left-0 -bottom-1 h-px w-full bg-lime origin-left rtl:origin-right scale-x-0 group-hover:scale-x-100 transition-transform duration-300" />
+              <span className="nav-burger" aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -117,8 +249,27 @@ export default function Nav({
           open={menuOpen}
           onClose={() => setMenuOpen(false)}
           t={t}
+          cta={cta}
           homePath={homePath}
           blogPath={blogPath}
+          scrolled={scrolled}
+        />
+      )}
+
+      {sheetOpen && (
+        <LanguageSheet
+          t={t}
+          languages={languages}
+          onClose={() => setSheetOpen(false)}
+        />
+      )}
+
+      {!onBuilder && (
+        <StickyAppBar
+          cta={cta}
+          pathname={pathname}
+          onHome={onHome}
+          suppressed={menuOpen || sheetOpen}
         />
       )}
     </>

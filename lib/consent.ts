@@ -3,6 +3,33 @@
 // nothing loads and the banner never shows.
 export const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
 
+// An address without the builder's ?l=: it holds player names, which
+// analytics must not receive. An address with no ?l= comes back as it
+// was, and a relative one stays relative.
+const DUMMY_ORIGIN = 'https://dummy.invalid';
+
+export function hasLineup(href: string): boolean {
+  try {
+    return new URL(href, DUMMY_ORIGIN).searchParams.has('l');
+  } catch {
+    return false;
+  }
+}
+
+export function withoutLineup(href: string): string {
+  if (!hasLineup(href)) return href;
+  try {
+    const url = new URL(href, DUMMY_ORIGIN);
+    url.searchParams.delete('l');
+    if (url.origin === DUMMY_ORIGIN && !/^[a-z][a-z\d+.-]*:|^\/\//i.test(href)) {
+      return url.pathname + url.search + url.hash;
+    }
+    return url.toString();
+  } catch {
+    return href;
+  }
+}
+
 export type Consent = 'granted' | 'denied';
 
 const STORAGE_KEY = 'sporttimes-consent';
@@ -69,7 +96,14 @@ export function startAnalytics() {
     ad_personalization: 'denied',
   });
   window.gtag('js', new Date());
-  window.gtag('config', GA_ID, { cookie_expires: COOKIE_EXPIRES_S });
+  // GA reads the address and the referrer itself; they are only replaced
+  // when they carry a lineup, so client-side navigations keep their own.
+  const config: Record<string, unknown> = { cookie_expires: COOKIE_EXPIRES_S };
+  if (hasLineup(location.href)) config.page_location = withoutLineup(location.href);
+  if (document.referrer && hasLineup(document.referrer)) {
+    config.page_referrer = withoutLineup(document.referrer);
+  }
+  window.gtag('config', GA_ID, config);
   const script = document.createElement('script');
   script.async = true;
   script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;

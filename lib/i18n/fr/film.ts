@@ -2,50 +2,11 @@ import type { Dictionary } from '@/lib/i18n';
 
 const film: Dictionary['film'] = {
   progressLabel: 'Le film',
-  eyebrow: 'le film de lancement',
-  // 30 secondes: the time it takes to organise a match in the app, not
-  // the film's length.
-  headline: {
-    first: '30',
-    middle: ' secondes avant le',
-    accent: 'coup d’envoi.',
-  },
-  sub: 'Trouve un match. Vois qui joue. Organise le tien, ou défie une autre équipe. Toute l’app, du début à la fin.',
-  runtime: { before: 'Durée ', after: '' },
+  label: 'Le film de lancement · 1:33',
   youtube: 'Voir sur YouTube ↗',
   videoLabel: 'Film de lancement SPORTTIMES',
-  poster: {
-    play: 'Lire le film de lancement SPORTTIMES, {duration}',
-    replay: 'Revoir le film de lancement SPORTTIMES, {duration}',
-    watch: 'Voir le film',
-    watchAgain: 'Revoir le film',
-    meta: '{runtime} · Son activé',
-  },
-  controls: {
-    play: 'Lecture',
-    pause: 'Pause',
-    mute: 'Couper le son',
-    unmute: 'Activer le son',
-    fullScreen: 'Plein écran',
-    exitFullScreen: 'Quitter le plein écran',
-    seek: 'Position dans le film',
-    seekValue: '{current} sur {total}',
-  },
-  duration: {
-    minutes: { one: '{count} minute', other: '{count} minutes' },
-    seconds: { one: '{count} seconde', other: '{count} secondes' },
-    minutesAndSeconds: '{minutes} et {seconds}',
-  },
-  chaptersLabel: 'Chapitres du film',
-  playFrom: 'Lire à partir de {time} : {title}',
-  chapters: [
-    'Coup d’envoi',
-    'Trouver un match',
-    'Organiser ou défier',
-    'Notes des joueurs',
-    'Ta communauté',
-    'La suite',
-  ],
+  watch: 'Voir le film',
+  play: 'Voir le film : le film de lancement SPORTTIMES, 1:33',
 };
 
 export default film;

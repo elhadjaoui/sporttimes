@@ -1,8 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import BetaButton from '@/components/ui/BetaButton';
-import { LAUNCH_LABEL } from '@/lib/site';
+import AppStoreButton from '@/components/ui/AppStoreButton';
 
 type Kind = 'match' | 'team' | 'invite' | 'community';
 
@@ -29,7 +28,8 @@ const COPY: Record<Kind, { eyebrow: string; headline: string }> = {
   },
 };
 
-const SUB_COPY = `SPORTTIMES is in beta on iOS, and the public launch is planned for ${LAUNCH_LABEL}. Join the beta, install the app, then open this link again to see your invite.`;
+const SUB_COPY =
+  'Install SPORTTIMES from the App Store, then open this link again to see your invite.';
 
 export default function InviteFallback({ kind }: InviteFallbackProps) {
   const { eyebrow, headline } = COPY[kind];
@@ -42,21 +42,14 @@ export default function InviteFallback({ kind }: InviteFallbackProps) {
   return (
     <main className="invite-fallback">
       <div className="invite-fallback-inner">
-        <div className="mono-eyebrow invite-eyebrow">[ {eyebrow} ]</div>
+        <div className="mono-eyebrow invite-eyebrow">{eyebrow}</div>
 
         <h1 className="headline-display invite-headline">{headline}</h1>
 
         <p className="invite-subcopy">{SUB_COPY}</p>
 
         <div className="invite-cta">
-          <BetaButton location="invite" />
-          <p className="invite-android">
-            iOS only for now. On Android?{' '}
-            <Link href="/#download" className="invite-android-link">
-              Join the waitlist
-            </Link>
-            .
-          </p>
+          <AppStoreButton location="invite" label="Download on the App Store" />
         </div>
 
         <button
@@ -101,7 +94,6 @@ export default function InviteFallback({ kind }: InviteFallbackProps) {
           text-transform: uppercase;
           font-size: clamp(2rem, 6vw, 3.75rem);
           line-height: 1;
-          letter-spacing: -0.03em;
           margin: 0 0 20px;
           color: #f5f5f0;
         }
@@ -120,25 +112,14 @@ export default function InviteFallback({ kind }: InviteFallbackProps) {
           gap: 16px;
           margin-bottom: 28px;
         }
-        .invite-android {
-          font-family: var(--font-body), Inter, sans-serif;
-          font-size: 14px;
-          line-height: 1.5;
-          color: rgba(245, 245, 240, 0.65);
-          margin: 0;
-        }
-        .invite-cta :global(.invite-android-link) {
-          color: var(--lime, #d4ff3a);
-          text-decoration: underline;
-          text-underline-offset: 2px;
-        }
         .invite-open-link {
           background: transparent;
           border: none;
           padding: 0;
-          font-family: var(--font-mono), monospace;
-          font-size: 12px;
-          letter-spacing: 0.16em;
+          font-family: var(--font-body), Inter, sans-serif;
+          font-weight: 600;
+          font-size: 13px;
+          letter-spacing: 0.14em;
           text-transform: uppercase;
           color: var(--lime, #d4ff3a);
           cursor: pointer;
@@ -150,9 +131,10 @@ export default function InviteFallback({ kind }: InviteFallbackProps) {
           transform: translateX(2px);
         }
         .invite-back {
-          font-family: var(--font-mono), monospace;
-          font-size: 10.5px;
-          letter-spacing: 0.2em;
+          font-family: var(--font-body), Inter, sans-serif;
+          font-weight: 600;
+          font-size: 12px;
+          letter-spacing: 0.14em;
           text-transform: uppercase;
           color: rgba(245, 245, 240, 0.45);
           text-decoration: none;

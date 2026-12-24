@@ -4,7 +4,7 @@ heading: A thumbs-up is not a commitment
 description: Why a yes in a group chat means so little, and why seeing your own name in a position on the pitch might mean more. The idea behind SPORTTIMES.
 phrase: football commitment
 published: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-22
 ---
 
 ![A match lineup on a pitch with three open positions](/images/blog/app-lineup-7-of-10.webp)
@@ -57,6 +57,6 @@ You do not need an app to test the idea this week. Next time you [organise a mat
 
 If it does, and you would like the list to update itself, that is what we made.
 
-SPORTTIMES is free, and football is live in the iOS beta: [sporttimes.app](https://www.sporttimes.app).
+SPORTTIMES is free, and football is live on the App Store: [sporttimes.app](https://www.sporttimes.app).
 
 *Read next: [How to deal with no-shows and last-minute dropouts](/blog/football-no-shows).*

@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
 import ArticleCard from '@/components/blog/ArticleCard';
-import BetaButton from '@/components/ui/BetaButton';
+import AppStoreButton from '@/components/ui/AppStoreButton';
 import {
   type Article,
   articlePath,
@@ -10,7 +10,7 @@ import {
   getTranslations,
   relatedArticles,
 } from '@/lib/blog';
-import { getDictionary, HOME_PATH, LANGUAGES } from '@/lib/i18n';
+import { getDictionary, LANGUAGES } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
 import { articleStructuredData } from '@/lib/metadata';
 
@@ -66,7 +66,6 @@ export default function ArticleView({ article }: { article: Article }) {
             style={{
               fontSize: 'clamp(2rem, 4.4vw, 3.5rem)',
               lineHeight: 0.98,
-              letterSpacing: '-0.03em',
             }}
           >
             {article.heading}
@@ -119,7 +118,6 @@ export default function ArticleView({ article }: { article: Article }) {
               style={{
                 fontSize: 'clamp(1.5rem, 3vw, 2.25rem)',
                 lineHeight: 0.98,
-                letterSpacing: '-0.03em',
               }}
             >
               {t.cta.heading}
@@ -136,14 +134,7 @@ export default function ArticleView({ article }: { article: Article }) {
               {t.cta.body}
             </p>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-              <BetaButton location="blog" label={t.cta.joinBeta} />
-              <a
-                href={`${HOME_PATH[article.locale]}#download`}
-                className="font-mono text-[12px] tracking-[0.18em] uppercase"
-                style={{ color: 'var(--lime)', textDecoration: 'underline' }}
-              >
-                {t.cta.waitlist}
-              </a>
+              <AppStoreButton location="blog" label={t.cta.appStore} />
             </div>
           </aside>
         </div>

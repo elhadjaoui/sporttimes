@@ -4,7 +4,7 @@ heading: Pourquoi nous avons arrêté de construire une appli pour « trouver u
 description: SPORTTIMES servait d’abord à trouver des matchs de foot à proximité. Voici pourquoi nous avons changé de cap pour les communautés qui jouent déjà ensemble.
 phrase: sporttimes
 published: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-22
 translation: why-we-stopped-building-find-a-match
 draft: true
 ---
@@ -65,4 +65,4 @@ Nous organisons les matchs de notre propre club dans SPORTTIMES chaque semaine e
 
 L’ancienne idée était plus grande. Celle-ci est réelle. Je préfère être utile à cinquante communautés que disponible pour une ville entière qui n’a aucune raison d’ouvrir l’application.
 
-SPORTTIMES est gratuit, et le football est disponible dans la bêta iOS : [sporttimes.app](https://www.sporttimes.app/fr). Si tu organises un groupe et veux l’essayer, écris à contact@sporttimes.app.
+SPORTTIMES est gratuit, et le football est disponible sur l’App Store : [sporttimes.app](https://www.sporttimes.app/fr). Si tu organises un groupe et veux l’essayer, écris à contact@sporttimes.app.

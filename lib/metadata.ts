@@ -11,9 +11,11 @@ import {
   languageAlternates,
   type Locale,
 } from '@/lib/i18n';
+import { APP_STORE_URL } from '@/lib/appStore';
 import {
   CONTACT_EMAIL,
   INSTAGRAM_URL,
+  LINKEDIN_URL,
   SITE_URL,
   TIKTOK_URL,
   YOUTUBE_URL,
@@ -23,17 +25,17 @@ const OG_IMAGE_PATH = '/opengraph-image';
 
 export const HOME_TITLE = "SPORTTIMES — Run your community's weekly games";
 export const HOME_DESCRIPTION =
-  "The easiest way to run your community's weekly games. Publish the match, watch the lineup fill, share it in your group chat. iOS beta open now.";
+  "The easiest way to run your community's weekly games. Publish the match, watch the lineup fill, share it in your group chat. On the App Store.";
 
 // The French homepage (app/fr/page.tsx).
 export const HOME_TITLE_FR = 'SPORTTIMES — Le match hebdo de ta communauté, sans galère';
 export const HOME_DESCRIPTION_FR =
-  'Le plus simple pour organiser les matchs de ta communauté, chaque semaine. Publie le match, regarde la compo se remplir, partage-la dans ton groupe WhatsApp. Bêta iOS ouverte.';
+  'Organise les matchs de ta communauté chaque semaine : publie le match, regarde la compo se remplir, partage-la dans le groupe. Sur l’App Store.';
 
 // The Arabic homepage (app/ar/page.tsx).
 export const HOME_TITLE_AR = 'SPORTTIMES — نظّم مباراة مجتمعك كل أسبوع، بلا عناء';
 export const HOME_DESCRIPTION_AR =
-  'أسهل طريقة لتنظيم مباريات مجتمعك كل أسبوع. انشر المباراة، وتابع التشكيلة وهي تكتمل، ثم شاركها في مجموعة الواتساب. النسخة التجريبية على iOS مفتوحة الآن.';
+  'أسهل طريقة لتنظيم مباريات مجتمعك كل أسبوع. انشر المباراة، وتابع التشكيلة وهي تكتمل، ثم شاركها في مجموعة الواتساب. متوفر على App Store.';
 
 const HOME_DESCRIPTIONS: Record<Locale, string> = {
   en: HOME_DESCRIPTION,
@@ -49,11 +51,12 @@ const ORGANIZATION = {
   url: SITE_URL,
   logo: `${SITE_URL}/screens/logo.png`,
   email: CONTACT_EMAIL,
-  sameAs: [INSTAGRAM_URL, TIKTOK_URL, YOUTUBE_URL],
+  sameAs: [INSTAGRAM_URL, TIKTOK_URL, LINKEDIN_URL, YOUTUBE_URL],
 };
 
 // Tells search engines what SPORTTIMES is: the site and the ways people
-// spell its name, the company and its profiles, and the iOS app. Both
+// spell its name, the company and its profiles, and the iOS app and its
+// App Store page. All three
 // homepages carry it, each with its own description. No prices, ratings
 // or reviews: the app has none to show yet.
 export function homeStructuredData(locale: Locale) {
@@ -78,6 +81,8 @@ export function homeStructuredData(locale: Locale) {
         description: HOME_DESCRIPTIONS[locale],
         applicationCategory: 'SportsApplication',
         operatingSystem: 'iOS',
+        installUrl: APP_STORE_URL,
+        downloadUrl: APP_STORE_URL,
         publisher: { '@id': ORGANIZATION_ID },
       },
     ],

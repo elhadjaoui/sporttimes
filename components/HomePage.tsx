@@ -1,52 +1,37 @@
 import dynamic from 'next/dynamic';
-import Hero from '@/components/sections/Hero';
-import Problem from '@/components/sections/Problem';
 import Blog from '@/components/sections/Blog';
+import BuilderTeaser from '@/components/sections/BuilderTeaser';
 import FAQ from '@/components/sections/FAQ';
-import type { Dictionary, Locale } from '@/lib/i18n';
+import Hero from '@/components/sections/Hero';
+import HowItWorks from '@/components/sections/HowItWorks';
+import Problem from '@/components/sections/Problem';
+import Story from '@/components/sections/Story';
+import { HOME_PATH, type Dictionary, type Locale } from '@/lib/i18n';
+import { BUILDER_PATH } from '@/lib/site';
 
-// Below-the-fold sections — code-split so the initial JS payload
-// stays lean. Each has a height-preserving fallback to avoid layout
-// shift while its chunk loads on approach.
+// Below-the-fold sections that carry their own heavier code, split out so
+// the first load stays lean. Each has a height-preserving fallback to
+// avoid layout shift while its chunk loads on a client-side visit.
 const Film = dynamic(() => import('@/components/sections/Film'), {
-  loading: () => <SectionFallback minH="100vh" />,
+  loading: () => <SectionFallback minH="60vh" />,
 });
-const HowItWorks = dynamic(
-  () => import('@/components/sections/HowItWorks'),
-  {
-    loading: () => <SectionFallback minH="100vh" />,
-  }
-);
-const Sports = dynamic(() => import('@/components/sections/Sports'), {
-  loading: () => <SectionFallback minH="100vh" />,
-});
-const LockerRoom = dynamic(
-  () => import('@/components/sections/LockerRoom'),
-  {
-    loading: () => <SectionFallback minH="100vh" />,
-  }
-);
 const Download = dynamic(() => import('@/components/sections/Download'), {
-  loading: () => <SectionFallback minH="100vh" />,
+  loading: () => <SectionFallback minH="80vh" />,
 });
 const Footer = dynamic(() => import('@/components/sections/Footer'), {
-  loading: () => <SectionFallback minH="60vh" />,
+  loading: () => <SectionFallback minH="30vh" />,
 });
 
 function SectionFallback({ minH }: { minH: string }) {
-  return (
-    <div
-      aria-hidden
-      style={{
-        minHeight: minH,
-        width: '100%',
-      }}
-    />
-  );
+  return <div aria-hidden style={{ minHeight: minH, width: '100%' }} />;
 }
 
 // The homepage in one language: every section gets its own part of the
-// dictionary.
+// dictionary. Order follows the matchday editorial spec
+// (docs/superpowers/specs/2026-12-23-matchday-editorial-design.md). Every
+// section after the hero is a sheet laid over the one before it, and so is
+// the footer, which follows <main> as the page's contentinfo
+// (.sheets in app/globals.css).
 export default function HomePage({
   locale,
   dict,
@@ -58,26 +43,37 @@ export default function HomePage({
   structuredData?: object;
   blogPath?: string;
 }) {
+  const builderPath = BUILDER_PATH[locale];
   return (
-    <main className="relative">
+    <>
+    <main className="relative sheets">
       {structuredData && (
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
       )}
-      <Hero t={dict.hero} />
+      <Hero t={dict.hero} cta={dict.cta} builderPath={builderPath} />
       <Problem t={dict.problem} />
-      <Film t={dict.film} locale={locale} />
       <HowItWorks t={dict.howItWorks} />
-      <Sports t={dict.sports} />
-      <LockerRoom t={dict.roadmap} />
-      <Blog locale={locale} />
+      <BuilderTeaser
+        t={dict.builderTeaser}
+        builderPath={builderPath}
+        locale={locale}
+        dir={locale === 'ar' ? 'rtl' : 'ltr'}
+      />
+      <Story t={dict.story} />
+      <Film t={dict.film} />
       <FAQ t={dict.faq} />
-      <Download t={dict.download} />
-      <Footer t={dict.footer} blogPath={blogPath} />
+      <Blog locale={locale} />
+      <Download t={dict.download} cta={dict.cta} builderPath={builderPath} />
     </main>
+    <Footer
+      t={dict.footer}
+      homePath={HOME_PATH[locale]}
+      blogPath={blogPath}
+      builderPath={builderPath}
+    />
+    </>
   );
 }

@@ -1,46 +1,47 @@
 import type { Dictionary } from '@/lib/i18n';
 
-// The app itself is in English, so the screen names and buttons the alt
-// texts mention (Community, Match published, Share) are quoted as shown.
 const howItWorks: Dictionary['howItWorks'] = {
   progressLabel: 'كيف يعمل',
-  stepLabel: 'الخطوة 0{n} — 03',
+  label: 'كيف يعمل',
+  headline: { before: 'أربع خطوات. ', accent: 'رابط واحد.' },
+  stepsLabel: 'كيف يعمل، في أربع خطوات',
+  pause: 'إيقاف الخطوات مؤقتًا',
   steps: [
     {
-      head: 'أنشئ مجتمعك.',
-      sub: 'رفاق الجامعة، زملاء العمل، فريقك في النادي أو أولاد الحي. رابط واحد يكفي لدعوة الجميع.',
-      alt: 'تبويب «Community» في SPORTTIMES، مع مجتمعات شائعة، عامة وخاصة.',
+      verb: 'أنشئ',
+      tail: 'مجتمعك',
+      screen:
+        'تطبيق SPORTTIMES بعد إنشاء مجتمع مباشرةً، مع زر Invite Members. وبجانبه رابط الدعوة إلى المجتمع و23 عضوًا ينضمّون إليه.',
     },
     {
-      head: 'انشر المباراة.',
-      sub: 'تابع التشكيلة وهي تكتمل: من يلعب، وفي أي مركز، لحظة بلحظة.',
-      alt: 'شاشة «Match published» في SPORTTIMES، مع زرّين لدعوة الأعضاء أو عرض المباراة.',
+      verb: 'أنشئ',
+      tail: 'مباراة',
+      screen:
+        'مباراة في تطبيق SPORTTIMES: المكان والوقت والمجتمع ونوع المباراة، والتشكيلة على الملعب. وبجانبها: الملعب الشرقي، الخميس على الساعة 19:00، 5 ضد 5.',
     },
     {
-      head: 'شارك التشكيلة.',
-      sub: 'أرسلها في مجموعة الواتساب، فيعرف الجميع من سيلعب.',
-      alt: 'شاشة مشاركة تشكيلة المباراة في SPORTTIMES: المنظّم والملعب والتوقيت والصيغة، وزرّ «Share».',
+      verb: 'انشر',
+      tail: 'المباراة',
+      screen:
+        'المباراة في تطبيق SPORTTIMES وتشكيلتها مكتملة، 10 من 10. وبجانبها لاعبون يؤكدون حضورهم واحدًا تلو الآخر: أمين وسلمى ونبيل.',
+    },
+    {
+      verb: 'شارك',
+      tail: 'التشكيلة',
+      screen:
+        'شاشة مشاركة التشكيلة، مع زر Share. وبجانبها التشكيلة منشورة في مجموعة واتساب، مع تفاعلات.',
     },
   ],
-  lineupAlt:
-    'مباراة في تطبيق SPORTTIMES: الملعب والتوقيت والمجتمع، وتشكيلة 5 ضد 5 فيها لاعبان مسجّلان وثمانية أماكن شاغرة.',
-  srHeading: '{num}. {head} {sub}',
-  chips: [
-    { eyebrow: 'طلب انضمام', title: 'مقبول' },
-    // ظهير أيسر = left back (LB in English).
-    { eyebrow: 'مكان محجوز', title: 'كريم · ظهير أيسر' },
-    { eyebrow: 'التشكيلة أُرسلت', title: 'مجموعة الواتساب' },
-  ],
-  ticked: '{title} ✓',
-  // Keep of as /10 with Western digits: the layout relies on it.
-  counter: { eyebrow: 'التشكيلة', of: '/10' },
-  mobile: {
-    eyebrow: 'كيف يعمل',
-    heading: 'من فوضى الواتساب إلى تشكيلة مؤكّدة.',
-  },
-  reducedMotion: {
-    heading: 'الكل يعرف من سيلعب.',
-    body: 'أنشئ مجتمعك، وانشر المباراة، ثم شارك التشكيلة في مجموعة الواتساب. لا حاجة بعد اليوم إلى عدّ رسائل «حاضر» في المجموعة.',
+  popups: {
+    link: 'sporttimes.app/c/the-campus',
+    avatars: ['ي', 'س', 'ن'],
+    joined: { count: '+23', label: 'انضموا' },
+    place: '📍 الملعب الشرقي',
+    time: 'الخميس · 19:00',
+    format: '5 ضد 5',
+    confirmed: ['أمين معنا', 'سلمى معنا', 'نبيل معنا'],
+    sticker: { number: '10/10', caption: 'التشكيلة كاملة. بلا رسائل.' },
+    chat: { day: 'الخميس', time: '19:00', message: 'تشكيلة الخميس ⚽' },
   },
 };
 

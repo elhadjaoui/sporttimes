@@ -34,7 +34,6 @@ export default function BlogIndex({ locale }: { locale: Locale }) {
             style={{
               fontSize: 'clamp(2.25rem, 5vw, 4rem)',
               lineHeight: 0.98,
-              letterSpacing: '-0.03em',
             }}
           >
             {t.index.heading}
@@ -79,7 +78,6 @@ export default function BlogIndex({ locale }: { locale: Locale }) {
                     style={{
                       fontSize: 'clamp(1.35rem, 2.4vw, 1.9rem)',
                       lineHeight: 1,
-                      letterSpacing: '-0.02em',
                     }}
                   >
                     {article.heading}

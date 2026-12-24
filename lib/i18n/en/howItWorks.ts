@@ -1,50 +1,61 @@
-// The "How it works" section: desktop pinned stage, mobile stack and
-// reduced-motion view share these strings.
+// How it works (components/sections/HowItWorks.tsx): four steps, each a
+// big verb and a short tail, beside one phone whose screen follows the
+// active step while small popups show what the step gives you.
 const howItWorks = {
-  progressLabel: 'How It Works',
-  // {n} is the 1-based step number (1–3), so this reads "step 01 — 03".
-  stepLabel: 'step 0{n} — 03',
-  // One item per step, in timeline order (same order as STEPS in
-  // components/sections/HowItWorks.tsx).
+  progressLabel: 'How it works',
+  label: 'How it works',
+  // Shown on two lines: `before`, then `accent`.
+  headline: { before: 'Four steps. ', accent: 'One link.' },
+  // The list of steps, for screen readers.
+  stepsLabel: 'How it works, four steps',
+  // The round button beside the steps that stops them playing by
+  // themselves (a toggle: pressed while they hold still).
+  pause: 'Pause the steps',
+  // `verb` shows in capitals; on phones only the verb shows (the tail is
+  // still read out). `screen` is read out after each step: what the phone
+  // and its popups show for it.
   steps: [
     {
-      head: 'Create your community.',
-      sub: 'A school club, a company team, a club section or your friends. Invite everyone with one link.',
-      alt: 'The SPORTTIMES Community tab, listing popular and nearby communities with public and private badges.',
+      verb: 'Create',
+      tail: 'your community',
+      screen:
+        'The SPORTTIMES app right after creating a community, with an Invite Members button. Beside it, the community’s invite link and 23 members joining.',
     },
     {
-      head: 'Publish the match.',
-      sub: "Watch the lineup fill — who's playing, and where, in real time.",
-      alt: 'The SPORTTIMES “Match published” screen, with buttons to invite members or view the match.',
+      verb: 'Create',
+      tail: 'a match',
+      screen:
+        'A match in the SPORTTIMES app: place, time, community and format, with the lineup on a pitch. Beside it: East Field, Thursday at 19:00, 5-a-side.',
     },
     {
-      head: 'Share the lineup.',
-      sub: "Post it in your group chat. Everyone knows who's in.",
-      alt: 'The SPORTTIMES screen for sharing a match lineup, with the host, venue, time, format and a Share button.',
+      verb: 'Publish',
+      tail: 'the match',
+      screen:
+        'The match in the SPORTTIMES app with its lineup full, 10 of 10. Beside it, players saying they’re in one by one: Amin, Salma, Nabil.',
+    },
+    {
+      verb: 'Share',
+      tail: 'the lineup',
+      screen:
+        'The screen for sharing the lineup, with a Share button. Beside it, the lineup posted in a WhatsApp group, with reactions.',
     },
   ],
-  // The lineup screen the desktop phone shows after "Match published".
-  lineupAlt:
-    'A match in the SPORTTIMES app: venue, time, community and a 5v5 lineup with two players in and eight open slots.',
-  // Screen-reader heading for each step. {num} is "01", "02" or "03".
-  srHeading: '{num}. {head} {sub}',
-  // One item per depth chip, same order as CHIPS in HowItWorks.tsx.
-  chips: [
-    { eyebrow: 'Join request', title: 'Approved' },
-    { eyebrow: 'Slot filled', title: 'Karim · LB' },
-    { eyebrow: 'Lineup shared', title: 'Group chat' },
-  ],
-  // A chip title with its tick (mobile badge and reduced-motion badge).
-  ticked: '{title} ✓',
-  // The 0 → 11 counter on the lineup screen.
-  counter: { eyebrow: 'lineup', of: '/10' },
-  mobile: {
-    eyebrow: 'how it works',
-    heading: 'From group chat to a confirmed 11.',
-  },
-  reducedMotion: {
-    heading: "Everyone knows who's in.",
-    body: 'Create your community, publish the match, share the lineup in your group chat. No more counting replies.',
+  // The popups around the phone (decorative, in the page's language).
+  popups: {
+    // Step 1: the community's invite link, and people joining.
+    link: 'sporttimes.app/c/the-campus',
+    avatars: ['YA', 'SA', 'NA'],
+    joined: { count: '+23', label: 'joined' },
+    // Step 2: what the organiser sets.
+    place: '📍 East Field',
+    time: 'Thursday · 19:00',
+    format: '5-a-side',
+    // Step 3: players confirming, then the lineup full.
+    confirmed: ['Amin is in', 'Salma is in', 'Nabil is in'],
+    sticker: { number: '10/10', caption: 'Lineup full. Nobody chased.' },
+    // Step 4: the lineup landing in the group chat. `day` and `time` are
+    // the mini matchday graphic in the message (day shown in capitals).
+    chat: { day: 'Thu', time: '19:00', message: 'Lineup for Thursday ⚽' },
   },
 } as const;
 

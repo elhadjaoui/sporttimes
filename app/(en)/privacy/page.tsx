@@ -41,7 +41,6 @@ export default function PrivacyPage() {
             style={{
               fontSize: 'clamp(2.25rem, 5vw, 4rem)',
               lineHeight: 0.98,
-              letterSpacing: '-0.03em',
             }}
           >
             Privacy policy.
@@ -77,8 +76,9 @@ export default function PrivacyPage() {
               after a match.
             </p>
             <p style={{ marginTop: '0.75rem' }}>
-              If you join the waitlist on our website, your email goes into a
-              Google Form. We only use it to email you about the launch.
+              We no longer collect emails on the website. If you joined the
+              Android waitlist earlier, your email sits in a Google Form: we
+              only use it to tell you when Android launches, then delete it.
             </p>
           </Section>
 
@@ -183,7 +183,6 @@ function Section({
         className="headline-display uppercase text-ink"
         style={{
           fontSize: 'clamp(1.1rem, 1.6vw, 1.35rem)',
-          letterSpacing: '-0.015em',
           marginBottom: '0.65rem',
         }}
       >

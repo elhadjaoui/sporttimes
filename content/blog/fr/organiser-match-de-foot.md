@@ -4,7 +4,7 @@ heading: Organiser un match de foot sans le chaos du groupe
 description: Comment organiser un match de foot : choisir le format, réserver le terrain, remplir la compo, gérer les désistements et être à l’heure au coup d’envoi.
 phrase: organiser un match de foot
 published: 2026-11-20
-updated: 2026-11-20
+updated: 2026-12-22
 translation: organise-football-match
 ---
 
@@ -111,7 +111,7 @@ Pour être transparent : SPORTTIMES, c’est notre app. Elle est construite auto
 
 Créer un match prend environ 30 secondes. Le foot est dispo aujourd’hui, du 5 contre 5 au 11 contre 11. Le basket, le volley, le handball, le padel, le futsal et le rugby arrivent bientôt.
 
-L’app est en bêta sur iOS, via TestFlight. Android arrive : [inscris-toi sur la liste d’attente](/fr#download) et on t’envoie un e-mail au lancement. Le lancement public est prévu pour le T1 2027.
+L’app est sur l’App Store pour iPhone. Android arrive bientôt.
 
 ## Réponses rapides
 

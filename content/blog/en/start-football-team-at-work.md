@@ -4,7 +4,7 @@ heading: How to start a football team at work
 description: How to set up after-work football with colleagues: finding players, choosing a slot, handling mixed levels, and playing against other companies.
 phrase: company football team
 published: 2026-12-07
-updated: 2026-12-07
+updated: 2026-12-22
 ---
 
 ![A full five-a-side lineup, ten of ten, in SPORTTIMES](/images/blog/app-lineup-10-of-10.webp)
@@ -58,6 +58,6 @@ A football thread in a work tool has [every problem of a football group chat](/b
 
 SPORTTIMES lets you create a private community for your company's players. Members join by invitation or by request, each weekly match shows who is in on a pitch, and you can set up teams for a versus match against another group. The history stays with the community, not with one person's phone.
 
-It is free, and football is live in the iOS beta: [sporttimes.app](https://www.sporttimes.app).
+It is free, and football is live on the App Store: [sporttimes.app](https://www.sporttimes.app).
 
 *Read next: [How to pick fair teams for five-a-side](/blog/how-to-pick-fair-teams).*

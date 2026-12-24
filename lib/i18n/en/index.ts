@@ -1,6 +1,9 @@
 import blog from './blog';
+import builder from './builder';
+import builderTeaser from './builderTeaser';
 import chrome from './chrome';
 import consent from './consent';
+import cta from './cta';
 import download from './download';
 import faq from './faq';
 import film from './film';
@@ -8,8 +11,7 @@ import footer from './footer';
 import hero from './hero';
 import howItWorks from './howItWorks';
 import problem from './problem';
-import roadmap from './roadmap';
-import sports from './sports';
+import story from './story';
 
 const en = {
   chrome,
@@ -17,13 +19,15 @@ const en = {
   problem,
   film,
   howItWorks,
-  sports,
-  roadmap,
   faq,
   download,
   footer,
   blog,
+  builder,
+  builderTeaser,
   consent,
+  cta,
+  story,
 } as const;
 
 export default en;

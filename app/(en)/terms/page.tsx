@@ -39,7 +39,6 @@ export default function TermsPage() {
             style={{
               fontSize: 'clamp(2.25rem, 5vw, 4rem)',
               lineHeight: 0.98,
-              letterSpacing: '-0.03em',
             }}
           >
             Terms of service.
@@ -60,8 +59,8 @@ export default function TermsPage() {
 
           <Section title="1 · The app">
             <p>
-              SPORTTIMES is currently in beta. Features may change and data
-              may be reset.
+              SPORTTIMES is a young app. Features may change as we improve
+              it.
             </p>
             <p style={{ marginTop: '0.75rem' }}>
               SPORTTIMES helps communities organize matches, visualize
@@ -211,7 +210,6 @@ function Section({
         className="headline-display uppercase text-ink"
         style={{
           fontSize: 'clamp(1.1rem, 1.6vw, 1.35rem)',
-          letterSpacing: '-0.015em',
           marginBottom: '0.65rem',
         }}
       >

@@ -75,6 +75,17 @@ export default function ConsentBanner({ t }: { t: Dictionary['consent'] }) {
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
           animation: consent-in 500ms cubic-bezier(0.22, 1, 0.36, 1) both;
+          transition: bottom 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+        /* Above the phones' sticky App Store bar while it shows
+           (components/ui/StickyAppBar.tsx). */
+        :global(html.app-bar-shown) .consent {
+          bottom: calc(16px + var(--app-bar-h, 0px));
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .consent {
+            transition: none;
+          }
         }
         .consent-body {
           margin: 10px 0 16px;
@@ -98,15 +109,14 @@ export default function ConsentBanner({ t }: { t: Dictionary['consent'] }) {
           gap: 10px;
         }
         .consent-button {
-          font-family: var(--font-mono), monospace;
-          font-size: 11px;
-          letter-spacing: 0.2em;
-          text-transform: uppercase;
+          font-family: var(--font-body), Inter, sans-serif;
+          font-size: 14px;
+          font-weight: 700;
           color: #f5f5f0;
           background: transparent;
           padding: 12px 16px;
-          border: 1px solid rgba(245, 245, 240, 0.22);
-          border-radius: 100px;
+          border: 1px solid rgba(245, 245, 240, 0.28);
+          border-radius: 10px;
           cursor: pointer;
           transition: color 220ms ease, border-color 220ms ease,
             background 220ms ease;
