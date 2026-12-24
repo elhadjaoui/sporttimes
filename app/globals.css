@@ -428,18 +428,11 @@ html[dir='rtl'] .tlink:hover i { transform: scaleX(-1) translateX(4px); }
   border-radius: 8px;
 }
 .nav-lockup { display: inline-flex; align-items: center; gap: 8px; }
-.nav-badge {
+.nav-mark {
   flex: none;
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--lime);
-  color: var(--night);
-  font: 800 9px/1 var(--font-body), Inter, system-ui, sans-serif;
+  width: 24px;
+  height: 24px;
 }
-.nav-badge::before { content: attr(data-badge); }
 .nav-word {
   font-family: var(--font-display), Impact, sans-serif;
   font-weight: 400;
@@ -450,7 +443,7 @@ html[dir='rtl'] .tlink:hover i { transform: scaleX(-1) translateX(4px); }
 }
 @media (min-width: 1024px) {
   .nav-lockup { gap: 10px; }
-  .nav-badge { width: 26px; height: 26px; font-size: 11px; }
+  .nav-mark { width: 28px; height: 28px; }
   .nav-word { font-size: 22px; }
 }
 
