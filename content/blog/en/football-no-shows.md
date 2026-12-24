@@ -4,7 +4,7 @@ heading: How to deal with no-shows and last-minute dropouts in casual football
 description: Players saying yes and not turning up? Seven practical ways to reduce no-shows and late dropouts in your weekly five-a-side, without falling out with friends.
 phrase: football no-shows
 published: 2026-12-07
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 ![A five-a-side lineup with seven of ten places filled](/images/blog/matchday-poster.webp)
@@ -61,6 +61,6 @@ We are building SPORTTIMES around a simple idea: a match should show its lineup 
 
 We think a name on a pitch is harder to walk away from than a thumbs-up in a chat. That is a belief we are testing with real groups, not a promise. What the app does for certain is show everyone, at any moment, who is in.
 
-It is free, and football is live on the App Store: [sporttimes.app](https://www.sporttimes.app).
+It is free, and football is live on the App Store and Google Play: [sporttimes.app](https://www.sporttimes.app).
 
 *Read next: [A thumbs-up is not a commitment](/blog/thumbs-up-is-not-a-commitment).*

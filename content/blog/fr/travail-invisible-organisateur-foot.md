@@ -4,7 +4,7 @@ heading: Le travail invisible de celui qui organise le foot
 description: Chaque groupe de foot amateur a quelqu’un qui réserve le terrain, compte les présents et relance tout le monde. Hommage à l’organisateur, et comment l’alléger.
 phrase: organisateur foot
 published: 2026-12-07
-updated: 2026-12-22
+updated: 2026-12-24
 translation: unpaid-job-of-the-organiser
 ---
 
@@ -71,6 +71,6 @@ L’organisateur crée donc le match une fois, et la compo se remplit toute seul
 
 L’application ne fera pas répondre les gens plus vite à elle seule. Elle retire le comptage, la compo à refaire et le fil à remonter de la soirée d’une seule personne.
 
-C’est gratuit, et le football est disponible sur l’App Store : [sporttimes.app](https://www.sporttimes.app/fr). Si tu sais qui est l’organisateur de ton groupe, envoie-lui cet article.
+C’est gratuit, et le football est disponible sur l’App Store et Google Play : [sporttimes.app](https://www.sporttimes.app/fr). Si tu sais qui est l’organisateur de ton groupe, envoie-lui cet article.
 
 *À lire ensuite : [Organiser un foot entre amis chaque semaine](/fr/blog/organiser-foot-entre-amis-chaque-semaine).*

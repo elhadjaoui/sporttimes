@@ -4,7 +4,7 @@ heading: Joueurs absents et désistements de dernière minute au foot : que fai
 description: Ils disent oui et ne viennent pas ? Sept façons concrètes de réduire les absences et les désistements dans ton five hebdomadaire, sans te fâcher avec tes amis.
 phrase: désistement foot
 published: 2026-12-07
-updated: 2026-12-22
+updated: 2026-12-24
 translation: football-no-shows
 ---
 
@@ -62,6 +62,6 @@ Nous construisons SPORTTIMES autour d’une idée simple : un match doit montre
 
 Nous pensons qu’un nom sur un terrain est plus difficile à abandonner qu’un pouce dans une conversation. C’est une conviction que nous testons avec de vraies communautés, pas une promesse. Ce que l’application fait à coup sûr, c’est montrer à tous, à tout moment, qui est là.
 
-C’est gratuit, et le football est disponible sur l’App Store : [sporttimes.app](https://www.sporttimes.app/fr).
+C’est gratuit, et le football est disponible sur l’App Store et Google Play : [sporttimes.app](https://www.sporttimes.app/fr).
 
 *À lire ensuite : [Un pouce n’est pas un engagement](/fr/blog/un-pouce-n-est-pas-un-engagement).*

@@ -4,7 +4,7 @@ heading: How to pick fair teams for five-a-side
 description: Five ways to pick fair teams for casual football, from captains to random shuffle, with what works for mixed-ability groups and what to avoid.
 phrase: how to pick fair teams
 published: 2026-12-07
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 ![SPORTTIMES match menu with Squad, Invite Players, Requests and Shuffle](/images/blog/app-match-menu.webp)
@@ -66,6 +66,6 @@ Picking teams at the pitch costs ten minutes of a sixty-minute booking. If you k
 
 In SPORTTIMES, the host sees the squad list for the match and can shuffle the lineup with one tap. Players see where they landed on the pitch, and the host can shuffle again if the result looks unfair. For team-against-team matches, you create a versus match with two set sides instead.
 
-It is free and football is live on the App Store: [sporttimes.app](https://www.sporttimes.app).
+It is free and football is live on the App Store and Google Play: [sporttimes.app](https://www.sporttimes.app).
 
 *Read next: [Five-a-side formations: four shapes and when to use each](/blog/five-a-side-formations).*

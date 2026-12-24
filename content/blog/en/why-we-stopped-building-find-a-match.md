@@ -4,7 +4,7 @@ heading: Why we stopped building a "find a match near you" app
 description: SPORTTIMES began as a way to find football matches nearby. Here is why we changed direction to focus on communities that already play together.
 phrase: sporttimes
 published: 2026-12-07
-updated: 2026-12-22
+updated: 2026-12-24
 draft: true
 ---
 
@@ -64,4 +64,4 @@ We are running our own club's matches through SPORTTIMES every week and measurin
 
 The old idea was bigger. This one is real. I would rather be useful to fifty groups than available to a whole city that has no reason to open the app.
 
-SPORTTIMES is free, and football is live on the App Store: [sporttimes.app](https://www.sporttimes.app). If you organise a group and want to try it, write to contact@sporttimes.app.
+SPORTTIMES is free, and football is live on the App Store and Google Play: [sporttimes.app](https://www.sporttimes.app). If you organise a group and want to try it, write to contact@sporttimes.app.

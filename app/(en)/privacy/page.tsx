@@ -78,7 +78,7 @@ export default function PrivacyPage() {
             <p style={{ marginTop: '0.75rem' }}>
               We no longer collect emails on the website. If you joined the
               Android waitlist earlier, your email sits in a Google Form: we
-              only use it to tell you when Android launches, then delete it.
+              only use it to tell you the Android app is out, then delete it.
             </p>
           </Section>
 

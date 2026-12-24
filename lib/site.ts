@@ -30,4 +30,4 @@ export const PRIVACY_UPDATED = '2026-12-24';
 // When the homepage and the lineup builder last changed (all three
 // languages), for the sitemap. Change it whenever you edit that page.
 export const HOME_UPDATED = '2026-12-24';
-export const BUILDER_UPDATED = '2026-12-23';
+export const BUILDER_UPDATED = '2026-12-24';

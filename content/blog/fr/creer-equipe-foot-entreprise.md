@@ -4,7 +4,7 @@ heading: Comment créer une équipe de foot en entreprise
 description: Lancer un foot entre collègues après le travail : trouver les joueurs, choisir le créneau, gérer les écarts de niveau et affronter d’autres entreprises.
 phrase: foot entreprise
 published: 2026-12-07
-updated: 2026-12-22
+updated: 2026-12-24
 translation: start-football-team-at-work
 ---
 
@@ -59,6 +59,6 @@ Un fil foot dans l’outil du bureau a [tous les défauts d’un groupe WhatsApp
 
 SPORTTIMES permet de créer une communauté privée pour les joueurs de ton entreprise. Les membres rejoignent sur invitation ou sur demande, chaque match affiche sur un terrain qui est présent, et tu peux créer des équipes pour un match « Versus » contre un autre groupe. L’historique reste dans la communauté, pas dans le téléphone d’une seule personne.
 
-C’est gratuit, et le football est disponible sur l’App Store : [sporttimes.app](https://www.sporttimes.app/fr).
+C’est gratuit, et le football est disponible sur l’App Store et Google Play : [sporttimes.app](https://www.sporttimes.app/fr).
 
 *À lire ensuite : [Comment faire des équipes équilibrées au foot à 5](/fr/blog/faire-des-equipes-equilibrees).*
