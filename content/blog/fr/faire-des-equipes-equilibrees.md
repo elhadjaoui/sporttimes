@@ -4,7 +4,7 @@ heading: Comment faire des équipes équilibrées au foot à 5
 description: Cinq façons de faire les équipes pour un foot entre amis, des capitaines au tirage au sort, avec ce qui marche quand les niveaux sont mélangés.
 phrase: faire des équipes équilibrées
 published: 2026-12-07
-updated: 2026-12-22
+updated: 2026-12-24
 translation: how-to-pick-fair-teams
 ---
 
@@ -67,6 +67,6 @@ Faire les équipes au bord du terrain, c’est dix minutes perdues sur une heure
 
 Dans SPORTTIMES, l’organisateur voit la liste des joueurs du match et peut mélanger la compo en un geste. Chacun voit où il est placé sur le terrain, et l’organisateur peut relancer le mélange si le résultat paraît injuste. Pour un match équipe contre équipe, il suffit de créer un match « Versus » avec deux équipes déjà formées.
 
-C’est gratuit et le football est disponible sur l’App Store : [sporttimes.app](https://www.sporttimes.app/fr).
+C’est gratuit et le football est disponible sur l’App Store et Google Play : [sporttimes.app](https://www.sporttimes.app/fr).
 
 *À lire ensuite : [Compo foot à 5 : quatre formations et quand les utiliser](/fr/blog/compo-foot-a-5-formations).*

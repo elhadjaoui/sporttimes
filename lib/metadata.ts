@@ -12,6 +12,7 @@ import {
   type Locale,
 } from '@/lib/i18n';
 import { APP_STORE_URL } from '@/lib/appStore';
+import { PLAY_STORE_URL } from '@/lib/playStore';
 import {
   CONTACT_EMAIL,
   INSTAGRAM_URL,
@@ -80,9 +81,9 @@ export function homeStructuredData(locale: Locale) {
         url: SITE_URL,
         description: HOME_DESCRIPTIONS[locale],
         applicationCategory: 'SportsApplication',
-        operatingSystem: 'iOS',
-        installUrl: APP_STORE_URL,
-        downloadUrl: APP_STORE_URL,
+        operatingSystem: 'iOS, Android',
+        installUrl: [APP_STORE_URL, PLAY_STORE_URL],
+        downloadUrl: [APP_STORE_URL, PLAY_STORE_URL],
         publisher: { '@id': ORGANIZATION_ID },
       },
     ],

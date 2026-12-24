@@ -3,8 +3,8 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import { usePathname } from 'next/navigation';
-import AppStoreButton from '@/components/ui/AppStoreButton';
-import { APP_STORE_QR_SRC } from '@/components/ui/AppStoreQr';
+import { APP_QR_SRC } from '@/components/ui/AppQr';
+import StoreButtons from '@/components/ui/StoreButton';
 import {
   GlobeIcon,
   LanguageDropdown,
@@ -35,7 +35,8 @@ function focusVisible(el: Element): boolean {
   }
 }
 
-// "Get the app" on a computer: a click goes to the App Store; hovering it,
+// "Get the app" on a computer: a click goes to the App Store (on a phone,
+// to its own store); hovering it,
 // or reaching it with the keyboard, opens a card with the QR code, for
 // visitors to install from their phone.
 function GetApp({ t, cta }: { t: Dictionary['chrome']; cta: Dictionary['cta'] }) {
@@ -80,7 +81,7 @@ function GetApp({ t, cta }: { t: Dictionary['chrome']; cta: Dictionary['cta'] })
     >
       {/* Described by the card only while it shows: a hidden element
           named in aria-describedby is still read out. */}
-      <AppStoreButton
+      <StoreButtons
         location="nav"
         label={t.links.getApp}
         compact
@@ -92,7 +93,7 @@ function GetApp({ t, cta }: { t: Dictionary['chrome']; cta: Dictionary['cta'] })
             in only once the card opens), at low priority. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={APP_STORE_QR_SRC}
+          src={APP_QR_SRC}
           alt=""
           width={132}
           height={132}

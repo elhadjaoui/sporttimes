@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import ScreenCycle from '@/components/phones/ScreenCycle';
-import AppStoreButton from '@/components/ui/AppStoreButton';
+import StoreButtons from '@/components/ui/StoreButton';
 import BuilderButton from '@/components/ui/BuilderButton';
 import PhoneMockup from '@/components/ui/PhoneMockup';
 import type { Dictionary } from '@/lib/i18n';
@@ -115,11 +115,7 @@ export default function Hero({
         </h1>
         <p className="hero-sub hero-in hero-in-2">{t.subheadline}</p>
         <div className="hero-ctas hero-in hero-in-3">
-          <AppStoreButton
-            location="hero"
-            label={cta.appStore}
-            lines={[cta.appStoreTop, cta.appStoreBottom]}
-          />
+          <StoreButtons location="hero" cta={cta} pair />
           <BuilderButton location="hero" href={builderPath} label={cta.makeLineup} />
         </div>
       </div>

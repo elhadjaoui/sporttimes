@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react';
 import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
-import AppStoreButton from '@/components/ui/AppStoreButton';
+import StoreButtons from '@/components/ui/StoreButton';
 import { CloseIcon } from '@/components/ui/LanguageMenu';
 import NavLogo from '@/components/ui/NavLogo';
 import { getLenis } from '@/lib/lenisInstance';
@@ -10,7 +10,7 @@ import { useModal } from '@/hooks/useModal';
 import { CHAPTERS } from '@/lib/constants';
 import type { Dictionary } from '@/lib/i18n';
 
-// The menu on phones and tablets: the chapters, the blog and the App Store
+// The menu on phones and tablets: the chapters, the blog and the store
 // button, over the whole screen. Its top row repeats the header's, with
 // the close button where the menu button was.
 export default function MenuOverlay({
@@ -197,13 +197,9 @@ export default function MenuOverlay({
               </aside>
             </nav>
 
-            {/* The App Store button, since the sticky bar hides under the menu */}
+            {/* The store button, since the sticky bar hides under the menu */}
             <div className="menu-foot">
-              <AppStoreButton
-                location="menu"
-                label={cta.appStore}
-                lines={[cta.appStoreTop, cta.appStoreBottom]}
-              />
+              <StoreButtons location="menu" cta={cta} />
               <span className="hidden md:inline font-body text-[11px] font-semibold tracking-[0.14em] uppercase text-ink/55">
                 {t.pressEsc.before}
                 <span className="text-lime/80">{t.pressEsc.key}</span>

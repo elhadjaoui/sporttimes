@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import AppStoreButton from '@/components/ui/AppStoreButton';
+import StoreButtons from '@/components/ui/StoreButton';
 import type { Dictionary } from '@/lib/i18n';
 import { fill } from '@/lib/i18n/fill';
 import styles from './Story.module.css';
@@ -11,7 +11,7 @@ type T = Dictionary['story'];
 // tournament spreadsheet, a taped sign-up sheet) until there are real
 // photos. The evidence is decoration, hidden from screen readers: the
 // chapter text says the same thing. A dark band closes it with what the
-// app does today and the App Store button. Nav anchor: #story.
+// app does today and the store button. Nav anchor: #story.
 export default function Story({ t }: { t: T }) {
   const evidence = [
     <Chat key="chat" t={t.chat} />,
@@ -63,7 +63,7 @@ export default function Story({ t }: { t: T }) {
           </p>
           <div data-reveal-child>
             <p className={styles.fixBody}>{t.fix.body}</p>
-            <AppStoreButton
+            <StoreButtons
               location="story"
               label={t.fix.buttonLabel}
               text={t.fix.button}

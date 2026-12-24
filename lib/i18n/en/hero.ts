@@ -1,4 +1,4 @@
-// The first screen (components/sections/Hero.tsx). The App Store button
+// The first screen (components/sections/Hero.tsx). The store buttons
 // and "Make a lineup" under the subheadline come from cta.ts.
 const hero = {
   progressLabel: 'Welcome',

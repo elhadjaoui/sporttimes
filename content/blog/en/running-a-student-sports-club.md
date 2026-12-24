@@ -4,7 +4,7 @@ heading: Running a student sports club: what I learned at 42
 description: Lessons from running the sports club at 42: getting students to turn up, keeping weekly matches going through exams, and what I stopped doing.
 phrase: student sports club
 published: 2026-12-07
-updated: 2026-12-22
+updated: 2026-12-24
 draft: true
 ---
 
@@ -71,4 +71,4 @@ SPORTTIMES started from this club. It gives a community like ours one place for 
 
 [One honest sentence about how it is going so far, with a real number if you have one.]
 
-It is free, and football is live on the App Store: [sporttimes.app](https://www.sporttimes.app). If you run a student club and want to try it with your group, write to me at contact@sporttimes.app.
+It is free, and football is live on the App Store and Google Play: [sporttimes.app](https://www.sporttimes.app). If you run a student club and want to try it with your group, write to me at contact@sporttimes.app.

@@ -178,7 +178,7 @@ html[dir='rtl'] .btn:hover i { transform: scaleX(-1) translateX(5px); }
 .btn-dark { background: var(--night); color: var(--ink-light); }
 .btn-dark:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -12px rgba(11, 11, 11, 0.6); }
 
-/* The App Store button on lime: black, light text and logo, a fainter
+/* The store buttons on lime: black, light text and logo, a fainter
    sheen, an ink shadow instead of the lime glow. */
 .btn-app.btn-app-dark {
   background: var(--night);
@@ -192,6 +192,24 @@ html[dir='rtl'] .btn:hover i { transform: scaleX(-1) translateX(5px); }
   background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.2) 45%, transparent 60%);
 }
 .btn-app-dark .btn-logo { fill: var(--ink-light); }
+
+/* Store buttons (components/ui/StoreButton.tsx): every placement renders
+   both stores and shows the visitor's own, Google Play on an Android phone
+   (data-device on <html>, set before the first paint by RootShell) and the
+   App Store everywhere else. A pair shows both from 1024px, where a
+   computer can't tell which phone its visitor has: Google Play first on an
+   Android tablet. */
+html:not([data-device='android']) .store-google:not(.store-pair),
+html[data-device='android'] .store-apple:not(.store-pair) {
+  display: none;
+}
+@media (max-width: 1023.98px) {
+  html:not([data-device='android']) .store-google.store-pair,
+  html[data-device='android'] .store-apple.store-pair {
+    display: none;
+  }
+}
+html[data-device='android'] .store-google.store-pair { order: -1; }
 
 /* A lime outline vanishes on lime and paper: ink there. */
 .btn-dark:focus-visible,
@@ -357,7 +375,7 @@ html[dir='rtl'] .tlink:hover i { transform: scaleX(-1) translateX(4px); }
 }
 
 /* ===== Reactions =====
-   Chat reactions that float out of the App Store buttons (lib/reactions.ts):
+   Chat reactions that float out of the store buttons (lib/reactions.ts):
    on a fixed layer over everything, so no section clips them, they never
    take a click and never widen the page. */
 .reactions {
@@ -706,7 +724,7 @@ a.lang-item:hover { background: rgba(245, 245, 240, 0.07); }
   .menu-foot { padding-inline: 48px; }
 }
 
-/* Phones: the App Store bar, once the hero has scrolled away. While it is
+/* Phones: the store bar, once the hero has scrolled away. While it is
    on the page the page ends above it. */
 .app-bar {
   position: fixed;

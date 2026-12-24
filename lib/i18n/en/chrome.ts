@@ -17,13 +17,13 @@ const chrome = {
   // The globe button and the language sheet's title on a phone.
   language: 'Language',
   // The card that opens under "Get the app" on a computer.
-  qr: { title: 'Scan to download', body: 'Point your iPhone camera here' },
+  qr: { title: 'Scan to download', body: 'Point your phone’s camera here' },
   menu: 'Menu',
   close: 'Close',
   defaultTagline: 'Pick a chapter to jump to.',
   nowShowing: 'Now showing',
   madeIn: 'Made for organizers',
-  launchStatus: 'On the App Store · Android coming',
+  launchStatus: 'On the App Store and Google Play',
   pressEsc: { before: 'Press ', key: 'Esc', after: ' to close' },
   // The menu item after the chapters, shown once the blog has articles.
   blog: { name: 'BLOG', tagline: 'Guides for players and organisers.' },

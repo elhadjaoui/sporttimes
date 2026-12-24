@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { APP_STORE_URL } from '@/lib/appStore';
+import { PLAY_STORE_URL } from '@/lib/playStore';
 import {
   HOME_DESCRIPTION,
   HOME_DESCRIPTION_AR,
@@ -19,11 +20,16 @@ describe('homepage metadata', () => {
     }
   });
 
-  it('links the app to the App Store and the company to LinkedIn', () => {
+  it('links the app to both stores and the company to LinkedIn', () => {
     const graph = homeStructuredData('en')['@graph'] as Array<Record<string, unknown>>;
     const app = graph.find((node) => node['@type'] === 'MobileApplication');
     const organization = graph.find((node) => node['@type'] === 'Organization');
-    expect(app).toMatchObject({ installUrl: APP_STORE_URL, downloadUrl: APP_STORE_URL });
+    const stores = [APP_STORE_URL, PLAY_STORE_URL];
+    expect(app).toMatchObject({
+      operatingSystem: 'iOS, Android',
+      installUrl: stores,
+      downloadUrl: stores,
+    });
     expect(organization?.sameAs).toContain(LINKEDIN_URL);
   });
 });

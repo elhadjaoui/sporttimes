@@ -6,9 +6,8 @@ export const APP_STORE_URL = 'https://apps.apple.com/app/id6763773577';
 // Acquisition → Campaigns). Empty until the founder sends it: the links
 // then go out without campaign parameters.
 //
-// public/app-store-qr.svg encodes appStoreUrl('qr'). After setting the
-// token, regenerate it with:
-//   npx --yes qrcode@1.5.4 -t svg -q 1 -o public/app-store-qr.svg '<appStoreUrl("qr")>'
+// The QR codes open /get (app/get/route.ts), which sends an iPhone to
+// appStoreUrl('qr'), so setting the token needs no new QR code.
 export const APP_STORE_PROVIDER_TOKEN = '';
 
 // The App Store link for one placement on the site (hero, closing, qr…),

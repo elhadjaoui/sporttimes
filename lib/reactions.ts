@@ -1,6 +1,6 @@
 // Chat reactions (👍 ⚽ 🔥 👏 🙌) that float up out of an element and fade,
 // like a group chat answering: the App Store buttons release 5 to 7 when
-// hovered with a mouse or pressed (components/ui/AppStoreButton.tsx).
+// hovered with a mouse or pressed (components/ui/StoreButton.tsx).
 // Decoration only: they go on one fixed, click-through layer over the
 // page (.reactions in app/globals.css, hidden from screen readers), so no
 // section clips them and they never widen the page. At most one burst per

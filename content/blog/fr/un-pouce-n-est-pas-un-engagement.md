@@ -4,7 +4,7 @@ heading: Un pouce n’est pas un engagement
 description: Pourquoi un oui dans une conversation de groupe pèse si peu, et pourquoi voir son nom à un poste sur le terrain pourrait peser plus. L’idée derrière SPORTTIMES.
 phrase: engagement foot entre amis
 published: 2026-12-07
-updated: 2026-12-22
+updated: 2026-12-24
 translation: thumbs-up-is-not-a-commitment
 ---
 
@@ -58,6 +58,6 @@ Pas besoin d’application pour essayer dès cette semaine. La prochaine fois qu
 
 Si c’est le cas, et que tu aimerais que la liste se mette à jour toute seule, c’est ce que nous avons fait.
 
-SPORTTIMES est gratuit, et le football est disponible sur l’App Store : [sporttimes.app](https://www.sporttimes.app/fr).
+SPORTTIMES est gratuit, et le football est disponible sur l’App Store et Google Play : [sporttimes.app](https://www.sporttimes.app/fr).
 
 *À lire ensuite : [Joueurs absents et désistements de dernière minute : que faire ?](/fr/blog/joueurs-absents-desistements-foot).*

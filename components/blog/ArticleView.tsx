@@ -1,7 +1,7 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
 import ArticleCard from '@/components/blog/ArticleCard';
-import AppStoreButton from '@/components/ui/AppStoreButton';
+import StoreButtons from '@/components/ui/StoreButton';
 import {
   type Article,
   articlePath,
@@ -18,6 +18,7 @@ import { articleStructuredData } from '@/lib/metadata';
 // then a call to action and the articles to read next.
 export default function ArticleView({ article }: { article: Article }) {
   const t = getDictionary(article.locale).blog;
+  const cta = getDictionary(article.locale).cta;
   const translations = getTranslations(article);
   const related = relatedArticles(article);
 
@@ -134,7 +135,7 @@ export default function ArticleView({ article }: { article: Article }) {
               {t.cta.body}
             </p>
             <div className="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-              <AppStoreButton location="blog" label={t.cta.appStore} />
+              <StoreButtons location="blog" cta={cta} pair />
             </div>
           </aside>
         </div>

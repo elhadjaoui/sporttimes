@@ -4,7 +4,7 @@ heading: لماذا تخلّينا عن تطبيق «ابحث عن مباراة 
 description: بدأ SPORTTIMES تطبيقًا للعثور على مباريات كرة قدم قريبة منك. إليك لماذا غيّرنا الاتجاه نحو المجتمعات التي تلعب معًا أصلًا.
 phrase: sporttimes
 published: 2026-12-18
-updated: 2026-12-22
+updated: 2026-12-24
 translation: why-we-stopped-building-find-a-match
 slug: لماذا-تخلينا-عن-البحث-عن-مباراة
 draft: true
@@ -66,4 +66,4 @@ draft: true
 
 الفكرة القديمة كانت أكبر. أما هذه فحقيقية. وأفضّل أن أكون مفيدًا لخمسين مجتمعًا على أن أكون متاحًا لمدينة كاملة لا سبب لديها لفتح التطبيق.
 
-SPORTTIMES مجاني، وكرة القدم متاحة اليوم على App Store. حمّل التطبيق من [sporttimes.app](https://www.sporttimes.app/ar). وإن كنت تنظّم مباريات مجتمعك وتريد تجربته، فاكتب إلى contact@sporttimes.app.
+SPORTTIMES مجاني، وكرة القدم متاحة اليوم على App Store وGoogle Play. حمّل التطبيق من [sporttimes.app](https://www.sporttimes.app/ar). وإن كنت تنظّم مباريات مجتمعك وتريد تجربته، فاكتب إلى contact@sporttimes.app.

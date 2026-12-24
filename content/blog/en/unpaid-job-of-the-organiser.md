@@ -4,7 +4,7 @@ heading: The unpaid job of the organiser
 description: Every amateur football group runs on one person who books the pitch, counts heads and chases replies. A tribute to the organiser, and how to lighten the job.
 phrase: football organiser
 published: 2026-12-07
-updated: 2026-12-22
+updated: 2026-12-24
 ---
 
 ![A trophy engraved Organizer of the Year, for asking who's in 312 times](/images/blog/organizer-of-the-year.webp)
@@ -70,6 +70,6 @@ So the organiser creates the match once, and the lineup fills itself as players 
 
 It will not make people reply faster on its own. It will take the counting, the rebuilding and the scrolling off one person's evening.
 
-It is free, and football is live on the App Store: [sporttimes.app](https://www.sporttimes.app). If you know who your group's organiser is, send them this.
+It is free, and football is live on the App Store and Google Play: [sporttimes.app](https://www.sporttimes.app). If you know who your group's organiser is, send them this.
 
 *Read next: [How to start a weekly football group, and keep it alive past week four](/blog/start-weekly-football-group).*

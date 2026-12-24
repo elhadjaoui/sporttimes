@@ -22,8 +22,8 @@ const faq = {
         'Yes. The app is free, and your players join your community from the link you share, with no complicated sign-up.',
     },
     {
-      question: 'What about Android?',
-      answer: 'SPORTTIMES is on iPhone today. Android is coming.',
+      question: 'Is it on Android?',
+      answer: 'Yes. SPORTTIMES is on Google Play for Android and on the App Store for iPhone, free on both.',
     },
     {
       question: 'Which sports?',

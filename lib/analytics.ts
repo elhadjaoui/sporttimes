@@ -7,8 +7,8 @@ import { detectDevice } from '@/lib/device';
 // round. Every event carries the page's language and the visitor's device;
 // properties never carry personal data such as emails or names.
 
-// Where a button sits. It is also the App Store campaign tag
-// (lib/appStore.ts), so keep the values short.
+// Where a button sits. It is also the stores' campaign tag
+// (lib/appStore.ts, lib/playStore.ts), so keep the values short.
 export type CtaLocation =
   | 'nav'
   | 'menu'
@@ -37,6 +37,10 @@ function send(name: string, props: Record<string, string>) {
 
 export function trackAppStoreClick(location: CtaLocation) {
   send('app_store_click', { location });
+}
+
+export function trackPlayStoreClick(location: CtaLocation) {
+  send('play_store_click', { location });
 }
 
 export function trackBuilderClick(location: CtaLocation) {

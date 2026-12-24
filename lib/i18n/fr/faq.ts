@@ -24,7 +24,7 @@ const faq: Dictionary['faq'] = {
     },
     {
       question: 'Et sur Android ?',
-      answer: 'SPORTTIMES est sur iPhone aujourd’hui. Android arrive.',
+      answer: 'Oui. SPORTTIMES est sur Google Play pour Android et sur l’App Store pour iPhone, gratuit sur les deux.',
     },
     {
       question: 'Quels sports ?',
