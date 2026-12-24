@@ -1,14 +1,14 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import AppStoreButton from '@/components/ui/AppStoreButton';
+import StoreButtons from '@/components/ui/StoreButton';
 import type { Dictionary } from '@/lib/i18n';
 
 // Pages without a hero show the bar after this much scrolling.
 const NO_HERO_SCROLL = 600;
 
-// Phones and tablets (the CSS hides it from 1024px): the App Store button
-// in a bar pinned to the bottom, once the hero, which has its own, has
+// Phones and tablets (the CSS hides it from 1024px): the phone's store
+// button in a bar pinned to the bottom, once the hero, which has its own, has
 // scrolled away. `suppressed` hides it while the menu or the language
 // sheet is open. While it is on the page, <html> carries the bar's height
 // (--app-bar-h) so the page ends above it (has-app-bar) and the cookie
@@ -72,11 +72,7 @@ export default function StickyAppBar({
 
   return (
     <div ref={bar} className="app-bar" data-shown={shown}>
-      <AppStoreButton
-        location="sticky_bar"
-        label={cta.appStore}
-        lines={[cta.appStoreTop, cta.appStoreBottom]}
-      />
+      <StoreButtons location="sticky_bar" cta={cta} />
     </div>
   );
 }

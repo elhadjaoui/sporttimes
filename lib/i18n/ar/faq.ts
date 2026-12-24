@@ -23,8 +23,8 @@ const faq: Dictionary['faq'] = {
         'نعم. التطبيق مجاني، ولاعبوك ينضمّون إلى مجتمعك من الرابط الذي ترسله، بلا تسجيل معقّد.',
     },
     {
-      question: 'وماذا عن Android؟',
-      answer: 'SPORTTIMES متوفر على iPhone اليوم. وAndroid في الطريق.',
+      question: 'هل التطبيق متوفر على Android؟',
+      answer: 'نعم. SPORTTIMES متوفر على Google Play لأجهزة Android وعلى App Store لأجهزة iPhone، ومجاني على الاثنين.',
     },
     {
       question: 'ما الرياضات المتاحة؟',

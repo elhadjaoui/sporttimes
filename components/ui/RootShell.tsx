@@ -27,13 +27,25 @@ export default function RootShell({
   children: React.ReactNode;
 }) {
   return (
+    // suppressHydrationWarning: the script below adds data-device to <html>
+    // before React hydrates it.
     <html
+      suppressHydrationWarning
       lang={locale}
       dir={LANGUAGES[locale].dir}
       className={`${display.variable} ${body.variable} ${mono.variable}${fonts ? ` ${fonts.className}` : ''}`}
       style={fonts?.style}
     >
       <body className="bg-bg text-ink antialiased">
+        {/* Flags an Android phone before the first paint, so the store
+            buttons show Google Play from the start (globals.css, "Store
+            buttons"); the same test as lib/device.ts. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "if(/android/i.test(navigator.userAgent))document.documentElement.setAttribute('data-device','android')",
+          }}
+        />
         <StyledJsxRegistry>
           <LenisProvider>
             <Nav

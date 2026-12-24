@@ -4,7 +4,7 @@ import CtaGroup from '@/components/ui/CtaGroup';
 import type { Dictionary } from '@/lib/i18n';
 
 // Homepage section 9, full lime, no photo: one huge centred line, then the
-// App Store button in black (with the QR code beside it on desktop) and
+// store buttons in black (with the QR code beside them on desktop) and
 // "Make a lineup →".
 // id="download" stays: old links land here.
 export default function Download({
@@ -67,11 +67,6 @@ export default function Download({
           font-size: 18px;
           line-height: 1.55;
           color: rgba(11, 11, 11, 0.75);
-        }
-        .close :global(.qr-link:focus-visible) {
-          outline: 2px solid var(--night);
-          outline-offset: 4px;
-          border-radius: 14px;
         }
       `}</style>
     </section>

@@ -67,10 +67,10 @@ const story = {
   fix: {
     headline: { before: 'So we’re building ', accent: 'SPORTTIMES.' },
     body: 'One place for any community, whether a campus, a club or a group of friends, to create matches and bring people onto the pitch. Create matches today. Tournaments and events: coming.',
-    // The App Store button: its visible text, then its spoken name (which
+    // The store button: its visible text, then its spoken name (which
     // starts with the visible text).
     button: 'Bring your community',
-    buttonLabel: 'Bring your community: get SPORTTIMES on the App Store',
+    buttonLabel: 'Bring your community: get the SPORTTIMES app',
   },
 } as const;
 

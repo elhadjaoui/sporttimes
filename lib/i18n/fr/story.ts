@@ -55,7 +55,7 @@ const story: Dictionary['story'] = {
     headline: { before: 'Alors on construit ', accent: 'SPORTTIMES.' },
     body: 'Un seul endroit où chaque communauté, campus, club ou bande de potes, organise ses matchs et fait venir du monde sur le terrain. Crée tes matchs dès aujourd’hui. Les tournois et les événements : bientôt.',
     button: 'Ramène ta communauté',
-    buttonLabel: 'Ramène ta communauté : SPORTTIMES sur l’App Store',
+    buttonLabel: 'Ramène ta communauté : télécharge l’app SPORTTIMES',
   },
 };
 

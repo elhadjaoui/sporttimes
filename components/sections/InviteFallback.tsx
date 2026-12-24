@@ -1,7 +1,8 @@
 'use client';
 
 import Link from 'next/link';
-import AppStoreButton from '@/components/ui/AppStoreButton';
+import StoreButtons from '@/components/ui/StoreButton';
+import cta from '@/lib/i18n/en/cta';
 
 type Kind = 'match' | 'team' | 'invite' | 'community';
 
@@ -29,7 +30,7 @@ const COPY: Record<Kind, { eyebrow: string; headline: string }> = {
 };
 
 const SUB_COPY =
-  'Install SPORTTIMES from the App Store, then open this link again to see your invite.';
+  'Install SPORTTIMES, then open this link again to see your invite.';
 
 export default function InviteFallback({ kind }: InviteFallbackProps) {
   const { eyebrow, headline } = COPY[kind];
@@ -49,7 +50,7 @@ export default function InviteFallback({ kind }: InviteFallbackProps) {
         <p className="invite-subcopy">{SUB_COPY}</p>
 
         <div className="invite-cta">
-          <AppStoreButton location="invite" label="Download on the App Store" />
+          <StoreButtons location="invite" cta={cta} pair />
         </div>
 
         <button

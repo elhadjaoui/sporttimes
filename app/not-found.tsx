@@ -1,12 +1,13 @@
 import type { Metadata } from 'next';
-import AppStoreButton from '@/components/ui/AppStoreButton';
+import StoreButtons from '@/components/ui/StoreButton';
+import cta from '@/lib/i18n/en/cta';
 import Button from '@/components/ui/Button';
 import RootShell from '@/components/ui/RootShell';
 
 export const metadata: Metadata = {
   title: 'Page not found — SPORTTIMES',
   description:
-    "This page doesn't exist. Head back to SPORTTIMES or get the app on the App Store.",
+    "This page doesn't exist. Head back to SPORTTIMES or get the app on the App Store or Google Play.",
 };
 
 export default function NotFound() {
@@ -48,7 +49,7 @@ export default function NotFound() {
               <Button href="/" variant="lime">
                 Back to home
               </Button>
-              <AppStoreButton location="not_found" label="Download on the App Store" lines={['Free on the', 'App Store']} />
+              <StoreButtons location="not_found" cta={cta} pair />
             </div>
           </div>
         </div>

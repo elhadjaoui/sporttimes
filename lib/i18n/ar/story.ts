@@ -56,7 +56,7 @@ const story: Dictionary['story'] = {
     headline: { before: 'لهذا نبني ', accent: 'SPORTTIMES.' },
     body: 'مكان واحد لأي مجتمع، جامعة كان أو ناديًا أو مجموعة أصدقاء، لينظّم مبارياته ويجمع الناس في الملعب. أنشئ مبارياتك من اليوم. البطولات والفعاليات: قريبًا.',
     button: 'اجمع مجتمعك',
-    buttonLabel: 'اجمع مجتمعك: حمّل SPORTTIMES من App Store',
+    buttonLabel: 'اجمع مجتمعك: حمّل تطبيق SPORTTIMES',
   },
 };
 
