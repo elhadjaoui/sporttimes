@@ -20,7 +20,7 @@ const CYCLE = [LINEUP, '/screens/publish_community.jpeg', '/screens/lineup.jpeg'
 // Every phone's screen is at most this wide. One value for all three, so
 // a screen the side phones loaded is the same file when the middle one
 // cycles to it.
-const SCREEN_SIZES = '(min-width: 640px) 200px, 170px';
+const SCREEN_SIZES = '(min-width: 1024px) 270px, (min-width: 640px) 200px, 170px';
 // The middle phone has risen by then (its entrance below), so its first
 // screen holds for a full cycle once it is up.
 const CYCLE_DELAY_MS = 1600;
@@ -309,6 +309,20 @@ export default function Hero({
             height: 460px;
           }
         }
+        /* From 1024px the phones grow with the screen's height (the hero
+           fills it), keeping the proportions above: 480px tall on a
+           laptop, up to 580px on a tall monitor. */
+        @media (min-width: 1024px) {
+          .hero-fan {
+            --mid-h: clamp(480px, 44vh, 580px);
+            --mid-w: calc(var(--mid-h) * 0.482);
+            --side-h: calc(var(--mid-h) * 0.906);
+            --side-w: calc(var(--side-h) * 0.481);
+            --side-gap: calc(var(--mid-w) * 0.714);
+            --side-top: calc(var(--mid-h) * 0.115);
+            height: calc(var(--mid-h) + 24px);
+          }
+        }
         .hero-phone {
           position: absolute;
           top: var(--side-top);
@@ -450,7 +464,7 @@ export default function Hero({
           font: normal 800 11px/1 var(--font-body), Inter, system-ui, sans-serif;
         }
         .hero-chip-in {
-          top: 64px;
+          top: calc(var(--mid-h) * 0.147);
           inset-inline-end: calc(50% + var(--side-gap) + var(--side-w) - 30px);
           --rise: -70px;
         }
@@ -468,7 +482,7 @@ export default function Hero({
           --rise: -40px;
         }
         .hero-chip-full {
-          top: 300px;
+          top: calc(var(--mid-h) * 0.69);
           inset-inline-end: calc(50% + var(--side-gap) + var(--side-w) - 4px);
           animation-delay: 2s, -1.6s;
           --rise: -50px;
