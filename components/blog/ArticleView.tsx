@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import Link from 'next/link';
+import ArticleBody from '@/components/blog/ArticleBody';
 import ArticleCard from '@/components/blog/ArticleCard';
 import StoreButtons from '@/components/ui/StoreButton';
 import {
@@ -104,10 +105,7 @@ export default function ArticleView({ article }: { article: Article }) {
             ))}
           </p>
 
-          <div
-            className="article-body"
-            dangerouslySetInnerHTML={{ __html: article.html }}
-          />
+          <ArticleBody html={article.html} />
 
           <aside
             className="mt-16 pt-10"

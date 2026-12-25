@@ -71,4 +71,4 @@ SPORTTIMES started from this club. It gives a community like ours one place for 
 
 [One honest sentence about how it is going so far, with a real number if you have one.]
 
-It is free, and football is live on the App Store and Google Play: [sporttimes.app](https://www.sporttimes.app). If you run a student club and want to try it with your group, write to me at contact@sporttimes.app.
+It is free, and football is live on the [App Store](https://apps.apple.com/app/id6763773577) and [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android). If you run a student club and want to try it with your group, write to me at contact@sporttimes.app.

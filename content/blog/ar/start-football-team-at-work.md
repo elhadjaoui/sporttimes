@@ -60,6 +60,6 @@ slug: فريق-كرة-قدم-في-العمل
 
 SPORTTIMES يتيح لك إنشاء مجتمع خاص للاعبي شركتك. ينضمّ الأعضاء بدعوة أو بطلب، وكل مباراة أسبوعية تعرض على ملعب من حجز مكانه، ويمكنك تكوين فرق لمواجهة فريق آخر في مباراة «Team vs Team». السجلّ يبقى في المجتمع، لا في هاتف شخص واحد.
 
-التطبيق مجاني، وكرة القدم متاحة اليوم على App Store وGoogle Play. حمّل التطبيق من [sporttimes.app](https://www.sporttimes.app/ar).
+التطبيق مجاني، وكرة القدم متاحة اليوم على [App Store](https://apps.apple.com/app/id6763773577) و[Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android).
 
 *اقرأ بعد هذا: [كيف تقسّم الفرق بعدل في كرة القدم الخماسية](/ar/blog/تقسيم-فرق-متوازنة).*

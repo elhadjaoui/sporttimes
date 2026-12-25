@@ -77,6 +77,6 @@ Au [foot entre amis](/fr/blog/organiser-foot-entre-amis-chaque-semaine), le plus
 
 Dans SPORTTIMES, l’organisateur choisit le format en créant le match, et il s’affiche sous forme de terrain avec les postes. Chaque joueur choisit son poste en rejoignant le match : la compo est faite avant que quiconque parte de chez soi, et on voit tout de suite que personne n’a pris la défense.
 
-Le football est disponible sur l’App Store et Google Play. C’est gratuit : [sporttimes.app](https://www.sporttimes.app/fr).
+Le football est disponible sur l’[App Store](https://apps.apple.com/app/id6763773577) et [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android). C’est gratuit.
 
 *À lire ensuite : [Comment faire des équipes équilibrées au foot à 5](/fr/blog/faire-des-equipes-equilibrees).*

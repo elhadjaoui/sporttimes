@@ -67,6 +67,6 @@ Faire les équipes au bord du terrain, c’est dix minutes perdues sur une heure
 
 Dans SPORTTIMES, l’organisateur voit la liste des joueurs du match et peut mélanger la compo en un geste. Chacun voit où il est placé sur le terrain, et l’organisateur peut relancer le mélange si le résultat paraît injuste. Pour un match équipe contre équipe, il suffit de créer un match « Versus » avec deux équipes déjà formées.
 
-C’est gratuit et le football est disponible sur l’App Store et Google Play : [sporttimes.app](https://www.sporttimes.app/fr).
+C’est gratuit et le football est disponible sur l’[App Store](https://apps.apple.com/app/id6763773577) et [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android).
 
 *À lire ensuite : [Compo foot à 5 : quatre formations et quand les utiliser](/fr/blog/compo-foot-a-5-formations).*

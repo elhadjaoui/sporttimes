@@ -60,6 +60,6 @@ A [group chat](/blog/why-football-group-chat-fails) is fine for jokes. It is poo
 
 SPORTTIMES is built for that. You create a community, private if you prefer, and invite everyone with a link. Each week's match shows the lineup on a pitch, so players see who is in and how many spots are left, and past matches stay in the community's history. You can still share the lineup into your chat.
 
-It is free, and football is live on the App Store and Google Play: [sporttimes.app](https://www.sporttimes.app).
+It is free, and football is live on the [App Store](https://apps.apple.com/app/id6763773577) and [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android).
 
 *Read next: [How to deal with no-shows and last-minute dropouts](/blog/football-no-shows).*

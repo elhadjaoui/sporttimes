@@ -70,6 +70,6 @@ So the organiser creates the match once, and the lineup fills itself as players 
 
 It will not make people reply faster on its own. It will take the counting, the rebuilding and the scrolling off one person's evening.
 
-It is free, and football is live on the App Store and Google Play: [sporttimes.app](https://www.sporttimes.app). If you know who your group's organiser is, send them this.
+It is free, and football is live on the [App Store](https://apps.apple.com/app/id6763773577) and [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android). If you know who your group's organiser is, send them this.
 
 *Read next: [How to start a weekly football group, and keep it alive past week four](/blog/start-weekly-football-group).*

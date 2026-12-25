@@ -56,6 +56,6 @@ The fix is to stop asking the chat to do a job it was not built for. Keep the co
 
 That is what we built SPORTTIMES for. A match is a page with the time and place, and a pitch showing who has taken which position and how many spots are open. The organiser shares the lineup or the match link into the group chat, and the chat goes back to being a chat. Matches stay in the community's history, so week five does not start from zero.
 
-It is free, and football is live on the App Store and Google Play: [sporttimes.app](https://www.sporttimes.app).
+It is free, and football is live on the [App Store](https://apps.apple.com/app/id6763773577) and [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android).
 
 *Read next: [How to organise a football match without the group-chat chaos](/blog/organise-football-match).*

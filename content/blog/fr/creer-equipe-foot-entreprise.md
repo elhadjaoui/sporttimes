@@ -59,6 +59,6 @@ Un fil foot dans l’outil du bureau a [tous les défauts d’un groupe WhatsApp
 
 SPORTTIMES permet de créer une communauté privée pour les joueurs de ton entreprise. Les membres rejoignent sur invitation ou sur demande, chaque match affiche sur un terrain qui est présent, et tu peux créer des équipes pour un match « Versus » contre un autre groupe. L’historique reste dans la communauté, pas dans le téléphone d’une seule personne.
 
-C’est gratuit, et le football est disponible sur l’App Store et Google Play : [sporttimes.app](https://www.sporttimes.app/fr).
+C’est gratuit, et le football est disponible sur l’[App Store](https://apps.apple.com/app/id6763773577) et [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android).
 
 *À lire ensuite : [Comment faire des équipes équilibrées au foot à 5](/fr/blog/faire-des-equipes-equilibrees).*

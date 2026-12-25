@@ -65,4 +65,4 @@ Nous organisons les matchs de notre propre club dans SPORTTIMES chaque semaine e
 
 L’ancienne idée était plus grande. Celle-ci est réelle. Je préfère être utile à cinquante communautés que disponible pour une ville entière qui n’a aucune raison d’ouvrir l’application.
 
-SPORTTIMES est gratuit, et le football est disponible sur l’App Store et Google Play : [sporttimes.app](https://www.sporttimes.app/fr). Si tu organises un groupe et veux l’essayer, écris à contact@sporttimes.app.
+SPORTTIMES est gratuit, et le football est disponible sur l’[App Store](https://apps.apple.com/app/id6763773577) et [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android). Si tu organises un groupe et veux l’essayer, écris à contact@sporttimes.app.

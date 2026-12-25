@@ -59,6 +59,6 @@ slug: اللايك-ليس-التزاما
 
 وإن بدا مختلفًا، وأردت قائمة تتجدّد وحدها، فهذا بالضبط ما صنعناه.
 
-SPORTTIMES مجاني، وكرة القدم متاحة اليوم على App Store وGoogle Play. حمّل التطبيق من [sporttimes.app](https://www.sporttimes.app/ar).
+SPORTTIMES مجاني، وكرة القدم متاحة اليوم على [App Store](https://apps.apple.com/app/id6763773577) و[Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android).
 
 *اقرأ بعد هذا: [كيف تتعامل مع غياب اللاعبين والانسحاب في آخر لحظة](/ar/blog/غياب-اللاعبين-عن-المباراة).*

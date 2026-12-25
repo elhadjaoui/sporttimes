@@ -58,6 +58,6 @@ Pas besoin d’application pour essayer dès cette semaine. La prochaine fois qu
 
 Si c’est le cas, et que tu aimerais que la liste se mette à jour toute seule, c’est ce que nous avons fait.
 
-SPORTTIMES est gratuit, et le football est disponible sur l’App Store et Google Play : [sporttimes.app](https://www.sporttimes.app/fr).
+SPORTTIMES est gratuit, et le football est disponible sur l’[App Store](https://apps.apple.com/app/id6763773577) et [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android).
 
 *À lire ensuite : [Joueurs absents et désistements de dernière minute : que faire ?](/fr/blog/joueurs-absents-desistements-foot).*

@@ -78,6 +78,6 @@ The hardest part of a formation in casual football is not the tactics. It is tha
 
 In SPORTTIMES, the organiser picks the format when creating the match, and it is drawn as a pitch with positions. Players choose their position when they join, so the shape is settled before anyone leaves home, and you can see at a glance that nobody has picked defender yet.
 
-Football is live on the App Store and Google Play. It is free: [sporttimes.app](https://www.sporttimes.app).
+Football is live on the [App Store](https://apps.apple.com/app/id6763773577) and [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android). It is free.
 
 *Read next: [How to organise a football match without the group-chat chaos](/blog/organise-football-match).*

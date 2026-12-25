@@ -110,7 +110,7 @@ Full disclosure: SPORTTIMES is our app. It's built around the lineup and does th
 
 Setting up a match takes about 30 seconds. Football is live today, from 5v5 to 11v11. Basketball, volleyball, handball, padel, futsal and rugby are coming soon.
 
-The app is on the App Store for iPhone and on Google Play for Android.
+The app is on the [App Store](https://apps.apple.com/app/id6763773577) for iPhone and on [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android) for Android.
 
 ## Quick answers
 

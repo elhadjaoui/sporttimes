@@ -8,6 +8,7 @@ import {
   type Locale,
 } from '@/lib/i18n/languages';
 import { SITE_URL } from '@/lib/site';
+import { tagStoreLink } from '@/lib/storeLink';
 
 const escapeAttr = (value: string) =>
   value
@@ -16,12 +17,20 @@ const escapeAttr = (value: string) =>
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
-// Article images load as the reader scrolls to them.
+// Article images load as the reader scrolls to them. Links to the stores go
+// out tagged like the store buttons, with data-store so ArticleBody counts
+// their clicks.
 marked.use({
   renderer: {
     image({ href, title, text }) {
       const titleAttr = title ? ` title="${escapeAttr(title)}"` : '';
       return `<img src="${escapeAttr(href)}" alt="${escapeAttr(text)}"${titleAttr} loading="lazy" decoding="async">`;
+    },
+    link({ href, title, tokens }) {
+      const store = tagStoreLink(href, 'blog');
+      if (!store) return false;
+      const titleAttr = title ? ` title="${escapeAttr(title)}"` : '';
+      return `<a href="${escapeAttr(store.href)}" data-store="${store.store}"${titleAttr}>${this.parser.parseInline(tokens)}</a>`;
     },
   },
 });
@@ -49,6 +58,10 @@ marked.use({
 // Link to other articles in the same language as /blog/<slug>,
 // /fr/blog/<slug> or /ar/blog/<slug>. The build fails if a published
 // article links to a draft or to an article that doesn't exist.
+//
+// Link to the stores with their plain addresses, APP_STORE_URL
+// (lib/appStore.ts) and PLAY_STORE_URL (lib/playStore.ts): the site adds
+// the campaign tags.
 //
 // The body is Markdown, starting at ## for section headings. Notes for the
 // founder go in brackets ([FOUNDER: …], [CONFIRM: …], [REVIEW: …]): the
