@@ -58,6 +58,6 @@ A football thread in a work tool has [every problem of a football group chat](/b
 
 SPORTTIMES lets you create a private community for your company's players. Members join by invitation or by request, each weekly match shows who is in on a pitch, and you can set up teams for a versus match against another group. The history stays with the community, not with one person's phone.
 
-It is free, and football is live on the App Store and Google Play: [sporttimes.app](https://www.sporttimes.app).
+It is free, and football is live on the [App Store](https://apps.apple.com/app/id6763773577) and [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android).
 
 *Read next: [How to pick fair teams for five-a-side](/blog/how-to-pick-fair-teams).*

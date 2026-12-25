@@ -73,4 +73,4 @@ draft: true
 
 [جملة صادقة عن سير الأمور حتى الآن، مع رقم حقيقي إن وُجد.]
 
-التطبيق مجاني، وكرة القدم متاحة اليوم على App Store وGoogle Play. حمّل التطبيق من [sporttimes.app](https://www.sporttimes.app/ar). وإن كنت تدير ناديًا طلابيًا وتريد تجربته مع مجتمعك، فراسلني على contact@sporttimes.app.
+التطبيق مجاني، وكرة القدم متاحة اليوم على [App Store](https://apps.apple.com/app/id6763773577) و[Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android). وإن كنت تدير ناديًا طلابيًا وتريد تجربته مع مجتمعك، فراسلني على contact@sporttimes.app.

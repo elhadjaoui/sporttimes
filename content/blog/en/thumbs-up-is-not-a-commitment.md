@@ -57,6 +57,6 @@ You do not need an app to test the idea this week. Next time you [organise a mat
 
 If it does, and you would like the list to update itself, that is what we made.
 
-SPORTTIMES is free, and football is live on the App Store and Google Play: [sporttimes.app](https://www.sporttimes.app).
+SPORTTIMES is free, and football is live on the [App Store](https://apps.apple.com/app/id6763773577) and [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android).
 
 *Read next: [How to deal with no-shows and last-minute dropouts](/blog/football-no-shows).*

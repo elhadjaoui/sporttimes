@@ -72,4 +72,4 @@ SPORTTIMES est né de ce club. L’application donne à une communauté comme la
 
 [Une phrase honnête sur la façon dont ça se passe jusqu'ici, avec un vrai chiffre si vous en avez un.]
 
-C’est gratuit, et le football est disponible sur l’App Store et Google Play : [sporttimes.app](https://www.sporttimes.app/fr). Si tu gères un club étudiant et que tu veux l’essayer avec ta communauté, écris-moi à contact@sporttimes.app.
+C’est gratuit, et le football est disponible sur l’[App Store](https://apps.apple.com/app/id6763773577) et [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android). Si tu gères un club étudiant et que tu veux l’essayer avec ta communauté, écris-moi à contact@sporttimes.app.

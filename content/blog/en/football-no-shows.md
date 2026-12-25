@@ -61,6 +61,6 @@ We are building SPORTTIMES around a simple idea: a match should show its lineup 
 
 We think a name on a pitch is harder to walk away from than a thumbs-up in a chat. That is a belief we are testing with real groups, not a promise. What the app does for certain is show everyone, at any moment, who is in.
 
-It is free, and football is live on the App Store and Google Play: [sporttimes.app](https://www.sporttimes.app).
+It is free, and football is live on the [App Store](https://apps.apple.com/app/id6763773577) and [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android).
 
 *Read next: [A thumbs-up is not a commitment](/blog/thumbs-up-is-not-a-commitment).*

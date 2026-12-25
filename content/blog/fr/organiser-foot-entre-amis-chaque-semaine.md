@@ -61,6 +61,6 @@ Un [groupe WhatsApp](/fr/blog/pourquoi-groupe-whatsapp-foot-ne-marche-pas), c’
 
 SPORTTIMES donne à ta communauté un endroit pour ça. Tu crées une communauté, privée si tu préfères, et tu invites tout le monde avec un lien. Le match de la semaine affiche la compo sur un terrain : chacun voit qui est là et combien de places il reste, et les matchs passés restent dans l’historique de la communauté. Tu peux toujours partager la compo dans ta conversation.
 
-C’est gratuit, et le football est disponible sur l’App Store et Google Play : [sporttimes.app](https://www.sporttimes.app/fr).
+C’est gratuit, et le football est disponible sur l’[App Store](https://apps.apple.com/app/id6763773577) et [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android).
 
 *À lire ensuite : [Joueurs absents et désistements de dernière minute : que faire ?](/fr/blog/joueurs-absents-desistements-foot).*

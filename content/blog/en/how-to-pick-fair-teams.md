@@ -66,6 +66,6 @@ Picking teams at the pitch costs ten minutes of a sixty-minute booking. If you k
 
 In SPORTTIMES, the host sees the squad list for the match and can shuffle the lineup with one tap. Players see where they landed on the pitch, and the host can shuffle again if the result looks unfair. For team-against-team matches, you create a versus match with two set sides instead.
 
-It is free and football is live on the App Store and Google Play: [sporttimes.app](https://www.sporttimes.app).
+It is free and football is live on the [App Store](https://apps.apple.com/app/id6763773577) and [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android).
 
 *Read next: [Five-a-side formations: four shapes and when to use each](/blog/five-a-side-formations).*

@@ -112,7 +112,7 @@ slug: تنظيم-مباراة-كرة-قدم
 
 إنشاء مباراة يستغرق نحو 30 ثانية. كرة القدم متاحة اليوم، من 5 ضد 5 إلى 11 ضد 11. أما كرة السلة والكرة الطائرة وكرة اليد والبادل والفوتسال والرغبي، فقادمة قريبًا.
 
-التطبيق متاح على App Store لأجهزة iPhone وعلى Google Play لأجهزة Android.
+التطبيق متاح على [App Store](https://apps.apple.com/app/id6763773577) لأجهزة iPhone وعلى [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android) لأجهزة Android.
 
 ## أجوبة سريعة
 

@@ -64,4 +64,4 @@ We are running our own club's matches through SPORTTIMES every week and measurin
 
 The old idea was bigger. This one is real. I would rather be useful to fifty groups than available to a whole city that has no reason to open the app.
 
-SPORTTIMES is free, and football is live on the App Store and Google Play: [sporttimes.app](https://www.sporttimes.app). If you organise a group and want to try it, write to contact@sporttimes.app.
+SPORTTIMES is free, and football is live on the [App Store](https://apps.apple.com/app/id6763773577) and [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android). If you organise a group and want to try it, write to contact@sporttimes.app.

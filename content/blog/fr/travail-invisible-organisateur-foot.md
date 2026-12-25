@@ -71,6 +71,6 @@ L’organisateur crée donc le match une fois, et la compo se remplit toute seul
 
 L’application ne fera pas répondre les gens plus vite à elle seule. Elle retire le comptage, la compo à refaire et le fil à remonter de la soirée d’une seule personne.
 
-C’est gratuit, et le football est disponible sur l’App Store et Google Play : [sporttimes.app](https://www.sporttimes.app/fr). Si tu sais qui est l’organisateur de ton groupe, envoie-lui cet article.
+C’est gratuit, et le football est disponible sur l’[App Store](https://apps.apple.com/app/id6763773577) et [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android). Si tu sais qui est l’organisateur de ton groupe, envoie-lui cet article.
 
 *À lire ensuite : [Organiser un foot entre amis chaque semaine](/fr/blog/organiser-foot-entre-amis-chaque-semaine).*

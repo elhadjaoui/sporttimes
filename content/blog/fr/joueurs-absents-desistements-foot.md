@@ -62,6 +62,6 @@ Nous construisons SPORTTIMES autour d’une idée simple : un match doit montre
 
 Nous pensons qu’un nom sur un terrain est plus difficile à abandonner qu’un pouce dans une conversation. C’est une conviction que nous testons avec de vraies communautés, pas une promesse. Ce que l’application fait à coup sûr, c’est montrer à tous, à tout moment, qui est là.
 
-C’est gratuit, et le football est disponible sur l’App Store et Google Play : [sporttimes.app](https://www.sporttimes.app/fr).
+C’est gratuit, et le football est disponible sur l’[App Store](https://apps.apple.com/app/id6763773577) et [Google Play](https://play.google.com/store/apps/details?id=app.sporttimes.android).
 
 *À lire ensuite : [Un pouce n’est pas un engagement](/fr/blog/un-pouce-n-est-pas-un-engagement).*
